@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from .board import BOARD_SIZE, ORTHOGONAL, PREMIUMS, Board, in_bounds
 from .lexicon import Lexicon
-from .tiles import BINGO_BONUS, CENTER, LETTERS, face_value
+from .tiles import BINGO_BONUS, CENTER, LETTERS, RACK_SIZE, face_value
 
 
 class IllegalMove(Exception):
@@ -114,13 +114,19 @@ def _score_placements_inner(
     played = list(placements)
     if not played:
         raise IllegalMove("no tiles placed")
+    if enforce_connection and len(played) > RACK_SIZE:
+        raise IllegalMove("cannot place more than 7 tiles")
     squares = [(p.row, p.col) for p in played]
     if len(set(squares)) != len(squares):
         raise IllegalMove("two tiles placed on the same square")
     for placement in played:
+        if type(placement.row) is not int or type(placement.col) is not int:
+            raise IllegalMove("placement coordinates must be integers")
+        if type(placement.is_blank) is not bool:
+            raise IllegalMove("invalid blank flag")
         if not in_bounds(placement.row, placement.col):
             raise IllegalMove("placement is off the board")
-        if placement.letter not in LETTERS:
+        if not isinstance(placement.letter, str) or len(placement.letter) != 1 or placement.letter not in LETTERS:
             raise IllegalMove(f"invalid letter {placement.letter}")
         if board.grid[placement.row][placement.col] is not None:
             raise IllegalMove(

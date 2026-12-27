@@ -46,7 +46,7 @@ def _game_with_tiles(
             if row >= 15:
                 raise AssertionError("not enough board space for leftover tiles")
             tile = pool.pop()
-            game.board.place(row, col, tile)
+            game.board.place(row, col, Tile("E", True) if tile.is_blank else tile)
         game.bag = []
     else:
         game.bag = pool

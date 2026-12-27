@@ -3,13 +3,15 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections import Counter
 
 from .board import Board
-from .game import PublicView
+from .game import (
+    ENDGAME_DOUBLE, ENDGAME_TRANSFER, MAX_GAME_SCORE, PublicView,
+    _tile_from_token, public_unseen,
+)
 from .moves import Move
 from .rules import Placement
-from .tiles import Tile
+from .tiles import DISTRIBUTION
 
 FORBIDDEN_FIELDS = frozenset({
     "opponent_rack", "opponent_tiles", "hidden_rack", "actual_rack",
@@ -45,25 +47,45 @@ def deserialize_view(data: dict, lexicon) -> PublicView:
         raise ValueError("M692 public view contains a hidden-state field")
     if set(data) != VIEW_FIELDS:
         raise ValueError("M692 public view schema mismatch")
+    for key, low, high in (
+        ("player", 0, 1), ("opponent_rack_size", 1, 7), ("bag_count", 0, 86),
+        ("consecutive_zeros", 0, 5),
+    ):
+        if type(data[key]) is not int or not low <= data[key] <= high:
+            raise ValueError(f"invalid M692 {key}")
+    if data["endgame_mode"] not in (ENDGAME_DOUBLE, ENDGAME_TRANSFER):
+        raise ValueError("invalid M692 settlement mode")
+    if len(data["scores"]) != 2 or any(
+        type(x) is not int or abs(x) > MAX_GAME_SCORE for x in data["scores"]
+    ):
+        raise ValueError("invalid M692 scores")
+    if not 1 <= len(data["rack"]) <= 7 or any(x not in DISTRIBUTION for x in data["rack"]):
+        raise ValueError("invalid M692 rack")
+    if not isinstance(data["unseen"], dict) or any(
+        key not in DISTRIBUTION or type(n) is not int or n <= 0
+        for key, n in data["unseen"].items()
+    ):
+        raise ValueError("invalid M692 unseen multiplicity")
     board = Board()
     if len(data["board"]) != 15 or any(len(row) != 15 for row in data["board"]):
         raise ValueError("M692 board must be 15 by 15")
     for r, row in enumerate(data["board"]):
         for c, token in enumerate(row):
             if token is not None:
-                board.grid[r][c] = Tile("?", True) if token == "?" else Tile(token.upper(), token.islower())
+                board.grid[r][c] = _tile_from_token(token)
     board.sync_placed_count()
+    rack = tuple(_tile_from_token(token) for token in sorted(data["rack"]))
+    try:
+        unseen = public_unseen(board, rack)
+    except RuntimeError as exc:
+        raise ValueError("invalid public inventory") from exc
+    if dict(unseen) != data["unseen"]:
+        raise ValueError("M692 unseen differs from the public tile complement")
     view = PublicView(
-        board=board,
-        rack=tuple(Tile("?", True) if token == "?" else Tile(token.upper(), token.islower())
-                   for token in data["rack"]),
-        unseen=Counter({str(token): int(count) for token, count in data["unseen"].items()}),
-        opponent_rack_size=int(data["opponent_rack_size"]),
-        bag_count=int(data["bag_count"]),
-        scores=tuple(int(score) for score in data["scores"]),
-        player=int(data["player"]), lexicon=lexicon,
-        endgame_mode=str(data["endgame_mode"]),
-        consecutive_zeros=int(data["consecutive_zeros"]),
+        board=board, rack=rack, unseen=unseen,
+        opponent_rack_size=data["opponent_rack_size"], bag_count=data["bag_count"],
+        scores=tuple(data["scores"]), player=data["player"], lexicon=lexicon,
+        endgame_mode=data["endgame_mode"], consecutive_zeros=data["consecutive_zeros"],
     )
     if sum(view.unseen.values()) != view.opponent_rack_size + view.bag_count:
         raise ValueError("M692 public unseen multiset does not conserve hidden tile count")

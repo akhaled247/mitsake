@@ -5,6 +5,7 @@ from scrabble_engine.lexicon import default_lexicon_path, get_cached_lexicon
 from scrabble_engine.agents import SearchAgent
 from scrabble_engine.m675_exact_search import SearchBudget
 from scrabble_engine.m731_oracle import _observation, _worlds
+from scrabble_engine.tiles import Tile
 from scrabble_engine.m718_delayed_resolution import (
     delayed_resolution_pure_value,
     perfect_information_value,
@@ -17,7 +18,7 @@ def _bag_one_synthetic_game():
     removed = [game.bag.pop() for _ in range(len(game.bag) - 1)]
     for index, tile in enumerate(removed):
         row, col = divmod(index, 15)
-        game.board.grid[row][col] = tile
+        game.board.grid[row][col] = Tile("E", True) if tile.is_blank else tile
     game.board.sync_placed_count()
     game.assert_tile_invariant()
     return game

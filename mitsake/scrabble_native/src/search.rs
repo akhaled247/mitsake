@@ -72,6 +72,82 @@ thread_local! {
     static LEAVE_WEIGHTED_RACK_DRAWS: Cell<u32> = const { Cell::new(0) };
 }
 
+struct Depth2ConfigGuard {
+    depth2_stage_profile_enabled: bool,
+    depth2_response_probe_enabled: bool,
+    bingo_quiescence_enabled: bool,
+    inner_exchanges_enabled: bool,
+    bingo_threat_enabled: bool,
+    lead_flip_extension_enabled: bool,
+    lead_flip_extension_root_spread: f64,
+    incremental_cross_masks_enabled: bool,
+    parallel_inner_best_movegen: bool,
+    partial_opponent_rack_draw_enabled: bool,
+}
+
+impl Depth2ConfigGuard {
+    #[allow(clippy::too_many_arguments)]
+    fn install(
+        diagnostic_stage_timing: bool,
+        diagnostic_response_cache_probe: bool,
+        bingo_quiescence_extension: bool,
+        inner_exchanges: bool,
+        bingo_threat_extension: bool,
+        lead_flip_extension: bool,
+        initial_spread: f64,
+        incremental_cross_masks: bool,
+        parallel_inner_movegen: bool,
+        partial_opponent_rack_draw: bool,
+    ) -> Self {
+        let previous = Self {
+            depth2_stage_profile_enabled: DEPTH2_STAGE_PROFILE_ENABLED.with(Cell::get),
+            depth2_response_probe_enabled: DEPTH2_RESPONSE_PROBE_ENABLED.with(Cell::get),
+            bingo_quiescence_enabled: BINGO_QUIESCENCE_ENABLED.with(Cell::get),
+            inner_exchanges_enabled: INNER_EXCHANGES_ENABLED.with(Cell::get),
+            bingo_threat_enabled: BINGO_THREAT_ENABLED.with(Cell::get),
+            lead_flip_extension_enabled: LEAD_FLIP_EXTENSION_ENABLED.with(Cell::get),
+            lead_flip_extension_root_spread: LEAD_FLIP_EXTENSION_ROOT_SPREAD.with(Cell::get),
+            incremental_cross_masks_enabled: INCREMENTAL_CROSS_MASKS_ENABLED.with(Cell::get),
+            parallel_inner_best_movegen:
+                crate::movegen::parallel_inner_best_movegen_enabled(),
+            partial_opponent_rack_draw_enabled: PARTIAL_OPPONENT_RACK_DRAW_ENABLED.with(Cell::get),
+        };
+        DEPTH2_STAGE_PROFILE_ENABLED.with(|value| value.set(diagnostic_stage_timing));
+        DEPTH2_RESPONSE_PROBE_ENABLED
+            .with(|value| value.set(diagnostic_response_cache_probe));
+        BINGO_QUIESCENCE_ENABLED.with(|value| value.set(bingo_quiescence_extension));
+        INNER_EXCHANGES_ENABLED.with(|value| value.set(inner_exchanges));
+        BINGO_THREAT_ENABLED.with(|value| value.set(bingo_threat_extension));
+        LEAD_FLIP_EXTENSION_ENABLED.with(|value| value.set(lead_flip_extension));
+        LEAD_FLIP_EXTENSION_ROOT_SPREAD.with(|value| value.set(initial_spread));
+        INCREMENTAL_CROSS_MASKS_ENABLED.with(|value| value.set(incremental_cross_masks));
+        crate::movegen::set_parallel_inner_best_movegen(parallel_inner_movegen);
+        PARTIAL_OPPONENT_RACK_DRAW_ENABLED
+            .with(|value| value.set(partial_opponent_rack_draw));
+        previous
+    }
+}
+
+impl Drop for Depth2ConfigGuard {
+    fn drop(&mut self) {
+        DEPTH2_STAGE_PROFILE_ENABLED
+            .with(|value| value.set(self.depth2_stage_profile_enabled));
+        DEPTH2_RESPONSE_PROBE_ENABLED
+            .with(|value| value.set(self.depth2_response_probe_enabled));
+        BINGO_QUIESCENCE_ENABLED.with(|value| value.set(self.bingo_quiescence_enabled));
+        INNER_EXCHANGES_ENABLED.with(|value| value.set(self.inner_exchanges_enabled));
+        BINGO_THREAT_ENABLED.with(|value| value.set(self.bingo_threat_enabled));
+        LEAD_FLIP_EXTENSION_ENABLED.with(|value| value.set(self.lead_flip_extension_enabled));
+        LEAD_FLIP_EXTENSION_ROOT_SPREAD
+            .with(|value| value.set(self.lead_flip_extension_root_spread));
+        INCREMENTAL_CROSS_MASKS_ENABLED
+            .with(|value| value.set(self.incremental_cross_masks_enabled));
+        crate::movegen::set_parallel_inner_best_movegen(self.parallel_inner_best_movegen);
+        PARTIAL_OPPONENT_RACK_DRAW_ENABLED
+            .with(|value| value.set(self.partial_opponent_rack_draw_enabled));
+    }
+}
+
 pub fn set_m793_forced_serial_interrupt_after_ply(ply: Option<usize>) {
     M793_FORCED_SERIAL_INTERRUPT_AFTER_PLY.with(|value| value.set(ply));
 }
@@ -725,7 +801,7 @@ fn sample_opponent_leave_weighted(
                 let mut blanks = partial_blanks.clone();
                 letters.push(letter_idx);
                 blanks.push(is_blank);
-                let lv = klv2::leave_value_macondo(&letters, &blanks).unwrap_or(0.0);
+                let lv = leave_value(&letters, &blanks);
                 (weight_scale * lv).exp()
             })
             .collect();
@@ -7345,6 +7421,18 @@ pub fn search_choose_depth2(
     mut rng_state: Py<PyAny>,
     trie: &Trie,
 ) -> PyResult<(Option<ScoredPlacement>, Py<PyAny>, Depth2DecisionStats)> {
+    let _depth2_config_guard = Depth2ConfigGuard::install(
+        diagnostic_stage_timing,
+        diagnostic_response_cache_probe,
+        bingo_quiescence_extension,
+        depth2_inner_eval == "score_exch",
+        bingo_threat_extension,
+        lead_flip_extension,
+        initial_spread,
+        incremental_cross_masks,
+        parallel_inner_movegen,
+        partial_opponent_rack_draw,
+    );
     LAST_DEPTH2_CAP_CROSSING_MS.with(|elapsed| elapsed.set(-1.0));
     LAST_DEPTH2_POST_CAP_FALLBACK_CALLS.with(|calls| calls.set(0));
     LAST_DEPTH2_PARTIAL_ROOT_COMPARISON.with(|comparison| *comparison.borrow_mut() = None);
@@ -14338,10 +14426,18 @@ mod streamed_reply_temperature_tests {
 #[cfg(test)]
 mod movegen_context_reply_tests {
     use super::legacy_trial_value;
+    use super::{
+        Depth2ConfigGuard, BINGO_QUIESCENCE_ENABLED, BINGO_THREAT_ENABLED,
+        DEPTH2_RESPONSE_PROBE_ENABLED, DEPTH2_STAGE_PROFILE_ENABLED,
+        INCREMENTAL_CROSS_MASKS_ENABLED, INNER_EXCHANGES_ENABLED,
+        LEAD_FLIP_EXTENSION_ENABLED, LEAD_FLIP_EXTENSION_ROOT_SPREAD,
+        PARTIAL_OPPONENT_RACK_DRAW_ENABLED,
+    };
     use crate::board::{BOARD_SIZE, CELLS};
     use crate::movegen::MovegenContextCacheGuard;
     use crate::score::ScoredPlacement;
     use crate::trie::Trie;
+    use std::cell::Cell;
 
     fn trie(words: &[&str]) -> Trie {
         let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
@@ -14400,5 +14496,44 @@ mod movegen_context_reply_tests {
 
         assert!(first.is_finite() && second.is_finite());
         assert_eq!(guard.stats(), (1, 1));
+    }
+
+    #[test]
+    fn depth2_config_guard_restores_previous_thread_configuration() {
+        DEPTH2_STAGE_PROFILE_ENABLED.with(|value| value.set(true));
+        DEPTH2_RESPONSE_PROBE_ENABLED.with(|value| value.set(false));
+        BINGO_QUIESCENCE_ENABLED.with(|value| value.set(true));
+        INNER_EXCHANGES_ENABLED.with(|value| value.set(false));
+        BINGO_THREAT_ENABLED.with(|value| value.set(true));
+        LEAD_FLIP_EXTENSION_ENABLED.with(|value| value.set(false));
+        LEAD_FLIP_EXTENSION_ROOT_SPREAD.with(|value| value.set(42.0));
+        INCREMENTAL_CROSS_MASKS_ENABLED.with(|value| value.set(true));
+        crate::movegen::set_parallel_inner_best_movegen(false);
+        PARTIAL_OPPONENT_RACK_DRAW_ENABLED.with(|value| value.set(true));
+        {
+            let _guard = Depth2ConfigGuard::install(
+                false, true, false, true, false, true, -7.0, false, true, false,
+            );
+            assert!(!DEPTH2_STAGE_PROFILE_ENABLED.with(Cell::get));
+            assert!(DEPTH2_RESPONSE_PROBE_ENABLED.with(Cell::get));
+            assert!(!BINGO_QUIESCENCE_ENABLED.with(Cell::get));
+            assert!(INNER_EXCHANGES_ENABLED.with(Cell::get));
+            assert!(!BINGO_THREAT_ENABLED.with(Cell::get));
+            assert!(LEAD_FLIP_EXTENSION_ENABLED.with(Cell::get));
+            assert_eq!(LEAD_FLIP_EXTENSION_ROOT_SPREAD.with(Cell::get), -7.0);
+            assert!(!INCREMENTAL_CROSS_MASKS_ENABLED.with(Cell::get));
+            assert!(crate::movegen::parallel_inner_best_movegen_enabled());
+            assert!(!PARTIAL_OPPONENT_RACK_DRAW_ENABLED.with(Cell::get));
+        }
+        assert!(DEPTH2_STAGE_PROFILE_ENABLED.with(Cell::get));
+        assert!(!DEPTH2_RESPONSE_PROBE_ENABLED.with(Cell::get));
+        assert!(BINGO_QUIESCENCE_ENABLED.with(Cell::get));
+        assert!(!INNER_EXCHANGES_ENABLED.with(Cell::get));
+        assert!(BINGO_THREAT_ENABLED.with(Cell::get));
+        assert!(!LEAD_FLIP_EXTENSION_ENABLED.with(Cell::get));
+        assert_eq!(LEAD_FLIP_EXTENSION_ROOT_SPREAD.with(Cell::get), 42.0);
+        assert!(INCREMENTAL_CROSS_MASKS_ENABLED.with(Cell::get));
+        assert!(!crate::movegen::parallel_inner_best_movegen_enabled());
+        assert!(PARTIAL_OPPONENT_RACK_DRAW_ENABLED.with(Cell::get));
     }
 }

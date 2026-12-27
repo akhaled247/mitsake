@@ -1530,11 +1530,31 @@ impl Drop for MovegenNodeCountGuard {
 
 impl MovegenDeadlineGuard {
     pub fn new(deadline: Option<Instant>) -> Self {
-        let previous_deadline = MOVEGEN_DEADLINE.with(|slot| slot.replace(deadline));
-        let previous_interrupted = MOVEGEN_DEADLINE_INTERRUPTED.with(|slot| slot.replace(false));
-        Self {
-            previous_deadline,
-            previous_interrupted,
+        if let Some(new_deadline) = deadline {
+            // A nested finite deadline may tighten the active outer deadline but
+            // must never extend or erase it. Preserve any existing interruption
+            // state so an expired outer scope remains visible to inner checks.
+            let previous_deadline = MOVEGEN_DEADLINE.with(|slot| {
+                let previous = slot.get();
+                let effective = previous.map_or(new_deadline, |outer| outer.min(new_deadline));
+                slot.set(Some(effective));
+                previous
+            });
+            let previous_interrupted = MOVEGEN_DEADLINE_INTERRUPTED.with(Cell::get);
+            Self {
+                previous_deadline,
+                previous_interrupted,
+            }
+        } else {
+            // Explicit no-deadline scopes intentionally disable cooperative
+            // interruption for exhaustive internal helpers, then restore the
+            // enclosing scope on drop (see M825 regression test).
+            let previous_deadline = MOVEGEN_DEADLINE.with(|slot| slot.replace(None));
+            let previous_interrupted = MOVEGEN_DEADLINE_INTERRUPTED.with(|slot| slot.replace(false));
+            Self {
+                previous_deadline,
+                previous_interrupted,
+            }
         }
     }
 
@@ -1592,15 +1612,24 @@ fn movegen_deadline_expired() -> bool {
     expired
 }
 
-pub struct MovegenContextCacheGuard;
+pub struct MovegenContextCacheGuard {
+    previous_cache: HashMap<[u8; CELLS], MovegenBoardContext>,
+    previous_enabled: bool,
+    previous_built: u32,
+    previous_reused: u32,
+    // A thread-local scope must be dropped on its creating thread.
+    _thread: std::marker::PhantomData<std::rc::Rc<()>>,
+}
 
 impl MovegenContextCacheGuard {
     pub fn new(enabled: bool) -> Self {
-        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
-        MOVEGEN_CONTEXTS_BUILT.with(|count| count.set(0));
-        MOVEGEN_CONTEXTS_REUSED.with(|count| count.set(0));
-        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(enabled));
-        Self
+        Self {
+            previous_cache: MOVEGEN_CONTEXT_CACHE.with(RefCell::take),
+            previous_enabled: MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.replace(enabled)),
+            previous_built: MOVEGEN_CONTEXTS_BUILT.with(|count| count.replace(0)),
+            previous_reused: MOVEGEN_CONTEXTS_REUSED.with(|count| count.replace(0)),
+            _thread: std::marker::PhantomData,
+        }
     }
 
     pub fn stats(&self) -> (u32, u32) {
@@ -1612,28 +1641,19 @@ impl MovegenContextCacheGuard {
 
 impl Drop for MovegenContextCacheGuard {
     fn drop(&mut self) {
-        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(false));
-        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
+        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.replace(std::mem::take(&mut self.previous_cache)));
+        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(self.previous_enabled));
+        MOVEGEN_CONTEXTS_BUILT.with(|count| count.set(self.previous_built));
+        MOVEGEN_CONTEXTS_REUSED.with(|count| count.set(self.previous_reused));
     }
 }
 
-/// Enables the per-thread movegen board context cache for one parallel worker batch.
+/// Enables a fresh per-thread cache for one parallel worker batch.
 pub struct WorkerMovegenCacheScope;
 
 impl WorkerMovegenCacheScope {
-    pub fn enable() -> Self {
-        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
-        MOVEGEN_CONTEXTS_BUILT.with(|count| count.set(0));
-        MOVEGEN_CONTEXTS_REUSED.with(|count| count.set(0));
-        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(true));
-        Self
-    }
-}
-
-impl Drop for WorkerMovegenCacheScope {
-    fn drop(&mut self) {
-        MOVEGEN_CONTEXT_CACHE_ENABLED.with(|flag| flag.set(false));
-        MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow_mut().clear());
+    pub fn enable() -> MovegenContextCacheGuard {
+        MovegenContextCacheGuard::new(true)
     }
 }
 
@@ -2659,6 +2679,10 @@ mod maxscore_profile_tests {
 
 pub fn set_parallel_inner_best_movegen(enabled: bool) {
     PARALLEL_INNER_BEST_MOVEGEN_ENABLED.with(|flag| flag.set(enabled));
+}
+
+pub fn parallel_inner_best_movegen_enabled() -> bool {
+    PARALLEL_INNER_BEST_MOVEGEN_ENABLED.with(Cell::get)
 }
 
 fn best_play_scan_acc(rack_counts: &[i32; 27]) -> ScanAcc {
@@ -6160,9 +6184,10 @@ mod compact_placement_key_tests {
 
 #[cfg(test)]
 mod softmax_stream_tests {
-    use super::{generate_plays_all, generate_plays_softmax_sample};
+    use super::{generate_plays_all, generate_plays_softmax_sample, MovegenDeadlineGuard};
     use crate::board::CELLS;
     use crate::trie::Trie;
+    use std::time::{Duration, Instant};
 
     fn trie(words: &[&str]) -> Trie {
         let mut nodes: Vec<(bool, Vec<(u8, usize)>)> = vec![(false, Vec::new())];
@@ -6320,4 +6345,77 @@ mod softmax_stream_tests {
             );
         }
     }
+
+    #[test]
+    fn nested_finite_movegen_deadline_never_extends_or_clears_outer_deadline() {
+        let now = Instant::now();
+        let outer_deadline = now + Duration::from_millis(500);
+        let later_deadline = now + Duration::from_secs(5);
+        let outer = MovegenDeadlineGuard::new(Some(outer_deadline));
+        assert_eq!(
+            MovegenDeadlineGuard::current_deadline(),
+            Some(outer_deadline)
+        );
+        {
+            let inner = MovegenDeadlineGuard::new(Some(later_deadline));
+            assert_eq!(
+                MovegenDeadlineGuard::current_deadline(),
+                Some(outer_deadline),
+                "nested later deadline must not extend outer deadline"
+            );
+            assert!(!inner.was_interrupted());
+        }
+        assert_eq!(
+            MovegenDeadlineGuard::current_deadline(),
+            Some(outer_deadline)
+        );
+
+        let earlier_deadline = now + Duration::from_millis(100);
+        {
+            let _inner = MovegenDeadlineGuard::new(Some(earlier_deadline));
+            assert_eq!(
+                MovegenDeadlineGuard::current_deadline(),
+                Some(earlier_deadline),
+                "nested earlier deadline may tighten outer deadline"
+            );
+        }
+        assert_eq!(
+            MovegenDeadlineGuard::current_deadline(),
+            Some(outer_deadline)
+        );
+        drop(outer);
+        assert_eq!(MovegenDeadlineGuard::current_deadline(), None);
+
+        let outer = MovegenDeadlineGuard::new(Some(Instant::now() - Duration::from_millis(1)));
+        assert!(MovegenDeadlineGuard::deadline_expired_current());
+        {
+            let inner = MovegenDeadlineGuard::new(Some(later_deadline));
+            assert!(
+                inner.was_interrupted(),
+                "expired outer interruption must remain visible inside nested guard"
+            );
+        }
+        assert!(outer.was_interrupted());
+    }
+
+    #[test]
+    fn boundary_nested_movegen_cache_restores_entries_and_counters() {
+        let outer = super::MovegenContextCacheGuard::new(true);
+        let mut board = [0; super::CELLS];
+        board[112] = 1;
+        super::cache_child_context_after_placements(&[0; super::CELLS], &board, &[(7, 7, 0, false)]);
+        assert_eq!(outer.stats(), (2, 0));
+        {
+            let inner = super::MovegenContextCacheGuard::new(false);
+            assert_eq!(inner.stats(), (0, 0));
+        }
+        assert_eq!(outer.stats(), (2, 0));
+        {
+            let _worker = super::WorkerMovegenCacheScope::enable();
+            assert!(super::MOVEGEN_CONTEXT_CACHE.with(|cache| cache.borrow().is_empty()));
+        }
+        super::cache_child_context_after_placements(&[0; super::CELLS], &board, &[(7, 7, 0, false)]);
+        assert_eq!(outer.stats(), (2, 1));
+    }
+
 }

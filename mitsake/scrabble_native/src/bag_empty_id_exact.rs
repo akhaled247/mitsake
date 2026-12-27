@@ -47,6 +47,7 @@ pub struct BagEmptyIdExactStats {
     pub greedy_leaves: u64,
     pub pv_root_matches: u32,
     pub stop_reason: BagEmptyIdStopReason,
+    /// The configured heuristic stopping rule completed. Never a minimax certificate.
     pub complete: bool,
     pub fallback: bool,
     pub elapsed_ms: f64,
@@ -301,36 +302,45 @@ fn bag_empty_id_outcome_flags(
     (complete, false)
 }
 
-pub fn bag_empty_id_greedy_playout_value(
+// A stopped iteration may retain an older policy. A failed transition invalidates
+// the entire call, including any incumbent chosen before that failure.
+#[derive(Debug, PartialEq, Eq)]
+enum IterationStop {
+    Interrupted,
+    Invalid(String),
+}
+
+fn bag_empty_id_greedy_playout_value(
     snap: &GameSnapshot,
     root_player: usize,
     trie: &Trie,
     deadline: Instant,
     nodes: &mut u64,
     greedy_leaves: &mut u64,
-) -> Option<i32> {
+) -> Result<i32, IterationStop> {
     *greedy_leaves += 1;
     if snap.over {
-        return Some(bag_empty_id_utility(snap, root_player));
+        return Ok(bag_empty_id_utility(snap, root_player));
     }
     if Instant::now() >= deadline {
-        return None;
+        return Err(IterationStop::Interrupted);
     }
     let leaf_player = snap.turn;
-    let frac = bag_empty_id_stuck_fraction(snap, root_player, trie, deadline)?;
+    let frac = bag_empty_id_stuck_fraction(snap, root_player, trie, deadline)
+        .ok_or(IterationStop::Interrupted)?;
     let mut state = bag_empty_id_clone(snap);
     for _ in 0..BAG_EMPTY_ID_GREEDY_PLAYOUT_PLIES {
         if state.over {
-            return Some(bag_empty_id_utility(&state, root_player));
+            return Ok(bag_empty_id_utility(&state, root_player));
         }
         if Instant::now() >= deadline {
-            return None;
+            return Err(IterationStop::Interrupted);
         }
         *nodes += 1;
         let (actions, generation_complete) =
             bag_empty_id_legal_actions(&state, trie, Some(deadline));
         if !generation_complete {
-            return None;
+            return Err(IterationStop::Interrupted);
         }
         let conserve = frac > 0.0 && state.turn == root_player;
         let pass_penalty = if conserve {
@@ -365,10 +375,10 @@ pub fn bag_empty_id_greedy_playout_value(
                 best_action = action;
             }
         }
-        bag_empty_id_apply(&mut state, &best_action, trie).ok()?;
+        bag_empty_id_apply(&mut state, &best_action, trie).map_err(IterationStop::Invalid)?;
     }
     if state.over {
-        return Some(bag_empty_id_utility(&state, root_player));
+        return Ok(bag_empty_id_utility(&state, root_player));
     }
     let stm = leaf_player;
     let mut stm_spread = state.scores[stm] - state.scores[1 - stm];
@@ -376,9 +386,9 @@ pub fn bag_empty_id_greedy_playout_value(
     let opp_rack: i32 = state.racks[1 - stm].iter().map(Tile::face_value).sum();
     stm_spread = stm_spread - 2 * stm_rack + 2 * opp_rack;
     if root_player == stm {
-        Some(stm_spread)
+        Ok(stm_spread)
     } else {
-        Some(-stm_spread)
+        Ok(-stm_spread)
     }
 }
 
@@ -392,13 +402,13 @@ fn bag_empty_id_alphabeta(
     deadline: Instant,
     nodes: &mut u64,
     greedy_leaves: &mut u64,
-) -> Option<i32> {
+) -> Result<i32, IterationStop> {
     if Instant::now() >= deadline {
-        return None;
+        return Err(IterationStop::Interrupted);
     }
     *nodes += 1;
     if snap.over {
-        return Some(bag_empty_id_utility(snap, root_player));
+        return Ok(bag_empty_id_utility(snap, root_player));
     }
     if remaining_depth == 0 {
         return bag_empty_id_greedy_playout_value(
@@ -413,7 +423,7 @@ fn bag_empty_id_alphabeta(
     let (mut actions, generation_complete) =
         bag_empty_id_legal_actions(snap, trie, Some(deadline));
     if !generation_complete {
-        return None;
+        return Err(IterationStop::Interrupted);
     }
     actions.sort_by_key(|action| std::cmp::Reverse(bag_empty_id_action_score(action)));
     let maximizing = snap.turn == root_player;
@@ -424,12 +434,10 @@ fn bag_empty_id_alphabeta(
     };
     for action in &actions {
         if Instant::now() >= deadline {
-            return None;
+            return Err(IterationStop::Interrupted);
         }
         let mut child = bag_empty_id_clone(snap);
-        if bag_empty_id_apply(&mut child, action, trie).is_err() {
-            continue;
-        }
+        bag_empty_id_apply(&mut child, action, trie).map_err(IterationStop::Invalid)?;
         let value = bag_empty_id_alphabeta(
             &child,
             root_player,
@@ -456,9 +464,9 @@ fn bag_empty_id_alphabeta(
         }
     }
     if Instant::now() >= deadline {
-        return None;
+        return Err(IterationStop::Interrupted);
     }
-    Some(best)
+    Ok(best)
 }
 
 fn bag_empty_id_search_iteration(
@@ -470,7 +478,7 @@ fn bag_empty_id_search_iteration(
     deadline: Instant,
     nodes: &mut u64,
     greedy_leaves: &mut u64,
-) -> Option<(BagEmptyIdAction, i32)> {
+) -> Result<(BagEmptyIdAction, i32), IterationStop> {
     let maximizing = snap.turn == root_player;
     let mut best_value = if maximizing {
         -1_000_000_000
@@ -482,12 +490,10 @@ fn bag_empty_id_search_iteration(
     let mut beta = 1_000_000_000;
     for action in actions {
         if Instant::now() >= deadline {
-            return None;
+            return Err(IterationStop::Interrupted);
         }
         let mut child = bag_empty_id_clone(snap);
-        if bag_empty_id_apply(&mut child, action, trie).is_err() {
-            continue;
-        }
+        bag_empty_id_apply(&mut child, action, trie).map_err(IterationStop::Invalid)?;
         let value = bag_empty_id_alphabeta(
             &child,
             root_player,
@@ -512,7 +518,12 @@ fn bag_empty_id_search_iteration(
             beta = beta.min(best_value);
         }
     }
-    Some((best_action.unwrap_or(BagEmptyIdAction::Pass), best_value))
+    if Instant::now() >= deadline {
+        return Err(IterationStop::Interrupted);
+    }
+    best_action.map(|action| (action, best_value)).ok_or_else(|| {
+        IterationStop::Invalid("empty root action set (missing pass)".to_string())
+    })
 }
 
 pub fn solve_bag_empty_id_exact(
@@ -528,6 +539,7 @@ pub fn solve_bag_empty_id_exact(
         stop_reason: BagEmptyIdStopReason::Deadline,
         ..BagEmptyIdExactStats::default()
     };
+    crate::endgame::validate_perspective(snap, root_player)?;
     if !bag_empty_id_exact_eligible(snap) {
         return Err(
             "bag-empty ID exact requires an unfinished position with an empty bag".to_string(),
@@ -564,7 +576,7 @@ pub fn solve_bag_empty_id_exact(
             stats.stop_reason = BagEmptyIdStopReason::Deadline;
             break;
         }
-        let Some((best_action, best_value)) = bag_empty_id_search_iteration(
+        let (best_action, best_value) = match bag_empty_id_search_iteration(
             snap,
             root_player,
             trie,
@@ -573,9 +585,15 @@ pub fn solve_bag_empty_id_exact(
             deadline,
             &mut nodes,
             &mut greedy_leaves,
-        ) else {
-            stats.stop_reason = BagEmptyIdStopReason::Deadline;
-            break;
+        ) {
+            Ok(iteration) => iteration,
+            Err(IterationStop::Interrupted) => {
+                stats.stop_reason = BagEmptyIdStopReason::Deadline;
+                break;
+            }
+            Err(IterationStop::Invalid(error)) => {
+                return Err(format!("bag-empty ID legal action failed to apply: {error}"));
+            }
         };
         incumbent = Some((best_action.clone(), best_value));
         stats.completed_depth = depth;
@@ -920,7 +938,7 @@ mod tests {
                 &mut nodes,
                 &mut leaves,
             ),
-            None
+            Err(IterationStop::Interrupted)
         );
         assert_eq!(leaves, 1);
         assert_eq!(nodes, 0);
@@ -1031,4 +1049,21 @@ mod tests {
         assert_eq!(bag_empty_id_ply_cap(&wide), 7);
         assert!(solve_exact(&wide, 0, 3, &trie, 6, 0, 0).is_err());
     }
+
+    #[test]
+    fn boundary_invalid_generated_action_cannot_complete_iteration() {
+        let mut state = snapshot();
+        state.endgame_mode = "invalid".to_owned();
+        let trie = test_trie(&["AT", "TA"]);
+        let deadline = Instant::now() + Duration::from_secs(5);
+        for depth in [0, 1] {
+            let result = bag_empty_id_alphabeta(
+                &state, 0, &trie, depth, -100, 100, deadline, &mut 0, &mut 0,
+            );
+            assert!(matches!(result, Err(IterationStop::Invalid(_))));
+        }
+        let result = solve_bag_empty_id_exact(&state, 0, &trie, Duration::from_secs(5));
+        assert!(result.is_err(), "a failed child must not become a pass or sentinel score");
+    }
+
 }

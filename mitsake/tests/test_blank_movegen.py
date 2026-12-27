@@ -289,7 +289,7 @@ def _sealed(words: Lexicon, rack: str, board_tiles: list[tuple[int, int, str, bo
     game = Game(words, seed=0)
     game.board = board
     game.racks[0] = [take("?", True) if character == "?" else take(character, False) for character in rack]
-    game.racks[1] = []
+    game.racks[1] = [pool.pop() for _ in range(7)]
     game.bag = pool
     game.assert_tile_invariant()
     return game

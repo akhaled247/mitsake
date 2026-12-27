@@ -21,6 +21,20 @@ mod trie;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 static TRIE_GENERATION: AtomicU64 = AtomicU64::new(0);
+static KLV2_GENERATION: AtomicU64 = AtomicU64::new(0);
+static KWG_GENERATION: AtomicU64 = AtomicU64::new(0);
+static GADDAG_GENERATION: AtomicU64 = AtomicU64::new(0);
+
+/// Let the Python bridge detect intervening direct calls to the initializers.
+#[pyfunction]
+fn asset_generations() -> (u64, u64, u64, u64) {
+    (
+        trie_generation(),
+        KLV2_GENERATION.load(Ordering::SeqCst),
+        KWG_GENERATION.load(Ordering::SeqCst),
+        GADDAG_GENERATION.load(Ordering::SeqCst),
+    )
+}
 
 pub(crate) fn trie_generation() -> u64 {
     TRIE_GENERATION.load(Ordering::SeqCst)
@@ -89,6 +103,9 @@ fn parse_board(board: &[u8]) -> PyResult<[u8; CELLS]> {
             CELLS,
             board.len()
         )));
+    }
+    if board.iter().any(|&cell| cell != 0 && board::cell_letter(cell).is_none()) {
+        return Err(PyValueError::new_err("invalid board cell"));
     }
     let mut board_arr = [0u8; CELLS];
     board_arr.copy_from_slice(board);
@@ -165,6 +182,7 @@ fn init_kwg(kwg_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
         .lock()
         .map_err(|_| PyValueError::new_err("kwg lock poisoned"))?;
     *slot = Some(kwg);
+    KWG_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
 
@@ -176,6 +194,7 @@ fn init_gaddag_from_words(words: Vec<String>) -> PyResult<usize> {
         .lock()
         .map_err(|_| PyValueError::new_err("GADDAG lock poisoned"))?;
     *slot = Some(gaddag);
+    GADDAG_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(nodes)
 }
 
@@ -193,6 +212,7 @@ fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
 #[pyfunction]
 fn init_nwl23_klv2(kwg_nodes: Vec<u32>, leave_values: Vec<f32>) -> PyResult<()> {
     klv2::init_klv2(kwg_nodes, leave_values).map_err(PyValueError::new_err)?;
+    KLV2_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
 
@@ -204,6 +224,7 @@ fn nwl23_klv2_loaded() -> PyResult<bool> {
 #[pyfunction]
 fn clear_nwl23_klv2() -> PyResult<()> {
     klv2::clear_klv2();
+    KLV2_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
 
@@ -215,7 +236,7 @@ fn set_nwl23_stack_lookup(enabled: bool) -> PyResult<()> {
 }
 
 #[pyfunction]
-fn nwl23_macondo_leave(rack: Vec<String>) -> PyResult<f64> {
+fn nwl23_macondo_leave(rack: Vec<String>) -> PyResult<Option<f64>> {
     let mut machine: Vec<u32> = Vec::new();
     for s in rack {
         if s == "?" {
@@ -233,7 +254,7 @@ fn nwl23_macondo_leave(rack: Vec<String>) -> PyResult<f64> {
         }
     }
     machine.sort_unstable();
-    Ok(klv2::leave_for_machine_tiles(&machine).unwrap_or(0.0))
+    Ok(klv2::leave_for_machine_tiles(&machine))
 }
 
 #[pyfunction]
@@ -2038,6 +2059,9 @@ fn softmax_action_probability_topk_one(
     if top.is_empty() {
         return Ok((0.0, 0, 0));
     }
+    if !score::valid_placement(board, observed_placements, observed_horizontal, true) {
+        return Ok((0.0, top.len(), top.len()));
+    }
     let Some(observed) =
         placement_scored_play(board, observed_placements, observed_horizontal, trie)
     else {
@@ -2256,17 +2280,16 @@ fn sample_softmax_play(
 }
 
 #[pyfunction]
+#[pyo3(signature = (board, placements, horizontal, enforce_connection = true))]
 fn score_placements(
     board: &[u8],
     placements: Vec<(usize, usize, u8, bool)>,
     horizontal: bool,
+    enforce_connection: bool,
 ) -> PyResult<Option<(i32, String, Vec<String>, usize, usize, String)>> {
-    if board.len() != CELLS {
-        return Err(PyValueError::new_err(format!(
-            "board must be {} bytes, got {}",
-            CELLS,
-            board.len()
-        )));
+    let board_arr = parse_board(board)?;
+    if !score::valid_placement(&board_arr, &placements, horizontal, enforce_connection) {
+        return Ok(None);
     }
     let trie_guard = TRIE
         .lock()
@@ -2274,8 +2297,6 @@ fn score_placements(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie before score_placements"))?;
-    let mut board_arr = [0u8; CELLS];
-    board_arr.copy_from_slice(board);
     let scored = placement_scored_play(&board_arr, &placements, horizontal, trie);
     Ok(scored.map(|s| {
         let direction = if s.horizontal {
@@ -2344,6 +2365,11 @@ fn game_apply(
         rng_state,
     )
     .map_err(|e| e.into_pyerr())?;
+    if (move_kind != "play" && !placements.is_empty())
+        || (move_kind != "exchange" && !exchange.is_empty())
+    {
+        return Err(PyValueError::new_err("move payload does not match kind"));
+    }
     let result = match move_kind.as_str() {
         "pass" => apply_pass(&mut snap),
         "exchange" => apply_exchange(py, &mut snap, exchange),
@@ -2369,6 +2395,9 @@ fn play_equity(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    if !score::valid_placement(&board_arr, &placements, horizontal, true) {
+        return Ok(None);
+    }
     let scored = placement_scored_play(&board_arr, &placements, horizontal, trie);
     Ok(scored.map(|s| evaluate::equity(&board_arr, &rack, &s)))
 }
@@ -3898,6 +3927,8 @@ fn search_choose(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut unseen = unseen;
+    unseen.sort_by(|left, right| left.0.cmp(&right.0));
     let (play, new_rng, completed_trials, candidate_estimates, selected_index, immediate_rackout_override) = search::search_choose_legacy(
         py,
         &board_arr,
@@ -4095,6 +4126,8 @@ fn search_choose_depth2(
     let trie = trie_guard
         .as_ref()
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let mut unseen = unseen;
+    unseen.sort_by(|left, right| left.0.cmp(&right.0));
     if let Some(particles) = posterior_racks.as_ref() {
         if particles.is_empty() {
             return Err(PyValueError::new_err(
@@ -4362,6 +4395,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(init_trie, m)?)?;
     m.add_function(wrap_pyfunction!(init_kwg, m)?)?;
     m.add_function(wrap_pyfunction!(init_gaddag_from_words, m)?)?;
+    m.add_function(wrap_pyfunction!(asset_generations, m)?)?;
     m.add_function(wrap_pyfunction!(init_nwl23_klv2, m)?)?;
     m.add_function(wrap_pyfunction!(nwl23_klv2_loaded, m)?)?;
     m.add_function(wrap_pyfunction!(clear_nwl23_klv2, m)?)?;

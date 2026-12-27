@@ -7,9 +7,10 @@ the engine. Test fixtures may supply racks explicitly.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from collections import Counter
+from dataclasses import dataclass
+import math
+import time
 
 from .game import Game, PublicView
 from .moves import Move, generate_plays, pass_move
@@ -33,6 +34,8 @@ def bag_empty_exact_eligible(
 ) -> bool:
     if game.over or len(game.bag) != 0:
         return False
+    if len(game.racks) != 2 or not all(game.racks):
+        return False
     rack_tiles = len(game.racks[0]) + len(game.racks[1])
     return rack_tiles <= tile_threshold
 
@@ -46,6 +49,8 @@ def public_view_exact_eligible(
 
 
 def tiles_from_unseen(unseen: Counter) -> list[Tile]:
+    if any(type(count) is not int or count < 0 for count in unseen.values()):
+        raise ValueError("expected nonnegative unseen multiplicities")
     tiles: list[Tile] = []
     for letter, count in sorted(unseen.items()):
         for _ in range(count):
@@ -65,6 +70,10 @@ def game_from_public_view(view: PublicView) -> Game:
     if view.bag_count != 0:
         raise ValueError("game_from_public_view requires an empty bag")
     unseen_total = sum(view.unseen.values())
+    if type(view.player) is not int or view.player not in (0, 1):
+        raise ValueError("player must be 0 or 1")
+    if not 1 <= len(view.rack) <= 7 or not 1 <= view.opponent_rack_size <= 7:
+        raise ValueError("live exact game requires two nonempty racks")
     if unseen_total != view.opponent_rack_size:
         raise ValueError("unseen multiset does not match opponent rack size")
     game = Game(view.lexicon, seed=0, endgame_mode=view.endgame_mode)
@@ -90,7 +99,7 @@ def _clone_for_search(game: Game) -> Game:
     data["over"] = False
     data["end_reason"] = None
     data["adjustment"] = None
-    return Game.from_dict(data, game.lexicon)
+    return type(game).from_dict(data, game.lexicon)
 
 
 def _state_key(game: Game, root_player: int) -> tuple:
@@ -139,17 +148,33 @@ def solve_exact(
     root_player: int | None = None,
     memo: dict | None = None,
     tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
+    deadline: float | None = None,
 ) -> EndgameResult:
-    """Return root-player utility with the acting player choosing the root move."""
+    """Return root-player utility with the actor choosing the root move.
+
+    An absolute perf_counter deadline is cooperative between actions. Only
+    exact=True certifies either the action or spread. An incomplete result
+    uses zero as a placeholder, never a proven tie or a bound.
+    """
+    if deadline is not None and not math.isfinite(deadline):
+        raise ValueError("exact search deadline must be finite")
+
+    def expired() -> bool:
+        return deadline is not None and time.perf_counter() >= deadline
+
     if not bag_empty_exact_eligible(game, tile_threshold):
         raise ValueError("exact solver requires an unfinished position with an empty bag")
     if root_player is None:
         root_player = game.turn
+    if type(root_player) is not int or root_player not in (0, 1):
+        raise ValueError("root player must be 0 or 1")
     table = memo if memo is not None else {}
     nodes = 0
 
-    def alphabeta(state: Game, alpha: int, beta: int) -> int:
+    def alphabeta(state: Game, alpha: int, beta: int) -> int | None:
         nonlocal nodes
+        if expired():
+            return None
         nodes += 1
         key = _state_key(state, root_player)
         cached = table.get(key)
@@ -166,9 +191,13 @@ def solve_exact(
         if state.turn == root_player:
             best = -10**9
             for move in actions:
+                if expired():
+                    return None
                 child = _clone_for_search(state)
                 child.apply(move)
                 value = alphabeta(child, alpha, beta)
+                if value is None:
+                    return None
                 best = max(best, value)
                 alpha = max(alpha, best)
                 if alpha >= beta:
@@ -176,9 +205,13 @@ def solve_exact(
         else:
             best = 10**9
             for move in actions:
+                if expired():
+                    return None
                 child = _clone_for_search(state)
                 child.apply(move)
                 value = alphabeta(child, alpha, beta)
+                if value is None:
+                    return None
                 best = min(best, value)
                 beta = min(beta, best)
                 if alpha >= beta:
@@ -190,6 +223,8 @@ def solve_exact(
             table[key] = best
         return best
 
+    if expired():
+        return EndgameResult(0, pass_move(), nodes, exact=False)
     actions = _legal_actions(game)
     if not actions:
         actions = [pass_move()]
@@ -199,9 +234,13 @@ def solve_exact(
     alpha = -10**9
     beta = 10**9
     for move in actions:
+        if expired():
+            return EndgameResult(0, actions[0], nodes, exact=False)
         child = _clone_for_search(game)
         child.apply(move)
         value = alphabeta(child, alpha, beta)
+        if value is None:
+            return EndgameResult(0, actions[0], nodes, exact=False)
         if (maximizing and value > best_value) or (not maximizing and value < best_value):
             best_value = value
             best_move = move

@@ -205,7 +205,7 @@ def test_draw_conditioned_agent_charges_inference_against_rollout_cap(monkeypatc
     from scrabble_engine.lexicon import Lexicon
     from scrabble_engine.moves import Move
 
-    game = Game(Lexicon(["AT"]), seed=258)
+    game = Game.new(Lexicon(["AT"]), seed=258)
     view = game.public_view(0)
     monkeypatch.setattr(
         agents,

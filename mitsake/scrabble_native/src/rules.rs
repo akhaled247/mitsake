@@ -4,6 +4,18 @@ pub const RACK_SIZE: usize = 7;
 pub const EXCHANGE_MIN_BAG: usize = 7;
 pub const ZERO_TURNS_TO_END: u32 = 6;
 pub const TILE_COUNT: usize = 100;
+
+// A loose physical bound: <=100 plays, <=16 words per play, <=15 letters
+// at <=30 points each and <=27x word multiplier, plus bingo and settlement.
+// Reject corrupt scores before i32 arithmetic or +/-1e9 search sentinels.
+pub fn valid_scores(scores: [i32; 2]) -> bool {
+    scores.iter().all(|&score| (-20_000_000..=20_000_000).contains(&score))
+}
+
+/// Standard English physical tile distribution (A..Z + blank at index 26).
+pub const TILE_DISTRIBUTION: [u8; 27] = [
+    9, 2, 2, 4, 12, 2, 3, 2, 9, 1, 1, 4, 2, 6, 8, 2, 1, 6, 4, 6, 4, 2, 2, 1, 2, 1, 2,
+];
 pub const ENDGAME_DOUBLE: &str = "wespa_double";
 pub const ENDGAME_TRANSFER: &str = "transfer";
 

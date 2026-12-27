@@ -90,7 +90,7 @@ def test_rust_depth2_full_trials_high_cap(monkeypatch):
             False,
             4,
             0,
-            "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=7, col=8, letter='E', is_blank=False), Placement(row=7, col=9, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='H', row=7, col=7, exchange=())",
+            "Move(kind='play', placements=(Placement(row=7, col=7, letter='T', is_blank=False), Placement(row=8, col=7, letter='E', is_blank=False), Placement(row=9, col=7, letter='A', is_blank=False)), score=6, words=('TEA',), main_word='TEA', direction='V', row=7, col=7, exchange=())",
         ),
     ],
 )

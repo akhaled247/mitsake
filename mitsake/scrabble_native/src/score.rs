@@ -260,6 +260,42 @@ fn evaluate_placement<const COLLECT_CROSSES: bool>(
     Some((total, span, main_word, crosses))
 }
 
+/// Check caller-supplied geometry before indexing the board. The generator
+/// already enforces the axis, distinct squares and anchor during its walk.
+pub fn valid_placement(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    horizontal: bool,
+    enforce_connection: bool,
+) -> bool {
+    if placed.is_empty() || (enforce_connection && placed.len() > crate::rules::RACK_SIZE) {
+        return false;
+    }
+    let (first_row, first_col, _, _) = placed[0];
+    let mut used = 0u16;
+    let mut touches = false;
+    let mut center = false;
+    for &(r, c, letter, _) in placed {
+        if r >= BOARD_SIZE || c >= BOARD_SIZE || letter >= 26 ||
+            (horizontal && r != first_row) || (!horizontal && c != first_col)
+        {
+            return false;
+        }
+        let bit = 1u16 << if horizontal { c } else { r };
+        let i = r * BOARD_SIZE + c;
+        if used & bit != 0 || board[i] != 0 {
+            return false;
+        }
+        used |= bit;
+        center |= r == crate::board::CENTER && c == crate::board::CENTER;
+        touches |= (r > 0 && board[i - BOARD_SIZE] != 0)
+            || (c > 0 && board[i - 1] != 0)
+            || (r + 1 < BOARD_SIZE && board[i + BOARD_SIZE] != 0)
+            || (c + 1 < BOARD_SIZE && board[i + 1] != 0);
+    }
+    !enforce_connection || touches || (center && crate::board::board_empty(board))
+}
+
 /// Mirrors Python placement_score_total(..., enforce_connection=False).
 pub fn placement_score_total(
     board: &[u8; CELLS],

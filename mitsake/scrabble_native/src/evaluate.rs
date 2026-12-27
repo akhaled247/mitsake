@@ -40,6 +40,10 @@ pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
     if let Some(macondo) = crate::klv2::leave_value_macondo(letters, blanks) {
         return macondo;
     }
+    heuristic_leave_value(letters, blanks)
+}
+
+fn heuristic_leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
     let mut value = 0.0;
     let mut counts = [0u32; 27];
     for (i, &letter_idx) in letters.iter().enumerate() {
@@ -65,36 +69,25 @@ pub fn leave_value(letters: &[u8], blanks: &[bool]) -> f64 {
         } else {
             (b'A' + idx as u8) as char
         };
-        if letter != 'S'
-            && letter != 'E'
-            && letter != 'A'
-            && letter != 'I'
-            && letter != 'O'
-            && letter != '?'
+        if letter != 'S' && letter != 'E' && letter != 'A' && letter != 'I'
+            && letter != 'O' && letter != '?'
         {
-            value -= 1.5 * (count - 1) as f64;
+            value -= 1.5 * f64::from(count - 1);
         }
         if (letter == 'S' || letter == 'E') && count > 2 {
-            value -= 1.0 * (count - 2) as f64;
+            value -= f64::from(count - 2);
         }
     }
-    let vowels = b"AEIOU";
-    let mut vowel_n = 0u32;
-    let mut consonant_n = 0u32;
-    for (i, &letter_idx) in letters.iter().enumerate() {
-        if blanks[i] {
-            continue;
-        }
-        if vowels.contains(&(b'A' + letter_idx)) {
-            vowel_n += 1;
-        } else {
-            consonant_n += 1;
-        }
-    }
-    if vowel_n == 0 && consonant_n >= 2 {
+    let vowels = (0..letters.len())
+        .filter(|&i| !blanks[i] && matches!(letters[i], 0 | 4 | 8 | 14 | 20))
+        .count() as u32;
+    let consonants = (0..letters.len())
+        .filter(|&i| !blanks[i] && !matches!(letters[i], 0 | 4 | 8 | 14 | 20))
+        .count() as u32;
+    if vowels == 0 && consonants >= 2 {
         value -= 2.5;
     }
-    if consonant_n == 0 && vowel_n >= 2 {
+    if consonants == 0 && vowels >= 2 {
         value -= 2.0;
     }
     let q = counts[(b'Q' - b'A') as usize];
@@ -166,18 +159,20 @@ pub fn remaining_letters(
     (letters, blanks)
 }
 
-/// Evaluate the leave after a play without allocating a rack Vec on the hot
-/// equity-ranking path. Legal Scrabble racks contain at most `RACK_SIZE`
-/// tiles; unusual oversized inputs keep the general allocation-based behavior.
+/// Compute the post-play leave and whether it came from the KLV2 table.
+/// Legal Scrabble racks contain at most `RACK_SIZE` tiles; unusual oversized
+/// inputs keep the general allocation-based behavior.
 #[inline]
-fn leave_after_play(
+fn leave_after_play_components(
     rack_counts: &[i32; 27],
     placements: &[(usize, usize, u8, bool)],
-) -> f64 {
+) -> (Option<f64>, f64) {
     let rack_size: usize = rack_counts.iter().map(|&count| count.max(0) as usize).sum();
     if rack_size > RACK_SIZE {
         let (letters, blanks) = remaining_letters(rack_counts, placements);
-        return leave_value(&letters, &blanks);
+        let macondo = crate::klv2::leave_value_macondo(&letters, &blanks);
+        let leave = macondo.unwrap_or_else(|| heuristic_leave_value(&letters, &blanks));
+        return (macondo, leave);
     }
 
     let mut remaining = *rack_counts;
@@ -207,12 +202,23 @@ fn leave_after_play(
         blanks[len] = true;
         len += 1;
     }
-    leave_value(&letters[..len], &blanks[..len])
+    let macondo = crate::klv2::leave_value_macondo(&letters[..len], &blanks[..len]);
+    let leave = macondo.unwrap_or_else(|| heuristic_leave_value(&letters[..len], &blanks[..len]));
+    (macondo, leave)
+}
+
+#[cfg(test)]
+#[inline]
+fn leave_after_play(
+    rack_counts: &[i32; 27],
+    placements: &[(usize, usize, u8, bool)],
+) -> f64 {
+    leave_after_play_components(rack_counts, placements).1
 }
 
 pub fn equity(board: &[u8; CELLS], rack_counts: &[i32; 27], play: &ScoredPlacement) -> f64 {
-    let leave = leave_after_play(rack_counts, &play.placements);
-    let exposure = if crate::klv2::is_loaded() {
+    let (macondo_leave, leave) = leave_after_play_components(rack_counts, &play.placements);
+    let exposure = if macondo_leave.is_some() {
         0.0
     } else {
         exposure_penalty(board, &play.placements)

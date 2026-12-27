@@ -33,15 +33,7 @@ def tile_leave(tile: Tile) -> float:
     return TILE_LEAVE[tile.letter]
 
 
-def leave_value(letters: list[str], *, lexicon_name: str | None = None) -> float:
-    """Value of the tiles left on the rack after a play. `letters` uses '?' for a blank."""
-    if not letters:
-        return 0.0
-    from .klv2_reader import klv2_leave
-
-    macondo_leave = klv2_leave(letters, lexicon_name=lexicon_name)
-    if macondo_leave is not None:
-        return macondo_leave
+def _heuristic_leave_value(letters: list[str]) -> float:
     value = 0.0
     counts: dict[str, int] = {}
     for letter in letters:
@@ -63,6 +55,18 @@ def leave_value(letters: list[str], *, lexicon_name: str | None = None) -> float
     if counts.get("Q", 0) and counts.get("U", 0):
         value += 1.5
     return value
+
+
+def leave_value(letters: list[str], *, lexicon_name: str | None = None) -> float:
+    """Value of the tiles left on the rack after a play. `letters` uses '?' for a blank."""
+    if not letters:
+        return 0.0
+    from .klv2_reader import klv2_leave
+
+    macondo_leave = klv2_leave(letters, lexicon_name=lexicon_name)
+    if macondo_leave is not None:
+        return macondo_leave
+    return _heuristic_leave_value(letters)
 
 
 def exposure_penalty(board: Board, placements: tuple[Placement, ...] | list[Placement]) -> float:
@@ -114,7 +118,7 @@ def equity(
         return move.score + macondo_leave
     return (
         move.score
-        + leave_value(leave, lexicon_name=lexicon_name)
+        + _heuristic_leave_value(leave)
         - exposure_penalty(board, move.placements)
     )
 

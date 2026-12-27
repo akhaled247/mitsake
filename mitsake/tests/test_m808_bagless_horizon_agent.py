@@ -44,18 +44,40 @@ def _agent(**kwargs):
     )
 
 
-def _make_native_fixture_board(board):
-    board.place(7, 7, Tile("A"))
-    board.place(7, 8, Tile("T"))
-    placed = 0
+def _make_native_fixture_board(
+    board,
+    rack_tokens=("A", "T", "E", "E", "E", "E", "E"),
+    unseen=None,
+):
+    from scrabble_engine.tiles import make_bag
+
+    if unseen is None:
+        unseen = Counter({"E": 7})
+    pool = make_bag()
+
+    def take_token(token):
+        index = next(i for i, tile in enumerate(pool) if tile.token() == token)
+        return pool.pop(index)
+
+    for token in rack_tokens:
+        take_token(token)
+    for token, count in unseen.items():
+        for _ in range(count):
+            take_token(token)
+    board.place(7, 7, take_token("A"))
+    board.place(7, 8, take_token("T"))
     rows = list(range(0, 6)) + list(range(9, 15))
+    placed = 0
     for row in rows:
         for col in range(15):
-            if (row + col) % 2 or placed >= 84:
+            if (row + col) % 2 or not pool:
                 continue
-            board.place(row, col, Tile("Z", is_blank=placed < 2))
+            tile = pool.pop()
+            if tile.is_blank:
+                tile = Tile("Z", True)
+            board.place(row, col, tile)
             placed += 1
-    assert placed == 84
+    assert placed == 84 and not pool
 
 
 def test_m808_opt_in_routes_bagless_large_racks_to_horizon_search(monkeypatch):
@@ -237,7 +259,7 @@ def test_m808_flag_accepts_parallel_m794_package(monkeypatch):
 def test_m808_native_bridge_returns_a_valid_common_depth_move(monkeypatch):
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     view = _view(["A", "T", "E", "E", "E", "E", "E"], 7)
-    _make_native_fixture_board(view.board)
+    _make_native_fixture_board(view.board, ["A", "T", "E", "E", "E", "E", "E"], view.unseen)
 
     def synthetic_known_rack(public_view):
         game = Game(public_view.lexicon, seed=5)

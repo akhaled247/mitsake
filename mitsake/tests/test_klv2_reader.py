@@ -29,7 +29,16 @@ def test_explicit_local_klv2_path_loads_synthetic_leave_table(tmp_path, monkeypa
 
     assert lexicon_uses_klv2("nwl23")
     assert klv2_leave(["A"], lexicon_name="nwl23") == 42.25
-    assert klv2_leave(["B"], lexicon_name="nwl23") == 0.0
+    assert klv2_leave(["B"], lexicon_name="nwl23") is None
+
+
+def test_klv2_missing_entry_is_none_but_genuine_zero_is_preserved(tmp_path, monkeypatch):
+    table = tmp_path / "zero-local-table.klv2"
+    _write_one_word_klv2(table, 0.0)
+    monkeypatch.setenv("MITSAKE_NWL23_KLV2_PATH", str(table))
+
+    assert klv2_leave(["A"], lexicon_name="nwl23") == 0.0
+    assert klv2_leave(["B"], lexicon_name="nwl23") is None
 
 
 def test_python_leave_lookup_stats_configured_table_once(tmp_path, monkeypatch):
@@ -90,6 +99,87 @@ def test_nwl23_equity_uses_one_table_probe_for_leave_and_exposure(
     assert calls == 1
 
 
+def test_missing_klv2_leave_uses_heuristic_exposure_parity_with_native(tmp_path, monkeypatch):
+    from scrabble_engine.board import Board
+    from scrabble_engine.evaluate import equity
+    from scrabble_engine.lexicon import Lexicon
+    from scrabble_engine.moves import Move
+    from scrabble_engine.native_bridge import _ensure_trie, pack_board_cells
+    from scrabble_engine.rules import Placement
+    from scrabble_engine.tiles import Tile
+
+    native = pytest.importorskip("scrabble_native")
+    table = tmp_path / "missing-leave-local-table.klv2"
+    _write_one_word_klv2(table)  # A is present; B is absent
+    monkeypatch.setenv("MITSAKE_NWL23_KLV2_PATH", str(table))
+    board = Board()
+    board.grid[0][2] = Tile("A")
+    board.sync_placed_count()
+    try:
+        _ensure_trie(Lexicon(["AA", "BA"], name="nwl23"))
+        move = Move(
+            kind="play",
+            score=2,
+            placements=(Placement(0, 1, "A", False),),
+            direction="H",
+        )
+        python_score = equity(board, [Tile("A"), Tile("B")], move, lexicon_name="nwl23")
+        assert python_score == pytest.approx(-1.5)
+        rack_counts = [0] * 27
+        rack_counts[0] = 1
+        rack_counts[1] = 1
+        native_score = native.play_equity(
+            pack_board_cells(board),
+            rack_counts,
+            [(0, 1, 0, False)],
+            True,
+        )
+        assert native_score == pytest.approx(python_score)
+    finally:
+        native.clear_nwl23_klv2()
+
+
+def test_genuine_zero_klv2_leave_preserves_table_semantics_both_backends(tmp_path, monkeypatch):
+    from scrabble_engine.board import Board
+    from scrabble_engine.evaluate import equity
+    from scrabble_engine.lexicon import Lexicon
+    from scrabble_engine.moves import Move
+    from scrabble_engine.native_bridge import _ensure_trie, pack_board_cells
+    from scrabble_engine.rules import Placement
+    from scrabble_engine.tiles import Tile
+
+    native = pytest.importorskip("scrabble_native")
+    table = tmp_path / "zero-leave-local-table.klv2"
+    _write_one_word_klv2(table, 0.0)
+    monkeypatch.setenv("MITSAKE_NWL23_KLV2_PATH", str(table))
+    board = Board()
+    board.grid[0][2] = Tile("A")
+    board.sync_placed_count()
+    try:
+        _ensure_trie(Lexicon(["AA", "BA"], name="nwl23"))
+        move = Move(
+            kind="play",
+            score=4,
+            placements=(Placement(0, 1, "B", False),),
+            direction="H",
+        )
+        python_score = equity(board, [Tile("A"), Tile("B")], move, lexicon_name="nwl23")
+        assert python_score == pytest.approx(4.0)
+        rack_counts = [0] * 27
+        rack_counts[0] = 1
+        rack_counts[1] = 1
+        native_score = native.play_equity(
+            pack_board_cells(board),
+            rack_counts,
+            [(0, 1, 1, False)],
+            True,
+        )
+        assert native_score == pytest.approx(4.0)
+        assert native_score == pytest.approx(python_score)
+    finally:
+        native.clear_nwl23_klv2()
+
+
 def test_missing_explicit_klv2_path_keeps_existing_fallback_contract(tmp_path, monkeypatch):
     monkeypatch.setenv(
         "MITSAKE_NWL23_KLV2_PATH", str(tmp_path / "missing-local-table.klv2")
@@ -107,6 +197,21 @@ def test_explicit_local_klv2_path_loads_the_same_native_table(tmp_path, monkeypa
     try:
         assert ensure_rust_klv2("nwl23")
         assert native.nwl23_macondo_leave(["A"]) == 42.25
+        assert native.nwl23_macondo_leave(["B"]) is None
+        assert native.nwl23_macondo_leave([]) == 0.0
+    finally:
+        native.clear_nwl23_klv2()
+
+
+def test_native_klv2_preserves_genuine_zero(tmp_path, monkeypatch):
+    native = pytest.importorskip("scrabble_native")
+    table = tmp_path / "zero-native-local-table.klv2"
+    _write_one_word_klv2(table, 0.0)
+    monkeypatch.setenv("MITSAKE_NWL23_KLV2_PATH", str(table))
+    try:
+        assert ensure_rust_klv2("nwl23")
+        assert native.nwl23_macondo_leave(["A"]) == 0.0
+        assert native.nwl23_macondo_leave(["B"]) is None
     finally:
         native.clear_nwl23_klv2()
 

@@ -1,10 +1,11 @@
 import pytest
 
+from tests.physical_fixtures import ending_position, reduce_bag
+
 from scrabble_engine.game import ENDGAME_TRANSFER, Game, PublicView
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.moves import Move, placements_from_word
 from scrabble_engine.rules import IllegalMove
-from scrabble_engine.tiles import Tile
 from scrabble_engine.m692_public_data import deserialize_view, serialize_view
 
 
@@ -33,7 +34,7 @@ def test_six_passes_deduct_racks():
 
 def test_playout_uses_wespa_double_by_default_and_transfer_on_request():
     for mode, expect_transfer in (("wespa_double", False), (ENDGAME_TRANSFER, True)):
-        game = _ending_position(mode)
+        game = ending_position(WORDS, mode)
         opponent_value = sum(tile.value for tile in game.racks[1])
         direction, placements = placements_from_word(game.board, "8H", "AT")
         game.apply(Move(kind="play", placements=tuple(placements), direction=direction))
@@ -49,8 +50,7 @@ def test_playout_uses_wespa_double_by_default_and_transfer_on_request():
 
 def test_exchange_draws_before_returning_tiles():
     game = Game.new(WORDS, seed=3)
-    while len(game.bag) > 7:
-        game.racks[1].append(game.bag.pop())
+    reduce_bag(game, 7)
     target = game.bag[-1].token()
     exchanged = next(tile.token() for tile in game.racks[0] if tile.token() != target)
     before = sum(tile.token() == target for tile in game.racks[0])
@@ -65,8 +65,7 @@ def test_exchange_draws_before_returning_tiles():
 
 def test_exchange_rejected_when_bag_is_short():
     game = Game.new(WORDS, seed=3)
-    while len(game.bag) > 6:
-        game.racks[1].append(game.bag.pop())
+    reduce_bag(game, 6)
     letter = game.racks[0][0].token()
     with pytest.raises(IllegalMove, match="7"):
         game.apply(Move(kind="exchange", exchange=(letter,)))
@@ -119,20 +118,3 @@ def test_public_view_has_no_opponent_rack_field():
     view = game.public_view()
     assert sum(view.unseen.values()) == len(game.bag) + len(game.racks[1])
     assert view.rack == tuple(game.racks[0])
-
-
-def _ending_position(mode: str) -> Game:
-    game = Game.new(WORDS, seed=0, endgame_mode=mode)
-    pool = game.racks[0] + game.racks[1] + game.bag
-    def take(letter: str) -> Tile:
-        for index, tile in enumerate(pool):
-            if not tile.is_blank and tile.letter == letter:
-                return pool.pop(index)
-        raise AssertionError(letter)
-    game.racks[0] = [take("A"), take("T")]
-    game.racks[1] = pool
-    game.bag = []
-    game.turn = 0
-    game.board = game.board.__class__()
-    game.assert_tile_invariant()
-    return game

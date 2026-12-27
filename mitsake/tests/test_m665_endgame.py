@@ -20,7 +20,8 @@ def _full_board_seven_tile_endgame():
     for row in range(15):
         for col in range(15):
             if pool:
-                game.board.place(row, col, pool.pop())
+                tile = pool.pop()
+                game.board.place(row, col, Tile("E", True) if tile.is_blank else tile)
     game.bag = []
     game.scores = [20, 11]
     game.turn = 0

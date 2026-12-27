@@ -568,8 +568,8 @@ class SearchAgent:
             raise ValueError(equity_reply_scope)
         if equity_reply_flip and (rollout_depth != 1 or rollout_utility != "legacy"):
             raise ValueError("equity_reply_flip requires rollout_depth=1 and legacy utility")
-        if rollout_depth_ms_cap < 0:
-            raise ValueError(rollout_depth_ms_cap)
+        if not math.isfinite(rollout_depth_ms_cap) or rollout_depth_ms_cap < 0:
+            raise ValueError("rollout_depth_ms_cap must be finite and nonnegative")
         if not 1 <= int(bagless_horizon_workers) <= 4:
             raise ValueError("bagless_horizon_workers must be between 1 and 4")
         if bagless_horizon_workers > 1 and not bagless_horizon_endgame:
@@ -599,10 +599,11 @@ class SearchAgent:
                 "the 12- or 24-candidate equity-score-union depth-2 court, and a 6000 ms cap"
             )
         if total_decision_deadline_ms is not None and (
-            total_decision_deadline_ms <= 0.0 or rollout_depth not in (1, 2)
+            not math.isfinite(total_decision_deadline_ms)
+            or total_decision_deadline_ms <= 0.0 or rollout_depth not in (1, 2)
         ):
             raise ValueError("total_decision_deadline_ms requires a positive deadline and rollout_depth 1 or 2")
-        if search_decision_deadline_reserve_ms < 0.0:
+        if not math.isfinite(search_decision_deadline_reserve_ms) or search_decision_deadline_reserve_ms < 0.0:
             raise ValueError("search_decision_deadline_reserve_ms must be nonnegative")
         if search_decision_deadline_reserve_ms > 0.0 and (
             total_decision_deadline_ms is None
@@ -1368,6 +1369,19 @@ class SearchAgent:
             raise ValueError(
                 "pre_endgame_aware_eval requires the default Rust depth-1 6x4 legacy court"
             )
+        if match_margin_weight not in (None, 0, 0.0):
+            weight = float(match_margin_weight)
+            if not math.isfinite(weight):
+                raise ValueError("match_margin_weight must be finite")
+            if (
+                rollout_depth != 2
+                or depth2_objective != "spread"
+                or reply_eval != "max_score"
+                or rollout_utility != "legacy"
+            ):
+                raise ValueError(
+                    "match_margin_weight requires depth-2 legacy max_score linear spread utility"
+                )
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.endgame_aware_eval = bool(endgame_aware_eval)
@@ -1926,16 +1940,16 @@ class SearchAgent:
             )
         )
 
-    def choose(self, view: PublicView) -> Move:
-        full_decision_started = time.perf_counter()
-        self.last_m695_stats = {}
-        initial_decision_index = self.decision_index
-        decision_started = (
-            full_decision_started
-            if self.game_time_bank is not None
-            else time.perf_counter() if self.total_decision_deadline_ms is not None else None
-        )
-        self._active_decision_started = decision_started
+    def _inference_seconds(self, cap: float) -> float:
+        if self.total_decision_deadline_ms is None or self._active_decision_started is None:
+            return cap
+        elapsed = 1000.0 * (time.perf_counter() - self._active_decision_started)
+        return self._remaining_decision_budget_ms(
+            1000.0 * cap, self.total_decision_deadline_ms, elapsed,
+            self.search_decision_deadline_reserve_ms,
+        ) / 1000.0
+
+    def _prepare_posterior(self, view: PublicView) -> None:
         if self.opponent_rack_model == "draw_conditioned_observed_play":
             posterior_rng = random.Random(
                 mix_seed(self._search_seed, self.decision_index, 0x0258)
@@ -1947,7 +1961,7 @@ class SearchAgent:
                 rng=posterior_rng,
                 particle_budget=128,
                 temperature=6.0,
-                inference_budget_seconds=3.5,
+                inference_budget_seconds=self._inference_seconds(3.5),
             )
         elif self.opponent_rack_model == "resample_move_observed_play":
             posterior_rng = random.Random(
@@ -1961,7 +1975,7 @@ class SearchAgent:
                 particle_budget=128,
                 temperature=6.0,
                 move_proposals_per_particle=1,
-                inference_budget_seconds=4.0,
+                inference_budget_seconds=self._inference_seconds(4.0),
             )
         elif self.opponent_rack_model == "persistent_observed_play_smc":
             posterior_rng = random.Random(
@@ -2046,7 +2060,7 @@ class SearchAgent:
                     else None
                 ),
                 max_inference_seconds=(
-                    0.500
+                    self._inference_seconds(0.500)
                     if self.opponent_rack_model in (
                         "observed_play_softmax_budgeted_posterior",
                         "observed_play_softmax_budgeted_chunk4_posterior",
@@ -2071,36 +2085,37 @@ class SearchAgent:
             )
         else:
             self._current_rack_posterior = None
+
+    def choose(self, view: PublicView) -> Move:
+        full_decision_started = time.perf_counter()
+        self.last_m695_stats = {}
+        initial_decision_index = self.decision_index
+        decision_started = (
+            full_decision_started
+            if self.game_time_bank is not None
+            else time.perf_counter() if self.total_decision_deadline_ms is not None else None
+        )
+        previous_started = self._active_decision_started
+        self._active_decision_started = decision_started
         rollout_cap = self.rollout_depth_ms_cap
         rollout_deadline = self.total_decision_deadline_ms
         base_trials = self.trials
         active_decision_deadline_ms = rollout_deadline
         game_bank_cap_ms = None
-        if self.game_time_bank is not None:
-            game_bank_cap_ms = self.game_time_bank.next_cap_ms()
-            self.rollout_depth_ms_cap = game_bank_cap_ms
-            self.total_decision_deadline_ms = game_bank_cap_ms
-            active_decision_deadline_ms = game_bank_cap_ms
-            if self.search_clock_policy == "game_time_bank":
-                self.trials = self.game_time_bank.trial_budget_for_cap(game_bank_cap_ms)
-            else:
-                self.game_time_bank.assigned_trial_budgets.append(base_trials)
-        reserve_ms = self.search_decision_deadline_reserve_ms
-        if reserve_ms > 0.0 and self.total_decision_deadline_ms is not None:
-            elapsed_ms = (time.perf_counter() - decision_started) * 1000.0
-            self.rollout_depth_ms_cap = self._remaining_decision_budget_ms(
-                self.rollout_depth_ms_cap,
-                self.total_decision_deadline_ms,
-                elapsed_ms,
-                reserve_ms,
-            )
-        if (
-            self.opponent_rack_model in (
-                "resample_move_observed_play",
-                "draw_conditioned_observed_play",
-            )
-            and self._current_rack_posterior is not None
-        ):
+        try:
+            if self.game_time_bank is not None:
+                game_bank_cap_ms = self.game_time_bank.next_cap_ms()
+                if rollout_deadline is not None:
+                    game_bank_cap_ms = min(game_bank_cap_ms, rollout_deadline)
+                self.rollout_depth_ms_cap = game_bank_cap_ms
+                self.total_decision_deadline_ms = game_bank_cap_ms
+                active_decision_deadline_ms = game_bank_cap_ms
+                if self.search_clock_policy == "game_time_bank":
+                    self.trials = self.game_time_bank.trial_budget_for_cap(game_bank_cap_ms)
+                else:
+                    self.game_time_bank.assigned_trial_budgets.append(base_trials)
+            self._prepare_posterior(view)
+            reserve_ms = self.search_decision_deadline_reserve_ms
             if self.total_decision_deadline_ms is not None:
                 elapsed_ms = (time.perf_counter() - decision_started) * 1000.0
                 self.rollout_depth_ms_cap = self._remaining_decision_budget_ms(
@@ -2109,21 +2124,23 @@ class SearchAgent:
                     elapsed_ms,
                     reserve_ms,
                 )
-            else:
+            elif self.opponent_rack_model in (
+                "resample_move_observed_play", "draw_conditioned_observed_play",
+            ) and self._current_rack_posterior is not None:
                 self.rollout_depth_ms_cap = max(
-                    0.0,
-                    rollout_cap - self._current_rack_posterior.sampling_seconds * 1000.0,
+                    0.0, rollout_cap - self._current_rack_posterior.sampling_seconds * 1000.0,
                 )
-        try:
             move = self._choose_impl(view)
         finally:
-            if self.game_time_bank is not None:
-                elapsed_ms = (time.perf_counter() - full_decision_started) * 1000.0
-                self.game_time_bank.debit(elapsed_ms)
+            # Allocation and inference can fail before the search starts.
+            # Restore first so that even a failing debit cannot leak a cap.
             self.rollout_depth_ms_cap = rollout_cap
             self.trials = base_trials
             self.total_decision_deadline_ms = rollout_deadline
-            self._active_decision_started = None
+            self._active_decision_started = previous_started
+            if game_bank_cap_ms is not None:
+                elapsed_ms = (time.perf_counter() - full_decision_started) * 1000.0
+                self.game_time_bank.debit(elapsed_ms)
         if (
             active_decision_deadline_ms is not None
             and decision_started is not None
@@ -2256,13 +2273,20 @@ class SearchAgent:
                         stats.exact_seconds = time.perf_counter() - exact_started
                         stats.exact_solves = 1
                 else:
+                    deadline = None
+                    if self.total_decision_deadline_ms is not None:
+                        deadline = self._active_decision_started + (
+                            self.total_decision_deadline_ms - self.search_decision_deadline_reserve_ms
+                        ) / 1000.0
                     result = solve_exact(
                         game,
                         root_player=view.player,
                         tile_threshold=self.exact_endgame_tile_threshold,
+                        deadline=deadline,
                     )
                     stats.exact_seconds = time.perf_counter() - exact_started
-                    stats.exact_solves = 1
+                    stats.exact_solves = int(result.exact)
+                    stats.exact_endgame_fallback = not result.exact
                 stats.exact_nodes = result.nodes
                 stats.wall_seconds = time.perf_counter() - started
                 stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
@@ -2282,8 +2306,9 @@ class SearchAgent:
                     self.decision_index += 1
                     _remember_placement_key(self, result.move)
                     return result.move
-            except (ValueError, FuturesTimeoutError):
+            except FuturesTimeoutError:
                 stats.exact_seconds = time.perf_counter() - exact_started
+                stats.exact_endgame_fallback = True
         if (
             self.bagless_horizon_endgame
             and view.bag_count == 0
@@ -2388,13 +2413,8 @@ class SearchAgent:
                 "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
             )
         if self._rust_rollout_eligible():
-            from .native_bridge import (
-                _ensure_trie,
-                native_search_choose,
-                native_search_choose_depth2,
-            )
+            from .native_bridge import native_search_choose, native_search_choose_depth2
 
-            _ensure_trie(view.lexicon)
             if self.adaptive_early_game_depth4:
                 effective_rollout_depth = 4 if view.bag_count > 45 else 1
             elif self.rollout_depth == 2:
@@ -2424,10 +2444,9 @@ class SearchAgent:
                     self,
                     stats=stats,
                     rollout_depth_override=effective_rollout_depth,
-                    trie_ensured=True,
                 )
             else:
-                move = native_search_choose(view, self, stats=stats, trie_ensured=True)
+                move = native_search_choose(view, self, stats=stats)
             if (
                 self.search_cooperative_movegen_deadline
                 and stats.root_movegen_interrupted
@@ -3555,7 +3574,7 @@ def _depth2_trial_value(
     """
     if _cap_reached(started, cap_ms):
         return 0.0, False
-    bag: Counter = Counter(view.unseen)
+    bag: Counter = Counter({key: value for key, value in sorted(view.unseen.items()) if value > 0})
     _subtract_keys(bag, [_tile_key(tile) for tile in sampled])
     rack1 = _tiles_after_play(list(view.rack), move.placements)
     if _cap_reached(started, cap_ms):
@@ -3739,8 +3758,9 @@ def _sample_tiles_leave_weighted(
     from .klv2_reader import klv2_leave
 
     pool: list[str] = []
-    for letter, count in unseen.items():
-        pool.extend([letter] * count)
+    for letter, count in sorted(unseen.items()):
+        if count > 0:
+            pool.extend([letter] * count)
     remaining = list(pool)
     partial: list[str] = []
     out_tokens: list[str] = []
@@ -3750,7 +3770,9 @@ def _sample_tiles_leave_weighted(
         weights: list[float] = []
         for letter in remaining:
             trial = partial + [letter]
-            lv = klv2_leave(trial, lexicon_name=lexicon_name) or 0.0
+            lv = klv2_leave(trial, lexicon_name=lexicon_name)
+            if lv is None:
+                lv = leave_value(trial, lexicon_name=lexicon_name)
             weights.append(math.exp(weight * lv))
         pick = rng.choices(range(len(remaining)), weights=weights, k=1)[0]
         token = remaining.pop(pick)
@@ -3767,8 +3789,9 @@ def _sample_tiles_leave_weighted(
 
 def _sample_tiles(unseen: dict, size: int, rng: random.Random) -> list[Tile]:
     pool: list[str] = []
-    for letter, count in unseen.items():
-        pool.extend([letter] * count)
+    for letter, count in sorted(unseen.items()):
+        if count > 0:
+            pool.extend([letter] * count)
     rng.shuffle(pool)
     chosen = pool[:size]
     tiles: list[Tile] = []
