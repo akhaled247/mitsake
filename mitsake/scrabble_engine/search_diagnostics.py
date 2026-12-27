@@ -418,6 +418,10 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     exact_solves = 0
     exact_nodes = 0
     exact_seconds = 0.0
+    win_certificate_attempts = 0
+    win_certificate_solves = 0
+    win_certificate_nodes = 0
+    win_certificate_seconds = 0.0
     posterior_updates = 0
     posterior_particles = 0
     posterior_choice_survivors = 0
@@ -656,6 +660,18 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         exact_solves += int(row.get("exact_endgame_solves", 0))
         exact_nodes += int(row.get("exact_endgame_nodes", 0))
         exact_seconds += float(row.get("exact_endgame_seconds", 0.0))
+        win_certificate_attempts += int(
+            row.get("exact_endgame_win_certificate_attempts", 0)
+        )
+        win_certificate_solves += int(
+            row.get("exact_endgame_win_certificate_solves", 0)
+        )
+        win_certificate_nodes += int(
+            row.get("exact_endgame_win_certificate_nodes", 0)
+        )
+        win_certificate_seconds += float(
+            row.get("exact_endgame_win_certificate_seconds", 0.0)
+        )
         posterior_updates += int(row.get("posterior_updates", 0))
         posterior_particles += int(row.get("posterior_particles", 0))
         posterior_choice_survivors += int(row.get("posterior_choice_survivors", 0))
@@ -903,6 +919,12 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "exact_endgame_solves_total": exact_solves,
         "exact_endgame_nodes_total": exact_nodes,
         "exact_endgame_seconds_total": round(exact_seconds, 6),
+        "exact_endgame_win_certificate_attempts_total": win_certificate_attempts,
+        "exact_endgame_win_certificate_solves_total": win_certificate_solves,
+        "exact_endgame_win_certificate_nodes_total": win_certificate_nodes,
+        "exact_endgame_win_certificate_seconds_total": round(
+            win_certificate_seconds, 6
+        ),
         "posterior_updates_total": posterior_updates,
         "posterior_particles_total": posterior_particles,
         "posterior_choice_survivors_total": posterior_choice_survivors,
