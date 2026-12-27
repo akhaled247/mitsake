@@ -8,8 +8,16 @@ diagnostics only; no official seeds, no default change, no strength claim).
 A compact exact empty-bag solver (`mitsake/scrabble_native/src/fast_endgame.rs`)
 replaces allocation-heavy state/action cloning with fixed-size compact states,
 incremental 128-bit Zobrist keys, precomputed compact generated move scores,
-history/score move ordering, a transposition table, and root PVS. The native
-compact move generator reuses lane scratch and avoids word-string allocation.
+history/score move ordering, a transposition table, root PVS, and deterministic
+parallel root splitting up to the configured equal worker count (default 4,
+bounded by `MITSAKE_SEARCH_PARALLEL_WORKERS`). Compact move generation uses the
+CSR trie adjacency, boundary-only cross-mask updates, compile-time orientation
+specialization, anchor/budget pruning, and single-tile-only dedup
+(`568ab797`). The native compact move generator reuses lane scratch and avoids
+word-string allocation. On the 16-root local 7-10 tile benchmark it still
+solves 14/16 roots within 1,800 ms while total wall drops from 5.66 s to 4.89 s
+and timed-out roots explore roughly 1.8x more nodes; focused 124
+endgame/movegen/CLI tests remain green.
 `SearchAgent(exact_endgame_anytime_tiles=14)` runs the normal depth-1 decision
 first, then spends the remaining 2,000 ms decision budget (20 ms configured
 reserve plus 15 ms safety margin) attempting exact bag-empty search up to that
