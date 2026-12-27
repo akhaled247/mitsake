@@ -119,6 +119,10 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(card["transfer"][0]["id"], "T01")
         self.assertTrue(any(r["id"] == "M9001" for r in card["related_experiments"]))
         self.assertTrue(card["warnings"])
+        self.assertIn("candidate/cohort closed", card["warnings"][0])
+        self.assertEqual(card["reconsideration"]["scope"], "candidate_or_cohort_on_tested_conditions")
+        self.assertFalse(card["reconsideration"]["mechanism_exhausted"])
+        self.assertIn("not mechanism exhaustion", re_tool.format_related(card))
         missing = re_tool.related_evidence(self.con, "M9999")
         self.assertFalse(missing["ok"])
 
@@ -128,6 +132,8 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn("M9002", ids)
         self.assertNotIn("M9003", ids)
         self.assertEqual(rows[0]["outcome_class"], "no_advance")
+        self.assertEqual(rows[0]["closure_scope"], "candidate_or_cohort_on_tested_conditions")
+        self.assertIn("reconsideration_note", rows[0])
 
     def test_ledger_filters_and_rounding(self):
         rows = re_tool.ledger_rows(self.con, experiment="M9002", seed=None, status=None)

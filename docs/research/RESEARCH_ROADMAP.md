@@ -18,6 +18,8 @@ in the canonical roadmap/state, not in duplicate documents.
 
 Allocate effort across incremental improvements, medium-risk algorithmic changes,
 and higher-risk architectural investigations by evidence, expected information
-value, and budget. Challenge proxies; favor decisive falsification tests; avoid
-endless tuning once a mechanism family is closed. Revisit old ideas only with
-fresh development evidence.
+value, recoverable value, and budget. Challenge proxies; favor decisive probes and
+prospective confirmation; avoid endless tuning once a mechanism family's tested
+configurations saturate. Reconsider old ideas with a recorded material difference
+and new exploration/development evidence; fresh independent evidence is required
+for confirmation (`docs/research/METHODOLOGY.md`).

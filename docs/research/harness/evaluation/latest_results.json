@@ -5,7 +5,7 @@
     {
       "name": "unit_tests",
       "ok": true,
-      "detail": "71 tests; 39.32s"
+      "detail": "111 tests; 44.84s"
     },
     {
       "name": "search_paired_sampling",
@@ -18,15 +18,14 @@
           "M1468"
         ],
         "returned_experiments": [
-          "M1240",
           "M1284",
           "M1466",
+          "M1467",
           "M1468",
-          "M372",
-          "M975"
+          "M372"
         ],
-        "ms": 8.74,
-        "output_chars": 2903
+        "ms": 8.07,
+        "output_chars": 2813
       }
     },
     {
@@ -44,7 +43,7 @@
           "M1451",
           "M1460"
         ],
-        "ms": 4.89,
+        "ms": 3.88,
         "output_chars": 2725
       }
     },
@@ -60,10 +59,11 @@
         "returned_experiments": [
           "M1211",
           "M1472",
-          "M743"
+          "M1473",
+          "M1474"
         ],
-        "ms": 3.43,
-        "output_chars": 2633
+        "ms": 2.09,
+        "output_chars": 2573
       }
     },
     {
@@ -74,13 +74,13 @@
         "artifacts": 7,
         "seeds": 2,
         "related": [
-          "M1471",
-          "M1469",
-          "M1451",
-          "M1460",
-          "M1463"
+          "M1466",
+          "M1467",
+          "M1465",
+          "M1475",
+          "M1471"
         ],
-        "output_chars": 2199
+        "output_chars": 2682
       }
     },
     {
@@ -89,7 +89,8 @@
       "detail": {
         "ids": [
           "M1471",
-          "M1469"
+          "M1469",
+          "M1476"
         ]
       }
     },
@@ -163,16 +164,16 @@
       "detail": {
         "errors": [],
         "active_doc_sizes": {
-          "TASK.md": 3526,
-          "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 2331,
-          "AGENTS.md": 12695,
+          "TASK.md": 12707,
+          "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 6332,
+          "AGENTS.md": 14770,
           "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": 4894
         },
-        "combined_task_current_bytes": 5857,
+        "combined_task_current_bytes": 19039,
         "active_skills": 36,
         "archived_skill_roots": 10,
         "archive_entries": 128,
-        "untrusted_scanned": 21,
+        "untrusted_scanned": 32,
         "untrusted_findings": 0
       }
     }
@@ -183,58 +184,58 @@
         "suite": "docs/research/tools/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 26,
-        "unittest_seconds": 4.524,
-        "wall_seconds": 4.843,
-        "tail": "----------------------------------------------------------------------\nRan 26 tests in 4.524s\n\nOK"
+        "tests": 43,
+        "unittest_seconds": 5.617,
+        "wall_seconds": 5.948,
+        "tail": "----------------------------------------------------------------------\nRan 43 tests in 5.617s\n\nOK"
       },
       {
         "suite": "docs/research/discovery/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 15,
-        "unittest_seconds": 0.367,
-        "wall_seconds": 0.634,
-        "tail": "----------------------------------------------------------------------\nRan 15 tests in 0.367s\n\nOK"
+        "tests": 37,
+        "unittest_seconds": 0.907,
+        "wall_seconds": 1.274,
+        "tail": "----------------------------------------------------------------------\nRan 37 tests in 0.907s\n\nOK"
       },
       {
         "suite": "docs/research/foundation/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 12,
-        "unittest_seconds": 3.582,
-        "wall_seconds": 3.912,
-        "tail": "----------------------------------------------------------------------\nRan 12 tests in 3.582s\n\nOK"
+        "tests": 13,
+        "unittest_seconds": 4.77,
+        "wall_seconds": 5.134,
+        "tail": "----------------------------------------------------------------------\nRan 13 tests in 4.770s\n\nOK"
       },
       {
         "suite": "docs/research/context_hygiene/tests",
         "ok": true,
         "returncode": 0,
         "tests": 6,
-        "unittest_seconds": 0.657,
-        "wall_seconds": 0.931,
-        "tail": "----------------------------------------------------------------------\nRan 6 tests in 0.657s\n\nOK"
+        "unittest_seconds": 0.53,
+        "wall_seconds": 0.919,
+        "tail": "----------------------------------------------------------------------\nRan 6 tests in 0.530s\n\nOK"
       },
       {
         "suite": "docs/research/workflow/tests",
         "ok": true,
         "returncode": 0,
         "tests": 12,
-        "unittest_seconds": 28.716,
-        "wall_seconds": 29.005,
-        "tail": "----------------------------------------------------------------------\nRan 12 tests in 28.716s\n\nOK"
+        "unittest_seconds": 31.264,
+        "wall_seconds": 31.563,
+        "tail": "----------------------------------------------------------------------\nRan 12 tests in 31.264s\n\nOK"
       }
     ],
     "evidence": {
-      "index_bytes": 30359552,
+      "index_bytes": 30486528,
       "ledger_query_chars": 799,
-      "ledger_file_bytes": 647616,
-      "related_M1468_chars": 2199,
-      "related_raw_files_bytes": 38630,
+      "ledger_file_bytes": 651168,
+      "related_M1468_chars": 2682,
+      "related_raw_files_bytes": 66531,
       "search_output_chars": {
-        "paired sampling": 2903,
+        "paired sampling": 2813,
         "opponent-leave utility": 2725,
-        "Pareto score leave exposure": 2633
+        "Pareto score leave exposure": 2573
       }
     },
     "position_lab": {
@@ -285,9 +286,9 @@
       "archived_skill_roots": 10,
       "archive_entries": 128,
       "active_doc_sizes": {
-        "TASK.md": 3526,
-        "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 2331,
-        "AGENTS.md": 12695,
+        "TASK.md": 12707,
+        "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 6332,
+        "AGENTS.md": 14770,
         "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": 4894
       }
     }

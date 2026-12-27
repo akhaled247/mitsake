@@ -35,79 +35,140 @@ repo-local route. It replaces no existing route skill: use it **with**
    for human approval between routine experiments, a visual/server workflow, or a
    destructive git reset, use only its domain advice and keep the autonomous route.
 
+## Stage-aware methodology (authoritative contract)
+
+Read `docs/research/METHODOLOGY.md` at every stage boundary. There are four
+prospectively labeled stages: **exploration**, **mechanism development**,
+**confirmation**, and **promotion**. *Be permissive about discovery, demanding
+about evidence, and strict about promotion.*
+
+- **Exploration** permits adaptive hypotheses, informal diagnostics, unusual
+  observations, previously failed directions, combined mechanisms, alternative
+  architectures, expensive feasibility/recoverable-value probes, and explicitly
+  isolated privileged-information diagnostics. It needs only lightweight
+  provenance (what was investigated, observations, uncertainty, artifacts,
+  revision/environment); formal preregistration, statistical significance,
+  minimum n/power, production clock compliance, and immediate champion
+  superiority are **not** prerequisites. Do not claim strength, reserve official
+  seed blocks, or promote defaults from exploration.
+- **Mechanism development** supports iterative probes, ablations, interactions,
+  alternative representations, and progressive feasibility/cost evaluation with
+  lightweight `mechanism_development` records. A costly mechanism may continue
+  when recoverable value and an optimization/conditional path are documented;
+  development data never counts as independent confirmation.
+- **Confirmation** retains all rigorous requirements: prospective design/
+  preregistration, frozen candidate/config, controls/opponent/lexicon/clock
+  matching, fresh independent seed block, audits, prespecified analysis/stopping,
+  uncertainty, raw artifacts, and independent verification.
+- **Promotion** retains existing `champion-promotion` correctness/regression/
+  native/timing/integration/adoption requirements. Exploration freedom never
+  relaxes production gates.
+
+Historical verdicts remain valid for the tested configuration/cohort; they are
+not automatic proof that an underlying mechanism is exhausted. Reconsideration
+requires a recorded material difference (representation, objective, evaluator,
+activation, foundation fix, complementary mechanism, distribution/compute
+change) and fresh independent evidence for any later confirmation. Never use a
+stage label to bypass confirmation/promotion safeguards. Use
+`reliability_gate.py check-record` (stage-aware) and
+`discovery_tools.py validate-proposal --stage ...`; templates are in
+`docs/research/reliability/`.
+
 ## Research objective
 
 Maximize **statistically validated playing strength** against strong fixed
 reference engines under clearly defined, fair computational budgets. Treat
 throughput, memory, search depth, and evaluation accuracy as secondary unless
-they demonstrably transfer to playing strength. Reserve fresh seeds per
-`docs/plan/benchmark-seeds.md`; never reuse `CONSUMED` / `INVOKED_RETIRED` /
-`RETIRED` / forbidden blocks.
+they demonstrably transfer to playing strength. Official/confirmatory seed
+blocks and `docs/plan/benchmark-seeds.md` are required for confirmation and
+promotion; exploratory/development local diagnostics may use explicitly labeled
+local fixtures/local seeds but never official-block claims, never reuse
+`CONSUMED` / `INVOKED_RETIRED` / `RETIRED` / forbidden blocks, and never count
+as strength evidence.
 
-## Research loop (one bounded cycle)
+## Research loop (bounded cycle, stage-proportional)
 
 1. **Inspect state.** Read `TASK.md`, `AGENT_CURRENT.md`, `CONSTRAINTS.md`,
-   `git status`, current `RESEARCH_LOG.md`/vault entries, and the named checkpoint.
-   Check `docs/research/RESEARCH_STATE.md` and `docs/research/EXPERIMENTS.jsonl`.
-2. **Identify the most important unresolved limitation.** Use observed playing
-   weaknesses, closed-experiment evidence, and current artifacts — not vibes.
-3. **Generate competing, testable hypotheses.** Use `scientific-brainstorming`
-   and/or `hypothesis-generation`; state mechanism, prediction, and what would
-   falsify each. Keep independent alternatives.
-4. **Prioritize.** Estimate impact on playing strength, feasibility, compute cost,
-   uncertainty, and information value. Record the ranking in the hypothesis
-   backlog; do not repeat closed ideas without fresh evidence.
-5. **Select one promising experiment** (or a justified coupled package).
-6. **Preregister before inference.** Define baseline, treatment, primary metric,
-   controls, acceptance criteria, analysis method, stopping rule, and computational
-   budget before observing outcomes. Use `experimental-design` and
-   `statistical-power` as needed. Separate exploratory screens from confirmatory
-   tests.
-7. **Implement minimally and reversibly.** Isolate scope; preserve unrelated work;
-   use `docs/context/README.md` / the active root policy for plan/code changes and
-   work in the existing checkout; do not create another worktree/session unless
-   an active route explicitly permits isolation. No engine source edits from side
-   sessions.
-8. **Run correctness checks** appropriate to the changed surface (or the
-   route-required gate before retain/commit/promote). Treat correctness as a hard
-   constraint, separate from optimization targets.
-9. **Execute controlled simulations / measurements** within the registered budget.
-   Keep raw outputs on disk; read targeted summaries. Preserve seeds, versions,
-   hardware/worker conditions, and timing logs.
-10. **Analyze effect sizes and uncertainty** with `statistical-analysis`: paired
-    clusters/common random numbers where appropriate, confidence intervals,
-    uncertainty quantification, and prespecified tests. Use Bayesian methods only
-    where a prior/model is justified. Apply multiplicity guards and sequential
-    stopping rules honestly.
-11. **Decide accept / reject / inconclusive** against the preregistered criteria.
-    Inconclusive is a real outcome; never convert it into a win.
-12. **Record all findings including negative results.** Append structured record
-    to `docs/research/EXPERIMENTS.jsonl`, update the relevant vault artifact /
-    `RESEARCH_LOG.md` per route, and record lesson in `NEGATIVE_RESULTS.md` when
-    applicable. Include artifact paths and exact seeds.
-13. **Update hypothesis backlog and state** (`HYPOTHESES.md`, `RESEARCH_STATE.md`).
-14. **Select the next experiment and continue autonomously.** Do not stop for
-    approval unless genuinely blocked by missing permissions/capabilities or an
-    owner-only decision.
+   `docs/research/METHODOLOGY.md`, `git status`, current `RESEARCH_LOG.md`/vault
+   entries, and the named checkpoint. Check `docs/research/RESEARCH_STATE.md`
+   and `docs/research/EXPERIMENTS.jsonl` selectively.
+2. **Identify the most important unresolved limitation or opportunity.** Use
+   observed weaknesses, anomalies, recoverable-value questions, and conditional
+   historical evidence — not procedural convenience.
+3. **Generate competing hypotheses independently first** (before loading detailed
+   historical conclusions), then retrieve selective historical/contradictory
+   evidence with `research_evidence.py`/`scientific_support.py`. State
+   mechanism, prediction, and falsification/observable implications. Keep
+   independent alternatives and consider mechanism combinations.
+4. **Label stage and prioritize.** Choose exploration, mechanism development,
+   confirmation, or promotion prospectively. Estimate expected information gain,
+   potentially recoverable strength, unresolved uncertainty, feasibility/cost,
+   and implementation effort. Record ranking/portfolio rationale in the existing
+   hypothesis backlog/roadmap; do not repeat an unchanged failed configuration
+   on the same cohort.
+5. **Select the smallest informative probe appropriate to the stage** (or a
+   justified coupled package). Exploration/development may investigate
+   unconventional or expensive mechanisms, complementary combinations, and
+   isolated privileged diagnostics; confirmation requires a sufficiently
+   specified candidate and new prospective design.
+6. **Use stage-proportional design/records.** Exploration/development: lightweight
+   provenance and adaptive probes; no formal preregistration/power/production
+   timing prerequisite. Confirmation: prospective preregistration, fixed
+   candidate/config, fresh independent seeds, controls, analysis/stopping plan,
+   and reliability verification. Promotion: existing adoption/correctness gates.
+7. **Implement minimally and reversibly.** Isolate scope; preserve unrelated
+   work; work in the existing checkout; do not create another worktree/session
+   unless an active route explicitly permits isolation. No engine source edits
+   from side sessions. Prototypes may be exploratory/opt-in, but public-
+   information, restricted-asset, and state-integrity boundaries always apply.
+8. **Run correctness checks** appropriate to the changed surface (focused checks
+   for prototypes; route-required full gate before retain/commit/promote).
+   Treat correctness as a hard constraint, separate from optimization targets.
+9. **Execute controlled probes/measurements.** Keep raw outputs on disk; read
+   targeted summaries. Preserve provenance, versions, environment, and timing
+   logs. Use local fixtures/local seeds for exploration/development and fresh
+   official blocks only for confirmation/promotion.
+10. **Analyze at the appropriate level.** Exploration: patterns, anomalies,
+    bounds, feasibility, competing explanations. Development: mechanism,
+    activation, interactions, ablations, cost/optimization path. Confirmation:
+    prespecified statistical analysis with paired/cluster uncertainty and
+    multiplicity/stopping discipline. Never convert development data into
+    independent confirmation.
+11. **Decide stage-appropriately.** Exploration produces questions/opportunities,
+    not strength claims. Development decides whether a credible realizable
+    mechanism exists and what still needs confirmation. Confirmation applies its
+    prospectively specified gates; inconclusive/failed candidates are
+    cohort/configuration-scoped, not automatic mechanism exhaustion.
+12. **Record findings in the existing structure.** Confirmations append
+    `docs/research/EXPERIMENTS.jsonl` and vault artifacts; exploration/development
+    use lightweight stage records in `docs/research/reliability/records/` and
+    vault artifacts, with `reliability_gate.py check-record` when claimed.
+    Preserve unexpected observations and negative/inconclusive results.
+13. **Update hypothesis backlog/state and checkpoint pointers** at safe
+    boundaries; do not stop for approval unless genuinely blocked or an
+    owner-only decision is required.
 
 ## Statistical acceptance standards
 
 Detailed checklist: `references/statistical-acceptance.md`.
 
-Require, before any strength claim: fixed reference-engine versions/configs;
-identical dictionary, rules, and evaluation conditions; comparable per-move
-computational budgets; recorded seeds; paired simulations or common random
-numbers where appropriate; balanced start positions and player assignments;
-independent validation seeds; confidence intervals and effect sizes; explicit
-sample-size rationale; multiplicity safeguards; sequential-testing control when
-stopping adaptively; separation of exploratory vs confirmatory evidence;
-benchmark-overfitting protection; and multiple opponents where practical.
+These standards govern **confirmation/promotion strength claims**, not
+exploration/mechanism-development probes. Require, before any strength claim:
+fixed reference-engine versions/configs; identical dictionary, rules, and
+evaluation conditions; comparable per-move computational budgets; recorded
+seeds; paired simulations or common random numbers where appropriate; balanced
+start positions and player assignments; independent validation seeds;
+confidence intervals and effect sizes; explicit sample-size rationale;
+multiplicity safeguards; sequential-testing control when stopping adaptively;
+separation of exploratory vs confirmatory evidence; benchmark-overfitting
+protection; and multiple opponents where practical.
 
 Never declare a candidate stronger from a few wins or from a proxy metric alone.
-Track win rate, score differential/spread, Elo where appropriate, computational
-cost, and uncertainty. Use small exploratory runs to eliminate weak ideas, then
-allocate larger budgets to promising candidates. Keep heuristic score-rate
-screens separate from external playing-strength claims.
+Treat exploration/development warnings as conditional evidence about the tested
+configuration/cohort; investigate proxy-transfer discrepancies rather than
+treating a failed proxy as universal mechanism disproof. Track win rate, score
+differential/spread, Elo where appropriate, computational cost, and uncertainty.
+Keep heuristic score-rate screens separate from external playing-strength claims.
 
 ## Correctness and benchmark integrity
 
@@ -127,6 +188,7 @@ overlay in `docs/research/` indexes the required functions:
 
 | Function | Location |
 | --- | --- |
+| Authoritative stage-aware methodology | `docs/research/METHODOLOGY.md` |
 | Current objectives, baseline, best validated result, next actions | `docs/research/RESEARCH_STATE.md` -> `TASK.md`, `AGENT_CURRENT.md`, `CURRENT_STATE.md`, `BASELINE_RESULTS.md` |
 | Resumable compact checkpoint (refresh before compaction/transitions) | `docs/research/SESSION_CHECKPOINT.md` |
 | Context/allowance dashboard | `docs/research/CONTEXT_STATE.md`, `CONTEXT_METRICS.jsonl`, `context_dashboard.py` |
@@ -140,11 +202,15 @@ overlay in `docs/research/` indexes the required functions:
 | Verified external literature | `docs/research/LITERATURE.md` -> vault `papers/`, `references/`, `RESEARCH_INDEX.md` |
 | Installed skills and provenance | `docs/research/SKILLS_MANIFEST.md` |
 
-Each experiment record must carry at least: experiment id, date, hypothesis,
+Confirmed experiment records must carry at least: experiment id, date, hypothesis,
 mechanism/change, code revision, config, seeds (including fresh-seed block),
 benchmark command, computational budget, primary/secondary metrics, uncertainty,
 outcome, artifact path, and next action. Append; never overwrite old records.
-Another agent must be able to resume from these artifacts without the chat log.
+Exploration/mechanism-development records use the lightweight stage templates
+(`exploration_record_template.json`, `mechanism_development_record_template.json`)
+and carry what was investigated/observed/uncertain plus revision/environment/
+artifacts; they do not claim confirmation. Another agent must be able to resume
+from these artifacts without the chat log.
 
 ## Strategic research loop
 
@@ -154,7 +220,7 @@ unclear) run a synthesis/critical-review pass using `statistical-analysis`,
 appropriate). Investigate:
 
 - Why promising approaches succeeded or failed.
-- Whether the current direction is saturating or repeating closed mechanisms.
+- Which failures are candidate/cohort/implementation/proxy-specific versus unresolved mechanism questions; what material difference could justify reconsideration or recombination?
 - Whether changes interact constructively or destructively.
 - Whether the loop is optimizing a proxy (throughput, local regret, WDL proxy,
   heuristic score-rate) instead of actual playing strength.
@@ -203,22 +269,23 @@ inference methods and pitfalls.
 Load via the `skill` tool when its stage is active. Do not paste full skill bodies
 into the prompt otherwise.
 
-| Stage | Load / use |
+| Stage / purpose | Load / use |
 | --- | --- |
+| Methodology / stage selection | `docs/research/METHODOLOGY.md` (read first; not a full skill body) |
 | Cycle routing, bounded loop, state preflight | repo skill `scrabble-autoresearch` (+ this protocol) |
-| Research direction / competing hypotheses | `scientific-brainstorming`, `hypothesis-generation` |
-| Priority / portfolio / strategic synthesis | `scientific-brainstorming`, `scientific-critical-thinking`, `peer-review` |
-| Experiment design, sample size, sequential stopping | `experimental-design`, `statistical-power` |
+| Exploration hypotheses, unusual observations, architecture generation | `scientific-brainstorming`, `hypothesis-generation`, `interdisciplinary-algorithm-discovery` (selectively) |
+| Research direction / portfolio / strategic synthesis | `scientific-brainstorming`, `scientific-critical-thinking`, `peer-review` |
+| Confirmation/promotion experiment design, sample size, sequential stopping | `experimental-design`, `statistical-power` (after stage is confirmation) |
 | Search / opponent-model / domain mechanism | `scrabble-search-and-opponent-modeling` |
-| Implementation plan / code changes | `research-to-implementation`; `deepseek-research-reliability` for tests/verification |
+| Prototype/development implementation and code changes | `research-to-implementation`; `deepseek-research-reliability` for changed-surface checks/review |
 | Correctness failure / bug | `systematic-debugging` |
 | Profiling / performance bottleneck | `rust-performance`, `performance-optimization`, `search-diagnostics` |
 | Experimental evaluation / effect sizes / uncertainty | `statistical-analysis`, `exploratory-data-analysis` |
 | External evidence / literature | `literature-review`, `paper-lookup` |
 | Self-review / fresh-context review | `deepseek-research-reliability` + `systematic-debugging`; follow root `AGENTS.md` (no spawned sessions) |
-| Retain / close / claim / promote | `deepseek-research-reliability` + `champion-promotion`, `engine-strength`, `match-experiment` |
+| Confirm / close / claim / promote | `deepseek-research-reliability` + `champion-promotion`, `engine-strength`, `match-experiment` |
 | Context thresholds, degradation, compaction, recovery, model change, allowance review | `continuous-context-management` (load only at those stages; use `context-degradation`, `context-compression`, `context-optimization`, `filesystem-context`, `runtime-continuity` as needed) |
-| Consequential experiments, material implementation, new/edited tests, math derivations, correctness failures, review/acceptance, infra changes, behavioral drift | `deepseek-research-reliability` (risk-tier gates, requirements matrices, discriminating tests, adversarial review, evidence records; load `references/checklists.md` when needed) |
+| Confirmation/implementation correctness, tests, math derivations, review/acceptance, behavioral drift | `deepseek-research-reliability` (stage-proportional risk steps; strict matrices/tests/review for confirmation/promotion) |
 | Continuation/idle diagnosis, native goal/automation, supervisor, quota waiting, restart/compaction recovery, duplicate protection | `persistent-research-execution` (state machine, event-driven continuation, bounded recovery; `docs/research/persistence/`) |
 | Adopt accepted protocol at boundary | this skill + `docs/research/RESEARCH_STATE.md` |
 

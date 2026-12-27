@@ -8,8 +8,9 @@ Subcommands
 -----------
 triggers          Scan docs/research/EXPERIMENTS.jsonl for event-triggered
                   stagnation signals (read-only; never interrupts a running job).
-validate-proposal Validate a structured first-principles or cross-domain
-                  transfer proposal before spending implementation/run budget.
+validate-proposal Validate a first-principles/transfer proposal JSON
+                  (stage-proportional; --stage exploration|mechanism_development|
+                  confirmation; default strict confirmation).
 bayes             Exact rational Bayesian posterior over finite hypotheses.
 ev                Expected value and lower-tail CVaR of finite payoff
                   distributions; selects the best expected-value action.
@@ -335,8 +336,10 @@ def scan_triggers(records: list[dict[str, Any]], *, window: int = 10,
             "id": "repeated_closed_directions",
             "severity": "medium",
             "evidence": "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(closed.items())),
-            "recommendation": "Do not retune these directions on the same cohort; reopen only with a genuinely "
-                              "different mechanism, representation, or fresh development evidence.",
+            "recommendation": "Treat these as candidate/cohort closures on tested conditions, not proof of mechanism exhaustion. "
+                              "Do not merely retune the same configuration on the same cohort; a materially different representation, "
+                              "objective, evaluator, activation regime, corrected foundation, or complementary mechanism may justify "
+                              "new exploration/development with fresh evidence for confirmation.",
         })
 
     # 6. Diagnostic/invalid share: information gathering without a strength test.
@@ -354,8 +357,9 @@ def scan_triggers(records: list[dict[str, Any]], *, window: int = 10,
             "severity": "low",
             "evidence": f"{len(non_strength)}/{len(all_recent)} recent records were diagnostic, aborted, or inconclusive "
                         f"({', '.join(str(n['id']) for n in non_strength)})",
-            "recommendation": "Convert diagnostics into a decisive falsification test or a distinct hypothesis; "
-                              "avoid accumulating proxy-only diagnostics.",
+            "recommendation": "Diagnostics are legitimate exploration/mechanism-development evidence. Extract a testable "
+                              "mechanism or recoverable-value question from them; avoid accumulating uninterpreted proxy logs "
+                              "or treating a proxy result as competitive confirmation.",
         })
 
     direction_summary: dict[str, dict[str, Any]] = {}
@@ -384,9 +388,10 @@ def scan_triggers(records: list[dict[str, Any]], *, window: int = 10,
         "direction_summary": {k: v for k, v in sorted(direction_summary.items())},
         "recommended_action": (
             "At the next safe research boundary (never interrupt/cancel an in-flight job), "
-            "load interdisciplinary-algorithm-discovery and run one bounded reconsideration: "
-            "independent divergent proposals, first-principles reformulation, verified external "
-            "transfer candidates, and one cheapest discriminating test. Preserve all gates."
+            "use the stage-aware methodology (docs/research/METHODOLOGY.md): generate independent "
+            "hypotheses before historical exposure, explore/reconsider with material differences, "
+            "develop mechanisms with lightweight records, and reserve rigorous preregistration/confirmation "
+            "and production promotion gates for the confirmation/promotion stages."
             if triggers else "No stagnation trigger fired; continue the active research route."
         ),
     }
@@ -414,13 +419,66 @@ def nonempty_text(v: Any) -> bool:
     return isinstance(v, str) and bool(v.strip())
 
 
-def validate_proposal(proposal: dict[str, Any], require_transfer: bool = False) -> dict[str, Any]:
+def validate_proposal(proposal: dict[str, Any], require_transfer: bool = False,
+                      stage: str | None = None) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     if not isinstance(proposal, dict):
-        return {"ok": False, "errors": ["proposal must be a JSON object"], "warnings": []}
+        return {"ok": False, "errors": ["proposal must be a JSON object"], "warnings": [],
+                "research_stage": stage or "confirmation"}
+    declared_stage = proposal.get("research_stage") or proposal.get("stage")
+    stage = stage or declared_stage or "confirmation"
+    valid_stages = ("exploration", "mechanism_development", "confirmation", "promotion")
+    if stage not in valid_stages:
+        return {"ok": False, "errors": [f"research_stage must be one of {valid_stages}"],
+                "warnings": [], "research_stage": stage}
+    if declared_stage and declared_stage != stage:
+        errors.append(f"research_stage mismatch: proposal declares {declared_stage!r} but validation stage is {stage!r}")
+    lightweight = stage in ("exploration", "mechanism_development")
+    for key in ("id", "focal_question"):
+        if not nonempty_text(proposal.get(key)):
+            errors.append(f"missing or empty {key}")
+    if lightweight:
+        forbidden = ("seed_block", "official_seeds_used", "confirmatory_claim",
+                     "confirmation_claimed", "champion_default_change", "adoption_authorized")
+        for key in forbidden:
+            if proposal.get(key) not in (None, False, [], {}):
+                errors.append(f"stage misclassification/bypass: {key} requires confirmation/promotion stage")
+        idea_key = next((k for k in ("hypothesis", "idea", "representation", "mechanism",
+                                     "observed_anomaly", "question") if nonempty_text(proposal.get(k))), None)
+        if not idea_key:
+            errors.append("exploration/mechanism_development proposal requires a non-empty "
+                          "hypothesis/idea/representation/mechanism/observed_anomaly")
+        if stage == "mechanism_development":
+            probe_key = next((k for k in ("next_probe", "probe", "test_plan", "falsification_experiment",
+                                          "investigation") if proposal.get(k)), None)
+            if not probe_key:
+                errors.append("mechanism_development proposal requires next_probe/probe/test_plan/falsification_experiment/investigation")
+            mech_key = next((k for k in ("mechanism", "mechanism_hypothesis", "hypothesis") if nonempty_text(proposal.get(k))), None)
+            if not mech_key:
+                errors.append("mechanism_development proposal requires mechanism or hypothesis")
+        optional_missing = [k for k in ("assumptions", "variables", "constraints", "derivation",
+                                        "prediction", "alternatives", "evidence_needed")
+                            if not proposal.get(k)]
+        if optional_missing:
+            warnings.append(f"{stage} stage: full mathematical/confirmation fields are optional here; "
+                            f"missing {', '.join(optional_missing)} (add when they sharpen the probe or before confirmation)")
+        if require_transfer and not isinstance(proposal.get("transfer"), dict):
+            errors.append("transfer object is required for cross-domain transfer proposals")
+        transfer = proposal.get("transfer")
+        if transfer is not None:
+            if not isinstance(transfer, dict):
+                errors.append("transfer must be an object when present")
+            else:
+                missing_transfer = [field for field in TRANSFER_FIELDS if not nonempty_text(transfer.get(field))]
+                if stage == "mechanism_development" and missing_transfer:
+                    errors.append(f"transfer.{missing_transfer[0]} is required when a transfer object is declared")
+                elif missing_transfer:
+                    warnings.append(f"transfer fields missing ({', '.join(missing_transfer)}); complete before relying on a cross-domain claim")
+        return {"ok": not errors, "errors": errors, "warnings": warnings, "research_stage": stage,
+                "validation_mode": "lightweight_stage_proportional"}
 
-    for key in ("id", "focal_question", "representation"):
+    for key in ("representation",):
         if not nonempty_text(proposal.get(key)):
             errors.append(f"missing or empty {key}")
 
@@ -487,7 +545,8 @@ def validate_proposal(proposal: dict[str, Any], require_transfer: bool = False) 
         if diff in ("none", "n/a", "not applicable"):
             warnings.append("transfer.invalidating_differences says none; check for hidden perfect-information assumptions")
 
-    return {"ok": not errors, "errors": errors, "warnings": warnings}
+    return {"ok": not errors, "errors": errors, "warnings": warnings,
+            "research_stage": stage, "validation_mode": "strict_confirmation"}
 
 
 # ---------------------------------------------------------------------------
@@ -841,6 +900,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("validate-proposal", help="validate a first-principles/transfer proposal JSON")
     p.add_argument("--file", required=True)
     p.add_argument("--require-transfer", action="store_true")
+    p.add_argument("--stage", choices=["exploration", "mechanism_development", "confirmation", "promotion"],
+                   default=None, help="research stage; defaults to proposal research_stage or strict confirmation")
 
     p = sub.add_parser("bayes", help="exact Bayesian posterior from JSON/--file or stdin")
     p.add_argument("--file")
@@ -873,7 +934,7 @@ def main(argv: list[str] | None = None) -> int:
                 payload = json.loads(Path(args.file).read_text(encoding="utf-8-sig"))
             except (OSError, json.JSONDecodeError) as exc:
                 raise ToolError(f"cannot read proposal: {exc}") from exc
-            result = validate_proposal(payload, require_transfer=args.require_transfer)
+            result = validate_proposal(payload, require_transfer=args.require_transfer, stage=args.stage)
         elif args.cmd == "bayes":
             result = bayes_update(read_payload(args.file))
         elif args.cmd == "ev":

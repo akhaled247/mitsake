@@ -6,7 +6,9 @@ description: >-
   next experiment, or continue TASK.md / AGENT_CURRENT.md. This is the
   replacement for third-party ClawCorp autoresearch (that repo 404s; it is not
   installed). Do not use for champion default edits, seed reuse, or converting
-  a closed diagnostic in place into games (open a new preregistered route).
+  a closed diagnostic in place into confirmation/promotion games (use a new
+  stage-appropriate route: exploration/development probe or prospective
+  preregistered confirmation).
 ---
 
 # Scrabble autoresearch (repo-local)
@@ -25,23 +27,24 @@ Never ask the owner for permission the mission already grants. Never ask them to
 
 ## Current route (read first)
 
-Live next work is whatever `TASK.md` + `AGENT_CURRENT.md` name. If **that named slice** is diagnostic-only, do **not** run games, Macondo panels, heuristic keep/revert runners, or official-seed reservation **for it**. **No candidate selected** is not a halt: select a distinct source-backed mechanism, preregister, update TASK/AGENT_CURRENT, then implement here. Next unused official seed **20299175** stays unused until a **separate** preregistered experiment names it. Do not retune closed NO_CANDIDATE knobs. Do not enable production dispatch/defaults unless `champion-promotion` is authorized.
+Read `docs/research/METHODOLOGY.md` first. Live next work is whatever `TASK.md` + `AGENT_CURRENT.md` name, interpreted through the stage-aware methodology. **Exploration and mechanism development** may run bounded, explicitly labeled local diagnostic probes (frozen/public positions, local fixtures, local diagnostic seeds, informal games/oracles) without formal preregistration, statistical-power gates, production timing compliance, or official seed reservation; they never reserve/consume official ledger blocks, never claim strength/confirmation, and must record provenance and uncertainty. **Confirmation** (including official/Macondo panels used for strength claims) requires a new prospective preregistration, fresh official seed block from `docs/plan/benchmark-seeds.md`, matched conditions, and audits; **promotion** retains all `champion-promotion` gates. If the named slice is explicitly diagnostic-only, do not run an official/confirmatory panel or default change for it; a separately scoped exploration/development probe is allowed when it does not disrupt active work or integrity boundaries. Do not retune an unchanged failed configuration on the same cohort; materially different reconsideration or complement/architecture exploration is permitted with a recorded material difference. Never reuse official `CONSUMED` / `INVOKED_RETIRED` / `RETIRED` / `RETIRED_STOP` blocks or enable production defaults unless promotion is authorized.
 
-## Bounded cycle
+## Bounded cycle (stage-proportional)
 
-1. Load `AGENT_LOAD_RULES.md` then `AGENT_CURRENT.md`. Slim `tasks/todo.md` + `tasks/plan.md` snapshot + `CONSTRAINTS.md` + named checkpoint. `git status`; never reset/clean/stash.
-2. Name **one** hypothesis. Do not repeat `RESEARCH_LOG.md` FAIL / NO_CANDIDATE / RETIRED_STOP ideas.
+1. Load `AGENT_LOAD_RULES.md` then `AGENT_CURRENT.md`; read `docs/research/METHODOLOGY.md`, `CONSTRAINTS.md`, named checkpoint, and `git status`; never reset/clean/stash.
+2. Label stage (exploration / mechanism_development / confirmation / promotion). Generate competing hypotheses/observations before detailed historical conclusions; retrieve history selectively. Treat prior failures as candidate/cohort/condition-scoped, not automatic mechanism exhaustion; do not merely repeat an unchanged failed configuration.
 3. Route:
    - source/integration → `research-to-implementation`
    - search/attribution/profile → `search-diagnostics`
    - heuristic keep/revert pre-screen → `engine-performance`
-   - Macondo/Quackle matches → `match-experiment` + `engine-strength` + `opponent-analysis`
-   - default change → `champion-promotion` (stop unless TASK/AGENT_CURRENT authorize a default change)
-4. Preregister before inferential collection. Freeze analysis. Development vs confirmation: pick budget on development clusters; confirm on fresh independent seeds; no peeking/tuning on confirm.
-5. Run **only** what the active route allows. Stop at the first integrity failure. Missing metrics are failures, not wins. Do not revert solely for a pre-existing baseline test failure (`CONSTRAINTS.md` exception).
-6. Record artifacts under `ai-vault-scrabble/AI_Vault/` (named path). Append `RESEARCH_LOG.md` when the cycle actually measured or closed a hypothesis. Update checkpoint + `AGENT_CURRENT.md` when routing changes. Comms: `.cursor/rules/scrabble-comms.mdc` (packets only for verdicts/routing).
+   - official/confirmatory Macondo/Quackle matches → `match-experiment` + `engine-strength` + `opponent-analysis`
+   - default change → `champion-promotion` (stop unless authorized)
+   - exploration/discovery/reconsideration → `interdisciplinary-algorithm-discovery` / `scientific-brainstorming` / `scientific-critical-thinking` selectively.
+4. Use stage-proportional design: exploration/development adapt probes and use lightweight stage records (no confirmation prereqs); confirmation preregister/freeze candidate, controls, analysis, stopping rule, and use fresh independent official seeds; never tune/peek on confirmation. Promotion uses existing correctness/regression/native/timing/adoption gates.
+5. Run **only** what the active route allows. Stop at the first integrity failure; keep privileged-information diagnostics explicitly isolated. Missing metrics are failures for a confirmation claim, not wins; exploratory observations may be incomplete but must state uncertainty. Do not revert solely for a pre-existing baseline test failure (`CONSTRAINTS.md` exception).
+6. Record artifacts under `ai-vault-scrabble/AI_Vault/` (named path) and the appropriate stage record (`docs/research/reliability/records/` templates; append `RESEARCH_LOG.md`/`EXPERIMENTS.jsonl` when a confirmation/experiment closes or a stage transition occurs). Preserve unexpected observations for follow-up. Update checkpoint + `AGENT_CURRENT.md` when routing changes. Comms: packet/concise summaries only for verdicts/routing; no narrative spam.
 
-One focused change per cycle (git/cycle accounting). If LOOP remains ACTIVE and `TASK.md` / `AGENT_CURRENT.md` already name the next action, continue that action without asking. Do not wait for the user to type continue. LOOP stays ACTIVE until an owner/task file says otherwise.
+If LOOP remains ACTIVE and `TASK.md` / `AGENT_CURRENT.md` already name the next action, continue that action without asking. Do not wait for the user to type continue. LOOP stays ACTIVE until an owner/task file says otherwise.
 
 ## Hard prohibitions
 

@@ -10,15 +10,33 @@ description: >-
 
 # Search diagnostics (not strength)
 
-Diagnostics answer **mechanism / time / parity on frozen public states**. They do **not** establish Macondo strength, keep/revert, or champion defaults. Do not convert **this** diagnostic in place into games; a **new** preregistered route may.
+Read `docs/research/METHODOLOGY.md`. Diagnostics answer **mechanism / time /
+parity on frozen public states** and are legitimate **exploration or mechanism-
+development** evidence. They do **not** by themselves establish Macondo strength,
+keep/revert, or champion defaults, and cannot be converted in place into a
+confirmation panel; a new stage-appropriate route (materially different
+exploration/development probe or prospective preregistered confirmation) is
+required. Exploratory/development local diagnostics need lightweight provenance
+and do not require formal preregistration, statistical-power, production timing
+compliance, or official seed reservation. Privileged-information diagnostics must
+be explicitly isolated.
 
 ## Live diagnostic
 
-Read `TASK.md` / `AGENT_CURRENT.md` for the authorized measurement. Do not run games, Macondo panels, official-seed reservation, or champion defaults **on this diagnostic** unless those files (or a new prereg they name) authorize it. Match hardware and work accounting. Record wall **and** CPU when timing. Helper watchdog ≠ compute. Seed **20299175** stays unused until a separate prereg.
+Read `TASK.md` / `AGENT_CURRENT.md` for the authorized measurement. Official/
+confirmatory games, Macondo panels, official seed blocks, or champion defaults
+require a distinct authorized route/preregistration; a diagnostic-only named
+slice authorizes only that diagnostic/exploration unless separately scoped
+non-disruptive local probes are allowed by `docs/research/METHODOLOGY.md`.
+Match hardware and work accounting when comparing. Record wall **and** CPU when
+timing. Helper watchdog ≠ compute. Check `docs/plan/benchmark-seeds.md` for the
+actual next unused official seed; never reuse consumed/retired blocks.
 
-Closed M752 16-vs-4 broader-cohort work is historical evidence, not a standing ban on other frozen-position diagnostics named on the live route.
+Closed M752 16-vs-4 broader-cohort work is historical evidence for that tested
+configuration, not a standing ban on other frozen-position diagnostics named on
+the live route.
 
-## Closed — do not repeat or retune
+## Candidate/cohort-closed inventory (not automatic mechanism exhaustion)
 
 | Status | Item |
 | --- | --- |
@@ -29,17 +47,36 @@ Closed M752 16-vs-4 broader-cohort work is historical evidence, not a standing b
 | not a next integration | pinned Macondo v0.13.9 `simPliesFor` 9–14-ply continuation (M794 inconclusive; M916 harmed) |
 | closed redesigns | compact-key prototype, clone/GIL |
 
-Do not treat residual movegen walk share as the next measurement. Do not repeat search-root-exchanges, opening-2LS, scan-line-start-reach, compact-maxscore-dedup, or shadow-bound.
+Historical candidate closures remain valid evidence for the tested
+configuration/cohort. Do not merely repeat/retune them unchanged on the same
+cohort; a materially different representation/objective/evaluator/activation/
+foundation fix/complement or genuinely new evidence may justify a new
+exploration/development route (`docs/research/METHODOLOGY.md`). Do not treat
+residual movegen walk share as the next measurement without a new mechanism
+question.
 
-## How to run a diagnostic cycle
+## How to run a diagnostic cycle (stage-proportional)
 
-1. Preregister cohort, control/treatment, clocks, parity gates, and **what the result cannot claim** before collecting.
-2. Prefer isolated APIs: `native_solve_exact_bounded_diagnostic`, `native_solve_bag_empty_id_exact` — leave SearchAgent production dispatch unchanged unless the prereg says otherwise.
-3. Use the **preregistered** frozen public-state cohort (M951 when that is the named cohort; otherwise the named fixtures). Diagnostic RNG **0** when that is the frozen protocol. Paired AB/BA.
-4. Integrity first: completeness, legal-action parity, fallback counts. Failed integrity → stop; no retune on the same cohort.
-5. Write named checkpoint/results under `ai-vault-scrabble/AI_Vault/session_checkpoints/` (path named in AGENT_CURRENT). Do not grep the experiments tree.
+1. Label stage. Exploration/development: record question/mechanism, seam/probe,
+   observations, uncertainty, revision/environment/artifacts; adapt within
+   budget. Confirmation: preregister cohort, control/treatment, clocks, parity
+   gates, analysis/stopping and **what the result cannot claim** before collecting;
+   use fresh official seeds if this is a confirmatory panel.
+2. Prefer isolated APIs: `native_solve_exact_bounded_diagnostic`,
+   `native_solve_bag_empty_id_exact` — leave SearchAgent production dispatch
+   unchanged unless a confirmation/promotion route explicitly says otherwise.
+3. Use the frozen/named cohort appropriate to stage; confirmation uses a
+   preregistered fresh cohort with seeded independence. Diagnostic RNG **0** when
+   the frozen protocol requires it; paired AB/BA where measurable. Exploratory
+   probes may exceed production timing if cost/recoverability is recorded; do
+   not call them production-ready.
+4. Integrity first: completeness, legal-action parity, fallback counts. Failed
+   integrity → stop/report; no retune on the same cohort as if valid evidence.
+5. Write named checkpoint/results under `ai-vault-scrabble/AI_Vault/session_checkpoints/`
+   or named vault artifacts. Do not grep the experiments tree.
 
-Wire `root_census_audit` only when creating a **distinct new runner**, not as a reason to start a game.
+Wire `root_census_audit` only when creating a **distinct new runner**, not as a
+reason to start an official game.
 
 Cwd `mitsake/`. After Rust: `.\.venv\Scripts\maturin develop --release`. Focused: `.\.venv\Scripts\python.exe -m pytest tests/ -k <expr> -q`. Cargo: `cargo test` under `mitsake/scrabble_native` (`PYO3_PYTHON` = venv if embed fails). Keep `.venv` `.pyd` unchanged when the prereg says isolated-native.
 

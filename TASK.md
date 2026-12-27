@@ -16,6 +16,7 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 
 ## Current phase (as of 2026-12-27)
 
+- **STAGE-AWARE RESEARCH METHODOLOGY ACTIVE (2026-12-27 harness reform; owner-authorized).** Read `docs/research/METHODOLOGY.md` before the next research boundary. Exploration and mechanism development are now legitimate lightweight stages (no formal preregistration/statistical-power/production-timing prerequisites; local fixtures/local diagnostic seeds allowed; explicit privileged-diagnostic isolation required); they cannot support strength/adoption claims or consume official seed blocks. Confirmation and promotion retain all rigorous gates. Historical candidate/cohort closures are not automatic mechanism exhaustion; material-difference reconsideration is allowed and requires fresh independent evidence for confirmation. Transition instructions for DeepSeek/Astra: `docs/research/STAGE_AWARE_TRANSITION_2026-12-27.md`. Current live route below remains preserved; resume/continue at the next safe boundary under the new methodology.
 - **RESUMED AFTER ASTRA HANDOFF / OPENING-GEOMETRY LEAD CLOSED.** Owner
   delivered `docs/research/HANDOFF_TO_DEEPSEEK_2026-12-27.md` and directed
   continuation (`USER_CONTROL.json` active 14:33:55Z). Ran pending

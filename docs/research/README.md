@@ -7,6 +7,8 @@ does **not** replace the existing canonical engine state or vault evidence.
 
 ## Canonical sources (read these first)
 
+- **Research stages/methodology:** `docs/research/METHODOLOGY.md` (four stages;
+  exploration/mechanism development lightweight, confirmation/promotion strict).
 - Live route and constraints: root `TASK.md`, `CONSTRAINTS.md`, `AGENTS.md`,
   `docs/intent/scrabble-ai.md`, `docs/plan/mitsake-integration-efficiency-mission.md`.
 - Current route/state: `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`,
@@ -31,6 +33,7 @@ does **not** replace the existing canonical engine state or vault evidence.
 
 | File | Purpose |
 | --- | --- |
+| `METHODOLOGY.md` | Authoritative four-stage methodology (exploration, mechanism development, confirmation, promotion), failure interpretation, reconsideration, anti-bypass |
 | `RESEARCH_STATE.md` | Protocol status, objectives, baseline/best-result pointers, next actions |
 | `HYPOTHESES.md` | Pointer and prioritization rules for the canonical hypothesis backlog |
 | `EXPERIMENTS.jsonl` | Append-only structured per-experiment records (schema below) |

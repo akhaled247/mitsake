@@ -12,6 +12,10 @@ metadata:
 
 # Statistical Power & Sample Size
 
+## Repo override (scrabble)
+
+Root `AGENTS.md`, `CONSTRAINTS.md`, and `docs/research/METHODOLOGY.md` take precedence. Do not install separate packages without authorization; local support tools (e.g. `docs/research/tools/scientific_support.py power`) provide deterministic diagnostic recalculation where needed. **Formal power/sample-size/MDE justification and fixed prospective design are confirmation/promotion requirements**, not exploration or mechanism-development prerequisites. Exploration may use small, informal, adaptive or expensive recoverable-value probes; mechanism development may adapt/ablate with lightweight records. Do not convert development/exploratory data into independent confirmation; use fresh seeds and prospective criteria when entering confirmation, and avoid post-hoc observed power.
+
 ## Overview
 
 Power analysis plans the probability of rejecting a specified null under an assumed alternative. It answers **how many independent experimental units are needed to detect a scientifically important effect**, or what effects a feasible sample could detect. Choose the inferential goal first: precision, equivalence, noninferiority, or sequential monitoring need their own calculations; the bundled superiority-test helpers do not cover them.

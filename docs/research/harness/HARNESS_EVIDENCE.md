@@ -348,3 +348,11 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   dependencies/daemons, no direct session delivery claim (handoff is
   owner-mediated unless channel explicitly authorized); no Astra-specific
   efficiency benchmark claimed.
+
+## H-019 - Stage-aware research methodology and enforcement reform
+
+- **Authorization:** owner directive 2026-12-27 (scientific exploration and harness reform).
+- **Mechanism:** `docs/research/METHODOLOGY.md` defines exploration, mechanism development, confirmation, promotion; `reliability_gate.py check-record` validates lightweight stage records and rejects confirmation/promotion bypass/contamination; `discovery_tools.py validate-proposal --stage` is stage-proportional (strict default confirmation); `foundation_guard.py admission` permits diagnostic exploration/development manifests but blocks production/external evidence; `research_evidence.py` / `scientific_support.py reconsider` expose candidate/cohort-scoped historical closure and material-difference reconsideration; active docs/skills reconciled; transition note provided.
+- **Verification:** 11/11 matched before/after behavioral cases; tools 43 tests, discovery 37, foundation 13 pass; context hygiene ok; existing M1474 strict verification record still passes; no engine/seed/default/session changes.
+- **Context overhead:** bootstrap always-loaded docs +5.4 KB (~1.4k approx tokens); METHODOLOGY 13.4 KB loaded at boundaries; selective skill/protocol bytes +31 KB only when loaded.
+- **Remaining:** deterministic fixture evaluation only; no competitive-strength/allowance claim; historical evidence preserved and strict confirmation/promotion gates retained.

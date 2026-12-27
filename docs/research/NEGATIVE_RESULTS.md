@@ -1,4 +1,4 @@
-> **Derived/historical summary overlay (entries below are historical lessons; not current authority).** Verify each closed/negative claim against its original experiment artifact; later negatives through M1472+ exist in the vault/`EXPERIMENTS.jsonl`. This page cannot override later evidence or reopen closed routes.
+> **Derived/historical summary overlay (entries below are historical lessons; not current authority; see `docs/research/METHODOLOGY.md`).** Verify each closed/negative claim against its original experiment artifact; candidate/cohort closure is not automatic mechanism exhaustion. Materially different reconsideration is allowed under the stage-aware methodology; fresh independent confirmation evidence is always required for strength/promotion claims.
 
 # Negative results and lessons overlay
 
@@ -14,9 +14,13 @@ Append a concise row when a mechanism is rejected or inconclusive:
 | Date | Id | Mechanism | Why it failed / lesson | Evidence path | Reopen condition |
 | --- | --- | --- | --- | --- | --- |
 
-Do not delete or rewrite past failures. Do not reopen a closed mechanism without a
-genuinely distinct explanation, fresh development evidence, and a new registered
-route.
+Do not delete or rewrite past failures. Historical closures remain valid for the
+tested configuration/cohort; they are not automatic proof that an underlying
+mechanism is exhausted. Reconsideration requires a recorded material difference
+(representation/objective/evaluator/activation/foundation fix/complement/
+distribution/compute) and a stage-appropriate exploration/development route;
+any subsequent confirmation requires fresh independent evidence and prospective
+criteria (`docs/research/METHODOLOGY.md`).
 
 ## 2026-12-25 session
 - M1413 spatial candidate proposal from ranks 7-32 changed all 60 roots but paired terminal MP -0.053125 and spread -21.29; do not retune proposal formula on that cohort.

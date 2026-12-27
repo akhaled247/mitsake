@@ -14,7 +14,7 @@ metadata:
 
 ## Repo override (scrabble)
 
-Root `AGENTS.md`, `CONSTRAINTS.md`, and the live route take precedence. Do **not** ask the user. Do **not** install a second DOE venv or extra packages unless the live experiment actually needs them. Seed lifecycle, preregistration, and no post-result criterion changes remain binding. Do not treat this skill as a license to run games or official seeds on a diagnostic-only named slice.
+Root `AGENTS.md`, `CONSTRAINTS.md`, and `docs/research/METHODOLOGY.md` take precedence. Do **not** ask the user. Do **not** install a second DOE venv or extra packages unless the live experiment actually needs them. Formal preregistration, fixed design, sample-size/power, and no post-result criterion changes are required for **confirmation/promotion strength evidence**, not for exploratory/mechanism-development probes: exploration may use adaptive, informal, small or expensive diagnostic probes with lightweight provenance; mechanism development may adapt designs/ablate/interact and record material differences. Choose randomization/blocking/controls rigorously when moving to a conclusion, especially independent confirmation. Do not treat this skill as a license to run an official/confirmatory panel on a diagnostic-only named slice or consume official seeds outside confirmation.
 
 ## Overview
 

@@ -96,7 +96,14 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 
 `admission --manifest FILE` validates declared prerequisites; it does not run
 tests or authorize engine changes. It fails closed on invalid or stale
-prerequisites and returns structured checks/errors/warnings.
+prerequisites and returns structured checks/errors/warnings. Stage-aware
+admission (see `docs/research/METHODOLOGY.md`): explicit
+`"research_stage": "exploration"` or `"mechanism_development"` runs a
+diagnostic/lightweight mode in which identity/comparator/clock/seed-production
+fields are optional, identity drift is a warning, and active research
+restrictions still apply; it **cannot** admit production-integration/external
+evidence levels (rank >=8). Confirmation/promotion and legacy manifests retain
+the full strict contract below.
 
 Key fields:
 

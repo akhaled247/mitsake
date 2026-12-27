@@ -37,19 +37,55 @@ Workhorses preprint, inaccessible community anecdotes marked low-confidence).
 Modulator audit (not installed): `docs/research/reliability/MODULATOR_COMPATIBILITY.md`.
 Toolkit: `docs/research/reliability/README.md`.
 
+## Stage-aware application (read `docs/research/METHODOLOGY.md`)
+
+This skill protects the **validity of claims**, not a requirement that all
+discovery look like a confirmatory trial:
+
+- **Exploration:** lightweight stage record (question/anomaly, probe/investigation,
+  observations, uncertainty, artifacts, revision/environment). Informal,
+  adaptive, unusual, expensive or privileged-isolated diagnostics are allowed;
+  no formal preregistration, statistical significance, minimum n/power,
+  production timing compliance, or requirements matrix is required. Targeted
+  correctness checks still apply to any code claimed to run. Never claim
+  strength/adoption or consume official seed blocks.
+- **Mechanism development:** lightweight stage record (mechanism, hypothesis,
+  assumptions, adaptive probes/ablations/interactions, observations, cost/timing
+  and uncertainties, material difference when reconsidering prior failures).
+  Correctness tests are proportional to changed/computational claims; no
+  confirmation or promotion claim from development data.
+- **Confirmation:** all rigorous requirements in this skill apply (prospective
+  design, fixed candidate/config, independent seeds, statistical acceptance,
+  audits, reliability record/matrix, independent review as risk requires).
+- **Promotion:** all confirmation evidence plus the existing promotion/
+  correctness/regression/native/timing/adoption gates.
+
+`reliability_gate.py check-record` routes explicit `research_stage`
+`exploration`/`mechanism_development` records through lightweight provenance
+validation and rejects confirmation/promotion flags, statistical blocks,
+strength-level claims, or official seed blocks in those stages. Legacy records
+without `research_stage` retain strict confirmation checks. Never classify work
+as exploratory/development to evade a confirmation/promotion gate.
+
 Load this skill when: designing consequential experiments; implementing material
 changes; writing/altering tests; deriving estimators/search math; investigating
 correctness failures; reviewing candidates; accepting benchmark improvements;
 changing research infrastructure; detecting drift; recovering from repeated
-failures. Do not load every turn; do not paste full skill bodies back.
+failures. Apply it stage-proportionally; do not load every turn or paste full
+skill bodies back.
 
 ## Risk tiers (do not downgrade to avoid verification)
 
+Tier is selected by the evidence/implementation claim being made, not by whether
+exploration is allowed. A rough exploratory prototype may stay lightweight with
+targeted checks and an exploratory record; the moment a correctness/confirmation/
+promotion claim is made, the applicable stricter tier applies.
+
 | Tier | Examples | Minimum verification |
 | --- | --- | --- |
-| 0 Routine | reading logs, aggregating existing results, updating records, unchanged benchmark | lightweight inspection; no independent review |
-| 1 Low-risk implementation | small tooling, isolated perf change, straightforward reproducible bug fix | targeted tests, relevant regression checks, diff inspection, evidence record |
-| 2 Material algorithmic | search policy, evaluation function, simulation, pruning, opponent model, new tests | requirements matrix, discriminating tests, differential/property testing, post-edit verification, fresh-context/independent review |
+| 0 Routine | reading logs, aggregating existing results, updating records, exploratory observations without implementation claim | lightweight provenance/record; no independent review |
+| 1 Low-risk implementation | small tooling, isolated perf change, straightforward reproducible bug fix, isolated prototype | targeted tests for changed surface, diff inspection, appropriate stage record |
+| 2 Material algorithmic | search policy, evaluation function, simulation, pruning, opponent model, new tests | requirements matrix, discriminating tests, differential/property testing, post-edit verification, fresh-context/independent review — required for confirmation/promotion or accepted production implementation |
 | 3 Research-critical | core move generation, benchmark/statistical methodology, new mathematical estimator, major architecture, claimed breakthrough | rigorous independent verification, adversarial testing, exact small-case checks where applicable, independent confirmatory evaluation |
 
 ## Requirements-to-test traceability
@@ -146,12 +182,18 @@ any repair, rerun affected gates.
 
 Use exact categories: `Unverified`, `Implemented`, `Compiles`, `Unit-tested`, `Regression-tested`,
 `Independently verified`, `Experimentally promising`, `Statistically validated`,
-`Inconclusive`. Do not interchange them. For each consequential claim record
-what was verified, how, exact command/artifact, exit status, result, code
-revision, remaining limitations. No claim of test pass/completion/statistical
-validation without evidence; if unavailable state unverified. Use
-`reliability_gate.py check-record <record.json>` and template
-`verification_record_template.json`.
+`Inconclusive`. Do not interchange them. Exploration/mechanism-development records
+may use `Unverified`, `Implemented`, `Compiles`, `Unit-tested`, `Experimentally
+promising`, `Inconclusive`; `Regression-tested`, `Independently verified`,
+`Statistically validated`, accepted/adopted flags and official seed blocks belong
+to confirmation/promotion (or strict legacy records) and are rejected by
+lightweight-stage validation. For each consequential claim record what was
+verified, how, exact command/artifact, exit status, result, code revision, and
+remaining limitations. No claim of test pass/completion/statistical validation
+without evidence; if unavailable state unverified. Use
+`reliability_gate.py check-record <record.json>` and templates
+`exploration_record_template.json`, `mechanism_development_record_template.json`,
+or `verification_record_template.json`.
 
 ## Scientific and mathematical reasoning compensation
 
@@ -248,13 +290,16 @@ investigation; unbounded review/repair. Least intrusive effective intervention;
 no injection when healthy; cap repeated reminders; escalate strategy if repeated
 rule fires. Do not invent unsupported hooks.
 
-Experiment-level gates (do not rely on model memory): before marking experiment
-complete require reproducible config, revision, correctness checks, preserved raw
-results, statistical analysis, explicit outcome, updated state. Before accepting
-into engine require final-revision verification, requirements coverage,
-test-discrimination evidence, diff audit, independent/adversarial review per
-risk, confirmatory evaluation where applicable; before strength claim require
-statistical acceptance. Use `reliability_gate.py` and record artifact.
+Experiment-level gates (do not rely on model memory): exploration/development
+require sufficient provenance for what was investigated/observed/uncertain and
+any claimed code/test result; confirmation completion requires reproducible
+config, revision, correctness checks, preserved raw results, statistical
+analysis, explicit outcome, updated state; promotion additionally requires
+final-revision verification, requirements coverage, test-discrimination evidence,
+diff audit, independent/adversarial review per risk, and adoption artifacts.
+Before a strength claim require statistical acceptance. Use `reliability_gate.py`
+and the stage-appropriate record artifact; never relabel exploratory evidence as
+confirmation to bypass these gates.
 
 Persistence integration: completing an experiment/implementation/phase does not
 authorize stopping the research program; use `persistent-research-execution` for

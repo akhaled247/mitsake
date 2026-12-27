@@ -726,11 +726,19 @@ def admission_check(root: Path, manifest_file: Path, *, identities_path: Path | 
     exp = m.get("experiment_id")
     if not isinstance(exp, str) or not exp.strip():
         errors.append("missing experiment_id")
+    stage = m.get("research_stage")
+    lightweight_stage = stage in ("exploration", "mechanism_development")
+    if stage is not None and stage not in ("exploration", "mechanism_development", "confirmation", "promotion"):
+        errors.append(f"research_stage invalid: {stage!r}")
     level = m.get("evidence_level")
     rank = C.LEVEL_BY_ID.get(level, {}).get("rank", 0) if isinstance(level, str) else 0
     if level not in C.LEVEL_BY_ID:
         errors.append(f"unknown/missing evidence_level {level!r}")
     else:
+        if lightweight_stage and rank >= 8:
+            errors.append(
+                f"stage misclassification/bypass: evidence_level {level!r} (rank {rank}) "
+                "requires confirmation/promotion stage, not exploration/mechanism_development")
         ev = {"level": level, "claim": m.get("claim") or f"Admission evaluation for {exp}",
               "scope": f"experiment {exp}", "source": str(manifest_file),
               "limitations": m.get("limitations") or ["admission manifest scope only"],
@@ -754,14 +762,23 @@ def admission_check(root: Path, manifest_file: Path, *, identities_path: Path | 
     # identity checks
     id_check = {"name": "identity", "ok": False, "details": {}}
     if not id_rec:
-        errors.append(f"unknown identity {identity_id!r}")
-        id_check["details"] = {"declared": identity_id, "error": "unknown"}
+        if lightweight_stage and not identity_id:
+            warnings.append("no identity declared; exploration/mechanism_development admission is diagnostic-only")
+            id_check["ok"] = True
+            id_check["details"] = {"declared": None, "note": "lightweight stage identity optional"}
+        else:
+            errors.append(f"unknown identity {identity_id!r}")
+            id_check["details"] = {"declared": identity_id, "error": "unknown"}
     else:
         is_current = identity_id in ("current_worktree_production", "current_worktree_experimental_baseline")
         stored_fp = (man.get("current_snapshot") or {}).get("component_hashes") or {}
         if is_current:
             drift = [c for c in cur["component_hashes"] if stored_fp.get(c) != cur["component_hashes"].get(c)]
-            if drift:
+            if drift and lightweight_stage:
+                warnings.append(f"identity drift in lightweight stage ({drift}); diagnostic-only admission")
+                id_check["ok"] = True
+                id_check["details"]["drift_components"] = drift
+            elif drift:
                 errors.append(f"identity drift vs manifest components: {drift}")
                 id_check["details"]["drift_components"] = drift
             else:
@@ -789,9 +806,12 @@ def admission_check(root: Path, manifest_file: Path, *, identities_path: Path | 
                 else:
                     declared_keys = set()
                 missing_decl = [k for k in diff if k not in declared_keys]
-                if missing_decl:
+                if missing_decl and not lightweight_stage:
                     errors.append(f"undeclared comparator config deviations: {missing_decl}")
                     checks.append({"name": "comparator_config", "ok": False, "details": {"diff": diff, "undeclared": missing_decl}})
+                elif missing_decl:
+                    warnings.append(f"comparator config deviations undeclared in lightweight stage: {missing_decl}")
+                    checks.append({"name": "comparator_config", "ok": True, "details": {"diff": diff, "undeclared": missing_decl, "note": "lightweight_stage"}})
                 else:
                     checks.append({"name": "comparator_config", "ok": True, "details": {"declared_differences": sorted(declared_keys)}})
             else:
@@ -800,8 +820,12 @@ def admission_check(root: Path, manifest_file: Path, *, identities_path: Path | 
             checks.append({"name": "comparator_config", "ok": True, "details": {"comparator": comp_id,
                           "note": "historical comparator role; verify against register restrictions"}})
     else:
-        errors.append(f"unknown/missing comparator_identity {comp_id!r}")
-        checks.append({"name": "comparator_config", "ok": False, "details": {"declared": comp_id}})
+        if lightweight_stage and not comp_id:
+            warnings.append("no comparator_identity declared; exploration/mechanism_development admission is diagnostic-only")
+            checks.append({"name": "comparator_config", "ok": True, "details": {"declared": None, "note": "lightweight stage comparator optional"}})
+        else:
+            errors.append(f"unknown/missing comparator_identity {comp_id!r}")
+            checks.append({"name": "comparator_config", "ok": False, "details": {"declared": comp_id}})
 
     # asset checks
     req_assets = m.get("required_assets") or []
@@ -1030,6 +1054,8 @@ def admission_check(root: Path, manifest_file: Path, *, identities_path: Path | 
         warnings.append("no required_checks declared; targeted checks not enforced")
     result = {
         "schema": SCHEMA_ADMISSION, "ok": not errors, "experiment_id": exp,
+        "research_stage": stage or "confirmation_default",
+        "admission_mode": "lightweight_exploration_or_development" if lightweight_stage else "strict_confirmation_or_promotion",
         "evidence_level": level, "claim_use": m.get("claim_use", "descriptive"),
         "identity": identity_id, "comparator_identity": comp_id,
         "current_fingerprint_sha256": cur["fingerprint_sha256"],

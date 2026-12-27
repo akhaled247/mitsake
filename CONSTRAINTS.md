@@ -1,10 +1,30 @@
 # Constraints — scrabble strength initiative
 
-Last reviewed: 2026-12-26 (active mission: maximize validated playing strength
-under fair clocks; see `docs/plan/mitsake-integration-efficiency-mission.md` and
-`docs/intent/scrabble-ai.md`).
+Last reviewed: 2026-12-27 (stage-aware research methodology: exploration and
+mechanism development are permissive with provenance; confirmation and promotion
+retain rigorous gates; see `docs/research/METHODOLOGY.md`, owner mission
+`docs/plan/mitsake-integration-efficiency-mission.md`, and `docs/intent/scrabble-ai.md`).
 
 **Mission (mitsake):** Become the **strongest open-source Scrabble engine** on fair Macondo panels (ladder through simming/elite). Heuristic panels are **regression guardrails**, not the primary promotion court for engine-vs-engine leadership.
+
+**Stage-aware validation:** Four prospectively labeled stages — exploration,
+mechanism development, confirmation, promotion. Exploration and mechanism
+development need lightweight provenance (question/mechanism/observations/
+uncertainty/artifacts/revision) and are not blocked by preregistration,
+statistical significance, minimum n/power, production timing compliance, or
+champion-superiority prerequisites. They may investigate unusual observations,
+reconsider with a recorded material difference, combine mechanisms, prototype
+alternative architectures, run expensive recoverable-value probes, and use
+explicitly isolated privileged-information diagnostics. They must not claim
+strength/adoption, reserve/consume official seed blocks, or change defaults.
+Confirmation requires all rigorous existing requirements (prospective design/
+preregistration, fixed candidate/config, fresh independent official seeds,
+matched opponent/lexicon/rules/hardware/workers/time, audits, statistical
+uncertainty, provenance, no post-result criterion changes). Promotion requires
+all existing correctness/regression/native/backend/timing/integration/adoption
+criteria. Stage labels never bypass confirmation/promotion; see
+`docs/research/METHODOLOGY.md` and the stage-aware validators (`reliability_gate.py`,
+`discovery_tools.py`, `foundation_guard.py admission`).
 
 ## Floor (always block)
 
@@ -21,9 +41,9 @@ under fair clocks; see `docs/plan/mitsake-integration-efficiency-mission.md` and
 Scoped engineering commits require applicable correctness checks. External strength milestones and paper findings are unnecessary for routine engineering commits.
 
 
-Apply the **route-required** row, not every row every cycle. Frozen-position diagnostics use the preregistered checks only; no-games / no-official-seed limits on a diagnostic are **route-scoped** and do not permanently ban matches. Keep/retain/promote uses the unit suite (or the baseline-failure exception). Strength/adoption uses the named panel with its n, CI, and matched-time bars unchanged.
+Apply the **route- and stage-required** row, not every row every cycle. Exploration/mechanism-development local diagnostics need only focused changed-surface checks and lightweight provenance; they are not confirmation evidence. Frozen-position diagnostics use the stage/route-required checks only; no-games / no-official-seed limits on a diagnostic are **stage/route-scoped** and do not permanently ban matches or exploration. Confirmation/promotion strength/adoption uses the named panel with its n, CI, matched-time bars and fresh official seed block unchanged.
 
-Use a minimum-sufficient validation funnel: focused changed-surface checks for implementation and exploratory measurement; the full unit suite only when retaining, committing, or promoting (or when a preregistered measurement-specific risk requires it). A measurement-only panel is not, by itself, a reason to rerun the full suite. Do not require exhaustive validation coverage for exploratory choices; report the remaining uncertainty. Preserve all registered strength, integrity, seed, and adoption criteria unchanged.
+Use a minimum-sufficient validation funnel: focused changed-surface checks for implementation, exploration, and exploratory measurement; the full unit suite only when retaining, committing, or promoting (or when a preregistered measurement-specific risk requires it). A measurement-only panel is not, by itself, a reason to rerun the full suite. Do not require exhaustive validation coverage for exploratory choices; report the remaining uncertainty. Preserve all registered confirmation strength, integrity, seed, and adoption criteria unchanged.
 
 | Check | When | Command | Pass |
 | --- | --- | --- | --- |

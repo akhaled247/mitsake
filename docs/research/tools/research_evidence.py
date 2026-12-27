@@ -659,12 +659,32 @@ def related_evidence(con: sqlite3.Connection, exp_raw: str, limit: int = 5) -> d
     # Related evidence docs via experiment ID/register tokens
     more = search_docs(con, f"{exp} {meta.get('mechanism') or ''}", limit=max(limit, 4))
     warnings = []
+    reconsideration = {
+        "scope": "candidate_or_cohort_on_tested_conditions",
+        "mechanism_exhausted": False,
+        "requires_material_difference_or_new_evidence": False,
+        "material_difference_options": [
+            "different representation/information state/objective",
+            "different evaluator/search architecture or training distribution",
+            "different activation or complementary mechanism combination",
+            "corrected foundational/integrity defect",
+            "different computational allocation/approximation/optimization",
+        ],
+        "note": "Historical verdict remains about the tested configuration/cohort; not automatic proof the underlying mechanism is exhausted. See docs/research/METHODOLOGY.md.",
+    }
     if status in ("no_advance", "invalid_or_aborted"):
-        warnings.append(f"closed outcome: {status}; do not retune on same cohort without fresh evidence")
+        reconsideration["requires_material_difference_or_new_evidence"] = True
+        warnings.append(
+            f"candidate/cohort closed on tested conditions ({status}); this is not mechanism exhaustion. "
+            "Do not merely retune the same configuration on the same cohort; reconsider only with a recorded "
+            "material difference (representation/objective/evaluator/activation/foundation fix/complement) "
+            "or genuinely new evidence, then use fresh independent evidence for confirmation.")
     if not meta:
         warnings.append("no structured EXPERIMENTS.jsonl record found; inspect vault artifacts")
     return {
         "ok": True, "experiment_id": exp, "status": status, "direction": target_dir,
+        "research_stage": meta.get("research_stage") or "historical_unspecified",
+        "reconsideration": reconsideration,
         "date": meta.get("date"), "hypothesis": meta.get("hypothesis"), "mechanism": meta.get("mechanism"),
         "config": meta.get("config"), "outcome": outcome,
         "outcome_class": status, "primary_metric": meta.get("primary_metric"),
@@ -701,6 +721,10 @@ def format_related(card: dict[str, Any]) -> str:
         lines.append(f"Next: {str(card['next_action'])[:220]}")
     if card.get("warnings"):
         lines.append("Warnings: " + "; ".join(card["warnings"]))
+    rec = card.get("reconsideration") or {}
+    if rec.get("scope"):
+        lines.append("Reconsideration: historical closure is candidate/cohort-scoped, not proof of mechanism exhaustion; "
+                     "material difference + fresh confirmation evidence needed (docs/research/METHODOLOGY.md).")
     if card.get("seeds"):
         lines.append("Seeds:")
         for s in card["seeds"]:
@@ -736,6 +760,9 @@ def closed_evidence(con: sqlite3.Connection, topic: str, limit: int = 6) -> list
             "artifact": (meta.get("artifact") or next((x["path"] for x in results if x["experiment_id"] == exp), ""))[:220],
             "next_action": (meta.get("next_action") or "")[:180],
             "snippet": r["snippet"][:220], "path": r["path"],
+            "research_stage": meta.get("research_stage") or "historical_unspecified",
+            "closure_scope": "candidate_or_cohort_on_tested_conditions",
+            "reconsideration_note": "Not mechanism exhaustion; material difference or new evidence may justify staged exploration/development.",
         }
         if len(by_exp) >= limit:
             break
@@ -745,11 +772,13 @@ def closed_evidence(con: sqlite3.Connection, topic: str, limit: int = 6) -> list
 def format_closed(rows: list[dict[str, Any]], topic: str) -> str:
     if not rows:
         return f"No closed/pending experiments match {topic!r}."
-    lines = [f"Closed/pending evidence matching {topic!r}:"]
+    lines = [f"Closed/pending evidence matching {topic!r} (candidate/cohort closures, not automatic mechanism exhaustion):"]
     for r in rows:
         lines.append(f"- {r['id']} [{r['outcome_class']}] {r['outcome'][:190]}")
         if r["next_action"]:
             lines.append(f"  next: {r['next_action'][:160]}")
+        if r.get("reconsideration_note"):
+            lines.append(f"  reconsideration: {r['reconsideration_note']}")
         if r["artifact"]:
             lines.append(f"  artifact: {r['artifact']}")
     return "\n".join(lines)

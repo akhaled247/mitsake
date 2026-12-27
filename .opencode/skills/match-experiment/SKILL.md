@@ -14,11 +14,12 @@ Primary court is **external strength** vs a **pinned** opponent with matched rul
 
 ## Gate: may you run games?
 
-Read `TASK.md` and `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` first.
+Read `TASK.md`, `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`, and `docs/research/METHODOLOGY.md` first.
 
-If `TASK.md` / `AGENT_CURRENT.md` forbid games **for the live named slice**, do not run that slice as a panel. Do not convert a closed diagnostic in place. When evidence justifies matches, write a **new** preregistration, reserve a **fresh** official seed block, update TASK/AGENT_CURRENT, then this skill applies — do not wait for the owner. Next unused official seed **20299175** stays unused until a **separate** prereg names it. LOOP `NWL23-MACONDO-ELITE` stays ACTIVE until those files say otherwise. Missing local Macondo/lexicon resources block only the comparison that needs them.
+- **Exploration / mechanism development:** explicitly labeled local diagnostic probes on frozen/public positions, local fixtures, or local diagnostic seeds are allowed when they do not disrupt active work or integrity boundaries. They do **not** need formal preregistration, statistical-power gates, production clock compliance, or official seed reservation; record provenance/cost/uncertainty under the lightweight stage templates and never call them confirmation/strength or consume official ledger blocks.
+- **Official / confirmatory panels:** require a distinct authorized route in `TASK.md`/`AGENT_CURRENT.md` (or a prospective prereg route), a **new** preregistration, a **fresh** official seed block from `docs/plan/benchmark-seeds.md`, and the safeguards below. If the named slice is diagnostic-only, do not run an official/confirmatory panel or default change for it. Do not convert a closed diagnostic in place into a confirmation panel; use a materially different exploration/development route or a newly preregistered confirmation. Check the ledger for the next unused block; do not trust stale example seed numbers. Missing local Macondo/lexicon resources block only the comparison that needs them.
 
-## Before any allowed match
+## Before any official/confirmatory match
 
 1. Preregister: opponent binary/version, helper, lexicon/rules, hardware, workers, thinking-time definition, seats, n, analysis freeze, development vs confirmation split.
 2. Reserve a **fresh** official block in `docs/plan/benchmark-seeds.md` as `RESERVED_NOT_INVOKED` **before** the first game. Game *i* uses `base_seed + i`.

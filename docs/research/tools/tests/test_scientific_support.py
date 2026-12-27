@@ -210,6 +210,7 @@ class ScientificSupportTests(unittest.TestCase):
         self.assertEqual(m1["screen_outcome"], "passed_recorded")
         self.assertIn("reliability_record_present", m1["verification_status"])
         self.assertEqual(m1["foundation_status"], "conditionally_interpretable_known_restriction_history")
+        self.assertEqual(m1["reconsideration"]["historical_closure_scope"], "not_a_failure_closure")
 
         m2 = self.matrix["M9002"]
         self.assertAlmostEqual(m2["match_point_effect"], -0.025)
@@ -217,6 +218,19 @@ class ScientificSupportTests(unittest.TestCase):
         self.assertEqual(m2["retrospective_classification"], "proxy_transfer_failure")
         self.assertEqual(m2["confirmation_outcome"], "failed_recorded")
         self.assertEqual(m2["clock_compliance"]["status"], "passed")
+        self.assertEqual(m2["reconsideration"]["historical_closure_scope"], "candidate_or_cohort_on_tested_conditions")
+        self.assertFalse(m2["reconsideration"]["mechanism_exhausted"])
+        self.assertTrue(m2["reconsideration"]["requires_recorded_material_difference"])
+        # Reconsideration CLI must preserve historical result and show material-difference options.
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = ss.main(["reconsider", "M9002", "--root", str(self.root),
+                          "--support-dir", str(self.support), "--json"])
+        self.assertEqual(rc, 0)
+        rej = json.loads(buf.getvalue())
+        self.assertEqual(rej["historical_verdict"], "confirmation_failed")
+        self.assertFalse(rej["mechanism_exhausted"])
+        self.assertTrue(rej["reconsideration_requirements"]["reconsideration_allowed_with"])
 
         m3 = self.matrix["M9003"]
         self.assertAlmostEqual(m3["match_point_effect"], -0.0125)

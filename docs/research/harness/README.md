@@ -27,6 +27,10 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs\research\tools\scientific_support.py allowance-audit --write
 & $py docs\research\tools\scientific_support.py build && & $py docs\research\tools\scientific_support.py verify
 
+# 2b) Stage-aware harness behavioral evaluation + methodology
+& $py docs\research\harness\evaluation\stage_aware_eval.py --out docs\research\harness\evaluation\stage_aware_reform_results.json
+& $py docs\research\foundation\foundation_guard.py admission --manifest <stage-record-manifest.json> --json
+
 # 2) Public position laboratory (hidden-information-safe public_view only)
 & $py docs\research\tools\position_lab.py sync
 & $py docs\research\tools\position_lab.py list --category endgame --limit 20
@@ -42,6 +46,11 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 
 | Path | Purpose |
 | --- | --- |
+| `docs/research/METHODOLOGY.md` | Authoritative four-stage methodology and anti-bypass contract |
+| `docs/research/STAGE_AWARE_TRANSITION_2026-12-27.md` | Concise transition instructions for Astra/DeepSeek |
+| `docs/research/harness/evaluation/stage_aware_eval.py` | Deterministic before/after stage-aware behavior + context-overhead evaluation |
+| `docs/research/harness/evaluation/STAGE_AWARE_REFORM_EVALUATION.md` | Measured behavioral/overhead evaluation report |
+| `docs/research/harness/evaluation/stage_aware_reform_results.json` | Generated stage-aware evaluation results |
 | `docs/research/tools/research_evidence.py` | FTS5 index/search/related/closed/ledger/status CLI |
 | `docs/research/tools/scientific_support.py` | Rebuildable census/matrix/family/transfer/power/contamination/card briefing and bounded retrieval CLI |
 | `docs/research/support/` | Generated support evidence bundle, allowance audit, evaluation, and file-based handoff protocol |

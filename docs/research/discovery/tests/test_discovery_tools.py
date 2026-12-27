@@ -148,6 +148,47 @@ class ProposalValidationTests(unittest.TestCase):
         self.assertIn("alternatives", joined)
         self.assertTrue(any("hidden perfect-information" in w for w in r["warnings"]))
 
+    def test_stage_proportional_proposal_validation_permits_exploration_and_blocks_bypass(self):
+        exp = {"id": "EXP-001", "research_stage": "exploration",
+               "focal_question": "Can a substantially different evaluator change the deeper-search transfer failure?",
+               "hypothesis": "Earlier depth-2 failure may be evaluator-limited rather than depth-limited.",
+               "next_probe": "Compare evaluator variants on a small frozen diagnostic set."}
+        r = dt.validate_proposal(exp, stage="exploration")
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["research_stage"], "exploration")
+        self.assertTrue(any("optional" in w for w in r["warnings"]))
+        # Same undeveloped proposal cannot masquerade as confirmation.
+        r2 = dt.validate_proposal(exp, stage="confirmation")
+        self.assertFalse(r2["ok"])
+        self.assertIn("research_stage mismatch", " | ".join(r2["errors"]))
+        exp_no_stage = {k: v for k, v in exp.items() if k != "research_stage"}
+        r3 = dt.validate_proposal(exp_no_stage, stage="confirmation")
+        self.assertFalse(r3["ok"])
+        self.assertTrue(any("representation" in e for e in r3["errors"]))
+        # Mechanism development needs mechanism + probe.
+        dev = {"id": "DEV-001", "research_stage": "mechanism_development",
+               "focal_question": "Does complementary mechanism B resolve A's limitation?",
+               "mechanism": "Combine A and B with shared calibration.",
+               "next_probe": "Ablate A, B, and A+B on matched roots."}
+        self.assertTrue(dt.validate_proposal(dev, stage="mechanism_development")["ok"])
+        dev_bad = {k: v for k, v in dev.items() if k != "next_probe"}
+        self.assertFalse(dt.validate_proposal(dev_bad, stage="mechanism_development")["ok"])
+        # Confirmation-only fields cannot bypass strict confirmation via stage label.
+        bypass = dict(exp_no_stage, seed_block={"start": 1, "end": 2},
+                      confirmatory_claim=True)
+        rb = dt.validate_proposal(bypass, stage="exploration")
+        self.assertFalse(rb["ok"])
+        self.assertTrue(any("stage misclassification" in e for e in rb["errors"]))
+        # CLI honors --stage.
+        with tempfile.TemporaryDirectory() as td:
+            pf = Path(td) / "exp.json"
+            pf.write_text(json.dumps(exp_no_stage), encoding="utf-8")
+            cmd = [sys.executable, str(TOOLS / "discovery_tools.py"), "validate-proposal",
+                   "--file", str(pf), "--stage", "exploration"]
+            cp = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+            self.assertEqual(cp.returncode, 0, cp.stderr + cp.stdout)
+            self.assertTrue(json.loads(cp.stdout)["ok"])
+
 
 class ExactMathTests(unittest.TestCase):
     def test_bayes_exact_and_sequential(self):

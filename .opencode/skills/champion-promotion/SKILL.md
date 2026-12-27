@@ -10,6 +10,8 @@ description: >-
 
 # Champion promotion
 
+`docs/research/METHODOLOGY.md`: promotion is a distinct strict stage. Exploration/mechanism-development freedom and proxy/local diagnostics never relax promotion: a default change requires a valid confirmation artifact (prospective preregistration, fresh independent seeds, matched timing/opponent/config, audits/uncertainty) plus the existing adoption/correctness/regression/native/integration gates below. A failed confirmation closes that candidate/configuration on tested conditions; materially different reconsideration is allowed through new exploration/development and fresh confirmation, not by reusing exploratory data as confirmation.
+
 `CONSTRAINTS.md`: **no champion default change** without vault adoption criteria in `ai-vault-scrabble/AI_Vault/CHAMPION_REGISTRY.md` and `DECISION_LOG.md`. Intent (`docs/intent/scrabble-ai.md`) allows **speed > rigor** only when **significant** strength gains are already visible — that is an **explicit recorded owner/adoption path**, not a silent default flip after a heuristic KEEP.
 
 ## Current champion (do not “update” from memory)
@@ -27,7 +29,7 @@ M752 16-worker path is **opt-in** (`MITSAKE_SEARCH_PARALLEL_WORKERS`; unset defa
 | Position diagnostics / attribution | Not whole-game strength |
 | ENABLE ladder clears | Non-transferable to NWL23 (`D-NWL23-SUPERSEDE`) |
 | Inconclusive CI, missing metric, invalid cluster | Not a win |
-| Live TASK/AGENT_CURRENT diagnostic-only **slice** | Games/defaults forbidden **for that slice** until a new authorized route names them |
+| Live TASK/AGENT_CURRENT diagnostic-only **slice** | Official/confirmatory games/defaults forbidden **for that slice** until a new authorized route names them; separately scoped exploration/development local diagnostics may still be allowed under `docs/research/METHODOLOGY.md` if non-disruptive |
 
 ## Authorized bar (until a new DEC supersedes)
 

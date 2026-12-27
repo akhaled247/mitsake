@@ -1,0 +1,22 @@
+{
+  "schema": "mitsake-exploration-record/v1",
+  "research_stage": "exploration",
+  "experiment_id": "EXPL-001",
+  "date": "YYYY-MM-DD",
+  "claim_scope": "exploratory_only",
+  "question": "What anomaly, opportunity, or mechanism question was investigated?",
+  "investigation": "Informal probe, diagnostic, oracle comparison, theoretical calculation, or prototype summary; not a confirmation panel.",
+  "observations": "What was observed (or what upper bound/opportunity was estimated) and why it matters.",
+  "uncertainty": "Known confounds, missing data, stability, privileged-information caveats, and unresolved questions.",
+  "privileged_information": false,
+  "isolation": "public-only OR privileged_diagnostic_only; required when privileged_information is true",
+  "artifacts": [
+    "path/to/original/evidence"
+  ],
+  "provenance": {
+    "revision": "git-sha or working-tree snapshot fingerprint",
+    "environment": "interpreter/hardware/lexicon/opponent if relevant",
+    "method": "command or script identifier"
+  },
+  "next_step": "Follow-up question or mechanism-development probe; leave explicit if none."
+}

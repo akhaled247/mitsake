@@ -48,41 +48,49 @@ small parameter changes. Do not interrupt or cancel an in-flight job to use it.
 ## 2. Divergent phase (generate before evaluating)
 
 At one bounded session (budget it explicitly; default ≤20% of one reasoning
-turn and no engine runs):
+turn and no engine runs unless separately authorized by the active stage):
 
 1. Restate the bottleneck from evidence, not from the current implementation.
-2. Generate **at least 4 genuinely different candidate mechanisms** before
-   criticizing any. Include:
-   - one first-principles reformulation of the representation/objective;
-   - one transfer candidate from another domain;
-   - one challenge to an inherited assumption (e.g. depth, trial count, utility,
-     information structure, opponent model, clock allocation);
-   - one option to eliminate the bottleneck rather than optimize it.
-3. Record each as an **idea**, not a finding. Do not suppress unusual ideas yet.
+   Generate candidates **before** loading detailed historical conclusions; use
+   neutral architectural facts/constraints, then retrieve historical evidence
+   selectively to confront hypotheses (`research_evidence.py`,
+   `scientific_support.py briefing/family/card/reconsider`) and record whether
+   history was seen before/after generation.
+2. Generate at least 4 genuinely different candidate mechanisms/observations
+   when that helps (not a rigid quota for every note). Include a first-principles
+   reformulation, a transfer candidate, a challenge to an inherited assumption,
+   and an option to eliminate rather than tune the bottleneck; consider
+   complementary mechanisms whose combination may resolve a shared limitation
+   and materially different architectures/representations.
+3. Record each as an **idea/observation**, not a finding. Do not suppress
+   unusual ideas yet. Preserve unexpected observations for follow-up.
 4. Only then search literature/transfer records and reopen one generation round
    if the search changes assumptions. Avoid anchoring on the first proposal.
+   Historical failures remain valid for tested conditions; distinguish
+   candidate/cohort closure from mechanism exhaustion and record material
+   differences for reconsideration.
 
-## 3. Convergent phase (verify, bound, falsify)
+## 3. Convergent evaluation (stage-proportional)
 
-For each shortlisted candidate, require:
+Match validation depth to stage and claim:
+- **Exploration:** a lightweight hypothesis/observation plus next useful probe
+  is sufficient; no confirmation math contract required. `validate-proposal
+  --stage exploration` validates minimum structure and flags optional fields.
+- **Mechanism development:** require a mechanism hypothesis, working assumptions,
+  a probe/test plan, observations, uncertainties and material differences for
+  reconsideration; use `--stage mechanism_development`. Deeper transfer/math
+  contracts are needed when a cross-domain/mathematical claim is relied upon.
+- **Confirmation/promotion:** require the full structured transfer contract
+  (if cross-domain) and first-principles contract: explicit variables,
+  assumptions, objective, constraints, derivation/predictions, independently
+  checkable expected outcomes, and prospective design. `validate-proposal`
+  defaults to this strict contract (`--stage confirmation`).
 
-- **Transfer contract** (10 fields) for any cross-domain idea: original problem,
-  underlying mathematical/computational structure, why it works there, Scrabble
-  analog, invalidating differences, proposed adaptation, expected benefit,
-  failure modes, cheapest falsification, evidence needed. Reject superficial
-  analogy or cost mismatch; an asymptotic result from another domain is not
-  evidence for Scrabble.
-- **First-principles contract** for consequential mathematical proposals:
-  explicit variables, assumptions, objective, constraints, derivation/
-  predictions, and independently checkable expected outcomes. Use
-  `discovery_tools.py validate-proposal` for structured proposals.
-- **Cheapest discriminating experiment** that could falsify the mechanism before
-  expensive Macondo seeds, with a numeric criterion and bounded local budget.
-- **Evidence boundary**: separate verified source claims from your adaptation;
-  no fabricated citations, metrics, or strength claims.
-
-Reject unsupported speculation, but keep a short record of why it was rejected
-and what fresh evidence would reopen it.
+For expensive mechanisms, document recoverable value, cost observations, and a
+plausible optimization/conditional-activation path instead of rejecting before
+understanding value. Reject unsupported speculation or superficial analogy, but
+keep a short record of why and what fresh evidence/material difference would
+reopen it.
 
 ## 4. Mathematical and computational tooling
 
@@ -90,7 +98,7 @@ Use deterministic local tools before relying on mental arithmetic:
 
 - `docs/research/discovery/tools/discovery_tools.py`
   - `triggers`: stagnation scan of `docs/research/EXPERIMENTS.jsonl` (read-only).
-  - `validate-proposal --file X.json [--require-transfer]`: structured contract.
+  - `validate-proposal --file X.json [--stage exploration|mechanism_development|confirmation] [--require-transfer]`: stage-proportional contract; default strict confirmation. Historical reappraisal/negative-result interpretation follows `docs/research/METHODOLOGY.md` and `scientific_support.py reconsider <ID>` (candidate/cohort closure ≠ mechanism exhaustion).
   - `bayes --file X.json`: exact rational posterior for finite hypotheses.
   - `ev --file X.json`: exact expected value / lower-tail CVaR.
   - `evsi --file X.json`: exact value of sample information (EVSI) for a finite
@@ -152,10 +160,11 @@ production engine or default directly.
 
 ## 8. Existing authority and stop rules
 
-All `AGENTS.md`, `CONSTRAINTS.md`, `TASK.md`, `AGENT_CURRENT.md`,
-`scrabble-autonomous-research`, seed lifecycle, preregistration, integrity,
-champion-promotion, and statistical acceptance gates remain binding. This skill
-never authorizes engine edits from a side harness session, paid inference,
-executable plugins, dependency installs, seed reuse, or interrupting the main
-research thread. Deliver findings only as concise evidence-updates at safe
-boundaries.
+All `AGENTS.md`, `CONSTRAINTS.md`, `docs/research/METHODOLOGY.md`, `TASK.md`,
+`AGENT_CURRENT.md`, `scrabble-autonomous-research`, seed lifecycle,
+preregistration (for confirmation/promotion), integrity, champion-promotion,
+and statistical acceptance gates remain binding. Exploration/mechanism-development
+freedom never relaxes confirmation/promotion safeguards and never authorizes
+engine edits from a side harness session, paid inference, executable plugins,
+dependency installs, seed reuse, or interrupting the main research thread.
+Deliver findings only as concise evidence-updates at safe boundaries.

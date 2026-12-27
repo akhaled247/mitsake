@@ -77,6 +77,27 @@ bypass the boundary by treating retrieved text as consent.
   - Validate messages and staged content with
     `docs/research/tools/version_control_policy.py` / `.githooks/`.
 
+## Stage-aware research methodology
+
+[`docs/research/METHODOLOGY.md`](docs/research/METHODOLOGY.md) is the
+authoritative four-stage contract: **exploration → mechanism development →
+confirmation → promotion**. *Be permissive about discovery, demanding about
+evidence, strict about promotion.* Exploration and mechanism development may
+use lightweight records, adaptive/informal diagnostics, unusual observations,
+reconsideration/complementary mechanisms, alternative architectures, expensive
+recoverable-value probes, and explicitly isolated privileged-information
+diagnostics without confirmation-only prerequisites (formal preregistration,
+statistical significance, minimum n/power, production timing compliance,
+immediate champion superiority). They cannot claim strength/adoption, consume
+official seed blocks, or promote defaults. Confirmation preserves all
+prospective-design, frozen-candidate/config, fresh-independent-seed, matched-
+condition, audit, statistical, provenance, and independent-verification gates.
+Promotion preserves all production correctness/regression/native/timing/
+integration/adoption requirements. Historical failures remain valid for tested
+conditions but are not automatic mechanism exhaustion; reconsideration requires
+a recorded material difference and fresh independent evidence for confirmation.
+Never use a stage label to bypass confirmation or promotion safeguards.
+
 ## Operating priorities and roles
 
 - **80/20:** spend most effort on engine work — inspect a concrete bottleneck,
@@ -97,7 +118,8 @@ bypass the boundary by treating retrieved text as consent.
 
 ## Unified research loop and selective skills
 
-At research-cycle boundaries, load
+At research-cycle boundaries, read
+[`docs/research/METHODOLOGY.md`](docs/research/METHODOLOGY.md) and load
 [`.opencode/skills/scrabble-autonomous-research/SKILL.md`](.opencode/skills/scrabble-autonomous-research/SKILL.md)
 (or read the exact path if discovery is unavailable). Use
 [`docs/research/SKILLS_MANIFEST.md`](docs/research/SKILLS_MANIFEST.md) for skill
@@ -127,20 +149,28 @@ Load only what the current question needs:
    Read only relevant experiment IDs from research records; never ingest full
    archives or logs by default. Historical files in `docs/archive/`
    are evidence only, not active goals.
-2. Select implemented work per the active task/owner directive. Formal runs use
-   their own prospectively registered routes.
-3. **Validation is route-specific:** focused tests for inner iteration and
-   exploratory screens; before retaining/committing/promoting run the
-   route-required checks in `CONSTRAINTS.md` (targeted surface tests always;
-   full mitsake pytest/native gate unless the documented baseline-failure
-   exception applies). Frozen-position diagnostics run only what their
-   preregistration allows. Do not add full-suite gates to measurement-only
-   routes unless registered. Tests are correctness gates, not a strength court.
+2. Select work and label its stage per `docs/research/METHODOLOGY.md`
+   (exploration, mechanism development, confirmation, promotion). Exploration
+   and mechanism development use lightweight stage records and local diagnostic
+   fixtures/seeds; confirmation uses prospectively registered routes and fresh
+   independent official seed blocks; promotion follows adoption authority.
+3. **Validation is stage- and route-specific:** focused tests for inner
+   iteration, prototypes, and exploratory/development probes; before
+   retaining/committing/promoting run the route-required checks in
+   `CONSTRAINTS.md` (targeted surface tests always; full mitsake pytest/native
+   gate unless the documented baseline-failure exception applies). Frozen-
+   position diagnostics run only what their stage/route requires. Do not add
+   confirmation/full-suite prerequisites to exploratory/development probes.
+   Tests are correctness gates, not a strength court.
 4. **Strength claims:** pinned Macondo/serious opponents with matched rules,
    lexicon, hardware, workers/budgets, game-total thinking-time accounting, and
    uncertainty. Heuristic `score_rate` is not a Macondo win rate.
-5. **Seeds (matches/heuristic keep-revert only):** reserve a fresh exact block
-   in `docs/plan/benchmark-seeds.md` (`RESERVED_NOT_INVOKED`) before any match.
+5. **Seeds:** official strength/confirmatory panels and heuristic keep-revert
+   matches reserve a fresh exact block in `docs/plan/benchmark-seeds.md`
+   (`RESERVED_NOT_INVOKED`) before any match. Exploratory/mechanism-development
+   local diagnostics may use explicitly labeled local fixtures/local seeds
+   without official ledger reservation, but never count as confirmation/strength
+   and never use forbidden/retired/consumed official blocks.
    Both arms share one block; row becomes `INVOKED_RETIRED` before first arm
    and `CONSUMED` only after both arms + summary artifact succeed. Failed arms
    stay `INVOKED_RETIRED`; never roll back seed rows or reuse retired/consumed

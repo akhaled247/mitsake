@@ -17,6 +17,9 @@ No network calls, LLM calls, new dependencies, daemons, or engine edits are used
 - **Level 0 — campaign briefing:** `docs/research/support/CURRENT_BRIEFING.md`
   (~2.1k approximate tokens, compact decision-support map; regenerate after new
   records/checkpoints).
+- **Level 2/3 evidence cards/reconsideration:** `card <ID>` and
+  `reconsider <ID>` for stage-aware material-difference guidance; historical
+  verdicts stay candidate/cohort-scoped (not automatic mechanism exhaustion).
 - **Allowance/harness audit:** `docs/research/support/ALLOWANCE_AND_HARNESS_AUDIT.md`
   measured local token/tool/context/allowance observations, estimates,
   unavailable provider internals, and actionable efficiency recommendations.
@@ -37,6 +40,7 @@ provenance/freshness from generated data (`data/build_meta.json`).
 & $py docs\research\tools\scientific_support.py family endgame_exact --limit 8
 & $py docs\research\tools\scientific_support.py card M1474             # compact card (~200-500 tokens)
 & $py docs\research\tools\scientific_support.py card M1474 --json      # structured card
+& $py docs\research\tools\scientific_support.py reconsider M1474       # historical closure + material-difference options
 & $py docs\research\tools\scientific_support.py artifact M1474 --role results_md --excerpt 2500
 
 # Focused evidence packages

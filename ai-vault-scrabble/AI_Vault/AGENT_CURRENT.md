@@ -14,6 +14,7 @@ checkpoints, and `docs/archive/`.
 
 ## Current state
 
+- **STAGE-AWARE METHODOLOGY ACTIVE (2026-12-27 harness reform):** Read `docs/research/METHODOLOGY.md` and the concise transition note `docs/research/STAGE_AWARE_TRANSITION_2026-12-27.md` at the next safe boundary. Exploration/mechanism development may use lightweight records, local diagnostic fixtures/seeds, adaptive/reconsideration/complementary-mechanism/architecture probes, and isolated privileged diagnostics without confirmation prerequisites; confirmation and promotion keep all existing rigorous gates. Historical candidate/cohort closure is not automatic mechanism exhaustion; material-difference reconsideration is permitted, and fresh independent evidence is required for confirmation. Current live state below remains preserved.
 - **RESUMED AFTER ASTRA HANDOFF / OPENING-GEOMETRY LEAD CLOSED (2026-12-27):**
   `USER_CONTROL.json` active after owner-delivered handoff; pending horizon and
   independent greedy-continuation checks completed and defense-only opening

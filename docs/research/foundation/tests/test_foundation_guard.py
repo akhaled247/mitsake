@@ -310,6 +310,39 @@ class FoundationGuardFixtureTests(unittest.TestCase):
         r2 = G.admission_check(root, mf)
         self.assertTrue(r2["ok"], r2)
 
+    def test_stage_aware_admission_allows_exploration_but_blocks_bypass(self):
+        root = tmp_root(); write_identity(root); make_register(root, blockers=[], restrictions=[])
+        # Lightweight exploration admission does not require comparator/clock/production identity.
+        manifest = {"experiment_id": "EXPL-001", "research_stage": "exploration",
+                    "evidence_level": "mechanism_demonstration", "claim_use": "diagnostic",
+                    "claim": "exploratory mechanism probe", "limitations": ["diagnostic only"]}
+        mf = root / "expl.json"; G.write_json(mf, manifest)
+        r = G.admission_check(root, mf)
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["admission_mode"], "lightweight_exploration_or_development")
+        self.assertTrue(any("diagnostic-only" in w for w in r["warnings"]))
+        # Same lightweight label cannot admit production/external evidence.
+        bypass = dict(manifest, evidence_level="production_integration_evidence")
+        mf2 = root / "bypass.json"; G.write_json(mf2, bypass)
+        rb = G.admission_check(root, mf2)
+        self.assertFalse(rb["ok"])
+        self.assertTrue(any("stage misclassification/bypass" in e for e in rb["errors"]))
+        # Active restrictions still apply even in exploration.
+        make_register(root, blockers=[], restrictions=[{"restriction": "hold", "affected_experiments": ["EXPL-001"],
+                                                        "why": "fixture", "removal_condition": "none"}])
+        rr = G.admission_check(root, mf)
+        self.assertFalse(rr["ok"])
+        self.assertTrue(any("active research restriction" in e for e in rr["errors"]))
+        # Confirmation/default strict path still requires comparator identity.
+        make_register(root, blockers=[], restrictions=[])
+        strict = {"experiment_id": "M9004", "evidence_level": "development_diagnostic",
+                  "clock_contract": {"requested_decision_ms": 2000, "audit_ceiling_ms": 2100,
+                                     "internal_reserve_ms": 20, "boundary": "x"}}
+        mf3 = root / "strict.json"; G.write_json(mf3, strict)
+        rs = G.admission_check(root, mf3)
+        self.assertFalse(rs["ok"])
+        self.assertTrue(any("comparator_identity" in e for e in rs["errors"]))
+
     def test_provenance_falsification_regression_and_capability_index(self):
         root = tmp_root(); write_identity(root); make_register(root, blockers=[])
         (root / "docs" / "plan").mkdir(parents=True, exist_ok=True)

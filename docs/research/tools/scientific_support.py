@@ -1030,6 +1030,23 @@ def build_matrix_row(
         "historical_verdict": verdict,
     }
     rclass, rbasis = classify_failure(provisional)
+    closure_scoped = verdict in ("confirmation_failed", "screen_failed", "gate_failed_or_no_advance",
+                                 "invalid_or_infrastructure_stop", "inconclusive")
+    reconsideration = {
+        "historical_closure_scope": "candidate_or_cohort_on_tested_conditions" if closure_scoped else "not_a_failure_closure",
+        "mechanism_exhausted": False,
+        "reconsideration_allowed_with": [
+            "different representation/information state/objective",
+            "different evaluator/search architecture or training distribution",
+            "different activation regime or complementary mechanism combination",
+            "corrected foundational/integrity defect",
+            "different computational allocation/approximation/optimization",
+            "genuinely new evidence/held-out conditions",
+        ],
+        "requires_recorded_material_difference": bool(closure_scoped),
+        "requires_fresh_independent_confirmation_for_strength": True,
+        "note": "Historical result remains valid for the tested configuration/cohort. Reconsideration is a new exploration/mechanism-development route with a material difference, not retrospective reclassification; see docs/research/METHODOLOGY.md.",
+    }
     # Extraction confidence / missing fields.
     if struct.get("mp") is not None or mp_src_kind == "structured":
         conf = "high" if (mp is not None or struct.get("gate_dict") is not None or struct.get("action_changes") is not None) else "medium"
@@ -1076,6 +1093,7 @@ def build_matrix_row(
         "adoption_decision": adoption,
         "retrospective_classification": rclass,
         "retrospective_basis": rbasis,
+        "reconsideration": reconsideration,
         "evidence_refs": evidence_refs,
         "provenance": {
             "registry_rows": len(registry_rows),
@@ -2033,6 +2051,7 @@ def build_card(eid: str, row: dict[str, Any], matrix: dict[str, dict[str, Any]],
         "limitations": [
             "Deterministic extraction from historical artifacts; inspect original evidence for consequential decisions.",
             "No strength inference is added by this card; historical verdict and retrospective classification are separate.",
+            "Historical closure is candidate/cohort-scoped on tested conditions; it is not automatic proof the underlying mechanism is exhausted. Materially different reconsideration is allowed under docs/research/METHODOLOGY.md; fresh independent evidence is required for confirmation/promotion.",
         ] + ([f"Foundational triage: {row.get('foundation_basis')}"] if row.get("foundation_basis") else []),
         "competing_interpretations": competing,
         "related_experiments": related,
@@ -2169,7 +2188,7 @@ def build_briefing(root: Path, matrix: dict[str, dict[str, Any]], families: dict
     lines.append("## 9. Foundational remediation relationship\n")
     lines.append(f"- Triage file maps {len(contamination.get('items') or [])} correction items to surface-overlap experiment IDs. Explicit lifted-restriction IDs: {', '.join(x['id'] for x in contamination.get('known_explicit_restriction_history') or []) or 'none'}. No historical experiment is automatically invalidated; unknown reachability is labeled.\n")
     lines.append("## 10. Highest-information unresolved questions for Astra\n")
-    lines.append("- Why do positive local/screen effects fail to survive fresh confirmation (selection, proxy validity, clock/config interaction, or effect-size/power)?\n- Which decision-quality failures are causal for competitive losses versus correlated with realized outcomes?\n- Which mechanisms with recorded positive screens were evaluated under enough independent units, and which remain genuinely underpowered rather than disproven?\n- Which historical findings have a defensible reachability path to corrected foundational code?\n")
+    lines.append("- Why do positive local/screen effects fail to survive fresh confirmation (selection, proxy validity, clock/config interaction, or effect-size/power)?\n- Which decision-quality failures are causal for competitive losses versus correlated with realized outcomes?\n- Which mechanisms with recorded positive screens were evaluated under enough independent units, and which remain genuinely underpowered rather than disproven?\n- Which historical findings have a defensible reachability path to corrected foundational code?\n- Which closed directions have a materially different reformulation (representation/objective/evaluator/activation/foundation fix/complement) that merits new exploration? Historical closures are candidate/cohort-scoped; use `reconsider <ID>` and `docs/research/METHODOLOGY.md`.\n")
     lines.append("## 11. Local resource / feasibility constraints\n")
     lines.append(f"- CPU logical cores: {resources.get('cpu_count_logical')}; RAM: {resources.get('ram_total_gb', 'unmeasured')} GB total / {resources.get('ram_available_gb', '?')} GB available; disk free: {resources.get('disk', {}).get('repo_drive_free_gb')} GB; GPU: {resources.get('gpu', {}).get('reason') or resources.get('gpu')}; optional modules present: {[k for k, v in (resources.get('installed_optional_modules') or {}).items() if v]}.\n- Resource availability is not authorization; no paid inference or unauthorized installs. Local allowance/harness consumption audit: `docs/research/support/ALLOWANCE_AND_HARNESS_AUDIT.md` (measured token/tool/context facts vs unavailable provider billing internals).\n")
     lines.append("## 12. Bounded retrieval\n")
@@ -2592,6 +2611,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("id")
     p.add_argument("--max-chars", type=int, default=3800)
     p.add_argument("--json", action="store_true")
+    p = sub.add_parser("reconsider", help="stage-aware reconsideration brief for a historical candidate/effect")
+    add_root(p)
+    p.add_argument("id")
+    p.add_argument("--max-chars", type=int, default=2600)
+    p.add_argument("--json", action="store_true")
     p = sub.add_parser("artifact", help="list or print bounded excerpt of original artifact")
     add_root(p)
     p.add_argument("id")
@@ -2767,6 +2791,84 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(card, ensure_ascii=False, indent=2)); return 0
         bounded_print(format_card(card, args.max_chars), args.max_chars)
         return 0
+    if args.cmd == "reconsider":
+        cid = canonical_id(args.id) or args.id
+        row = matrix.get(cid)
+        if not row:
+            print(json.dumps({"error": "id_not_in_matrix", "id": args.id}), file=sys.stderr); return 2
+        pair_rows = []
+        pth = data_dir / "proxy_transfer.jsonl"
+        if pth.is_file():
+            for line in pth.read_text(encoding="utf-8", errors="replace").splitlines():
+                if line.strip():
+                    try:
+                        pr = json.loads(line)
+                        if pr.get("screen_id") == cid or pr.get("confirmation_id") == cid:
+                            pair_rows.append({"screen_id": pr.get("screen_id"), "confirmation_id": pr.get("confirmation_id"),
+                                              "confidence": pr.get("confidence"), "directional_agreement": pr.get("directional_agreement"),
+                                              "screen_effect": (pr.get("screen") or {}).get("match_point_effect"),
+                                              "confirmation_effect": (pr.get("confirmation") or {}).get("match_point_effect")})
+                    except Exception:
+                        pass
+        default_recon = {
+            "historical_closure_scope": "candidate_or_cohort_on_tested_conditions"
+            if row.get("historical_verdict") in ("confirmation_failed", "screen_failed", "gate_failed_or_no_advance",
+                                                 "invalid_or_infrastructure_stop", "inconclusive")
+            else "not_a_failure_closure",
+            "mechanism_exhausted": False,
+            "requires_recorded_material_difference": True,
+            "requires_fresh_independent_confirmation_for_strength": True,
+            "reconsideration_allowed_with": [
+                "different representation/information state/objective",
+                "different evaluator/search architecture or training distribution",
+                "different activation regime or complementary mechanism combination",
+                "corrected foundational/integrity defect",
+                "different computational allocation/approximation/optimization",
+                "genuinely new evidence/held-out conditions",
+            ],
+            "note": "Historical result remains valid for the tested configuration/cohort; not automatic mechanism exhaustion. See docs/research/METHODOLOGY.md.",
+        }
+        recon_req = row.get("reconsideration") or default_recon
+        reconsider = {
+            "id": cid,
+            "research_family": row.get("research_family"),
+            "historical_verdict": row.get("historical_verdict"),
+            "historical_outcome": row.get("historical_outcome"),
+            "retrospective_classification": row.get("retrospective_classification"),
+            "historical_closure_scope": recon_req.get("historical_closure_scope"),
+            "mechanism_exhausted": False,
+            "tested_configuration": {"baseline": row.get("baseline"), "candidate_configuration": row.get("candidate_configuration"),
+                                     "config": row.get("sample_size"), "source_revision": row.get("source_revision"),
+                                     "opponent": row.get("opponent"), "rules_lexicon": row.get("rules_lexicon")},
+            "observed_effect": {"match_point_effect": row.get("match_point_effect"), "match_point_ci95": row.get("match_point_ci95"),
+                                "spread_effect": row.get("spread_effect"), "spread_ci95": row.get("spread_ci95")},
+            "reconsideration_requirements": recon_req,
+            "related_transfer_pairs": pair_rows,
+            "evidence_refs": row.get("evidence_refs", [])[:10],
+            "next_steps": [
+                "Preserve this historical result as valid evidence for the tested configuration/cohort.",
+                "Record a material difference (representation/objective/evaluator/activation/foundation fix/complement/cost approximation) before new work; do not merely retune the same configuration on the same cohort.",
+                "Use exploration/mechanism-development lightweight records for new probes; if promising, prospectively preregister a new confirmation with fresh independent seeds and full safeguards.",
+                "Retrieve stage-aware guidance: docs/research/METHODOLOGY.md.",
+            ],
+        }
+        if args.json:
+            print(json.dumps(reconsider, ensure_ascii=False, indent=2)); return 0
+        lines = [f"## Reconsideration brief: {cid} ({row.get('research_family')})\n",
+                 f"- Historical verdict: **{row.get('historical_verdict')}**; retrospective: `{row.get('retrospective_classification')}`\n",
+                 f"- Scope: `{reconsider['historical_closure_scope']}` — not mechanism exhaustion.\n",
+                 f"- Recorded outcome: {row.get('historical_outcome')}\n",
+                 f"- Tested configuration: candidate={excerpt(row.get('candidate_configuration'), 300)}; revision={row.get('source_revision')}\n",
+                 f"- Observed effect: MP={row.get('match_point_effect')} CI={row.get('match_point_ci95')}; spread={row.get('spread_effect')} CI={row.get('spread_ci95')}\n",
+                 "- Material-difference options for new exploration/development:\n"]
+        for opt in reconsider["reconsideration_requirements"].get("reconsideration_allowed_with", []):
+            lines.append(f"  - {opt}\n")
+        if pair_rows:
+            lines.append("- Related transfer comparisons: " + "; ".join(f"{p['screen_id']}->{p['confirmation_id']} ({p['confidence']})" for p in pair_rows) + "\n")
+        lines.append("- Guardrails: preserve historical evidence; no strength/promotion claim from exploratory or development data; fresh independent confirmation required; see `docs/research/METHODOLOGY.md`.\n")
+        lines.append("- Evidence refs: " + ", ".join(reconsider["evidence_refs"][:6]) + "\n")
+        bounded_print("".join(lines), args.max_chars)
+        return 0
     if args.cmd == "artifact":
         cid = canonical_id(args.id) or args.id
         crow = next((r for r in census if r.get("id") == cid), None)
@@ -2941,7 +3043,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "capabilities":
         caps = {
             "existing_tools": [
-                "docs/research/tools/research_evidence.py (FTS search/related/closed/ledger/status)",
+                "docs/research/METHODOLOGY.md (stage-aware research methodology and anti-bypass contract)",
+                "docs/research/tools/research_evidence.py (FTS search/related/closed/ledger/status; stage-aware reconsideration fields)",
                 "docs/research/tools/position_lab.py (hidden-info-safe public position corpus)",
                 "docs/research/tools/scientific_support.py (this evidence-support bundle and retrieval)",
                 "docs/research/tools/humanities_reasoning.py (ACH/case-precedent/argument validation)",
