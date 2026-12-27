@@ -105,3 +105,15 @@ source scan containing no hard-coded live research values/session IDs.
   healthy; no git-sync alert generated. Served `/app.js` contains
   `renderGitSync`; System tab renders Git synchronization card.
 - Tests: 29 observability tests pass (3 git-sync collector/alert/UI tests).
+
+
+## Addendum: protected-main correction (2026-12-26)
+
+- Corrected sync policy (v2) protects `main`, allows `develop`, `harness/*`, and
+  explicitly listed `research/*` only; migrated shared checkout `main` ?
+  `develop` at `30732d74` preserving all dirty work; `origin/main` unchanged at
+  `30732d74`.
+- Dashboard restarted (pid **39672**). Live `/api/snapshot`: branch `develop`,
+  branch_role `development`, protected_branches `[main]`, status `pushed`,
+  local/remote `b9312d89`, ahead 0, collector healthy, zero git-sync alerts;
+  System tab shows branch role/protected integration/auto-push policy labels.
