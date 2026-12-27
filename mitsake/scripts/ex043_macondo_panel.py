@@ -166,6 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-terminal-rollout-worlds", type=int, default=14)
     parser.add_argument("--search-terminal-rollout-deadline-ms", type=float, default=1700.0)
     parser.add_argument("--search-terminal-rollout-guard", action="store_true")
+    parser.add_argument("--search-terminal-rollout-bagless-min-tiles", type=int, default=7)
+    parser.add_argument("--search-terminal-rollout-bagless-max-tiles", type=int, default=14)
     parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
@@ -609,6 +611,10 @@ def main(argv: list[str] | None = None) -> int:
     search_terminal_rollout_worlds = int(args.search_terminal_rollout_worlds)
     search_terminal_rollout_deadline_ms = float(args.search_terminal_rollout_deadline_ms)
     search_terminal_rollout_guard = bool(args.search_terminal_rollout_guard)
+    search_terminal_rollout_bagless_min_tiles = int(args.search_terminal_rollout_bagless_min_tiles)
+    search_terminal_rollout_bagless_max_tiles = int(args.search_terminal_rollout_bagless_max_tiles)
+    if not 0 <= search_terminal_rollout_bagless_min_tiles <= search_terminal_rollout_bagless_max_tiles <= 14:
+        parser.error("--search-terminal-rollout-bagless tile range must satisfy 0 <= min <= max <= 14")
     if not 1 <= search_terminal_rollout_max_bag <= 14:
         parser.error("--search-terminal-rollout-max-bag must be between 1 and 14")
     if search_terminal_rollout_worlds < 1:
@@ -824,6 +830,8 @@ def main(argv: list[str] | None = None) -> int:
             search_terminal_rollout_worlds=search_terminal_rollout_worlds,
             search_terminal_rollout_deadline_ms=search_terminal_rollout_deadline_ms,
             search_terminal_rollout_guard=search_terminal_rollout_guard,
+            search_terminal_rollout_bagless_min_tiles=search_terminal_rollout_bagless_min_tiles,
+            search_terminal_rollout_bagless_max_tiles=search_terminal_rollout_bagless_max_tiles,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -921,6 +929,8 @@ def main(argv: list[str] | None = None) -> int:
     report["search_terminal_rollout_worlds"] = search_terminal_rollout_worlds
     report["search_terminal_rollout_deadline_ms"] = search_terminal_rollout_deadline_ms
     report["search_terminal_rollout_guard"] = search_terminal_rollout_guard
+    report["search_terminal_rollout_bagless_min_tiles"] = search_terminal_rollout_bagless_min_tiles
+    report["search_terminal_rollout_bagless_max_tiles"] = search_terminal_rollout_bagless_max_tiles
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

@@ -13,7 +13,7 @@ from scrabble_engine.lexicon import Lexicon, default_lexicon_path
 from scrabble_engine.native_bridge import _ensure_trie, native_rank_search_candidates, native_topk_static_equity
 
 
-def collect_roots_fast(lex, target, seed_start, min_bag, max_bag):
+def collect_roots_fast(lex, target, seed_start, min_bag, max_bag, min_total_tiles=0, max_total_tiles=30):
     roots = []
     seed = seed_start
     while len(roots) < target and seed < seed_start + 5000:
@@ -23,9 +23,14 @@ def collect_roots_fast(lex, target, seed_start, min_bag, max_bag):
             if game.over:
                 break
             view = game.public_view()
-            if min_bag <= int(view.bag_count) <= max_bag:
-                got = view
-                break
+            bag = int(view.bag_count)
+            total = len(view.rack) + int(view.opponent_rack_size)
+            if min_bag <= bag <= max_bag:
+                if bag != 0 or min_total_tiles <= total <= max_total_tiles:
+                    got = view
+                    break
+                if bag == 0 and total < min_total_tiles:
+                    break
             move = m1381.terminal.static_pick(game)
             if move is None:
                 break
@@ -53,8 +58,11 @@ def main():
     ap.add_argument('--roots', type=int, default=12)
     ap.add_argument('--selection-worlds', type=int, default=8)
     ap.add_argument('--eval-worlds', type=int, default=8)
+    ap.add_argument('--candidate-count', type=int, default=6)
     ap.add_argument('--min-bag', type=int, default=1)
     ap.add_argument('--max-bag', type=int, default=6)
+    ap.add_argument('--min-total-tiles', type=int, default=0)
+    ap.add_argument('--max-total-tiles', type=int, default=30)
     ap.add_argument('--seed-start', type=int, default=925500000)
     ap.add_argument('--sel-base', type=int, default=925510000)
     ap.add_argument('--eval-base', type=int, default=925520000)
@@ -69,7 +77,7 @@ def main():
     warm.apply(P.GreedyAgent().choose(warm.public_view()))
     P.make_champion(args.agent_seed_base - 1).choose(warm.public_view())
     t_all = time.perf_counter()
-    roots = collect_roots_fast(lex, args.roots, args.seed_start, args.min_bag, args.max_bag)
+    roots = collect_roots_fast(lex, args.roots, args.seed_start, args.min_bag, args.max_bag, args.min_total_tiles, args.max_total_tiles)
     root_s = time.perf_counter() - t_all
     print(json.dumps({'roots_collected': len(roots), 'root_collect_s': round(root_s, 1)}), flush=True)
     rows = []
@@ -79,7 +87,7 @@ def main():
         agent = P.make_champion(args.agent_seed_base + idx)
         t0 = time.perf_counter(); control = agent.choose(view); control_wall = (time.perf_counter() - t0) * 1000.0
         tsel = time.perf_counter()
-        moves = list(native_rank_search_candidates(view, candidates=6, candidate_pool='equity'))
+        moves = list(native_rank_search_candidates(view, candidates=args.candidate_count, candidate_pool='equity'))
         if all(P.move_key(control) != P.move_key(m) for m in moves):
             moves.append(control)
         static_top_score = moves[0].score if moves else control.score
@@ -164,6 +172,7 @@ def main():
             'selection_worlds_completed': int(complete_worlds),
             'selection_world_times_ms': [round(x, 2) for x in world_times],
             'selection_spread_means': [round(x, 3) for x in sel_means_spread],
+            'candidate_scores': [int(m.score) for m in moves],
             'eval_mp_means': [round(x, 4) for x in eval_means_mp],
             'eval_spread_means': [round(x, 3) for x in eval_means_spread],
             'arms': arm_stats,
@@ -177,6 +186,7 @@ def main():
         arr = sorted(statistics.fmean(vals[rng.randrange(n)] for _ in range(n)) for _ in range(draws))
         return [arr[int(0.025 * draws)], arr[int(0.975 * draws)]]
     summary = {'roots': len(rows), 'min_bag': args.min_bag, 'max_bag': args.max_bag,
+               'min_total_tiles': args.min_total_tiles, 'max_total_tiles': args.max_total_tiles,
                'root_prefix_policy': 'native_static_equity_prefix',
                'selection_worlds_requested': args.selection_worlds, 'eval_worlds': args.eval_worlds,
                'mean_selection_worlds_completed': statistics.fmean(r['selection_worlds_completed'] for r in rows),
@@ -200,7 +210,7 @@ def main():
             'spread_mean': statistics.fmean(sp), 'spread_ci95': boot(sp),
         }
     out = {'schema': 'mitsake-terminal-rollout-action-probe/v1',
-           'config': {k: getattr(args, k) for k in ['roots', 'selection_worlds', 'eval_worlds', 'min_bag', 'max_bag',
+           'config': {k: getattr(args, k) for k in ['roots', 'selection_worlds', 'eval_worlds', 'candidate_count', 'min_bag', 'max_bag',
                                                      'seed_start', 'sel_base', 'eval_base', 'agent_seed_base', 'deadline_ms']},
            'summary': summary, 'rows': rows}
     args.out.write_text(json.dumps(out, indent=2), encoding='utf-8')

@@ -5,6 +5,7 @@ Seeds are fresh local diagnostic seeds, not official benchmark blocks.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import random
@@ -173,6 +174,19 @@ def aggregate() -> None:
 
 
 def main() -> None:
+    global BASE, CLUSTERS, WORKERS, CHUNK_CLUSTERS, OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base-seed", type=int, default=BASE)
+    parser.add_argument("--clusters", type=int, default=CLUSTERS)
+    parser.add_argument("--workers", type=int, default=WORKERS)
+    parser.add_argument("--chunk-clusters", type=int, default=CHUNK_CLUSTERS)
+    parser.add_argument("--out-dir", type=Path, default=OUT)
+    args = parser.parse_args()
+    BASE = args.base_seed
+    CLUSTERS = args.clusters
+    WORKERS = args.workers
+    CHUNK_CLUSTERS = args.chunk_clusters
+    OUT = args.out_dir
     OUT.mkdir(parents=True, exist_ok=True)
     chunks = []
     offset = 0

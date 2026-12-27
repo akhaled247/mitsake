@@ -485,6 +485,8 @@ class SearchAgent:
         terminal_rollout_worlds: int = 14,
         terminal_rollout_deadline_ms: float = 1700.0,
         terminal_rollout_guard: bool = False,
+        terminal_rollout_bagless_min_tiles: int = 7,
+        terminal_rollout_bagless_max_tiles: int = 14,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1448,6 +1450,14 @@ class SearchAgent:
         if isinstance(terminal_rollout_max_bag, bool) or not 1 <= int(terminal_rollout_max_bag) <= 14:
             raise ValueError("terminal_rollout_max_bag must be between 1 and 14")
         if (
+            not 0 <= int(terminal_rollout_bagless_min_tiles)
+            <= int(terminal_rollout_bagless_max_tiles)
+            <= 14
+        ):
+            raise ValueError(
+                "terminal_rollout_bagless tile range must satisfy 0 <= min <= max <= 14"
+            )
+        if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
             or terminal_rollout_worlds < 1
@@ -1472,6 +1482,8 @@ class SearchAgent:
         self.terminal_rollout_worlds = int(terminal_rollout_worlds)
         self.terminal_rollout_deadline_ms = float(terminal_rollout_deadline_ms)
         self.terminal_rollout_guard = bool(terminal_rollout_guard)
+        self.terminal_rollout_bagless_min_tiles = int(terminal_rollout_bagless_min_tiles)
+        self.terminal_rollout_bagless_max_tiles = int(terminal_rollout_bagless_max_tiles)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2242,7 +2254,11 @@ class SearchAgent:
             result = evaluate_candidates(
                 view,
                 moves,
-                worlds=self.terminal_rollout_worlds,
+                worlds=(
+                    1
+                    if int(view.bag_count) == 0
+                    else self.terminal_rollout_worlds
+                ),
                 world_seed_base=world_seed_base,
                 deadline=deadline,
                 guard_score_limit=(
@@ -2503,10 +2519,18 @@ class SearchAgent:
             except FuturesTimeoutError:
                 stats.exact_seconds = time.perf_counter() - exact_started
                 stats.exact_endgame_fallback = True
-        if (
-            self.terminal_rollout_eval
-            and 1 <= int(view.bag_count) <= self.terminal_rollout_max_bag
-        ):
+        bag_count = int(view.bag_count)
+        rack_total = len(view.rack) + int(view.opponent_rack_size)
+        terminal_rollout_window = (
+            1 <= bag_count <= self.terminal_rollout_max_bag
+            or (
+                bag_count == 0
+                and self.terminal_rollout_bagless_min_tiles
+                <= rack_total
+                <= self.terminal_rollout_bagless_max_tiles
+            )
+        )
+        if self.terminal_rollout_eval and terminal_rollout_window:
             return self._choose_terminal_rollout(view, stats, started)
         if (
             self.bagless_horizon_endgame
