@@ -1,0 +1,522 @@
+{
+  "schema": "mitsake-win-cert-11-14-scope-supplement/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "bounded_public_archived_state_proof_supplement_no_new_games",
+  "base_artifact": "docs/research/discovery/ANYTIME_WIN_CERT_11_14_SCOPE_M1475_2026-12-27.json",
+  "engine_revision": "9ef7a5df75406dc5754dc552eb59f0e626f989ec",
+  "config": {
+    "proof_budget_ms_per_unresolved_child": 4000,
+    "proof_time_cap_s": 80.0
+  },
+  "summary": {
+    "original_unresolved_changed_rows": 9,
+    "supplemental_rows": 9,
+    "supplemental_proof_time_s": 39.8,
+    "supplemental_total_wall_s": 39.9,
+    "newly_complete_children": 3,
+    "combined_changed_conversion_counts": {
+      "proven_no_conversion": 5,
+      "proven_win_to_win": 5,
+      "unresolved_proof": 8
+    },
+    "combined_unresolved_changed_rows": 8,
+    "proven_conversion_rows": [],
+    "note": "Child proofs are optimal-reply state guarantees, not later game execution."
+  },
+  "rows": [
+    {
+      "seed": 20304411,
+      "game_index": 32,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 35341,
+          "elapsed_ms": 3999.4,
+          "wall_ms": 4013.6
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 1032,
+          "elapsed_ms": 148.5,
+          "wall_ms": 149.6
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304425,
+      "game_index": 60,
+      "turn_index": 20,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 20750,
+          "elapsed_ms": 3999.5,
+          "wall_ms": 4013.3
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 408,
+          "elapsed_ms": 74.4,
+          "wall_ms": 75.2
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304426,
+      "game_index": 63,
+      "turn_index": 19,
+      "total_tiles": 13,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 553,
+          "elapsed_ms": 159.9,
+          "wall_ms": 160.8
+        },
+        "hybrid_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 16187,
+          "elapsed_ms": 3999.5,
+          "wall_ms": 4006.1
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304427,
+      "game_index": 64,
+      "turn_index": 18,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": true,
+          "category": 1,
+          "nodes": 6427,
+          "elapsed_ms": 1045.7,
+          "wall_ms": 1049.4
+        },
+        "hybrid_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 25749,
+          "elapsed_ms": 3999.2,
+          "wall_ms": 4011.4
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304436,
+      "game_index": 82,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 29455,
+          "elapsed_ms": 3999.4,
+          "wall_ms": 4011.9
+        },
+        "hybrid_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 27554,
+          "elapsed_ms": 3999.3,
+          "wall_ms": 4012.7
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304438,
+      "game_index": 87,
+      "turn_index": 21,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 26460,
+          "elapsed_ms": 3999.4,
+          "wall_ms": 4018.8
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 1534,
+          "elapsed_ms": 242.2,
+          "wall_ms": 244.1
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304441,
+      "game_index": 92,
+      "turn_index": 22,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": true,
+          "category": 1,
+          "nodes": 27505,
+          "elapsed_ms": 1395.2,
+          "wall_ms": 1401.7
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 3963,
+          "elapsed_ms": 518.4,
+          "wall_ms": 520.7
+        }
+      },
+      "combined_conversion_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304444,
+      "game_index": 98,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 34002,
+          "elapsed_ms": 3999.1,
+          "wall_ms": 4009.9
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 131,
+          "elapsed_ms": 18.7,
+          "wall_ms": 19.3
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    },
+    {
+      "seed": 20304446,
+      "game_index": 102,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "supplemental_proofs": {
+        "control_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": false,
+          "category": null,
+          "nodes": 22816,
+          "elapsed_ms": 3999.1,
+          "wall_ms": 4009.3
+        },
+        "hybrid_child": {
+          "supplemental_attempt": true,
+          "budget_ms": 4000,
+          "complete": true,
+          "category": 1,
+          "nodes": 11183,
+          "elapsed_ms": 1226.9,
+          "wall_ms": 1231.1
+        }
+      },
+      "combined_conversion_status": "unresolved_proof"
+    }
+  ],
+  "combined_changed_rows": [
+    {
+      "seed": 20304411,
+      "game_index": 32,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 35341,
+        "elapsed_ms": 3999.4,
+        "wall_ms": 4013.6
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1032,
+        "elapsed_ms": 148.5,
+        "wall_ms": 149.6
+      }
+    },
+    {
+      "seed": 20304425,
+      "game_index": 60,
+      "turn_index": 20,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 20750,
+        "elapsed_ms": 3999.5,
+        "wall_ms": 4013.3
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 408,
+        "elapsed_ms": 74.4,
+        "wall_ms": 75.2
+      }
+    },
+    {
+      "seed": 20304426,
+      "game_index": 63,
+      "turn_index": 19,
+      "total_tiles": 13,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 553,
+        "elapsed_ms": 159.9,
+        "wall_ms": 160.8
+      },
+      "hybrid_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 16187,
+        "elapsed_ms": 3999.5,
+        "wall_ms": 4006.1
+      }
+    },
+    {
+      "seed": 20304427,
+      "game_index": 64,
+      "turn_index": 18,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": true,
+        "category": 1,
+        "nodes": 6427,
+        "elapsed_ms": 1045.7,
+        "wall_ms": 1049.4
+      },
+      "hybrid_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 25749,
+        "elapsed_ms": 3999.2,
+        "wall_ms": 4011.4
+      }
+    },
+    {
+      "seed": 20304436,
+      "game_index": 82,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 29455,
+        "elapsed_ms": 3999.4,
+        "wall_ms": 4011.9
+      },
+      "hybrid_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 27554,
+        "elapsed_ms": 3999.3,
+        "wall_ms": 4012.7
+      }
+    },
+    {
+      "seed": 20304438,
+      "game_index": 87,
+      "turn_index": 21,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 26460,
+        "elapsed_ms": 3999.4,
+        "wall_ms": 4018.8
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1534,
+        "elapsed_ms": 242.2,
+        "wall_ms": 244.1
+      }
+    },
+    {
+      "seed": 20304441,
+      "game_index": 92,
+      "turn_index": 22,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "combined_status": "proven_win_to_win",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": true,
+        "category": 1,
+        "nodes": 27505,
+        "elapsed_ms": 1395.2,
+        "wall_ms": 1401.7
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 3963,
+        "elapsed_ms": 518.4,
+        "wall_ms": 520.7
+      }
+    },
+    {
+      "seed": 20304444,
+      "game_index": 98,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 34002,
+        "elapsed_ms": 3999.1,
+        "wall_ms": 4009.9
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 131,
+        "elapsed_ms": 18.7,
+        "wall_ms": 19.3
+      }
+    },
+    {
+      "seed": 20304446,
+      "game_index": 102,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "original_status": "unresolved_proof",
+      "combined_status": "unresolved_proof",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": false,
+        "category": null,
+        "nodes": 22816,
+        "elapsed_ms": 3999.1,
+        "wall_ms": 4009.3
+      },
+      "hybrid_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": true,
+        "category": 1,
+        "nodes": 11183,
+        "elapsed_ms": 1226.9,
+        "wall_ms": 1231.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,4755 @@
+{
+  "schema": "mitsake-win-cert-11-14-scope-probe/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "bounded_public_archived_state_scope_probe_no_official_seeds_no_new_games",
+  "engine_revision": "9ef7a5df75406dc5754dc552eb59f0e626f989ec",
+  "input_provenance": {
+    "ai-vault-scrabble/AI_Vault/experiments/M1475_main_control_turns.jsonl": "a873877470d9fa64dd1ae777ad217995d522f4a18897f30dc4f6e8371d5d4773"
+  },
+  "config": {
+    "experiment": "M1475_main_control_turns",
+    "tile_range": [
+      11,
+      14
+    ],
+    "selection": "first search bag-empty decision per game with combined rack tiles 11-14",
+    "anytime_tiles": 14,
+    "win_certificate_ms": 500,
+    "total_decision_deadline_ms": 2000.0,
+    "reserve_ms": 20.0,
+    "proof_budget_ms_per_child": 1000,
+    "diagnostic_seed_base": 916000000,
+    "archive_seed_use": "join key only; never passed to any agent or solver RNG",
+    "solver_randomness": "fresh disjoint nonofficial diagnostic seeds, same seed for paired control and hybrid checks",
+    "terminal_outcome_exclusion": "final/terminal outcomes excluded from selection and all inputs"
+  },
+  "summary": {
+    "selected_rows_expected": 53,
+    "rows_completed": 53,
+    "all_rows_completed": true,
+    "total_wall_s": 97.1,
+    "proof_time_used_s": 15.5,
+    "first_bag_empty_totals_all_M1475_games": {
+      "4": 1,
+      "5": 4,
+      "6": 6,
+      "7": 8,
+      "8": 8,
+      "9": 18,
+      "10": 10,
+      "11": 19,
+      "12": 7,
+      "13": 8,
+      "14": 19
+    },
+    "tile_distribution_selected": {
+      "11": 19,
+      "12": 7,
+      "13": 8,
+      "14": 19
+    },
+    "hybrid_decision_sources": {
+      "exact_spread": 14,
+      "incumbent_fallback": 31,
+      "win_certificate": 8
+    },
+    "exact_spread_completed": 14,
+    "win_certificate_attempts": 39,
+    "win_certificate_completions": 8,
+    "fallback_count": 31,
+    "changed_vs_guarded_control": 18,
+    "changed_by_source": {
+      "exact_spread": 12,
+      "win_certificate": 6
+    },
+    "control_matches_archived_move": 53,
+    "hybrid_wall_ms": {
+      "mean": 1501.9,
+      "median": 1965.4,
+      "p90": 1966.5,
+      "p95": 1967.5,
+      "max": 1968.5
+    },
+    "wall_over_2000ms_count": 0,
+    "decision_deadline_overrun_count": 0,
+    "decision_deadline_overrun_max_ms": 0.0,
+    "changed_decision_conversion_counts": {
+      "proven_no_conversion": 5,
+      "proven_win_to_win": 4,
+      "unresolved_proof": 9
+    },
+    "unresolved_changed_proof_count": 9,
+    "proof_budget_ms_per_child": 1000,
+    "proof_time_cap_s": 80.0,
+    "total_wall_cap_s": 230.0,
+    "official_seeds_used": false,
+    "new_games_used": false,
+    "defaults_changed": false,
+    "strength_inference_permitted": false,
+    "selection_note": "All 53 first-bag-empty M1475 Search states with combined tiles 11-14; no outcome filtering.",
+    "interpretation_note": "Archived outcome metadata only; child proofs are optimal-reply state proofs, not later game execution."
+  },
+  "rows": [
+    {
+      "seed": 20304395,
+      "game_index": 1,
+      "turn_index": 19,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -30,
+      "archived_seed_join_key": 20304395,
+      "diagnostic_seed": 916000000,
+      "archived_move_notation": "N2 DOT 32",
+      "archived_move_kind": "play",
+      "control_wall_ms": 22.9,
+      "hybrid_wall_ms": 1967.5,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 32,
+        "placements": [
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 13,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 13,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 32,
+        "placements": [
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 13,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 13,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 212138,
+      "exact_spread_seconds": 1.443153,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2336,
+      "win_cert_seconds": 0.50201,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304397,
+      "game_index": 5,
+      "turn_index": 19,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 161,
+      "archived_seed_join_key": 20304397,
+      "diagnostic_seed": 916000001,
+      "archived_move_notation": "15M HEX 51",
+      "archived_move_kind": "play",
+      "control_wall_ms": 154.2,
+      "hybrid_wall_ms": 1967.3,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 51,
+        "placements": [
+          {
+            "row": 14,
+            "col": 12,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 13,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "X",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 51,
+        "placements": [
+          {
+            "row": 14,
+            "col": 12,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 13,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "X",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 90135,
+      "exact_spread_seconds": 1.306966,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2738,
+      "win_cert_seconds": 0.501553,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304398,
+      "game_index": 6,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 109,
+      "archived_seed_join_key": 20304398,
+      "diagnostic_seed": 916000002,
+      "archived_move_notation": "2H TAJ 26",
+      "archived_move_kind": "play",
+      "control_wall_ms": 14.5,
+      "hybrid_wall_ms": 1965.9,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 26,
+        "placements": [
+          {
+            "row": 1,
+            "col": 7,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 9,
+            "letter": "J",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 26,
+        "placements": [
+          {
+            "row": 1,
+            "col": 7,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 9,
+            "letter": "J",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 573388,
+      "exact_spread_seconds": 1.451133,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 7605,
+      "win_cert_seconds": 0.500284,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304398,
+      "game_index": 7,
+      "turn_index": 19,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": 77,
+      "archived_seed_join_key": 20304398,
+      "diagnostic_seed": 916000003,
+      "archived_move_notation": "N1 MAY 25",
+      "archived_move_kind": "play",
+      "control_wall_ms": 17.5,
+      "hybrid_wall_ms": 1965.7,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 13,
+            "letter": "Y",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 13,
+            "letter": "Y",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 565299,
+      "exact_spread_seconds": 1.450485,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 6809,
+      "win_cert_seconds": 0.499532,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304399,
+      "game_index": 9,
+      "turn_index": 21,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 48,
+      "archived_seed_join_key": 20304399,
+      "diagnostic_seed": 916000004,
+      "archived_move_notation": "2L OVA 27",
+      "archived_move_kind": "play",
+      "control_wall_ms": 133.1,
+      "hybrid_wall_ms": 1968.5,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 27,
+        "placements": [
+          {
+            "row": 1,
+            "col": 11,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 12,
+            "letter": "V",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 27,
+        "placements": [
+          {
+            "row": 1,
+            "col": 11,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 12,
+            "letter": "V",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 127741,
+      "exact_spread_seconds": 1.33369,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3441,
+      "win_cert_seconds": 0.503203,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304401,
+      "game_index": 13,
+      "turn_index": 27,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -39,
+      "archived_seed_join_key": 20304401,
+      "diagnostic_seed": 916000005,
+      "archived_move_notation": "13G ET 3",
+      "archived_move_kind": "play",
+      "control_wall_ms": 6.4,
+      "hybrid_wall_ms": 65.6,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 3,
+        "placements": [
+          {
+            "row": 12,
+            "col": 6,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 2,
+        "placements": [
+          {
+            "row": 14,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 13619,
+      "exact_spread_seconds": 0.058104,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 214,
+          "elapsed_ms": 18.2,
+          "wall_ms": 18.9
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 257,
+          "elapsed_ms": 23.9,
+          "wall_ms": 24.7
+        }
+      },
+      "changed_decision_conversion_status": "proven_no_conversion",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304402,
+      "game_index": 15,
+      "turn_index": 31,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": 98,
+      "archived_seed_join_key": 20304402,
+      "diagnostic_seed": 916000006,
+      "archived_move_notation": "J13 OP 12",
+      "archived_move_kind": "play",
+      "control_wall_ms": 9.1,
+      "hybrid_wall_ms": 75.6,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 12,
+        "placements": [
+          {
+            "row": 12,
+            "col": 9,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 9,
+            "letter": "P",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 6,
+        "placements": [
+          {
+            "row": 12,
+            "col": 5,
+            "letter": "D",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 10699,
+      "exact_spread_seconds": 0.06724,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 2834,
+          "elapsed_ms": 249.1,
+          "wall_ms": 250.5
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 3201,
+          "elapsed_ms": 329.9,
+          "wall_ms": 331.6
+        }
+      },
+      "changed_decision_conversion_status": "proven_win_to_win",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304403,
+      "game_index": 16,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 43,
+      "archived_seed_join_key": 20304403,
+      "diagnostic_seed": 916000007,
+      "archived_move_notation": "15H TENNE 25",
+      "archived_move_kind": "play",
+      "control_wall_ms": 227.2,
+      "hybrid_wall_ms": 1968.0,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 14,
+            "col": 7,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 9,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 10,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 11,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 14,
+            "col": 7,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 9,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 10,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 11,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 166547,
+      "exact_spread_seconds": 1.241983,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3246,
+      "win_cert_seconds": 0.502275,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304404,
+      "game_index": 18,
+      "turn_index": 20,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -56,
+      "archived_seed_join_key": 20304404,
+      "diagnostic_seed": 916000008,
+      "archived_move_notation": "L6 OR 19",
+      "archived_move_kind": "play",
+      "control_wall_ms": 26.5,
+      "hybrid_wall_ms": 1965.6,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 19,
+        "placements": [
+          {
+            "row": 5,
+            "col": 11,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 11,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 19,
+        "placements": [
+          {
+            "row": 5,
+            "col": 11,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 11,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 367157,
+      "exact_spread_seconds": 1.444494,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4367,
+      "win_cert_seconds": 0.497244,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304404,
+      "game_index": 19,
+      "turn_index": 21,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -38,
+      "archived_seed_join_key": 20304404,
+      "diagnostic_seed": 916000009,
+      "archived_move_notation": "M10 PLEBS 18",
+      "archived_move_kind": "play",
+      "control_wall_ms": 16.6,
+      "hybrid_wall_ms": 1965.6,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 9,
+            "col": 12,
+            "letter": "P",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 12,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 12,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 12,
+            "letter": "B",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 9,
+            "col": 12,
+            "letter": "P",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 12,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 12,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 12,
+            "letter": "B",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 467088,
+      "exact_spread_seconds": 1.448208,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4152,
+      "win_cert_seconds": 0.499013,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304406,
+      "game_index": 23,
+      "turn_index": 21,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -161,
+      "archived_seed_join_key": 20304406,
+      "diagnostic_seed": 916000010,
+      "archived_move_notation": "M11 SEI 20",
+      "archived_move_kind": "play",
+      "control_wall_ms": 15.1,
+      "hybrid_wall_ms": 1965.4,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 20,
+        "placements": [
+          {
+            "row": 10,
+            "col": 12,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 12,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 20,
+        "placements": [
+          {
+            "row": 10,
+            "col": 12,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 12,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 348071,
+      "exact_spread_seconds": 1.45218,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4510,
+      "win_cert_seconds": 0.499158,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304409,
+      "game_index": 28,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -69,
+      "archived_seed_join_key": 20304409,
+      "diagnostic_seed": 916000011,
+      "archived_move_notation": "K5 PLANISHER 78",
+      "archived_move_kind": "play",
+      "control_wall_ms": 12.7,
+      "hybrid_wall_ms": 1469.8,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 78,
+        "placements": [
+          {
+            "row": 4,
+            "col": 10,
+            "letter": "P",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 10,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 10,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 10,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 10,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 10,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 78,
+        "placements": [
+          {
+            "row": 4,
+            "col": 10,
+            "letter": "P",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 10,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 10,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 10,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 10,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 10,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 381481,
+      "exact_spread_seconds": 1.45451,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.003509,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304409,
+      "game_index": 29,
+      "turn_index": 21,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -37,
+      "archived_seed_join_key": 20304409,
+      "diagnostic_seed": 916000012,
+      "archived_move_notation": "7D CECA 18",
+      "archived_move_kind": "play",
+      "control_wall_ms": 18.4,
+      "hybrid_wall_ms": 1965.7,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 6,
+            "col": 3,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 4,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 5,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 6,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 6,
+            "col": 3,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 4,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 5,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 6,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 365920,
+      "exact_spread_seconds": 1.446973,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2752,
+      "win_cert_seconds": 0.500482,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304411,
+      "game_index": 32,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 48,
+      "archived_seed_join_key": 20304411,
+      "diagnostic_seed": 916000013,
+      "archived_move_notation": "4J BRONC 18",
+      "archived_move_kind": "play",
+      "control_wall_ms": 50.1,
+      "hybrid_wall_ms": 1620.0,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 3,
+            "col": 9,
+            "letter": "B",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 11,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 12,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 10,
+        "placements": [
+          {
+            "row": 1,
+            "col": 2,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "letter": "G",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 6,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 7,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 172706,
+      "exact_spread_seconds": 1.411466,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 1032,
+      "win_cert_seconds": 0.155277,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 8061,
+          "elapsed_ms": 999.4,
+          "wall_ms": 1003.6
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 1032,
+          "elapsed_ms": 148.5,
+          "wall_ms": 149.6
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304413,
+      "game_index": 36,
+      "turn_index": 24,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -32,
+      "archived_seed_join_key": 20304413,
+      "diagnostic_seed": 916000014,
+      "archived_move_notation": "15G ISLET 12",
+      "archived_move_kind": "play",
+      "control_wall_ms": 18.3,
+      "hybrid_wall_ms": 1965.7,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 12,
+        "placements": [
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 9,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 10,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 12,
+        "placements": [
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 9,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 10,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 203417,
+      "exact_spread_seconds": 1.44445,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3168,
+      "win_cert_seconds": 0.501081,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304417,
+      "game_index": 44,
+      "turn_index": 22,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -108,
+      "archived_seed_join_key": 20304417,
+      "diagnostic_seed": 916000015,
+      "archived_move_notation": "4F DUMP 30",
+      "archived_move_kind": "play",
+      "control_wall_ms": 8.0,
+      "hybrid_wall_ms": 1965.8,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 30,
+        "placements": [
+          {
+            "row": 3,
+            "col": 5,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 6,
+            "letter": "U",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 7,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 8,
+            "letter": "P",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 30,
+        "placements": [
+          {
+            "row": 3,
+            "col": 5,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 6,
+            "letter": "U",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 7,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 8,
+            "letter": "P",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 439094,
+      "exact_spread_seconds": 1.458092,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4006,
+      "win_cert_seconds": 0.500148,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304418,
+      "game_index": 46,
+      "turn_index": 22,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -105,
+      "archived_seed_join_key": 20304418,
+      "diagnostic_seed": 916000016,
+      "archived_move_notation": "6I VAC 20",
+      "archived_move_kind": "play",
+      "control_wall_ms": 13.0,
+      "hybrid_wall_ms": 1965.7,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 20,
+        "placements": [
+          {
+            "row": 5,
+            "col": 9,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 10,
+            "letter": "C",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 20,
+        "placements": [
+          {
+            "row": 5,
+            "col": 9,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 10,
+            "letter": "C",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 320616,
+      "exact_spread_seconds": 1.452669,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3648,
+      "win_cert_seconds": 0.500114,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304418,
+      "game_index": 47,
+      "turn_index": 25,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -189,
+      "archived_seed_join_key": 20304418,
+      "diagnostic_seed": 916000017,
+      "archived_move_notation": "1G NAZI 41",
+      "archived_move_kind": "play",
+      "control_wall_ms": 58.2,
+      "hybrid_wall_ms": 1965.6,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 41,
+        "placements": [
+          {
+            "row": 0,
+            "col": 6,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 7,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 8,
+            "letter": "Z",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 9,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 41,
+        "placements": [
+          {
+            "row": 0,
+            "col": 6,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 7,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 8,
+            "letter": "Z",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 9,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 399516,
+      "exact_spread_seconds": 1.408436,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 1429,
+      "win_cert_seconds": 0.499661,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304419,
+      "game_index": 49,
+      "turn_index": 19,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -24,
+      "archived_seed_join_key": 20304419,
+      "diagnostic_seed": 916000018,
+      "archived_move_notation": "9G EN 13",
+      "archived_move_kind": "play",
+      "control_wall_ms": 26.5,
+      "hybrid_wall_ms": 1965.3,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 13,
+        "placements": [
+          {
+            "row": 8,
+            "col": 6,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 13,
+        "placements": [
+          {
+            "row": 8,
+            "col": 6,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 251054,
+      "exact_spread_seconds": 1.441191,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2680,
+      "win_cert_seconds": 0.499923,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304422,
+      "game_index": 54,
+      "turn_index": 18,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -47,
+      "archived_seed_join_key": 20304422,
+      "diagnostic_seed": 916000019,
+      "archived_move_notation": "N2 MADAM 32",
+      "archived_move_kind": "play",
+      "control_wall_ms": 18.4,
+      "hybrid_wall_ms": 1966.3,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 32,
+        "placements": [
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 13,
+            "letter": "M",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 32,
+        "placements": [
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 13,
+            "letter": "M",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 182596,
+      "exact_spread_seconds": 1.447791,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2543,
+      "win_cert_seconds": 0.50077,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304423,
+      "game_index": 56,
+      "turn_index": 20,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -71,
+      "archived_seed_join_key": 20304423,
+      "diagnostic_seed": 916000020,
+      "archived_move_notation": "9F MINA 29",
+      "archived_move_kind": "play",
+      "control_wall_ms": 13.0,
+      "hybrid_wall_ms": 1965.4,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 29,
+        "placements": [
+          {
+            "row": 8,
+            "col": 5,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 6,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 7,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 8,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 29,
+        "placements": [
+          {
+            "row": 8,
+            "col": 5,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 6,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 7,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 8,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 364084,
+      "exact_spread_seconds": 1.452621,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2928,
+      "win_cert_seconds": 0.499882,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304425,
+      "game_index": 60,
+      "turn_index": 20,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 178,
+      "archived_seed_join_key": 20304425,
+      "diagnostic_seed": 916000021,
+      "archived_move_notation": "L11 SOLVE 18",
+      "archived_move_kind": "play",
+      "control_wall_ms": 39.6,
+      "hybrid_wall_ms": 1565.8,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 11,
+            "col": 11,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 11,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 11,
+            "letter": "V",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 11,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 4,
+            "col": 13,
+            "letter": "S",
+            "is_blank": true
+          },
+          {
+            "row": 5,
+            "col": 13,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 13,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 13,
+            "letter": "V",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 13,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 13,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 193646,
+      "exact_spread_seconds": 1.437246,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 408,
+      "win_cert_seconds": 0.09979,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 5366,
+          "elapsed_ms": 999.5,
+          "wall_ms": 1002.5
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 408,
+          "elapsed_ms": 74.4,
+          "wall_ms": 75.2
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304426,
+      "game_index": 62,
+      "turn_index": 22,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -99,
+      "archived_seed_join_key": 20304426,
+      "diagnostic_seed": 916000022,
+      "archived_move_notation": "3E SOC 25",
+      "archived_move_kind": "play",
+      "control_wall_ms": 14.5,
+      "hybrid_wall_ms": 184.3,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 2,
+            "col": 4,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 6,
+            "letter": "C",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 23,
+        "placements": [
+          {
+            "row": 9,
+            "col": 0,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 1,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 2,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 3,
+            "letter": "C",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 9918,
+      "exact_spread_seconds": 0.167636,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 204,
+          "elapsed_ms": 35.5,
+          "wall_ms": 36.2
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 34,
+          "elapsed_ms": 6.5,
+          "wall_ms": 7.1
+        }
+      },
+      "changed_decision_conversion_status": "proven_no_conversion",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304426,
+      "game_index": 63,
+      "turn_index": 19,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -70,
+      "archived_seed_join_key": 20304426,
+      "diagnostic_seed": 916000023,
+      "archived_move_notation": "N7 ETCH 30",
+      "archived_move_kind": "play",
+      "control_wall_ms": 41.7,
+      "hybrid_wall_ms": 427.0,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 30,
+        "placements": [
+          {
+            "row": 6,
+            "col": 13,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 13,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 13,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 13,
+            "letter": "H",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 10,
+            "col": 10,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 11,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 12,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 34537,
+      "exact_spread_seconds": 0.385004,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 553,
+          "elapsed_ms": 159.9,
+          "wall_ms": 160.8
+        },
+        "hybrid_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 3446,
+          "elapsed_ms": 999.5,
+          "wall_ms": 1002.0
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304427,
+      "game_index": 64,
+      "turn_index": 18,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": 96,
+      "archived_seed_join_key": 20304427,
+      "diagnostic_seed": 916000024,
+      "archived_move_notation": "1A NEIF 42",
+      "archived_move_kind": "play",
+      "control_wall_ms": 14.8,
+      "hybrid_wall_ms": 175.0,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 42,
+        "placements": [
+          {
+            "row": 0,
+            "col": 0,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "letter": "F",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 23,
+        "placements": [
+          {
+            "row": 2,
+            "col": 1,
+            "letter": "Y",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "letter": "H",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 16646,
+      "exact_spread_seconds": 0.163166,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 6410,
+          "elapsed_ms": 999.1,
+          "wall_ms": 1002.7
+        },
+        "hybrid_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 6358,
+          "elapsed_ms": 999.2,
+          "wall_ms": 1003.5
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304430,
+      "game_index": 70,
+      "turn_index": 24,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -67,
+      "archived_seed_join_key": 20304430,
+      "diagnostic_seed": 916000025,
+      "archived_move_notation": "13E HUN 14",
+      "archived_move_kind": "play",
+      "control_wall_ms": 32.8,
+      "hybrid_wall_ms": 1966.2,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 14,
+        "placements": [
+          {
+            "row": 12,
+            "col": 4,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 5,
+            "letter": "U",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 6,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 14,
+        "placements": [
+          {
+            "row": 12,
+            "col": 4,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 5,
+            "letter": "U",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 6,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 480125,
+      "exact_spread_seconds": 1.43534,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2658,
+      "win_cert_seconds": 0.500252,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304431,
+      "game_index": 72,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -46,
+      "archived_seed_join_key": 20304431,
+      "diagnostic_seed": 916000026,
+      "archived_move_notation": "1M JOE 32",
+      "archived_move_kind": "play",
+      "control_wall_ms": 14.9,
+      "hybrid_wall_ms": 69.0,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 32,
+        "placements": [
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 21,
+        "placements": [
+          {
+            "row": 4,
+            "col": 8,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 9,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 10,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 11,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 12,
+            "letter": "S",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 2899,
+      "exact_spread_seconds": 0.053752,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 440,
+          "elapsed_ms": 62.5,
+          "wall_ms": 63.1
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 215,
+          "elapsed_ms": 32.2,
+          "wall_ms": 32.9
+        }
+      },
+      "changed_decision_conversion_status": "proven_no_conversion",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304433,
+      "game_index": 76,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": 69,
+      "archived_seed_join_key": 20304433,
+      "diagnostic_seed": 916000027,
+      "archived_move_notation": "O12 JANE 57",
+      "archived_move_kind": "play",
+      "control_wall_ms": 12.8,
+      "hybrid_wall_ms": 1025.4,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 57,
+        "placements": [
+          {
+            "row": 11,
+            "col": 14,
+            "letter": "J",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 14,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 57,
+        "placements": [
+          {
+            "row": 11,
+            "col": 14,
+            "letter": "J",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 14,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 93673,
+      "exact_spread_seconds": 1.011574,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304433,
+      "game_index": 77,
+      "turn_index": 19,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 8,
+      "archived_seed_join_key": 20304433,
+      "diagnostic_seed": 916000028,
+      "archived_move_notation": "6D VIN 16",
+      "archived_move_kind": "play",
+      "control_wall_ms": 28.8,
+      "hybrid_wall_ms": 1966.2,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 16,
+        "placements": [
+          {
+            "row": 5,
+            "col": 4,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 16,
+        "placements": [
+          {
+            "row": 5,
+            "col": 4,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 116579,
+      "exact_spread_seconds": 1.435799,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2455,
+      "win_cert_seconds": 0.500441,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304434,
+      "game_index": 78,
+      "turn_index": 20,
+      "total_tiles": 13,
+      "bag_count": 0,
+      "current_margin": -52,
+      "archived_seed_join_key": 20304434,
+      "diagnostic_seed": 916000029,
+      "archived_move_notation": "1N TO 29",
+      "archived_move_kind": "play",
+      "control_wall_ms": 157.2,
+      "hybrid_wall_ms": 1965.0,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 29,
+        "placements": [
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "O",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 29,
+        "placements": [
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "O",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 57457,
+      "exact_spread_seconds": 1.329522,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 161,
+      "win_cert_seconds": 0.498691,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304436,
+      "game_index": 82,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": -19,
+      "archived_seed_join_key": 20304436,
+      "diagnostic_seed": 916000030,
+      "archived_move_notation": "15A PARVE 42",
+      "archived_move_kind": "play",
+      "control_wall_ms": 50.9,
+      "hybrid_wall_ms": 1433.0,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 42,
+        "placements": [
+          {
+            "row": 14,
+            "col": 0,
+            "letter": "P",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 1,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 2,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 3,
+            "letter": "V",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 45,
+        "placements": [
+          {
+            "row": 14,
+            "col": 0,
+            "letter": "P",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 1,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 2,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 3,
+            "letter": "V",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 5,
+            "letter": "S",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 147455,
+      "exact_spread_seconds": 1.380298,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 6870,
+          "elapsed_ms": 999.4,
+          "wall_ms": 1003.4
+        },
+        "hybrid_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 6487,
+          "elapsed_ms": 999.4,
+          "wall_ms": 1003.0
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304436,
+      "game_index": 83,
+      "turn_index": 25,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": 107,
+      "archived_seed_join_key": 20304436,
+      "diagnostic_seed": 916000031,
+      "archived_move_notation": "O1 AGO 20",
+      "archived_move_kind": "play",
+      "control_wall_ms": 98.4,
+      "hybrid_wall_ms": 1554.9,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 20,
+        "placements": [
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 14,
+            "letter": "G",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 14,
+            "letter": "O",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 25,
+        "placements": [
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 14,
+            "letter": "G",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 14,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 14,
+            "letter": "S",
+            "is_blank": true
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 242110,
+      "exact_spread_seconds": 1.361847,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 647,
+      "win_cert_seconds": 0.089085,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 640,
+          "elapsed_ms": 532.0,
+          "wall_ms": 532.9
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 647,
+          "elapsed_ms": 87.1,
+          "wall_ms": 88.0
+        }
+      },
+      "changed_decision_conversion_status": "proven_win_to_win",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304437,
+      "game_index": 85,
+      "turn_index": 19,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -91,
+      "archived_seed_join_key": 20304437,
+      "diagnostic_seed": 916000032,
+      "archived_move_notation": "15H HAIRLInE 83",
+      "archived_move_kind": "play",
+      "control_wall_ms": 30.1,
+      "hybrid_wall_ms": 1478.8,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 83,
+        "placements": [
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 9,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 11,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 13,
+            "letter": "N",
+            "is_blank": true
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 83,
+        "placements": [
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 9,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 11,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 13,
+            "letter": "K",
+            "is_blank": true
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 292808,
+      "exact_spread_seconds": 1.435333,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.012407,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": true,
+          "terminal_margin_search_perspective": 24,
+          "nodes": 0,
+          "elapsed_ms": 0.0,
+          "wall_ms": 0.0
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": true,
+          "terminal_margin_search_perspective": 24,
+          "nodes": 0,
+          "elapsed_ms": 0.0,
+          "wall_ms": 0.0
+        }
+      },
+      "changed_decision_conversion_status": "proven_win_to_win",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304438,
+      "game_index": 87,
+      "turn_index": 21,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": 81,
+      "archived_seed_join_key": 20304438,
+      "diagnostic_seed": 916000033,
+      "archived_move_notation": "4L HAO 24",
+      "archived_move_kind": "play",
+      "control_wall_ms": 90.1,
+      "hybrid_wall_ms": 1695.5,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 24,
+        "placements": [
+          {
+            "row": 3,
+            "col": 11,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 12,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 13,
+            "letter": "O",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 23,
+        "placements": [
+          {
+            "row": 1,
+            "col": 10,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 11,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 284045,
+      "exact_spread_seconds": 1.377981,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 1534,
+      "win_cert_seconds": 0.229598,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 6145,
+          "elapsed_ms": 999.4,
+          "wall_ms": 1005.1
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 1534,
+          "elapsed_ms": 242.2,
+          "wall_ms": 244.1
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304439,
+      "game_index": 88,
+      "turn_index": 20,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 179,
+      "archived_seed_join_key": 20304439,
+      "diagnostic_seed": 916000034,
+      "archived_move_notation": "L10 NAIF 35",
+      "archived_move_kind": "play",
+      "control_wall_ms": 16.1,
+      "hybrid_wall_ms": 1965.8,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 35,
+        "placements": [
+          {
+            "row": 9,
+            "col": 11,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 11,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 11,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 11,
+            "letter": "F",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 35,
+        "placements": [
+          {
+            "row": 9,
+            "col": 11,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 11,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 11,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 11,
+            "letter": "F",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 324215,
+      "exact_spread_seconds": 1.4495,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4681,
+      "win_cert_seconds": 0.500619,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304439,
+      "game_index": 89,
+      "turn_index": 21,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": -245,
+      "archived_seed_join_key": 20304439,
+      "diagnostic_seed": 916000035,
+      "archived_move_notation": "5J CRY 16",
+      "archived_move_kind": "play",
+      "control_wall_ms": 24.1,
+      "hybrid_wall_ms": 1965.4,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 16,
+        "placements": [
+          {
+            "row": 4,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 11,
+            "letter": "Y",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 16,
+        "placements": [
+          {
+            "row": 4,
+            "col": 10,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 11,
+            "letter": "Y",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 199116,
+      "exact_spread_seconds": 1.447626,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 1966,
+      "win_cert_seconds": 0.500688,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304440,
+      "game_index": 90,
+      "turn_index": 18,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -55,
+      "archived_seed_join_key": 20304440,
+      "diagnostic_seed": 916000036,
+      "archived_move_notation": "3K JAKE 30",
+      "archived_move_kind": "play",
+      "control_wall_ms": 25.3,
+      "hybrid_wall_ms": 1966.4,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 30,
+        "placements": [
+          {
+            "row": 2,
+            "col": 10,
+            "letter": "J",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 12,
+            "letter": "K",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 13,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 30,
+        "placements": [
+          {
+            "row": 2,
+            "col": 10,
+            "letter": "J",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 12,
+            "letter": "K",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 13,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 198299,
+      "exact_spread_seconds": 1.439688,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2671,
+      "win_cert_seconds": 0.501388,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304441,
+      "game_index": 92,
+      "turn_index": 22,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": 46,
+      "archived_seed_join_key": 20304441,
+      "diagnostic_seed": 916000037,
+      "archived_move_notation": "C13 OOF 18",
+      "archived_move_kind": "play",
+      "control_wall_ms": 8.8,
+      "hybrid_wall_ms": 418.6,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 12,
+            "col": 2,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 2,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 2,
+            "letter": "F",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 7,
+        "placements": [
+          {
+            "row": 13,
+            "col": 2,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 3,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 4,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 5,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 61240,
+      "exact_spread_seconds": 0.411439,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 12240,
+          "elapsed_ms": 999.1,
+          "wall_ms": 1003.8
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 3963,
+          "elapsed_ms": 518.4,
+          "wall_ms": 520.7
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304441,
+      "game_index": 93,
+      "turn_index": 25,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -140,
+      "archived_seed_join_key": 20304441,
+      "diagnostic_seed": 916000038,
+      "archived_move_notation": "O13 KEF 30",
+      "archived_move_kind": "play",
+      "control_wall_ms": 10.6,
+      "hybrid_wall_ms": 514.6,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 30,
+        "placements": [
+          {
+            "row": 13,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 14,
+            "letter": "F",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 18,
+        "placements": [
+          {
+            "row": 9,
+            "col": 1,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 2,
+            "letter": "C",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 66235,
+      "exact_spread_seconds": 0.50405,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 2388,
+          "elapsed_ms": 307.3,
+          "wall_ms": 308.9
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 4785,
+          "elapsed_ms": 549.2,
+          "wall_ms": 551.5
+        }
+      },
+      "changed_decision_conversion_status": "proven_no_conversion",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304442,
+      "game_index": 94,
+      "turn_index": 24,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -41,
+      "archived_seed_join_key": 20304442,
+      "diagnostic_seed": 916000039,
+      "archived_move_notation": "8A HEIR 24",
+      "archived_move_kind": "play",
+      "control_wall_ms": 8.0,
+      "hybrid_wall_ms": 430.3,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 24,
+        "placements": [
+          {
+            "row": 7,
+            "col": 0,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 3,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 24,
+        "placements": [
+          {
+            "row": 7,
+            "col": 0,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 3,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 78591,
+      "exact_spread_seconds": 0.42286,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304443,
+      "game_index": 97,
+      "turn_index": 21,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -42,
+      "archived_seed_join_key": 20304443,
+      "diagnostic_seed": 916000040,
+      "archived_move_notation": "1I BESTIAL 93",
+      "archived_move_kind": "play",
+      "control_wall_ms": 14.1,
+      "hybrid_wall_ms": 1374.7,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 93,
+        "placements": [
+          {
+            "row": 0,
+            "col": 8,
+            "letter": "B",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 9,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 10,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 11,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "L",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 93,
+        "placements": [
+          {
+            "row": 0,
+            "col": 8,
+            "letter": "B",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 9,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 10,
+            "letter": "S",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 11,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 13,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 14,
+            "letter": "E",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 155483,
+      "exact_spread_seconds": 1.361303,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": true,
+          "terminal_margin_search_perspective": 61,
+          "nodes": 0,
+          "elapsed_ms": 0.0,
+          "wall_ms": 0.0
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": true,
+          "terminal_margin_search_perspective": 61,
+          "nodes": 0,
+          "elapsed_ms": 0.0,
+          "wall_ms": 0.0
+        }
+      },
+      "changed_decision_conversion_status": "proven_win_to_win",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304444,
+      "game_index": 98,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": -25,
+      "archived_seed_join_key": 20304444,
+      "diagnostic_seed": 916000041,
+      "archived_move_notation": "14D ELF 38",
+      "archived_move_kind": "play",
+      "control_wall_ms": 13.2,
+      "hybrid_wall_ms": 1487.2,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 38,
+        "placements": [
+          {
+            "row": 13,
+            "col": 3,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 4,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 5,
+            "letter": "F",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 34,
+        "placements": [
+          {
+            "row": 13,
+            "col": 5,
+            "letter": "F",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 6,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 7,
+            "letter": "R",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 8,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 9,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 10,
+            "letter": "L",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 466636,
+      "exact_spread_seconds": 1.452577,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 131,
+      "win_cert_seconds": 0.020996,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 8409,
+          "elapsed_ms": 999.1,
+          "wall_ms": 1004.4
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": 1,
+          "terminal": false,
+          "nodes": 131,
+          "elapsed_ms": 18.7,
+          "wall_ms": 19.3
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304444,
+      "game_index": 99,
+      "turn_index": 21,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -146,
+      "archived_seed_join_key": 20304444,
+      "diagnostic_seed": 916000042,
+      "archived_move_notation": "14F QI 33",
+      "archived_move_kind": "play",
+      "control_wall_ms": 158.9,
+      "hybrid_wall_ms": 1967.6,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 33,
+        "placements": [
+          {
+            "row": 13,
+            "col": 5,
+            "letter": "Q",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 6,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 33,
+        "placements": [
+          {
+            "row": 13,
+            "col": 5,
+            "letter": "Q",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 6,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 335994,
+      "exact_spread_seconds": 1.21586,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 602,
+      "win_cert_seconds": 0.50179,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304445,
+      "game_index": 100,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -40,
+      "archived_seed_join_key": 20304445,
+      "diagnostic_seed": 916000043,
+      "archived_move_notation": "14H KEG 27",
+      "archived_move_kind": "play",
+      "control_wall_ms": 11.4,
+      "hybrid_wall_ms": 68.5,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 27,
+        "placements": [
+          {
+            "row": 13,
+            "col": 8,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 9,
+            "letter": "G",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 27,
+        "placements": [
+          {
+            "row": 9,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 1,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 1,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 1,
+            "letter": "R",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 5678,
+      "exact_spread_seconds": 0.059754,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 2,
+          "elapsed_ms": 0.5,
+          "wall_ms": 1.0
+        },
+        "hybrid_child": {
+          "complete": true,
+          "category": -1,
+          "terminal": false,
+          "nodes": 2,
+          "elapsed_ms": 0.4,
+          "wall_ms": 0.8
+        }
+      },
+      "changed_decision_conversion_status": "proven_no_conversion",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304446,
+      "game_index": 102,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": 46,
+      "archived_seed_join_key": 20304446,
+      "diagnostic_seed": 916000044,
+      "archived_move_notation": "3J YO 22",
+      "archived_move_kind": "play",
+      "control_wall_ms": 12.8,
+      "hybrid_wall_ms": 47.0,
+      "hybrid_decision_source": "exact_spread",
+      "changed_vs_guarded_control": true,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 22,
+        "placements": [
+          {
+            "row": 2,
+            "col": 9,
+            "letter": "Y",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 10,
+            "letter": "O",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 17,
+        "placements": [
+          {
+            "row": 4,
+            "col": 4,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 4,
+            "letter": "N",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 4,
+            "letter": "O",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": true,
+      "exact_spread_nodes": 1901,
+      "exact_spread_seconds": 0.035561,
+      "win_cert_attempted": false,
+      "win_cert_completed": false,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.0,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0,
+      "changed_decision_child_proofs": {
+        "control_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 5185,
+          "elapsed_ms": 999.1,
+          "wall_ms": 1001.3
+        },
+        "hybrid_child": {
+          "complete": false,
+          "category": null,
+          "terminal": false,
+          "nodes": 8187,
+          "elapsed_ms": 999.1,
+          "wall_ms": 1001.9
+        }
+      },
+      "changed_decision_conversion_status": "unresolved_proof",
+      "child_proof_note": "Child category is an optimal-reply proof from the actual post-action state; it does not establish later execution."
+    },
+    {
+      "seed": 20304446,
+      "game_index": 103,
+      "turn_index": 21,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": 171,
+      "archived_seed_join_key": 20304446,
+      "diagnostic_seed": 916000045,
+      "archived_move_notation": "14H DEFT 13",
+      "archived_move_kind": "play",
+      "control_wall_ms": 16.9,
+      "hybrid_wall_ms": 1966.5,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 13,
+        "placements": [
+          {
+            "row": 13,
+            "col": 7,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 10,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 13,
+        "placements": [
+          {
+            "row": 13,
+            "col": 7,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 10,
+            "letter": "T",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 333944,
+      "exact_spread_seconds": 1.448361,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4602,
+      "win_cert_seconds": 0.500782,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304447,
+      "game_index": 105,
+      "turn_index": 23,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -99,
+      "archived_seed_join_key": 20304447,
+      "diagnostic_seed": 916000046,
+      "archived_move_notation": "9A IN 13",
+      "archived_move_kind": "play",
+      "control_wall_ms": 26.2,
+      "hybrid_wall_ms": 1965.1,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 13,
+        "placements": [
+          {
+            "row": 8,
+            "col": 0,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 1,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 13,
+        "placements": [
+          {
+            "row": 8,
+            "col": 0,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 1,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 291816,
+      "exact_spread_seconds": 1.439816,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2119,
+      "win_cert_seconds": 0.499558,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304449,
+      "game_index": 108,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": 34,
+      "archived_seed_join_key": 20304449,
+      "diagnostic_seed": 916000047,
+      "archived_move_notation": "15C DeLICTS 85",
+      "archived_move_kind": "play",
+      "control_wall_ms": 29.5,
+      "hybrid_wall_ms": 1473.8,
+      "hybrid_decision_source": "win_certificate",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 85,
+        "placements": [
+          {
+            "row": 14,
+            "col": 2,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 3,
+            "letter": "E",
+            "is_blank": true
+          },
+          {
+            "row": 14,
+            "col": 4,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 5,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 6,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 7,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "S",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 85,
+        "placements": [
+          {
+            "row": 14,
+            "col": 2,
+            "letter": "D",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 3,
+            "letter": "E",
+            "is_blank": true
+          },
+          {
+            "row": 14,
+            "col": 4,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 5,
+            "letter": "I",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 6,
+            "letter": "C",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 7,
+            "letter": "T",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 8,
+            "letter": "S",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 235523,
+      "exact_spread_seconds": 1.438909,
+      "win_cert_attempted": true,
+      "win_cert_completed": true,
+      "win_cert_nodes": 0,
+      "win_cert_seconds": 0.008428,
+      "fallback": false,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304450,
+      "game_index": 110,
+      "turn_index": 22,
+      "total_tiles": 12,
+      "bag_count": 0,
+      "current_margin": -118,
+      "archived_seed_join_key": 20304450,
+      "diagnostic_seed": 916000048,
+      "archived_move_notation": "B2 FLAMEN 39",
+      "archived_move_kind": "play",
+      "control_wall_ms": 17.2,
+      "hybrid_wall_ms": 1966.0,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 39,
+        "placements": [
+          {
+            "row": 1,
+            "col": 1,
+            "letter": "F",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 1,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 39,
+        "placements": [
+          {
+            "row": 1,
+            "col": 1,
+            "letter": "F",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "letter": "L",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "letter": "A",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "letter": "M",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "letter": "E",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 1,
+            "letter": "N",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 272218,
+      "exact_spread_seconds": 1.450467,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 2578,
+      "win_cert_seconds": 0.499735,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304450,
+      "game_index": 111,
+      "turn_index": 23,
+      "total_tiles": 11,
+      "bag_count": 0,
+      "current_margin": -11,
+      "archived_seed_join_key": 20304450,
+      "diagnostic_seed": 916000049,
+      "archived_move_notation": "E5 ZOA 12",
+      "archived_move_kind": "play",
+      "control_wall_ms": 11.9,
+      "hybrid_wall_ms": 1965.3,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 12,
+        "placements": [
+          {
+            "row": 5,
+            "col": 4,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 4,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 12,
+        "placements": [
+          {
+            "row": 5,
+            "col": 4,
+            "letter": "O",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 4,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 390447,
+      "exact_spread_seconds": 1.458603,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 4535,
+      "win_cert_seconds": 0.49997,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304451,
+      "game_index": 113,
+      "turn_index": 19,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -5,
+      "archived_seed_join_key": 20304451,
+      "diagnostic_seed": 916000050,
+      "archived_move_notation": "2J WHA 40",
+      "archived_move_kind": "play",
+      "control_wall_ms": 21.3,
+      "hybrid_wall_ms": 1965.8,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 40,
+        "placements": [
+          {
+            "row": 1,
+            "col": 9,
+            "letter": "W",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 10,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 11,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 40,
+        "placements": [
+          {
+            "row": 1,
+            "col": 9,
+            "letter": "W",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 10,
+            "letter": "H",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 11,
+            "letter": "A",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 171278,
+      "exact_spread_seconds": 1.445947,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3030,
+      "win_cert_seconds": 0.500446,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304452,
+      "game_index": 114,
+      "turn_index": 28,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -123,
+      "archived_seed_join_key": 20304452,
+      "diagnostic_seed": 916000051,
+      "archived_move_notation": "M3 QI 23",
+      "archived_move_kind": "play",
+      "control_wall_ms": 17.5,
+      "hybrid_wall_ms": 1965.8,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 23,
+        "placements": [
+          {
+            "row": 2,
+            "col": 12,
+            "letter": "Q",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 23,
+        "placements": [
+          {
+            "row": 2,
+            "col": 12,
+            "letter": "Q",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 12,
+            "letter": "I",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 575473,
+      "exact_spread_seconds": 1.447084,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3827,
+      "win_cert_seconds": 0.499656,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    },
+    {
+      "seed": 20304452,
+      "game_index": 115,
+      "turn_index": 21,
+      "total_tiles": 14,
+      "bag_count": 0,
+      "current_margin": -68,
+      "archived_seed_join_key": 20304452,
+      "diagnostic_seed": 916000052,
+      "archived_move_notation": "7H QI 22",
+      "archived_move_kind": "play",
+      "control_wall_ms": 17.2,
+      "hybrid_wall_ms": 1965.8,
+      "hybrid_decision_source": "incumbent_fallback",
+      "changed_vs_guarded_control": false,
+      "control_matches_archived_move": true,
+      "control_move": {
+        "kind": "play",
+        "score": 22,
+        "placements": [
+          {
+            "row": 6,
+            "col": 7,
+            "letter": "Q",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "hybrid_move": {
+        "kind": "play",
+        "score": 22,
+        "placements": [
+          {
+            "row": 6,
+            "col": 7,
+            "letter": "Q",
+            "is_blank": false
+          }
+        ],
+        "exchange": []
+      },
+      "exact_spread_attempted": true,
+      "exact_spread_completed": false,
+      "exact_spread_nodes": 575573,
+      "exact_spread_seconds": 1.452644,
+      "win_cert_attempted": true,
+      "win_cert_completed": false,
+      "win_cert_nodes": 3343,
+      "win_cert_seconds": 0.499258,
+      "fallback": true,
+      "decision_deadline_overrun_ms": 0.0
+    }
+  ]
+}

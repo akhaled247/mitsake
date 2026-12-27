@@ -1,0 +1,604 @@
+{
+  "schema": "mitsake-win-cert-11-14-scope-fast-supplement/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "bounded_child_proof_supplement_no_new_games",
+  "base_artifact": "docs/research/discovery/ANYTIME_WIN_CERT_11_14_SCOPE_M1475_2026-12-27.json",
+  "supplement_artifact": "docs/research/discovery/ANYTIME_WIN_CERT_11_14_SCOPE_M1475_SUPPLEMENT_2026-12-27.json",
+  "engine_revision": "9ef7a5df75406dc5754dc552eb59f0e626f989ec",
+  "config": {
+    "budget_ms_per_unresolved_child": 4000,
+    "time_cap_s": 60.0
+  },
+  "summary": {
+    "unresolved_child_arms_before": 9,
+    "attempted": 9,
+    "skipped_due_to_cap": 0,
+    "newly_complete_children": 9,
+    "supplement_wall_s": 1.0,
+    "final_changed_conversion_counts": {
+      "proven_no_conversion": 6,
+      "proven_win_to_win": 12
+    },
+    "final_unresolved_changed_rows": 0,
+    "final_proven_conversion_rows": [],
+    "note": "Child proofs are optimal-reply state guarantees, not later execution."
+  },
+  "attempts": [
+    {
+      "seed": 20304411,
+      "game_index": 32,
+      "turn_index": 22,
+      "arm": "control_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 66,
+      "category": 1,
+      "nodes": 1895,
+      "elapsed_ms": 45.7,
+      "wall_ms": 46.4
+    },
+    {
+      "seed": 20304425,
+      "game_index": 60,
+      "turn_index": 20,
+      "arm": "control_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 199,
+      "category": 1,
+      "nodes": 24663,
+      "elapsed_ms": 424.8,
+      "wall_ms": 425.5
+    },
+    {
+      "seed": 20304426,
+      "game_index": 63,
+      "turn_index": 19,
+      "arm": "hybrid_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": -51,
+      "category": -1,
+      "nodes": 2445,
+      "elapsed_ms": 48.6,
+      "wall_ms": 49.4
+    },
+    {
+      "seed": 20304427,
+      "game_index": 64,
+      "turn_index": 18,
+      "arm": "hybrid_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 140,
+      "category": 1,
+      "nodes": 1095,
+      "elapsed_ms": 15.6,
+      "wall_ms": 16.1
+    },
+    {
+      "seed": 20304436,
+      "game_index": 82,
+      "turn_index": 20,
+      "arm": "control_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 6,
+      "category": 1,
+      "nodes": 1648,
+      "elapsed_ms": 34.8,
+      "wall_ms": 35.3
+    },
+    {
+      "seed": 20304436,
+      "game_index": 82,
+      "turn_index": 20,
+      "arm": "hybrid_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 15,
+      "category": 1,
+      "nodes": 1217,
+      "elapsed_ms": 14.0,
+      "wall_ms": 14.6
+    },
+    {
+      "seed": 20304438,
+      "game_index": 87,
+      "turn_index": 21,
+      "arm": "control_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 105,
+      "category": 1,
+      "nodes": 2626,
+      "elapsed_ms": 28.4,
+      "wall_ms": 29.0
+    },
+    {
+      "seed": 20304444,
+      "game_index": 98,
+      "turn_index": 20,
+      "arm": "control_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 31,
+      "category": 1,
+      "nodes": 83080,
+      "elapsed_ms": 247.9,
+      "wall_ms": 248.5
+    },
+    {
+      "seed": 20304446,
+      "game_index": 102,
+      "turn_index": 20,
+      "arm": "control_child",
+      "attempted": true,
+      "budget_ms": 4000,
+      "complete": true,
+      "score_diff": 36,
+      "category": 1,
+      "nodes": 524,
+      "elapsed_ms": 13.3,
+      "wall_ms": 14.0
+    }
+  ],
+  "rows": [
+    {
+      "seed": 20304401,
+      "game_index": 13,
+      "turn_index": 27,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 214,
+        "elapsed_ms": 18.2,
+        "wall_ms": 18.9
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 257,
+        "elapsed_ms": 23.9,
+        "wall_ms": 24.7
+      },
+      "combined_status": "proven_no_conversion"
+    },
+    {
+      "seed": 20304402,
+      "game_index": 15,
+      "turn_index": 31,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 2834,
+        "elapsed_ms": 249.1,
+        "wall_ms": 250.5
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 3201,
+        "elapsed_ms": 329.9,
+        "wall_ms": 331.6
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304411,
+      "game_index": 32,
+      "turn_index": 22,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1895,
+        "elapsed_ms": 45.7,
+        "wall_ms": 46.4,
+        "source": "fast_exact_child_solver"
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1032,
+        "elapsed_ms": 148.5,
+        "wall_ms": 149.6
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304425,
+      "game_index": 60,
+      "turn_index": 20,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 24663,
+        "elapsed_ms": 424.8,
+        "wall_ms": 425.5,
+        "source": "fast_exact_child_solver"
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 408,
+        "elapsed_ms": 74.4,
+        "wall_ms": 75.2
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304426,
+      "game_index": 62,
+      "turn_index": 22,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 204,
+        "elapsed_ms": 35.5,
+        "wall_ms": 36.2
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 34,
+        "elapsed_ms": 6.5,
+        "wall_ms": 7.1
+      },
+      "combined_status": "proven_no_conversion"
+    },
+    {
+      "seed": 20304426,
+      "game_index": 63,
+      "turn_index": 19,
+      "total_tiles": 13,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 553,
+        "elapsed_ms": 159.9,
+        "wall_ms": 160.8
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 2445,
+        "elapsed_ms": 48.6,
+        "wall_ms": 49.4,
+        "source": "fast_exact_child_solver"
+      },
+      "combined_status": "proven_no_conversion"
+    },
+    {
+      "seed": 20304427,
+      "game_index": 64,
+      "turn_index": 18,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": true,
+        "category": 1,
+        "nodes": 6427,
+        "elapsed_ms": 1045.7,
+        "wall_ms": 1049.4
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1095,
+        "elapsed_ms": 15.6,
+        "wall_ms": 16.1,
+        "source": "fast_exact_child_solver"
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304431,
+      "game_index": 72,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 440,
+        "elapsed_ms": 62.5,
+        "wall_ms": 63.1
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 215,
+        "elapsed_ms": 32.2,
+        "wall_ms": 32.9
+      },
+      "combined_status": "proven_no_conversion"
+    },
+    {
+      "seed": 20304436,
+      "game_index": 82,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1648,
+        "elapsed_ms": 34.8,
+        "wall_ms": 35.3,
+        "source": "fast_exact_child_solver"
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1217,
+        "elapsed_ms": 14.0,
+        "wall_ms": 14.6,
+        "source": "fast_exact_child_solver"
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304436,
+      "game_index": 83,
+      "turn_index": 25,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 640,
+        "elapsed_ms": 532.0,
+        "wall_ms": 532.9
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 647,
+        "elapsed_ms": 87.1,
+        "wall_ms": 88.0
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304437,
+      "game_index": 85,
+      "turn_index": 19,
+      "total_tiles": 14,
+      "hybrid_decision_source": "win_certificate",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": true,
+        "terminal_margin_search_perspective": 24,
+        "nodes": 0,
+        "elapsed_ms": 0.0,
+        "wall_ms": 0.0
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": true,
+        "terminal_margin_search_perspective": 24,
+        "nodes": 0,
+        "elapsed_ms": 0.0,
+        "wall_ms": 0.0
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304438,
+      "game_index": 87,
+      "turn_index": 21,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 2626,
+        "elapsed_ms": 28.4,
+        "wall_ms": 29.0,
+        "source": "fast_exact_child_solver"
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 1534,
+        "elapsed_ms": 242.2,
+        "wall_ms": 244.1
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304441,
+      "game_index": 92,
+      "turn_index": 22,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": true,
+        "category": 1,
+        "nodes": 27505,
+        "elapsed_ms": 1395.2,
+        "wall_ms": 1401.7
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 3963,
+        "elapsed_ms": 518.4,
+        "wall_ms": 520.7
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304441,
+      "game_index": 93,
+      "turn_index": 25,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 2388,
+        "elapsed_ms": 307.3,
+        "wall_ms": 308.9
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 4785,
+        "elapsed_ms": 549.2,
+        "wall_ms": 551.5
+      },
+      "combined_status": "proven_no_conversion"
+    },
+    {
+      "seed": 20304443,
+      "game_index": 97,
+      "turn_index": 21,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": true,
+        "terminal_margin_search_perspective": 61,
+        "nodes": 0,
+        "elapsed_ms": 0.0,
+        "wall_ms": 0.0
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": true,
+        "terminal_margin_search_perspective": 61,
+        "nodes": 0,
+        "elapsed_ms": 0.0,
+        "wall_ms": 0.0
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304444,
+      "game_index": 98,
+      "turn_index": 20,
+      "total_tiles": 12,
+      "hybrid_decision_source": "win_certificate",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 83080,
+        "elapsed_ms": 247.9,
+        "wall_ms": 248.5,
+        "source": "fast_exact_child_solver"
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 131,
+        "elapsed_ms": 18.7,
+        "wall_ms": 19.3
+      },
+      "combined_status": "proven_win_to_win"
+    },
+    {
+      "seed": 20304445,
+      "game_index": 100,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 2,
+        "elapsed_ms": 0.5,
+        "wall_ms": 1.0
+      },
+      "hybrid_child": {
+        "complete": true,
+        "category": -1,
+        "terminal": false,
+        "nodes": 2,
+        "elapsed_ms": 0.4,
+        "wall_ms": 0.8
+      },
+      "combined_status": "proven_no_conversion"
+    },
+    {
+      "seed": 20304446,
+      "game_index": 102,
+      "turn_index": 20,
+      "total_tiles": 11,
+      "hybrid_decision_source": "exact_spread",
+      "control_child": {
+        "complete": true,
+        "category": 1,
+        "terminal": false,
+        "nodes": 524,
+        "elapsed_ms": 13.3,
+        "wall_ms": 14.0,
+        "source": "fast_exact_child_solver"
+      },
+      "hybrid_child": {
+        "supplemental_attempt": true,
+        "budget_ms": 4000,
+        "complete": true,
+        "category": 1,
+        "nodes": 11183,
+        "elapsed_ms": 1226.9,
+        "wall_ms": 1231.1
+      },
+      "combined_status": "proven_win_to_win"
+    }
+  ]
+}
