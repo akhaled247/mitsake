@@ -1688,6 +1688,37 @@ pub fn cache_child_context_after_placements(
     });
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CompactPlay {
+    pub score: i32,
+    pub horizontal: bool,
+    pub len: u8,
+    pub packed: [u16; 7],
+}
+
+impl CompactPlay {
+    fn from_placements(
+        score: i32,
+        horizontal: bool,
+        placed: &[(usize, usize, u8, bool)],
+    ) -> Self {
+        let mut packed = [0u16; 7];
+        let count = placed.len().min(7);
+        for (index, &(row, col, letter_idx, is_blank)) in placed.iter().take(count).enumerate() {
+            packed[index] = ((row as u16) & 0x0f)
+                | (((col as u16) & 0x0f) << 4)
+                | (((letter_idx as u16) & 0x1f) << 8)
+                | ((is_blank as u16) << 13);
+        }
+        Self {
+            score,
+            horizontal,
+            len: count as u8,
+            packed,
+        }
+    }
+}
+
 struct ScanAcc {
     running_max: i32,
     running_count: i32,
@@ -1695,6 +1726,9 @@ struct ScanAcc {
     best: Option<ScoredPlacement>,
     track_best: bool,
     track_all: bool,
+    track_compact_all: bool,
+    compact_all: Vec<CompactPlay>,
+    compact_seen: std::collections::HashSet<u128>,
     /// EX-206: track best by score + leave(remaining rack) instead of score.
     track_equity: bool,
     track_softmax: bool,
@@ -1765,6 +1799,9 @@ pub fn generate_plays_max_score(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -1842,6 +1879,9 @@ fn generate_plays_max_score_with_context(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -2013,6 +2053,9 @@ pub fn generate_plays_max_score_profiled(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -2693,6 +2736,9 @@ fn best_play_scan_acc(rack_counts: &[i32; 27]) -> ScanAcc {
         best: None,
         track_best: true,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -3728,6 +3774,9 @@ pub fn generate_plays_best_with_context(
         best: None,
         track_best: true,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -4158,6 +4207,9 @@ fn generate_plays_best_with_context_profiled(
         best: None,
         track_best: true,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -4541,6 +4593,9 @@ fn new_best_scan_acc() -> ScanAcc {
         best: None,
         track_best: true,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -4774,6 +4829,9 @@ pub fn generate_plays_best_static_equity(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: true,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -4851,6 +4909,9 @@ fn generate_plays_best_static_equity_with_context(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: true,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -4922,6 +4983,9 @@ pub fn generate_plays_softmax_probability(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: true,
         softmax_compact_dedup: compact_dedup,
@@ -4999,6 +5063,9 @@ pub fn generate_plays_softmax_sample(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: true,
         softmax_compact_dedup: true,
@@ -5073,6 +5140,9 @@ pub fn generate_plays_topk_static_equity(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: true,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -5146,6 +5216,9 @@ pub fn generate_plays_topk_score(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -5224,6 +5297,111 @@ pub fn generate_plays_all(
         );
     }
     AllPlaysResult { plays: acc.all }
+}
+
+/// Reusable scratch for compact exact-endgame play generation. Avoids
+/// per-node anchor/lane allocations and retains dedup/output capacity.
+pub struct CompactWorkspace {
+    acc: ScanAcc,
+    empty_anchors: std::collections::HashSet<(usize, usize)>,
+}
+
+impl CompactWorkspace {
+    pub fn new() -> Self {
+        let mut acc = all_plays_acc();
+        acc.track_all = false;
+        acc.track_compact_all = true;
+        Self {
+            acc,
+            empty_anchors: std::collections::HashSet::new(),
+        }
+    }
+
+    pub fn generate(
+        &mut self,
+        board: &[u8; CELLS],
+        rack_counts: &[i32; 27],
+        cross_masks: &[u32],
+        trie: &Trie,
+    ) -> &[CompactPlay] {
+        let empty = board_empty(board);
+        self.acc.compact_all.clear();
+        self.acc.compact_seen.clear();
+        self.acc.running_count = 0;
+        self.acc.running_max = 0;
+        let mut h_masks = [0u16; BOARD_SIZE];
+        let mut v_masks = [0u16; BOARD_SIZE];
+        if empty {
+            h_masks[CENTER] = 1u16 << CENTER;
+            v_masks[CENTER] = 1u16 << CENTER;
+        } else {
+            for row in 0..BOARD_SIZE {
+                for col in 0..BOARD_SIZE {
+                    let idx = row * BOARD_SIZE + col;
+                    if board[idx] != 0 {
+                        continue;
+                    }
+                    let adjacent = (row > 0 && board[idx - BOARD_SIZE] != 0)
+                        || (row + 1 < BOARD_SIZE && board[idx + BOARD_SIZE] != 0)
+                        || (col > 0 && board[idx - 1] != 0)
+                        || (col + 1 < BOARD_SIZE && board[idx + 1] != 0);
+                    if adjacent {
+                        h_masks[row] |= 1u16 << col;
+                        v_masks[col] |= 1u16 << row;
+                    }
+                }
+            }
+        }
+        let mut counts = *rack_counts;
+        let CompactWorkspace { acc, empty_anchors } = self;
+        for horizontal in [true, false] {
+            for fixed in 0..BOARD_SIZE {
+                let mask = if horizontal {
+                    h_masks[fixed]
+                } else {
+                    v_masks[fixed]
+                };
+                if mask == 0 {
+                    continue;
+                }
+                let mut indexes = [0usize; BOARD_SIZE];
+                let mut count = 0usize;
+                for index in 0..BOARD_SIZE {
+                    if mask & (1u16 << index) != 0 {
+                        indexes[count] = index;
+                        count += 1;
+                    }
+                }
+                scan_line(
+                    board,
+                    trie,
+                    &mut counts,
+                    empty_anchors,
+                    horizontal,
+                    fixed,
+                    &indexes[..count],
+                    acc,
+                    cross_masks,
+                    None,
+                );
+            }
+        }
+        &acc.compact_all
+    }
+}
+
+/// Generate compact legal plays (score, orientation, packed placements) with
+/// allocation-free scoring for exact endgame search.
+pub fn generate_compact_plays(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    cross_masks: &[u32],
+    trie: &Trie,
+) -> Vec<CompactPlay> {
+    let mut workspace = CompactWorkspace::new();
+    workspace
+        .generate(board, rack_counts, cross_masks, trie)
+        .to_vec()
 }
 
 /// Stream unique legal plays in normal GADDAG lane order. The callback can
@@ -5367,6 +5545,9 @@ fn all_plays_acc() -> ScanAcc {
         best: None,
         track_best: false,
         track_all: true,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -5429,6 +5610,9 @@ pub fn generate_bingo_letter_patterns(
         best: None,
         track_best: false,
         track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
         track_equity: false,
         track_softmax: false,
         softmax_compact_dedup: false,
@@ -5583,6 +5767,20 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
             }
             return;
         }
+        if acc.track_compact_all {
+            let key = compact_placement_key(placed);
+            if !acc.compact_seen.insert(key) {
+                return;
+            }
+            if let Some(score) =
+                crate::score::placement_score_generated(board, placed, horizontal)
+            {
+                acc.running_count += 1;
+                acc.compact_all
+                    .push(CompactPlay::from_placements(score, horizontal, placed));
+            }
+            return;
+        }
         if acc.track_softmax {
             let compact_key = compact_placement_key(placed);
             if acc.softmax_compact_dedup {
@@ -5712,6 +5910,46 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         board[row * BOARD_SIZE + col]
     }
 
+    #[derive(Clone, Copy)]
+    struct PlacedStack {
+        items: [(usize, usize, u8, bool); BOARD_SIZE],
+        len: usize,
+    }
+
+    impl PlacedStack {
+        fn new() -> Self {
+            Self {
+                items: [(0, 0, 0, false); BOARD_SIZE],
+                len: 0,
+            }
+        }
+        #[inline]
+        fn clear(&mut self) {
+            self.len = 0;
+        }
+        #[inline]
+        fn is_empty(&self) -> bool {
+            self.len == 0
+        }
+        #[inline]
+        fn push(&mut self, item: (usize, usize, u8, bool)) {
+            if self.len < self.items.len() {
+                self.items[self.len] = item;
+                self.len += 1;
+            }
+        }
+        #[inline]
+        fn pop(&mut self) {
+            if self.len > 0 {
+                self.len -= 1;
+            }
+        }
+        #[inline]
+        fn as_slice(&self) -> &[(usize, usize, u8, bool)] {
+            &self.items[..self.len]
+        }
+    }
+
     fn walk<const SPLIT: bool>(
         trie: &Trie,
         board: &[u8; CELLS],
@@ -5720,7 +5958,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         fixed: usize,
         node: u32,
         index: usize,
-        placed: &mut Vec<(usize, usize, u8, bool)>,
+        placed: &mut PlacedStack,
         mask_at: &dyn Fn(usize) -> u32,
         record: &mut dyn FnMut(&[(usize, usize, u8, bool)]),
         stopped: &Cell<bool>,
@@ -5738,7 +5976,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     let next_empty =
                         index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
                     if next_empty {
-                        record(placed);
+                        record(placed.as_slice());
                         if stopped.get() {
                             walk_split_terminal_end::<SPLIT>(terminal_clock);
                             return;
@@ -5750,7 +5988,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                 let next_empty =
                     index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
                 if next_empty {
-                    record(placed);
+                    record(placed.as_slice());
                     if stopped.get() {
                         return;
                     }
@@ -5950,6 +6188,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
     }
 
     let last_anchor = anchor_indexes[anchor_indexes.len() - 1];
+    let mut placed = PlacedStack::new();
     for start in 0..=last_anchor {
         if start > 0 && cell_at(board, fixed, start - 1, horizontal) != 0 {
             continue;
@@ -5957,7 +6196,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         if anchor_indexes.iter().all(|&a| a < start) {
             continue;
         }
-        let mut placed: Vec<(usize, usize, u8, bool)> = Vec::new();
+        placed.clear();
         #[cfg(feature = "maxscore-profile")]
         set_covers_origin_walk(horizontal, fixed, start);
         walk::<WALK_SPLIT>(

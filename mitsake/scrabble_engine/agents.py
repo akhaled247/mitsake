@@ -402,6 +402,7 @@ class SearchAgent:
         *,
         exact_endgame: bool = True,
         exact_endgame_tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
+        exact_endgame_anytime_tiles: int = 0,
         exact_endgame_keep_completed_action: bool = False,
         exact_endgame_root_order: int = 0,
         opponent_rack_model: str = "uniform",
@@ -495,6 +496,14 @@ class SearchAgent:
             raise ValueError(reply_eval)
         if not 0 <= exact_endgame_tile_threshold <= 14:
             raise ValueError(exact_endgame_tile_threshold)
+        if isinstance(exact_endgame_anytime_tiles, bool) or not isinstance(exact_endgame_anytime_tiles, int):
+            raise ValueError("exact_endgame_anytime_tiles must be an integer")
+        if not 0 <= exact_endgame_anytime_tiles <= 14:
+            raise ValueError(exact_endgame_anytime_tiles)
+        if exact_endgame_anytime_tiles > 0 and (not exact_endgame or not rust_engine_enabled()):
+            raise ValueError(
+                "exact_endgame_anytime_tiles requires exact_endgame and the Rust search backend"
+            )
         if exact_endgame_root_order not in (0, 13):
             raise ValueError("exact_endgame_root_order must be 0 or 13")
         if candidate_pool not in (
@@ -1426,6 +1435,7 @@ class SearchAgent:
         self.trials = trials
         self.exact_endgame = exact_endgame
         self.exact_endgame_tile_threshold = int(exact_endgame_tile_threshold)
+        self.exact_endgame_anytime_tiles = int(exact_endgame_anytime_tiles)
         self.bagless_horizon_endgame = bool(bagless_horizon_endgame)
         self.bagless_horizon_workers = int(bagless_horizon_workers)
         self.bagless_horizon_conservation = bool(bagless_horizon_conservation)
@@ -2448,7 +2458,11 @@ class SearchAgent:
                 "(SCRABBLE_ENGINE=rust, reply_eval=max_score, rollout_utility=legacy)"
             )
         if self._rust_rollout_eligible():
-            from .native_bridge import native_search_choose, native_search_choose_depth2
+            from .native_bridge import (
+                native_search_choose,
+                native_search_choose_depth2,
+                native_solve_exact_fast_bounded,
+            )
 
             if self.adaptive_early_game_depth4:
                 effective_rollout_depth = 4 if view.bag_count > 45 else 1
@@ -2505,6 +2519,57 @@ class SearchAgent:
                     move = ranked[0]
             if move is None:
                 move = _fallback_exchange(view)
+            anytime_exact_attempted = False
+            anytime_exact_completed = False
+            anytime_exact_nodes = 0
+            anytime_exact_ms = 0.0
+            anytime_tiles = self.exact_endgame_anytime_tiles
+            anytime_total = len(view.rack) + int(view.opponent_rack_size)
+            if (
+                anytime_tiles > 0
+                and self.exact_endgame
+                and int(view.bag_count) == 0
+                and 0 < anytime_total <= anytime_tiles
+                and move is not None
+            ):
+                if self._active_decision_started is not None and self.total_decision_deadline_ms is not None:
+                    elapsed_ms = (time.perf_counter() - self._active_decision_started) * 1000.0
+                    remaining_ms = (
+                        self.total_decision_deadline_ms
+                        - elapsed_ms
+                        - self.search_decision_deadline_reserve_ms
+                        - 15.0
+                    )
+                else:
+                    elapsed_ms = (time.perf_counter() - started) * 1000.0
+                    remaining_ms = self.rollout_depth_ms_cap - elapsed_ms - 15.0
+                remaining_ms = max(0.0, remaining_ms)
+                if remaining_ms >= 5.0:
+                    anytime_exact_attempted = True
+                    exact_started = time.perf_counter()
+                    try:
+                        game = game_from_public_view(view)
+                        result, completed, elapsed_native_ms = native_solve_exact_fast_bounded(
+                            game,
+                            time_budget_ms=int(remaining_ms),
+                            root_player=view.player,
+                            max_rack_tiles=anytime_tiles,
+                            preserve_completed_root_action=False,
+                            root_order=0,
+                        )
+                        anytime_exact_ms = (time.perf_counter() - exact_started) * 1000.0
+                        anytime_exact_nodes = int(result.nodes)
+                        stats.exact_seconds += anytime_exact_ms / 1000.0
+                        stats.exact_nodes += int(result.nodes)
+                        stats.exact_solves += int(bool(completed))
+                        if completed and result.move is not None:
+                            move = result.move
+                            anytime_exact_completed = True
+                        else:
+                            stats.exact_endgame_fallback = True
+                    except Exception:
+                        anytime_exact_ms = (time.perf_counter() - exact_started) * 1000.0
+                        stats.exact_endgame_fallback = True
             if self.decision_trace:
                 root_ids = list(stats.depth2_candidate_root_ids)
                 visits = list(stats.depth2_candidate_visits)
@@ -2520,6 +2585,10 @@ class SearchAgent:
                     "selected_root_id": selected_root_id,
                     "selected_index": stats.depth2_selected_candidate_index,
                     "cap_hit": bool(stats.depth2_cap_hit),
+                    "exact_anytime_attempted": bool(anytime_exact_attempted),
+                    "exact_anytime_completed": bool(anytime_exact_completed),
+                    "exact_anytime_nodes": int(anytime_exact_nodes),
+                    "exact_anytime_ms": float(anytime_exact_ms),
                     "candidate_count": len(root_ids),
                     "candidates": [
                         {

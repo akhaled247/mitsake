@@ -164,6 +164,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Expand exact empty-bag solve to this total rack-tile threshold (EX-221)",
     )
     parser.add_argument(
+        "--search-exact-endgame-anytime-tiles",
+        type=int,
+        default=0,
+        help="After depth-1, spend remaining decision clock on exact bag-empty search up to this many combined rack tiles (0 disables)",
+    )
+    parser.add_argument(
         "--search-exact-endgame-keep-completed-action",
         action="store_true",
         help="Keep the last completed legal root action when a bounded exact solve times out",
@@ -544,6 +550,9 @@ def main(argv: list[str] | None = None) -> int:
     search_cooperative_movegen_deadline = bool(args.search_cooperative_movegen_deadline)
     search_decision_deadline_reserve_ms = float(args.search_decision_deadline_reserve_ms)
     search_exact_endgame_tile_threshold = int(args.search_exact_endgame_tile_threshold)
+    search_exact_endgame_anytime_tiles = int(args.search_exact_endgame_anytime_tiles)
+    if not 0 <= search_exact_endgame_anytime_tiles <= 14:
+        parser.error("--search-exact-endgame-anytime-tiles must be between 0 and 14")
     search_exact_endgame_keep_completed_action = bool(args.search_exact_endgame_keep_completed_action)
     search_exact_endgame_root_order = int(args.search_exact_endgame_root_order)
     search_opponent_rack_model = str(args.search_opponent_rack_model)
@@ -703,6 +712,7 @@ def main(argv: list[str] | None = None) -> int:
             search_cooperative_movegen_deadline=search_cooperative_movegen_deadline,
             search_decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
             search_exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
+            search_exact_endgame_anytime_tiles=search_exact_endgame_anytime_tiles,
             search_exact_endgame_keep_completed_action=search_exact_endgame_keep_completed_action,
             search_exact_endgame_root_order=search_exact_endgame_root_order,
             search_opponent_rack_model=search_opponent_rack_model,
@@ -865,6 +875,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_native_warmup_ms"] = search_native_warmup_ms
     report["search_nwl23_klv2_loaded"] = search_nwl23_klv2_loaded
     report["search_nwl23_klv2_sha256"] = search_nwl23_klv2_sha256
+    report["search_exact_endgame_anytime_tiles"] = search_exact_endgame_anytime_tiles
     report["search_exact_endgame_keep_completed_action"] = search_exact_endgame_keep_completed_action
     report["search_exact_endgame_root_order"] = search_exact_endgame_root_order
     report["search_cooperative_movegen_deadline"] = search_cooperative_movegen_deadline

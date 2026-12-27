@@ -296,6 +296,96 @@ pub fn valid_placement(
     !enforce_connection || touches || (center && crate::board::board_empty(board))
 }
 
+/// Score a generator-produced legal placement without validating words or
+/// allocating word strings. The move generator already guarantees both the
+/// main word and every cross word are valid, so only scoring arithmetic is
+/// needed here.
+pub fn placement_score_generated(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    axis_h: bool,
+) -> Option<i32> {
+    if placed.is_empty() {
+        return None;
+    }
+    for &(r, c, _, _) in placed {
+        if board[r * BOARD_SIZE + c] != 0 {
+            return None;
+        }
+    }
+    let (fixed, start, end) = main_span_range(placed, axis_h, board);
+    let mut letter_sum = 0i32;
+    let mut word_mult = 1i32;
+    for idx in start..=end {
+        let (row, col) = if axis_h { (fixed, idx) } else { (idx, fixed) };
+        let occ = occupant_at(board, placed, row, col)?;
+        if occ.letter_idx >= 26 {
+            return None;
+        }
+        accumulate_square(occ, row, col, &mut letter_sum, &mut word_mult);
+    }
+    let mut total = letter_sum * word_mult;
+    let (dr, dc) = if axis_h { (1i32, 0) } else { (0, 1) };
+    for &(row, col, _, _) in placed {
+        let mut start_r = row as i32;
+        let mut start_c = col as i32;
+        while start_r - dr >= 0
+            && start_c - dc >= 0
+            && (start_r - dr) < BOARD_SIZE as i32
+            && (start_c - dc) < BOARD_SIZE as i32
+        {
+            let nr = (start_r - dr) as usize;
+            let nc = (start_c - dc) as usize;
+            if occupant_at(board, placed, nr, nc).is_none() {
+                break;
+            }
+            start_r -= dr;
+            start_c -= dc;
+        }
+        let mut end_r = row as i32;
+        let mut end_c = col as i32;
+        while end_r + dr >= 0
+            && end_c + dc >= 0
+            && (end_r + dr) < BOARD_SIZE as i32
+            && (end_c + dc) < BOARD_SIZE as i32
+        {
+            let nr = (end_r + dr) as usize;
+            let nc = (end_c + dc) as usize;
+            if occupant_at(board, placed, nr, nc).is_none() {
+                break;
+            }
+            end_r += dr;
+            end_c += dc;
+        }
+        if start_r == end_r && start_c == end_c {
+            continue;
+        }
+        let mut cross_sum = 0i32;
+        let mut cross_mult = 1i32;
+        let mut cr = start_r;
+        let mut cc = start_c;
+        loop {
+            let r = cr as usize;
+            let c = cc as usize;
+            let occ = occupant_at(board, placed, r, c)?;
+            if occ.letter_idx >= 26 {
+                return None;
+            }
+            accumulate_square(occ, r, c, &mut cross_sum, &mut cross_mult);
+            if cr == end_r && cc == end_c {
+                break;
+            }
+            cr += dr;
+            cc += dc;
+        }
+        total += cross_sum * cross_mult;
+    }
+    if placed.len() == 7 {
+        total += BINGO_BONUS;
+    }
+    Some(total)
+}
+
 /// Mirrors Python placement_score_total(..., enforce_connection=False).
 pub fn placement_score_total(
     board: &[u8; CELLS],

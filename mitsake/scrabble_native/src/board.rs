@@ -26,6 +26,9 @@ pub fn coord(fixed: usize, index: usize, horizontal: bool) -> (usize, usize) {
 }
 
 pub fn board_empty(board: &[u8; CELLS]) -> bool {
+    if board[CENTER * BOARD_SIZE + CENTER] != 0 {
+        return false;
+    }
     board.iter().all(|c| *c == 0)
 }
 

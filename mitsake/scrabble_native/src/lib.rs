@@ -3,6 +3,7 @@ mod bai;
 mod board;
 mod endgame;
 mod evaluate;
+mod fast_endgame;
 mod gaddag;
 mod game;
 mod heuristic;
@@ -3103,6 +3104,103 @@ fn solve_exact_endgame_bounded(
     time_budget_ms,
     end_reason = None,
     root_player = None,
+    max_rack_tiles = 6,
+    preserve_completed_root_action = false,
+    root_order = 0,
+))]
+fn solve_exact_endgame_fast_bounded(
+    py: Python<'_>,
+    endgame_mode: String,
+    turn: usize,
+    scores: (i32, i32),
+    consecutive_zeros: u32,
+    over: bool,
+    rack0: Vec<String>,
+    rack1: Vec<String>,
+    bag: Vec<String>,
+    board: &[u8],
+    rng_state: Bound<'_, PyAny>,
+    time_budget_ms: u64,
+    end_reason: Option<String>,
+    root_player: Option<usize>,
+    max_rack_tiles: usize,
+    preserve_completed_root_action: bool,
+    root_order: u8,
+) -> PyResult<(
+    i32,
+    u64,
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+    bool,
+    f64,
+)> {
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard.as_ref().ok_or_else(|| {
+        PyValueError::new_err("call init_trie before solve_exact_endgame_fast_bounded")
+    })?;
+    let snap = snapshot_from_python(
+        py,
+        endgame_mode,
+        turn,
+        [scores.0, scores.1],
+        consecutive_zeros,
+        over,
+        end_reason,
+        rack0,
+        rack1,
+        bag,
+        board,
+        rng_state,
+    )
+    .map_err(|e| e.into_pyerr())?;
+    let root = root_player.unwrap_or(turn);
+    let (result, complete, elapsed_ms, _stats) = fast_endgame::solve_fast_bounded(
+        &snap,
+        root,
+        trie_generation(),
+        trie,
+        max_rack_tiles,
+        std::time::Duration::from_millis(time_budget_ms),
+        preserve_completed_root_action,
+        root_order,
+    )
+    .map_err(PyValueError::new_err)?;
+    let play_tuple = result.best_play.as_ref().map(scored_to_tuple);
+    Ok((
+        result.score_diff,
+        result.nodes,
+        play_tuple,
+        result.is_pass,
+        complete,
+        elapsed_ms,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (
+    endgame_mode,
+    turn,
+    scores,
+    consecutive_zeros,
+    over,
+    rack0,
+    rack1,
+    bag,
+    board,
+    rng_state,
+    time_budget_ms,
+    end_reason = None,
+    root_player = None,
     max_rack_tiles = 10,
 ))]
 fn solve_endgame_outcome_bounded(
@@ -4486,6 +4584,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(solve_exact_endgame_root_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_child_window_probe, m)?)?;
     m.add_function(wrap_pyfunction!(solve_exact_endgame_bounded, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_exact_endgame_fast_bounded, m)?)?;
     m.add_function(wrap_pyfunction!(solve_endgame_outcome_bounded, m)?)?;
     m.add_function(wrap_pyfunction!(solve_endgame_outcome_dfpn_bounded, m)?)?;
     m.add_function(wrap_pyfunction!(prove_endgame_outcome_bounded, m)?)?;

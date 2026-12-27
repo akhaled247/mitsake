@@ -1762,6 +1762,46 @@ def native_solve_exact_bounded(
 
 
 @_native_call
+def native_solve_exact_fast_bounded(
+    game, *, time_budget_ms: int, root_player: int | None = None,
+    max_rack_tiles: int = 6, preserve_completed_root_action: bool = False,
+    root_order: int = 0,
+):
+    """Compact exact endgame solver with the same bounded result contract."""
+    import scrabble_native
+
+    from .endgame import EndgameResult
+    from .moves import pass_move
+
+    if root_order not in (0, 13):
+        raise ValueError("bounded root_order must be 0 or 13")
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    score_diff, nodes, play_raw, is_pass, complete, elapsed_ms = (
+        scrabble_native.solve_exact_endgame_fast_bounded(
+            game.endgame_mode,
+            game.turn,
+            (game.scores[0], game.scores[1]),
+            game.consecutive_zeros,
+            game.over,
+            [tile.token() for tile in game.racks[0]],
+            [tile.token() for tile in game.racks[1]],
+            [tile.token() for tile in game.bag],
+            pack_board_cells(game.board),
+            rng_state,
+            _remaining_native_ms(),
+            game.end_reason,
+            root_player,
+            max_rack_tiles,
+            preserve_completed_root_action,
+            root_order,
+        )
+    )
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), bool(complete), elapsed_ms
+
+
+@_native_call
 def native_solve_endgame_outcome_bounded(
     game, *, time_budget_ms: int, root_player: int | None = None,
     max_rack_tiles: int = 10,
