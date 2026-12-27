@@ -21,11 +21,11 @@
 ```powershell
 $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 # read-only status/dry-run (safe):
-& $py docs/research/persistence/supervisor.py --session ses_d4ffcf811ffexxDHtXQbn6hjwu --action status
+& $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action status
 # single supervised tick (dry-run unless --act):
-& $py docs/research/persistence/supervisor.py --session ses_d4ffcf811ffexxDHtXQbn6hjwu --action tick --act --resume-goal
+& $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action tick --act --resume-goal
 # continuous loop (do not run on main until approved):
-& $py docs/research/persistence/supervisor.py --session ses_d4ffcf811ffexxDHtXQbn6hjwu --action loop --interval 45 --act --resume-goal
+& $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action loop --interval 45 --act --resume-goal
 # user controls:
 & $py docs/research/persistence/supervisor.py --action pause --reason "manual"
 & $py docs/research/persistence/supervisor.py --action resume
