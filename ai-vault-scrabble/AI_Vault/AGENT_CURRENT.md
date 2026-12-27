@@ -34,7 +34,9 @@ checkpoints, and `docs/archive/`.
   active seed reservation or panel; small mechanisms closed on tested cohorts,
   and a materially new source-backed mechanism or resource decision is required
   before further seed spend. Discovery reconsideration:
-  `docs/research/discovery/RECONSIDERATION_2026-12-27.md`. Main agent owns
+  `docs/research/discovery/RECONSIDERATION_2026-12-27.md`; evaluator decision
+  (no faster static-continuation proxy; validity not speed is the bottleneck):
+  `docs/research/discovery/EVALUATOR_DECISION_2026-12-27.md`. Main agent owns
   engine changes/research;
   blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.

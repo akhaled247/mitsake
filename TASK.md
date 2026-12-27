@@ -70,13 +70,14 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   underpowered micro-tweaks; a materially new source-backed mechanism or a
   resource/data decision is required. Evidence and closeouts are in vault
   `M1473`-`M1477` and `docs/research/NEGATIVE_RESULTS.md`.
-- **Next route being prepared: M1475 bagless-horizon endgame search.** Existing
-  opt-in native common-depth known-rack alpha-beta passed local feasibility
-  (M807) and panel integration (M808-M810) but has never had a competitive
-  strength screen. Scope its opt-in guard/budget to the champion 6x4 depth-1
-  equity court with remaining 2,000 ms deadline, validate focused tests,
-  preregister, and run an outcome-blind clock/action-change preflight before
-  any fresh seed reservation. No default change.
+- **Evaluator decision (2026-12-27):** do not implement a faster local
+  static-equity continuation evaluator; see
+  `docs/research/discovery/EVALUATOR_DECISION_2026-12-27.md`. M1478 already ran
+  800 continuations in 58.0 s; local static-suffix positives failed externally
+  (M1382 -> M1471/M1476; M1424 -> M1425/M1426), so proxy validity/transfer is
+  the bottleneck, not runtime. No official seeds reserved. Further strength
+  work requires a materially new source-backed mechanism or an authorized
+  resource/data decision.
 - **M1472 closed / integrity stop / no strength inference.** Candidate clock
   audit failed at games 28/29; no paired outcome analysis. Main seeds
   `20304291-20304310` and smokes `20304311`/`20304312` remain
