@@ -633,8 +633,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--search-terminal-rollout-bagless-candidates must be between 1 and 64")
     if not 1 <= search_terminal_rollout_bagless_opponent_replies <= 5:
         parser.error("--search-terminal-rollout-bagless-opponent-replies must be between 1 and 5")
-    if not 1 <= search_terminal_rollout_max_bag <= 14:
-        parser.error("--search-terminal-rollout-max-bag must be between 1 and 14")
+    if not 0 <= search_terminal_rollout_max_bag <= 14:
+        parser.error("--search-terminal-rollout-max-bag must be between 0 and 14")
     if search_terminal_rollout_worlds < 1:
         parser.error("--search-terminal-rollout-worlds must be positive")
     if search_terminal_rollout_deadline_ms <= 0.0:

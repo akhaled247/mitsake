@@ -1450,8 +1450,8 @@ class SearchAgent:
                 raise ValueError(
                     "match_margin_weight requires depth-2 legacy max_score linear spread utility"
                 )
-        if isinstance(terminal_rollout_max_bag, bool) or not 1 <= int(terminal_rollout_max_bag) <= 14:
-            raise ValueError("terminal_rollout_max_bag must be between 1 and 14")
+        if isinstance(terminal_rollout_max_bag, bool) or not 0 <= int(terminal_rollout_max_bag) <= 14:
+            raise ValueError("terminal_rollout_max_bag must be between 0 and 14")
         if (
             not 0 <= int(terminal_rollout_bagless_min_tiles)
             <= int(terminal_rollout_bagless_max_tiles)

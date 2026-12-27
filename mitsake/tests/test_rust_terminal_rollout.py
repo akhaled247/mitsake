@@ -85,7 +85,7 @@ def _bag0_view():
 
 def test_terminal_rollout_validation():
     with pytest.raises(ValueError):
-        SearchAgent(**_champion_kwargs(), terminal_rollout_max_bag=0)
+        SearchAgent(**_champion_kwargs(), terminal_rollout_max_bag=15)
     with pytest.raises(ValueError):
         SearchAgent(**_champion_kwargs(), terminal_rollout_worlds=0)
     with pytest.raises(ValueError):

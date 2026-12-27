@@ -47,7 +47,7 @@ COMMON_FLAGS = [
 
 CANDIDATE_FLAGS = [
     "--search-terminal-rollout-eval",
-    "--search-terminal-rollout-max-bag", "6",
+    "--search-terminal-rollout-max-bag", "0",
     "--search-terminal-rollout-worlds", "14",
     "--search-terminal-rollout-deadline-ms", "1700",
     "--search-terminal-rollout-bagless-min-tiles", "7",
