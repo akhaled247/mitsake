@@ -216,29 +216,30 @@ def _rank_search_candidates(
                 and (a[0] > b[0] or a[1] > b[1] or a[2] < b[2])
             )
 
-        dominated: list[list[int]] = [[] for _ in plays]
-        domination_count = [0] * len(plays)
-        for i in range(len(plays)):
-            for j in range(i + 1, len(plays)):
-                if dominates(metrics[i], metrics[j]):
-                    dominated[i].append(j)
-                    domination_count[j] += 1
-                elif dominates(metrics[j], metrics[i]):
-                    dominated[j].append(i)
-                    domination_count[i] += 1
-
-        front = [i for i, count in enumerate(domination_count) if count == 0]
+        # Peel nondominated fronts directly from the remaining points. This
+        # matches the full dominance-graph front peel without materializing
+        # its O(n^2) edge list, and stops once enough support is selected.
+        remaining = list(range(len(plays)))
         selected: list[int] = []
-        while front and len(selected) < target:
+        while remaining and len(selected) < target:
+            front: list[int] = []
+            for index in remaining:
+                candidate = metrics[index]
+                if any(dominates(metrics[chosen], candidate) for chosen in front):
+                    continue
+                front = [
+                    chosen
+                    for chosen in front
+                    if not dominates(candidate, metrics[chosen])
+                ]
+                front.append(index)
             front.sort(key=lambda i: equity_key(plays[i]), reverse=True)
-            selected.extend(front[: target - len(selected)])
-            following: list[int] = []
-            for index in front:
-                for below in dominated[index]:
-                    domination_count[below] -= 1
-                    if domination_count[below] == 0:
-                        following.append(below)
-            front = following
+            needed = target - len(selected)
+            selected.extend(front[:needed])
+            if len(selected) == target:
+                break
+            front_set = set(front)
+            remaining = [index for index in remaining if index not in front_set]
         return [plays[index] for index in selected]
     if candidate_pool in (
         "equity4_score4_fill8",

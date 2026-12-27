@@ -1303,6 +1303,7 @@ fn pareto_score_leave_exposure_support(
     rack_counts: &[i32; 27],
     plays: Vec<ScoredPlacement>,
     candidates: usize,
+    deadline: Option<Instant>,
 ) -> Result<Vec<ScoredPlacement>, String> {
     let mut seen = HashSet::new();
     let plays = plays
@@ -1330,60 +1331,63 @@ fn pareto_score_leave_exposure_support(
         return Ok(control);
     }
 
-    let metrics = plays
-        .iter()
-        .map(|play| {
-            let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
-            let leave = leave_value(&letters, &blanks);
-            if !leave.is_finite() {
-                return Err("M744 non-finite rack leave".to_string());
-            }
-            Ok(ParetoMoveMetrics {
-                score: play.score,
-                leave,
-                exposure: exposure_penalty(board, &play.placements) / 3.0,
-            })
-        })
-        .collect::<Result<Vec<_>, String>>()?;
-
-    // Build the dominance graph once, then peel nondominated fronts.
-    let mut dominated = vec![Vec::<usize>::new(); plays.len()];
-    let mut domination_count = vec![0usize; plays.len()];
-    for i in 0..plays.len() {
-        for j in (i + 1)..plays.len() {
-            if pareto_dominates(metrics[i], metrics[j]) {
-                dominated[i].push(j);
-                domination_count[j] += 1;
-            } else if pareto_dominates(metrics[j], metrics[i]) {
-                dominated[j].push(i);
-                domination_count[i] += 1;
-            }
+    if deadline.is_some_and(|limit| Instant::now() >= limit) {
+        return Ok(control);
+    }
+    let mut metrics = Vec::with_capacity(plays.len());
+    for (metric_index, play) in plays.iter().enumerate() {
+        if metric_index % 128 == 0 && deadline.is_some_and(|limit| Instant::now() >= limit) {
+            return Ok(control);
         }
+        let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
+        let leave = leave_value(&letters, &blanks);
+        if !leave.is_finite() {
+            return Err("M744 non-finite rack leave".to_string());
+        }
+        metrics.push(ParetoMoveMetrics {
+            score: play.score,
+            leave,
+            exposure: exposure_penalty(board, &play.placements) / 3.0,
+        });
     }
 
-    let mut front = (0..plays.len())
-        .filter(|&index| domination_count[index] == 0)
-        .collect::<Vec<_>>();
+    // Peel nondominated fronts directly from the remaining points. This is
+    // exactly the support produced by the full dominance graph/front peel,
+    // without materializing all O(n^2) domination edges. Once a front holds
+    // enough candidates, lower fronts cannot affect the selected support.
+    let mut remaining: Vec<usize> = (0..plays.len()).collect();
     let mut selected = Vec::with_capacity(target);
-    while !front.is_empty() && selected.len() < target {
+    let mut removed = vec![false; plays.len()];
+    while !remaining.is_empty() && selected.len() < target {
+        if deadline.is_some_and(|limit| Instant::now() >= limit) {
+            return Ok(control);
+        }
+        let mut front: Vec<usize> = Vec::new();
+        for (scan_index, &index) in remaining.iter().enumerate() {
+            if scan_index % 256 == 0 && deadline.is_some_and(|limit| Instant::now() >= limit) {
+                return Ok(control);
+            }
+            let candidate = metrics[index];
+            if front
+                .iter()
+                .any(|&chosen| pareto_dominates(metrics[chosen], candidate))
+            {
+                continue;
+            }
+            front.retain(|&chosen| !pareto_dominates(candidate, metrics[chosen]));
+            front.push(index);
+        }
         front.sort_by(|&a, &b| cmp_play_rank(board, rack_counts, &plays[a], &plays[b]));
-        let front_members = front.clone();
-        for index in front_members {
-            if selected.len() == target {
-                break;
-            }
-            selected.push(index);
+        let needed = target - selected.len();
+        let take = needed.min(front.len());
+        selected.extend_from_slice(&front[..take]);
+        if selected.len() == target {
+            break;
         }
-        let mut next = Vec::new();
         for index in front {
-            for &below in &dominated[index] {
-                domination_count[below] -= 1;
-                if domination_count[below] == 0 {
-                    next.push(below);
-                }
-            }
+            removed[index] = true;
         }
-        front = next;
+        remaining.retain(|&index| !removed[index]);
     }
     Ok(selected
         .into_iter()
@@ -1398,6 +1402,24 @@ pub fn rank_search_candidates(
     plays: Vec<ScoredPlacement>,
     candidates: usize,
     candidate_pool: &str,
+) -> Result<Vec<ScoredPlacement>, String> {
+    rank_search_candidates_until(
+        board,
+        rack_counts,
+        plays,
+        candidates,
+        candidate_pool,
+        None,
+    )
+}
+
+fn rank_search_candidates_until(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    plays: Vec<ScoredPlacement>,
+    candidates: usize,
+    candidate_pool: &str,
+    deadline: Option<Instant>,
 ) -> Result<Vec<ScoredPlacement>, String> {
     if plays.is_empty() {
         return Ok(plays);
@@ -1425,7 +1447,13 @@ pub fn rank_search_candidates(
         return Ok(merged);
     }
     if candidate_pool == "pareto_score_leave_exposure" {
-        return pareto_score_leave_exposure_support(board, rack_counts, plays, candidates);
+        return pareto_score_leave_exposure_support(
+            board,
+            rack_counts,
+            plays,
+            candidates,
+            deadline,
+        );
     }
     if candidate_pool == "equity4_score4_fill8"
         || candidate_pool == "equity4_score8"
@@ -1719,8 +1747,17 @@ pub fn search_choose_legacy(
             |a, b| cmp_pre_endgame_rank(board, rack_counts, a, b, bag_before),
         )
     } else {
-        rank_search_candidates(board, rack_counts, all.plays, candidates, candidate_pool)
-            .map_err(PyValueError::new_err)?
+        let ranking_deadline = deadline_ms
+            .map(|limit| started + Duration::from_secs_f64(limit.max(0.0) / 1000.0));
+        rank_search_candidates_until(
+            board,
+            rack_counts,
+            all.plays,
+            candidates,
+            candidate_pool,
+            ranking_deadline,
+        )
+        .map_err(PyValueError::new_err)?
     };
     let equity_top = ranked[0].clone();
     if pair_trial_extra_roots > 0 && (!pair_trial_samples || trials == 0) {
@@ -14535,5 +14572,227 @@ mod movegen_context_reply_tests {
         assert!(INCREMENTAL_CROSS_MASKS_ENABLED.with(Cell::get));
         assert!(!crate::movegen::parallel_inner_best_movegen_enabled());
         assert!(PARTIAL_OPPONENT_RACK_DRAW_ENABLED.with(Cell::get));
+    }
+}
+
+#[cfg(test)]
+mod pareto_support_tests {
+    use super::*;
+    use crate::board::CELLS;
+    use std::time::{Duration, Instant};
+
+    fn brute_support(
+        board: &[u8; CELLS],
+        rack_counts: &[i32; 27],
+        input: Vec<ScoredPlacement>,
+        candidates: usize,
+    ) -> Vec<Vec<(usize, usize, u8, bool)>> {
+        let mut seen = HashSet::new();
+        let plays = input
+            .into_iter()
+            .filter(|play| seen.insert(placement_identity(play)))
+            .collect::<Vec<_>>();
+        if plays.is_empty() || candidates == 0 {
+            return Vec::new();
+        }
+        let by_equity = take_stable_top(&plays, candidates, |a, b| {
+            cmp_play_rank(board, rack_counts, a, b)
+        });
+        let by_score = take_stable_top(&plays, candidates, cmp_score_rank);
+        let mut control_seen = HashSet::new();
+        let mut control = Vec::new();
+        for play in by_equity.iter().chain(by_score.iter()) {
+            if control_seen.insert(placement_identity(play)) {
+                control.push(play.clone());
+            }
+        }
+        let target = control.len();
+        if target == 0 {
+            return Vec::new();
+        }
+        let metrics = plays
+            .iter()
+            .map(|play| {
+                let (letters, blanks) = remaining_letters(rack_counts, &play.placements);
+                (
+                    play.score,
+                    leave_value(&letters, &blanks),
+                    exposure_penalty(board, &play.placements) / 3.0,
+                )
+            })
+            .collect::<Vec<_>>();
+        let dominated = {
+            let mut edges = vec![Vec::<usize>::new(); plays.len()];
+            let mut counts = vec![0usize; plays.len()];
+            for i in 0..plays.len() {
+                for j in (i + 1)..plays.len() {
+                    let a = metrics[i];
+                    let b = metrics[j];
+                    if a.0 >= b.0
+                        && a.1 >= b.1
+                        && a.2 <= b.2
+                        && (a.0 > b.0 || a.1 > b.1 || a.2 < b.2)
+                    {
+                        edges[i].push(j);
+                        counts[j] += 1;
+                    } else if b.0 >= a.0
+                        && b.1 >= a.1
+                        && b.2 <= a.2
+                        && (b.0 > a.0 || b.1 > a.1 || b.2 < a.2)
+                    {
+                        edges[j].push(i);
+                        counts[i] += 1;
+                    }
+                }
+            }
+            let mut front = (0..plays.len())
+                .filter(|&index| counts[index] == 0)
+                .collect::<Vec<_>>();
+            let mut selected = Vec::<usize>::new();
+            while !front.is_empty() && selected.len() < target {
+                front.sort_by(|&a, &b| {
+                    cmp_play_rank(board, rack_counts, &plays[a], &plays[b])
+                });
+                let members = front.clone();
+                for index in members {
+                    if selected.len() == target {
+                        break;
+                    }
+                    selected.push(index);
+                }
+                let mut next = Vec::new();
+                for index in front {
+                    for &below in &edges[index] {
+                        counts[below] -= 1;
+                        if counts[below] == 0 {
+                            next.push(below);
+                        }
+                    }
+                }
+                front = next;
+            }
+            selected
+        };
+        dominated
+            .into_iter()
+            .map(|index| placement_identity(&plays[index]))
+            .collect()
+    }
+
+    fn synthetic_plays(n: usize) -> Vec<ScoredPlacement> {
+        let letters = [0u8, 4, 8, 13, 17, 19];
+        (0..n)
+            .map(|i| {
+                let square = i % (CELLS - 100);
+                let row = square / 15;
+                let col = square % 15;
+                let letter = letters[i % letters.len()];
+                ScoredPlacement {
+                    score: ((i * 37) % 97 + 1) as i32,
+                    main_word: format!("W{i}"),
+                    words: vec![format!("W{i}")],
+                    row,
+                    col,
+                    horizontal: i % 2 == 0,
+                    placements: vec![(row, col, letter, false)],
+                }
+            })
+            .collect()
+    }
+
+    #[test]
+    fn front_peeling_matches_full_dominance_graph_support() {
+        let board = [0u8; CELLS];
+        let mut rack = [0i32; 27];
+        for letter in [0usize, 4, 8, 13, 17, 19] {
+            rack[letter] = 32;
+        }
+        for n in [8usize, 20, 64, 120] {
+            let base = synthetic_plays(n);
+            for rotation in [0usize, 1, 7, 23] {
+                let mut ordered = base.clone();
+                let rotation = rotation % ordered.len();
+                ordered.rotate_left(rotation);
+                for candidates in [1usize, 2, 6, 12] {
+                    let expected = brute_support(&board, &rack, ordered.clone(), candidates);
+                    let actual = pareto_score_leave_exposure_support(
+                        &board, &rack, ordered.clone(), candidates, None,
+                    )
+                    .unwrap()
+                    .iter()
+                    .map(placement_identity)
+                    .collect::<Vec<_>>();
+                    assert_eq!(
+                        actual, expected,
+                        "n={n} rotation={rotation} candidates={candidates}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn expired_deadline_returns_legal_control_support() {
+        let board = [0u8; CELLS];
+        let mut rack = [0i32; 27];
+        for letter in [0usize, 4, 8, 13, 17, 19] {
+            rack[letter] = 32;
+        }
+        let plays = synthetic_plays(120);
+        let all_ids = plays
+            .iter()
+            .map(placement_identity)
+            .collect::<HashSet<_>>();
+        let by_equity = take_stable_top(&plays, 6, |a, b| {
+            cmp_play_rank(&board, &rack, a, b)
+        });
+        let by_score = take_stable_top(&plays, 6, cmp_score_rank);
+        let mut seen_control = HashSet::new();
+        let expected_control = by_equity
+            .iter()
+            .chain(by_score.iter())
+            .filter(|play| seen_control.insert(placement_identity(play)))
+            .map(placement_identity)
+            .collect::<Vec<_>>();
+        let expired = Some(Instant::now() - Duration::from_millis(1));
+        let fallback = pareto_score_leave_exposure_support(
+            &board,
+            &rack,
+            plays.clone(),
+            6,
+            expired,
+        )
+        .unwrap();
+        let fallback_ids = fallback.iter().map(placement_identity).collect::<Vec<_>>();
+        assert!(!fallback_ids.is_empty());
+        assert!(fallback_ids.len() <= 12);
+        assert_eq!(fallback_ids, expected_control);
+        assert_eq!(fallback_ids.len(), {
+            let unique: HashSet<_> = fallback_ids.iter().cloned().collect();
+            unique.len()
+        });
+        assert!(fallback_ids.iter().all(|id| all_ids.contains(id)));
+        let exact = pareto_score_leave_exposure_support(&board, &rack, plays.clone(), 6, None)
+            .unwrap()
+            .iter()
+            .map(placement_identity)
+            .collect::<Vec<_>>();
+        assert_ne!(
+            fallback_ids, exact,
+            "expired fallback test data must distinguish deadline handling"
+        );
+        let via_rank = rank_search_candidates_until(
+            &board,
+            &rack,
+            plays,
+            6,
+            "pareto_score_leave_exposure",
+            expired,
+        )
+        .unwrap();
+        assert_eq!(
+            via_rank.iter().map(placement_identity).collect::<Vec<_>>(),
+            fallback_ids
+        );
     }
 }
