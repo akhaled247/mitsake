@@ -55,6 +55,13 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   proxy on 100 roots from archived M1476 public views gave 17/100 action
   changes, MP -0.0025 (CI [-0.025,+0.015]), spread +0.950; closed without
   official seeds or default change.
+- **M1479 DIAGNOSTIC CLOSED / NO NEW POLICY OR SEED ROUTE.** Retrospective
+  postmortem of 200 audited M1476 control games replicated the deal/opening and
+  bingo-opportunity gap (bag31+ net +40.29 W / -47.44 L; bingos>=50 W 2.80 vs
+  1.86, L 1.50 vs 2.88; max-score regret mean 2.74, median 0) with Search 0
+  exchanges vs Macondo 14; no new causal mechanism or official seeds.
+  Evidence: `M1479_retrospective_postmortem_closeout.md` and
+  `M1479_postmortem.json`.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no
