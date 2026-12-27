@@ -75,6 +75,10 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   48 fresh local roots changed 32/48 actions; holdout MP +0.03906 (CI
   [-0.04167,+0.11979]), spread -2.854, selection max 2,639 ms over clock;
   closed without retuning or official seeds.
+- **M1483 CLOSED / DEVELOPMENT GATE FAILED.** Fixed-alpha lower-tail CVaR25 vs
+  EV on 48 fresh local roots changed 7/48 actions; held-out mean delta -0.378
+  (CI [-1.499,+0.574]), CVaR25 delta -0.294 (CI [-1.747,+1.134]); closed
+  without retuning or official seeds.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no
