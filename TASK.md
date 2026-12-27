@@ -27,9 +27,12 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   (-0.0347 MP, CI crosses) continuation gates; leave-one lead closed. Exact
   finite-model veto-triggered refinement on 213 bag1-6 plays improved
   aggregate legacy loss (0.5656->0.4849) but worsened 69 roots vs 21 improved,
-  failing the preregistered root-direction gate; closed. No official
-  seeds/engine/default change; support queue requests pending. Preserve all
-  dirty unrelated M1472/persistence/observability files and large turn logs.
+  failing the preregistered root-direction gate; closed. Frozen M1373 WDL
+  zero-shot validation on 2,212 eligible M1476 Macondo states passed logloss
+  0.5451/accuracy 0.7319 but failed Brier 0.3500 vs <0.22 gate; closed without
+  retraining. No official seeds/engine/default change; support queue requests
+  pending. Preserve all dirty unrelated M1472/persistence/observability files
+  and large turn logs.
 - **M1473 SCREEN PASSED / CONFIRMATION REQUIRED / NO ADOPTION.** After exact
   Pareto front-peeling clock repair (`d3f20b49`), both smoke and both 40-game
   main arm audits passed with zero Search decisions over 2,000 ms. Control

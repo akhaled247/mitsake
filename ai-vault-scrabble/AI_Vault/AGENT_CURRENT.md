@@ -20,7 +20,9 @@ checkpoints, and `docs/archive/`.
   geometry stopped (net -0.0781). Fixed 18 close leave-one alternatives also
   failed static (-0.0903 MP) and greedy (-0.0347 MP) continuation gates; closed.
   Veto-triggered refinement closed on preregistered root-direction gate (69
-  worsened vs 21 improved despite aggregate loss gain). No official
+  worsened vs 21 improved despite aggregate loss gain). M1486 frozen M1373
+  zero-shot WDL validation failed Brier gate (0.3500 vs <0.22; logloss 0.5451
+  and accuracy 0.7319 passed) without retraining. No official
   seeds/engine/default change; all 5 support requests pending. Preserve
   dirty work/state. See `HANDOFF_TO_DEEPSEEK_2026-12-27.md` and
   `SELECTIVE_REFINEMENT_RESULT_2026-12-27.md`.

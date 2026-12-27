@@ -1,0 +1,41 @@
+{
+  "experiment": "M1486",
+  "stage": "retrospective_zero_shot_validation",
+  "model": "M1373_models/candidate.pt",
+  "model_sha256": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31",
+  "input_turns_sha256": "08665397cb8db7c6b28c9b430225712526f3a77d41ce8ccdd42ab81ec31a63d4",
+  "panel_games": 200,
+  "total_search_decisions": 2412,
+  "eligible_rows": 2212,
+  "skipped_no_next_search": 200,
+  "skipped_missing_game": 0,
+  "owner_update_errors": 0,
+  "metrics": {
+    "mean_wdl_logloss": 0.5451042056083679,
+    "wdl_accuracy": 0.7319168173598554,
+    "mean_brier": 0.3500074570465786,
+    "class_counts_loss_draw_win": [
+      1236,
+      10,
+      966
+    ],
+    "constant_prior_logloss": 0.7114300464717773,
+    "constant_prior_brier": 0.49704063647570873,
+    "mean_prob_loss_draw_win": [
+      0.5393508076667786,
+      0.005113459192216396,
+      0.4555356800556183
+    ],
+    "per_game_mean_logloss": 0.5431405065022409,
+    "per_game_mean_brier": 0.34855183108206345,
+    "games_with_rows": 200
+  },
+  "gate": {
+    "logloss_below_0_60": true,
+    "accuracy_above_0_65": true,
+    "brier_below_0_22": false
+  },
+  "official_seeds_used": false,
+  "strength_inference_permitted": false,
+  "advance_to_evaluator_component_consideration": false
+}
