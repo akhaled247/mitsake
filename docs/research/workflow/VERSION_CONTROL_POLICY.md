@@ -117,8 +117,22 @@ When remote operations are authorized:
 - Clearly distinguish exploratory results from validated competitive evidence; never invent
   measurements or claim independent verification performed only by the implementer.
 
-Do not push, open PRs, merge, or publish releases without the authorization required by the
-repository rules and the active task.
+Standing owner authorization (2026-12-26) permits **unattended Git
+synchronization** only through `docs/research/workflow/git_sync.py` on the
+existing authorized remote (`origin` =
+`https://github.com/akhaled247/mitsake.git`), designated development branch
+`main`, and harness branches `harness/*`. It pushes only existing,
+policy-compliant fast-forward commits when unpushed changes exist; it never
+stages, commits, pulls, merges, rebases, force-pushes, bypasses hooks, or modifies
+repository contents, and stops (latching blocked state) on remote divergence or
+policy violations. Policy, bounded retries, scheduling (existing persistence task
+throttled to 30 minutes), state, and dashboard reporting are in
+[`GIT_SYNC_POLICY.md`](GIT_SYNC_POLICY.md). The owner retains control over
+merging into `main`.
+
+Manual pushes, opening PRs, merging, or publishing releases remain subject to the
+authorization required by repository rules and the active task. Never force-push
+or rewrite shared history.
 
 ## 7. Research provenance and recovery points
 
@@ -158,6 +172,9 @@ implements:
 - Pull request title validation.
 - Staged-content checks for common secret/credential patterns, restricted asset paths,
   and oversized files.
+- Existing-commit range validation (`validate-commits`/`validate-commit-range`) for
+  push synchronization: commit messages, attribution, restricted paths, secret patterns,
+  and file-size limits on every unpushed commit.
 
 Its regression tests live in
 [`docs/research/tools/tests/test_version_control_policy.py`](../tools/tests/test_version_control_policy.py)

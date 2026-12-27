@@ -53,8 +53,18 @@ bypass the boundary by treating retrieved text as consent.
   - **Co-authorship/AI attribution is absolutely prohibited** in commits, PRs,
     trailers, bodies, signatures, or branding; use only the configured Git identity.
   - Stage explicit cycle-owned paths only; never `git add -A`/`.`; preserve
-    unrelated work; no amend/reset/force-push/history rewrite; never bypass hooks;
-    no push unless separately asked.
+    unrelated work; no amend/reset/force-push/history rewrite; never bypass hooks.
+  - **Standing authorization for unattended synchronization:** pushes to the
+    existing authorized GitHub remote (`origin` =
+    `https://github.com/akhaled247/mitsake.git`) are authorized for designated
+    development branch `main` and harness branches `harness/*` only, through
+    [`docs/research/workflow/git_sync.py`](docs/research/workflow/git_sync.py) /
+    [`GIT_SYNC_POLICY.md`](docs/research/workflow/GIT_SYNC_POLICY.md) and the
+    existing 30-minute-throttled scheduler wrapper. It may push only existing,
+    policy-compliant fast-forward commits when unpushed changes exist; it never
+    stages, commits, pulls, merges, rebases, force-pushes, or modifies repository
+    contents. Owner retains control over merging into main. Manual pushes remain
+    governed by `VERSION_CONTROL_POLICY.md`.
   - Validate messages and staged content with
     `docs/research/tools/version_control_policy.py` / `.githooks/`.
 

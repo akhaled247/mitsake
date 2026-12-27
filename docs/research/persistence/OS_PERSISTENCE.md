@@ -139,3 +139,15 @@ for command safety but not stress-tested live.
 No administrator elevation, no sleep/power setting change, no global plugin
 config change besides the existing auto-fallback, no automation created, no
 external service/port exposure.
+
+## Git synchronization integration (2026-12-26)
+
+The existing `\Mitsake-Research-Persistence` task wrapper
+(`scheduled_tick.cmd`, still minute-triggered) now also invokes
+`docs/research/workflow/git_sync.py --action sync --min-interval-seconds 1800`.
+The script itself enforces the 30-minute cadence, overlap lock, policy/compliance
+validation, fast-forward-only push, bounded transient retries, halted stop
+conditions, and local state/log under `%LOCALAPPDATA%\Mitsake\git_sync\`.
+No new scheduled task/automation/service or model inference was created. See
+`docs/research/workflow/GIT_SYNC_POLICY.md` for authorization/branch/stop rules
+and dashboard visibility.

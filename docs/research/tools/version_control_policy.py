@@ -256,6 +256,26 @@ def _path_is_restricted(path: str) -> str | None:
     return None
 
 
+def _scan_patch_for_secrets(patch_text: str, *, error_prefix: str) -> list[str]:
+    errors: list[str] = []
+    current_path = "<unknown>"
+    for raw in patch_text.split("\n"):
+        if raw.startswith("+++ b/"):
+            current_path = raw[6:]
+            continue
+        if raw.startswith("+++ "):
+            continue
+        if not raw.startswith("+") or raw.startswith("+++"):
+            continue
+        added = raw[1:]
+        for label, pattern in SECRET_PATTERNS:
+            if pattern.search(added):
+                errors.append(
+                    f"{error_prefix} file '{current_path}': possible {label} in added content"
+                )
+    return errors
+
+
 def validate_staged(repo: Path) -> list[str]:
     errors: list[str] = []
     listed = _git(repo, "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
@@ -289,23 +309,65 @@ def validate_staged(repo: Path) -> list[str]:
     if diff.returncode != 0:
         errors.append(f"git diff --cached failed: {_decode(diff.stderr).strip()}")
         return _dedupe(errors)
-
-    current_path = "<unknown>"
-    for raw in _decode(diff.stdout).split("\n"):
-        if raw.startswith("+++ b/"):
-            current_path = raw[6:]
-            continue
-        if raw.startswith("+++ "):
-            continue
-        if not raw.startswith("+") or raw.startswith("+++"):
-            continue
-        added = raw[1:]
-        for label, pattern in SECRET_PATTERNS:
-            if pattern.search(added):
-                errors.append(
-                    f"staged file '{current_path}': possible {label} in added content"
-                )
+    errors.extend(_scan_patch_for_secrets(_decode(diff.stdout), error_prefix="staged"))
     return _dedupe(errors)
+
+
+def validate_commits(repo: Path, commits: list[str]) -> list[str]:
+    """Validate existing commits for push/audit (read-only).
+
+    Checks Conventional Commits + attribution rules on every commit message,
+    and checks each commit's added/modified paths/content for restricted
+    assets, secret patterns, and oversized blobs.
+    """
+    errors: list[str] = []
+    for sha in commits:
+        short = sha[:12]
+        msg_proc = _git(repo, "show", "-s", "--format=%B", sha)
+        if msg_proc.returncode != 0:
+            errors.append(f"commit {short}: cannot read message: {_decode(msg_proc.stderr).strip()}")
+            continue
+        for err in validate_commit_message(_decode(msg_proc.stdout)):
+            errors.append(f"commit {short}: {err}")
+        names_proc = _git(
+            repo, "diff-tree", "--no-commit-id", "--root", "-r", "--name-only",
+            "--diff-filter=ACMR", "-z", sha,
+        )
+        if names_proc.returncode != 0:
+            errors.append(f"commit {short}: cannot list changed paths: {_decode(names_proc.stderr).strip()}")
+            continue
+        paths = sorted({p for p in _decode(names_proc.stdout).split("\0") if p})
+        for path in paths:
+            reason = _path_is_restricted(path)
+            if reason:
+                errors.append(f"commit {short} adds/modifies '{path}': {reason}")
+            size_proc = _git(repo, "cat-file", "-s", f"{sha}:{path}")
+            if size_proc.returncode == 0:
+                try:
+                    size = int(_decode(size_proc.stdout).strip())
+                except ValueError:
+                    size = 0
+                if size > MAX_STAGED_BYTES:
+                    errors.append(
+                        f"commit {short} file '{path}': {size} bytes exceeds limit {MAX_STAGED_BYTES}"
+                    )
+        patch_proc = _git(
+            repo, "diff-tree", "--no-commit-id", "--root", "-m", "-p",
+            "--no-ext-diff", "--no-color", "--unified=0", "--diff-filter=ACMR", sha,
+        )
+        if patch_proc.returncode == 0:
+            errors.extend(
+                _scan_patch_for_secrets(_decode(patch_proc.stdout), error_prefix=f"commit {short}")
+            )
+    return _dedupe(errors)
+
+
+def validate_commit_range(repo: Path, base: str, head: str) -> list[str]:
+    rev = _git(repo, "rev-list", "--reverse", f"{base}..{head}")
+    if rev.returncode != 0:
+        return [f"git rev-list {base}..{head} failed: {_decode(rev.stderr).strip()}"]
+    commits = [c.strip() for c in _decode(rev.stdout).splitlines() if c.strip()]
+    return validate_commits(repo, commits)
 
 
 def _print_errors(errors: list[str], *, ok_message: str) -> int:
@@ -335,6 +397,11 @@ def main(argv: list[str] | None = None) -> int:
     staged_parser = sub.add_parser("validate-staged")
     staged_parser.add_argument("--repo", type=Path, default=Path("."))
 
+    range_parser = sub.add_parser("validate-commit-range")
+    range_parser.add_argument("--repo", type=Path, default=Path("."))
+    range_parser.add_argument("--base", required=True)
+    range_parser.add_argument("--head", default="HEAD")
+
     args = parser.parse_args(argv)
     if args.command == "validate-commit-msg":
         if args.file is not None:
@@ -352,6 +419,9 @@ def main(argv: list[str] | None = None) -> int:
         return _print_errors(
             validate_pr_title(text), ok_message="version-control policy: pull request title ok"
         )
+    if args.command == "validate-commit-range":
+        errors = validate_commit_range(args.repo, args.base, args.head)
+        return _print_errors(errors, ok_message="version-control policy: commit range ok")
     errors = validate_staged(args.repo)
     return _print_errors(errors, ok_message="version-control policy: staged content ok")
 

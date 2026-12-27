@@ -1,0 +1,28 @@
+{
+  "schema": "mitsake-git-sync-policy/v1",
+  "authorized_remote": "origin",
+  "authorized_remote_url": "https://github.com/akhaled247/mitsake.git",
+  "branch_designations": {
+    "development": ["main"],
+    "harness": ["harness/*"]
+  },
+  "allowed_branch_patterns": ["main", "harness/*"],
+  "allow_branch_creation": true,
+  "min_interval_seconds": 1800,
+  "max_retries": 3,
+  "retry_backoff_seconds": 2.0,
+  "require_allowed_branch": true,
+  "owner_retains_merge_control": true,
+  "prohibited_operations": [
+    "stage",
+    "commit",
+    "pull",
+    "merge",
+    "rebase",
+    "force-push",
+    "reset",
+    "clean",
+    "branch-switch"
+  ],
+  "authorization_note": "Repository owner explicitly authorized unattended fast-forward Git pushes to the existing authorized GitHub remote for designated development (main) and harness (harness/*) branches; owner retains control over merging into main. Sync pushes only existing compliant commits; it never stages, commits, pulls, merges, rebases, force-pushes, or modifies working-tree/index contents."
+}
