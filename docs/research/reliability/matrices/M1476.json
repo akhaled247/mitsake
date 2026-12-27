@@ -1,0 +1,60 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1476",
+  "revision": "M1476-freeze-fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1476_depth2_static_equity_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Test the existing full depth-2 6x4 spread policy with depth2_inner_eval=static_equity against the unchanged depth-1 champion under the same 2,000 ms actor clock.",
+      "expected_behavior": "Control uses rollout_depth=1, cap 2500 ms, inner eval score; candidate uses rollout_depth=2, cap 1800 ms, depth2_inner_eval=static_equity; identical 6x4 equity roots, legacy utility, max_score root reply, exact endgame threshold 6, score guard, cooperative movegen deadline and 2,000 ms total deadline with 20 ms reserve.",
+      "invariant": "No engine changes; only the candidate package differs; all source/asset hashes frozen and both arms audited before outcome analysis.",
+      "failure_mode": "Wrong configuration/depth/inner eval, clock overrun, source drift or outcome inspection before audits.",
+      "implementation_location": "mitsake/scripts/m1476_panel_tools.py; mitsake/scripts/m1476_depth2_static_equity_preflight.py; M1476_depth2_static_equity_preregistration.md",
+      "test_or_verification": "pytest tests/test_m220_depth2_inner_equity.py; focused M808/bench tests; preflight; m1476_panel_tools.py freeze/verify/audit main",
+      "expected_result": "Focused tests passed (27 + 17); preflight on 60 fresh states changed 17/60, candidate wall mean/p95/max 286.7/622.6/1057.7 ms, zero >2000 ms, all legal; freeze 207 files verified; both 200-game audits integrity_pass.",
+      "acceptance_criterion": "Preflight gate passes (60 captured, >=12 changed, zero >2100 ms, all legal), freeze verified, both audits pass with zero decisions >2100 ms.",
+      "error_and_boundary_cases": [
+        "wrong inner eval mode",
+        "wrong cap/depth",
+        "clock overrun >2100 ms",
+        "illegal move",
+        "seed reuse or freeze mismatch"
+      ],
+      "certification": {
+        "command": "pytest focused; python mitsake/scripts/m1476_depth2_static_equity_preflight.py; m1476_panel_tools.py freeze/verify/audit",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1476_development_preflight.json; M1476_source_freeze.json; M1476_main_*_audit.json",
+        "result": "preflight 17/60 changed max 1057.727 ms zero >2000; freeze verified; both audits integrity_pass zero >2100; Search max 1985.665/1994.783 ms",
+        "revision": "M1476-freeze-fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Apply the preregistered single-stage 100-cluster gate and report the negative/inconclusive result honestly without promotion or retuning.",
+      "expected_behavior": "Compute W/D/L, paired MP delta and CI, spread delta and CI, clocks and action differences; pass only if audits pass, delta MP >= +0.03, 95% CI lower > 0 and spread delta > 0.",
+      "invariant": "No default change, no route retuning, no promotion from a failed gate.",
+      "failure_mode": "Post-hoc criterion change or promotion from positive point estimate.",
+      "implementation_location": "mitsake/scripts/m1476_panel_tools.py analyze; M1476_depth2_static_equity_preregistration.md",
+      "test_or_verification": "m1476_panel_tools.py analyze; M1476_summary.json; M1476_results.md",
+      "expected_result": "Control 86-1-113 vs candidate 71-0-129; paired MP delta -0.0775 (95% CI [-0.1650,+0.0100]); spread delta -4.680 ([-19.745,+10.310]); depth2_gate_passed=false; adoption_authorized=false; 193/200 sequences differed.",
+      "acceptance_criterion": "Summary integrity PASS_BEFORE_OUTCOME_ANALYSIS, gate false, no adoption/default change; route closed on these seeds.",
+      "error_and_boundary_cases": [
+        "negative MP point estimate",
+        "CI includes zero but upper bound only +0.01",
+        "negative spread",
+        "2.9x Search time without MP gain"
+      ],
+      "certification": {
+        "command": "m1476_panel_tools.py analyze; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1476_summary.json; M1476_results.md; docs/research/EXPERIMENTS.jsonl M1476 record",
+        "result": "gate false (MP delta -0.0775 < +0.03, CI lower -0.165, spread -4.68); no adoption/default change; main seeds CONSUMED",
+        "revision": "M1476-freeze-fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

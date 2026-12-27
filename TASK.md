@@ -42,15 +42,18 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   smoke `20304455` **INVOKED_RETIRED**; route closed with no adoption/default
   change. Evidence `M1475_results.md`, `M1475_summary.json`,
   `M1475_development_preflight.json`, audits, freeze, reliability matrix/record.
-- **M1476 ACTIVE / FULL DEPTH-2 STATIC-EQUITY PANEL IN FLIGHT (do not
-  duplicate).** Existing opt-in `depth2_inner_eval=static_equity`; preflight
-  60 fresh roots passed (17/60 changed, candidate max 1,057.7 ms, zero
-  >2,000 ms, all legal). Freeze sha256
-  `fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee` verified;
-  smoke audits passed; main seeds `20304456-20304555` (100 clusters / 200
-  games/arm) and smoke `20304556` are `INVOKED_RETIRED`, background run in
-  flight. Gate: both audits pass, MP delta >= +0.03, 95% CI lower > 0, spread
-  delta > 0; ~80% power near +0.08 MP; no default change.
+- **M1476 CLOSED / GATE FAILED / NO ADVANCE.** Full depth-2 6x4 spread
+  with `depth2_inner_eval=static_equity` passed both 200-game audits/freeze
+  and changed 193/200 sequences but scored candidate 71-0-129 vs control
+  86-1-113; paired MP delta -0.0775 (95% CI [-0.1650,+0.0100]), spread delta
+  -4.680 ([-19.745,+10.310]); gate false. Main seeds `20304456-20304555`
+  **CONSUMED**, smoke `20304556` **INVOKED_RETIRED**; route closed without
+  retuning or default change. Evidence `M1476_results.md`,
+  `M1476_summary.json`, `M1476_development_preflight.json`, audits, freeze,
+  reliability matrix/record.
+- **Next route under selection (no official seeds reserved):** development
+  probing static-equity opponent-reply selection on the depth-1 champion
+  court; all defaults unchanged.
 - **Next route being prepared: M1475 bagless-horizon endgame search.** Existing
   opt-in native common-depth known-rack alpha-beta passed local feasibility
   (M807) and panel integration (M808-M810) but has never had a competitive
