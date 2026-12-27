@@ -81,8 +81,40 @@ objective (for example, explicitly conditioning on our leave and a sampled
 opponent rack, or optimizing pairwise candidate value) validated on fresh roots
 before any broader panel.
 
+## Both-rack conditioned follow-up (negative action transfer)
+
+A 30-feature follow-up adds non-actor rack features (KLV leave, face, blanks,
+S, vowels, distinct; plus own-minus-other leave/face) to the same residual MLP
+on M1373 train rows with both racks reconstructible (188,346 rows; first row of
+each game skipped because opponent rack is unavailable). Internal calibration
+improves further: M1373 heldout baseline Brier `.32662` / logloss `.50419`, model
+`.29736` / `.46022`; validation `.33510` / `.51141` → `.29905` / `.45658`.
+
+Fresh local bag 1–6 action probes with this both-rack model:
+- Leaf after max-score reply, 64 roots, 32 selection worlds / 12 proxy worlds:
+  guarded changes **17/64**, unguarded **37/64**; guarded proxy MP delta
+  **+0.00716** CI `[-0.00911, +0.02539]`; unguarded **+0.00130** CI
+  `[-0.02018, +0.02409]`; model-vs-proxy Spearman **0.179**, pairwise accuracy
+  **0.629** (221 pairs). Selection wall mean **675.6 ms**, p95 **1,306 ms**,
+  max **3,817 ms** (clock risk at 32 worlds).
+- Opponent-perspective afterstate, 64 roots, 16 worlds: guarded changes
+  **3/64**, unguarded **63/64**; guarded proxy MP **-0.00195** CI
+  `[-0.00586, 0.0]`; unguarded **-0.02246** CI `[-0.05566, +0.00781]`;
+  Spearman **-0.095**, pairwise accuracy **0.440**.
+
+Even with both racks visible in each sampled world, the model gives only a
+weak, non-significant action-ranking edge in the best leaf probe (CI crosses
+zero) and fails afterstate ranking; it also violates the 2 s clock at the tail
+with 32 worlds. These action integrations are closed; no engine integration,
+default change, official seeds, or strength claim follows.
+
 Artifacts:
 - `PREMOVE_RESIDUAL_VALUE_2026-12-27.json`
+- `PREMOVE_BOTH_VALUE_2026-12-27.json`
+- `PREMOVE_BOTH_ACTION_LEAF_64_2026-12-27.json`
+- `PREMOVE_BOTH_ACTION_AFTERSTATE_64_2026-12-27.json`
+- `premove_model/premove_both_mlp32.pt`
+- both-rack scripts `premove_both_value_probe.py`, `premove_both_action_probe.py`
 - `PREMOVE_ACTION_LEAF_BAG1_14_96_2026-12-27.json`
 - `PREMOVE_ACTION_LEAF_BAG1_6_96_2026-12-27.json`
 - `PREMOVE_ACTION_LEAF_DISCRIMINATION_48_2026-12-27.json`
