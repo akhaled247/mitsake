@@ -9,6 +9,9 @@ Mechanical support for common research/development needs:
   seed-next      report the next unused official seed
   seed-reserve   append a fresh RESERVED_NOT_INVOKED ledger row safely
   seed-transition change a ledger row through the legal lifecycle
+  changes        compact Git status/log/diff briefing (+ optional symbol map)
+  artifacts      bounded, auto-refreshed research artifact metadata search
+  agent-usage    compact latest Codex/Astra rollout usage and rate limits
   verify         verify the support manifest and referenced paths
 
 No network, LLM calls, dependencies, engine edits, or official-seed mutation
@@ -515,6 +518,306 @@ def capture_record(root: Path, args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+
+# ---------------------------------------------------------------------------
+# Git change briefing, artifact index, and Codex usage
+# ---------------------------------------------------------------------------
+
+def _git_capture(root: Path, *args: str) -> tuple[int, str]:
+    try:
+        r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=30)
+        return r.returncode, r.stdout
+    except Exception:
+        return 2, ""
+
+
+def changes_brief(root: Path, base: str = "HEAD", limit: int = 10, include_symbols: bool = False) -> dict[str, Any]:
+    info = git_info(root)
+    rc_log, commits_out = _git_capture(
+        root, "log", f"-n{max(1, limit)}", "--date=short", "--pretty=format:%h%x09%ad%x09%s",
+        *( [f"{base}..HEAD"] if base != "HEAD" else [] ),
+    )
+    commits = []
+    if rc_log == 0:
+        for line in commits_out.splitlines():
+            parts = line.split("\t", 2)
+            if len(parts) == 3:
+                commits.append({"hash": parts[0], "date": parts[1], "subject": parts[2]})
+    rc_stat, stat_out = _git_capture(root, "diff", "--stat", base, "--")
+    rc_names, names_out = _git_capture(root, "diff", "--name-status", base, "--")
+    rc_staged, staged_out = _git_capture(root, "diff", "--cached", "--stat")
+    rc_untracked, untracked_out = _git_capture(root, "ls-files", "--others", "--exclude-standard")
+    rc_status, status_out = _git_capture(root, "status", "--porcelain")
+    name_rows = []
+    if rc_names == 0:
+        for line in names_out.splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2:
+                name_rows.append({"status": parts[0], "path": parts[-1]})
+    untracked = [x for x in untracked_out.splitlines() if x.strip()] if rc_untracked == 0 else []
+    status_rows = [x for x in status_out.splitlines() if x.strip()] if rc_status == 0 else []
+    result: dict[str, Any] = {
+        "schema": "mitsake-git-change-brief/v1", "generated_at": utc_now(), "base": base,
+        "git": info,
+        "commits": commits,
+        "diff_stat": (stat_out.strip().splitlines() if rc_stat == 0 else []),
+        "staged_stat": (staged_out.strip().splitlines() if rc_staged == 0 else []),
+        "changed_files": name_rows[:60],
+        "changed_files_total": len(name_rows),
+        "untracked": untracked[:40],
+        "untracked_total": len(untracked),
+        "status_sample": status_rows[:40],
+        "status_dirty_count": len(status_rows),
+    }
+    if include_symbols:
+        try:
+            import code_nav
+            sym = code_nav.changed_symbols(root, base=base, scope="engine", limit=40)
+            result["changed_symbols"] = [
+                {"path": f["path"], "status": f["status"],
+                 "symbols": [{"name": x.get("name"), "kind": x.get("kind"), "line": x.get("line"),
+                              "end_line": x.get("end_line")} for x in f.get("symbols", [])]}
+                for f in sym.get("files", []) if f.get("symbols") or f.get("status") == "??"
+            ]
+        except Exception as exc:
+            result["changed_symbols_error"] = str(exc)
+    return result
+
+
+def format_changes(data: dict[str, Any]) -> str:
+    g = data.get("git") or {}
+    lines = [f"Git: {g.get('branch')} @ {g.get('head_short') or (g.get('head') or '')[:8]} (dirty={g.get('dirty')}, files={g.get('dirty_count')})"]
+    if data.get("commits"):
+        lines.append("Commits:")
+        for c in data["commits"]:
+            lines.append(f"- {c['hash']} {c['date']} {c['subject']}")
+    if data.get("diff_stat"):
+        lines.append("Working diff vs " + str(data.get("base")) + ":")
+        lines.extend(data["diff_stat"][-8:])
+    if data.get("staged_stat"):
+        lines.append("Staged:")
+        lines.extend(data["staged_stat"][-6:])
+    if data.get("changed_files"):
+        shown = data["changed_files"][:15]
+        lines.append(f"Changed files ({data.get('changed_files_total', len(shown))}):")
+        for r in shown:
+            lines.append(f"- {r['status']} {r['path']}")
+        if data.get("changed_files_total", len(shown)) > len(shown):
+            lines.append(f"  ... +{data['changed_files_total'] - len(shown)} more")
+    if data.get("untracked"):
+        shown = data["untracked"][:10]
+        lines.append(f"Untracked ({data.get('untracked_total', len(shown))}):")
+        for x in shown:
+            lines.append(f"- {x}")
+        if data.get("untracked_total", len(shown)) > len(shown):
+            lines.append(f"  ... +{data['untracked_total'] - len(shown)} more")
+    if data.get("changed_symbols"):
+        lines.append("Changed symbols:")
+        for row in data["changed_symbols"][:12]:
+            names = ", ".join(f"{s['name']}@{s['line']}" for s in row.get("symbols", [])[:8])
+            lines.append(f"- {row['path']}: {names}" if names else f"- {row['path']} ({row.get('status')})")
+    return "\n".join(lines)
+
+
+ARTIFACT_ROOTS = (
+    "docs/research/discovery",
+    "docs/research/reliability/records",
+    "docs/research/reliability/matrices",
+    "docs/research/support/handoff/requests",
+    "ai-vault-scrabble/AI_Vault/experiments",
+    "mitsake/scripts",
+)
+ARTIFACT_CACHE_REL = "docs/research/tools/index/artifact_index.json"
+ARTIFACT_EXTS = {".md", ".json", ".jsonl", ".py"}
+ART_ID_RE = re.compile(r"(?<![A-Za-z0-9])((?:EXPL|DEV)-?\d{3,4}|M-?\d{3,4}|EX-?\d{2,4})(?![0-9])", re.I)
+
+
+def _rel_fast(root: Path, path: str) -> str:
+    try:
+        return os.path.relpath(path, root).replace("\\", "/")
+    except Exception:
+        return str(path).replace("\\", "/")
+
+
+def artifact_dir_signature(root: Path) -> str:
+    """Cheap directory structure/mtime fingerprint (no per-file stat)."""
+    items: list[str] = []
+    for rel_root in ARTIFACT_ROOTS:
+        base = root / rel_root
+        if not base.is_dir():
+            items.append(f"{rel_root}:missing")
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = sorted(d for d in dirnames if d not in ("__pycache__", ".git", ".venv", "target"))
+            try:
+                st = os.stat(dirpath)
+                items.append(f"{_rel_fast(root, dirpath)}:{st.st_mtime_ns}:{len(filenames)}")
+            except OSError:
+                pass
+    return hashlib.sha256("|".join(items).encode("utf-8", errors="replace")).hexdigest()
+
+
+def _scan_artifacts_slow(root: Path) -> list[dict[str, Any]]:
+    rows = []
+    for rel_root in ARTIFACT_ROOTS:
+        base = root / rel_root
+        if not base.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = sorted(d for d in dirnames if d not in ("__pycache__", ".git", ".venv", "target"))
+            for fn in filenames:
+                suffix = os.path.splitext(fn)[1].lower()
+                if suffix not in ARTIFACT_EXTS:
+                    continue
+                fp = os.path.join(dirpath, fn)
+                try:
+                    st = os.stat(fp)
+                except OSError:
+                    continue
+                relp = _rel_fast(root, fp)
+                m = ART_ID_RE.search(fn) or ART_ID_RE.search(relp)
+                rows.append({
+                    "path": relp, "name": fn,
+                    "id": (m.group(1).upper().replace("-", "") if m else None),
+                    "kind": suffix.lstrip("."),
+                    "mtime": dt.datetime.fromtimestamp(st.st_mtime, dt.timezone.utc).replace(microsecond=0).isoformat(),
+                    "mtime_epoch": int(st.st_mtime), "size": st.st_size,
+                })
+    rows.sort(key=lambda r: (r["mtime_epoch"], r["path"]), reverse=True)
+    return rows
+
+
+def scan_artifacts(root: Path, refresh: bool = False) -> dict[str, Any]:
+    cache = root / ARTIFACT_CACHE_REL
+    sig = artifact_dir_signature(root)
+    if not refresh and cache.is_file():
+        try:
+            cached = json.loads(cache.read_text(encoding="utf-8"))
+            if (isinstance(cached, dict) and cached.get("schema") == "mitsake-artifact-index/v1"
+                    and cached.get("roots") == list(ARTIFACT_ROOTS)
+                    and cached.get("dir_signature") == sig and isinstance(cached.get("rows"), list)):
+                return cached
+        except Exception:
+            pass
+    rows = _scan_artifacts_slow(root)
+    fingerprint = hashlib.sha256(
+        "\n".join(f"{r['path']}\t{r['mtime_epoch']}\t{r['size']}" for r in rows).encode("utf-8")
+    ).hexdigest()
+    data = {"schema": "mitsake-artifact-index/v1", "generated_at": utc_now(),
+            "roots": list(ARTIFACT_ROOTS), "dir_signature": sig, "count": len(rows),
+            "fingerprint": fingerprint, "rows": rows}
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    return data
+
+
+def query_artifacts(root: Path, query: str | None = None, since: str | None = None,
+                    kind: str | None = None, limit: int = 20, refresh: bool = False) -> dict[str, Any]:
+    data = scan_artifacts(root, refresh=refresh)
+    pattern = re.compile(query, re.I) if query else None
+    cutoff = None
+    if since:
+        try:
+            if since.endswith("Z"):
+                since = since[:-1] + "+00:00"
+            cutoff = dt.datetime.fromisoformat(since)
+            if cutoff.tzinfo is None:
+                cutoff = cutoff.replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            raise ValueError(f"invalid --since timestamp: {since}; use ISO date/time")
+    rows = []
+    for r in data["rows"]:
+        if pattern and not pattern.search(f"{r['id'] or ''} {r['path']}"):
+            continue
+        if kind and r["kind"] != kind.lower().lstrip("."):
+            continue
+        if cutoff and r["mtime_epoch"] < cutoff.timestamp():
+            continue
+        rows.append(r)
+    returned = rows[:max(1, limit)]
+    return {"schema": "mitsake-artifact-query/v1", "query": query, "since": since, "kind": kind,
+            "index": ARTIFACT_CACHE_REL, "total_indexed": data["count"], "matched": len(rows),
+            "returned": len(returned), "truncated": len(rows) > len(returned), "artifacts": returned}
+
+
+def latest_codex_rollout() -> Path | None:
+    env = os.environ.get("CODEX_ROLLOUT_PATH")
+    if env and Path(env).is_file():
+        return Path(env)
+    base = Path.home() / ".codex" / "sessions"
+    if not base.is_dir():
+        return None
+    files = sorted(base.rglob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return files[0] if files else None
+
+
+def codex_usage(rollout: Path | None = None, tail_mb: int = 4) -> dict[str, Any]:
+    p = rollout or latest_codex_rollout()
+    if not p or not p.is_file():
+        raise ValueError("no Codex rollout file found; pass --rollout")
+    # Read a bounded tail and keep only the most recent usage/rate-limit records.
+    with p.open("rb") as f:
+        f.seek(0, os.SEEK_END)
+        size = f.tell()
+        f.seek(max(0, size - max(1, tail_mb) * 1024 * 1024))
+        raw = f.read().decode("utf-8", errors="replace")
+    last_token_count = None
+    last_usage_record = None
+    last_ts = None
+    for line in raw.splitlines():
+        if not line.startswith("{"):
+            continue
+        try:
+            obj = json.loads(line)
+        except Exception:
+            continue
+        last_ts = obj.get("timestamp") or last_ts
+        pl = obj.get("payload") or {}
+        if not isinstance(pl, dict):
+            continue
+        if obj.get("type") == "event_msg" and pl.get("type") == "token_count":
+            last_token_count = {"timestamp": obj.get("timestamp"), **pl}
+        elif obj.get("type") == "token_usage_record":
+            last_usage_record = {"timestamp": obj.get("timestamp"), **pl}
+    if not last_token_count and not last_usage_record:
+        raise ValueError(f"no usage records found in {p}")
+    info = (last_token_count or {}).get("info") or {}
+    rl = (last_token_count or {}).get("rate_limits") or {}
+    usage = last_usage_record or {}
+    result = {
+        "schema": "mitsake-codex-usage/v1", "rollout": str(p), "last_timestamp": last_ts,
+        "model": usage.get("model") or info.get("model"),
+        "context_window": info.get("model_context_window"),
+        "last_token_usage": info.get("last_token_usage") or usage.get("usage"),
+        "total_token_usage": info.get("total_token_usage") or usage.get("thread_token_usage"),
+        "rate_limits": {
+            "limit_id": rl.get("limit_id"), "plan_type": rl.get("plan_type"),
+            "primary": rl.get("primary"), "secondary": rl.get("secondary"),
+            "credits": rl.get("credits"), "rate_limit_reached_type": rl.get("rate_limit_reached_type"),
+        } if rl else None,
+    }
+    return result
+
+
+def format_usage(data: dict[str, Any]) -> str:
+    lines = [f"Rollout: {Path(data['rollout']).name} last={data.get('last_timestamp')} model={data.get('model')} context_window={data.get('context_window')}"]
+    if data.get("last_token_usage"):
+        u = data["last_token_usage"]
+        lines.append("Last usage: " + " ".join(f"{k}={u.get(k)}" for k in ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens") if k in u))
+    if data.get("total_token_usage"):
+        u = data["total_token_usage"]
+        lines.append("Thread total: " + " ".join(f"{k}={u.get(k)}" for k in ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens") if k in u))
+    r = data.get("rate_limits")
+    if r:
+        for key in ("primary", "secondary"):
+            w = r.get(key) or {}
+            lines.append(f"{key}: used_percent={w.get('used_percent')} window_minutes={w.get('window_minutes')} resets_at={w.get('resets_at')}")
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -600,6 +903,24 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--evidence", default=None)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--json", action="store_true")
+    p = sub.add_parser("changes", help="compact Git status/log/diff briefing")
+    p.add_argument("--base", default="HEAD")
+    p.add_argument("--limit", type=int, default=10)
+    p.add_argument("--symbols", action="store_true", help="map changed lines to source symbols")
+    p.add_argument("--json", action="store_true")
+
+    p = sub.add_parser("artifacts", help="search auto-refreshed research artifact metadata")
+    p.add_argument("--query", default=None, help="regex over artifact path/ID")
+    p.add_argument("--since", default=None, help="ISO timestamp/date lower bound")
+    p.add_argument("--kind", choices=["md", "json", "jsonl", "py"], default=None)
+    p.add_argument("--limit", type=int, default=20)
+    p.add_argument("--refresh", action="store_true", help="force a full metadata rescan")
+    p.add_argument("--json", action="store_true")
+
+    p = sub.add_parser("agent-usage", help="compact latest Codex/Astra rollout usage and rate limits")
+    p.add_argument("--rollout", default=None)
+    p.add_argument("--tail-mb", type=int, default=4)
+    p.add_argument("--json", action="store_true")
     return ap
 
 
@@ -660,6 +981,25 @@ def main(argv: list[str] | None = None) -> int:
                                   evidence=args.evidence, dry_run=args.dry_run)
             print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else
                   f"{'would transition' if res['dry_run'] else 'transitioned'} {res['experiment']} seed {res['start']}: {res['from']} -> {res['to']}")
+            return 0
+        if args.cmd == "changes":
+            data = changes_brief(root, base=args.base, limit=args.limit, include_symbols=args.symbols)
+            print(json.dumps(data, indent=2, ensure_ascii=False) if args.json else format_changes(data))
+            return 0
+        if args.cmd == "artifacts":
+            data = query_artifacts(root, query=args.query, since=args.since, kind=args.kind,
+                                   limit=args.limit, refresh=args.refresh)
+            if args.json:
+                print(json.dumps(data, indent=2, ensure_ascii=False))
+            else:
+                for r in data["artifacts"]:
+                    print(f"{r['mtime']} {r['kind']:4s} {str(r['id'] or '-'):7s} {r['size']:>9d} {r['path']}")
+                print(f"matched={data['matched']} returned={data['returned']} indexed={data['total_indexed']} (cache={ARTIFACT_CACHE_REL})")
+            return 0
+        if args.cmd == "agent-usage":
+            rollout = Path(args.rollout) if args.rollout else None
+            data = codex_usage(rollout, tail_mb=args.tail_mb)
+            print(json.dumps(data, indent=2, ensure_ascii=False) if args.json else format_usage(data))
             return 0
     except ValueError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)

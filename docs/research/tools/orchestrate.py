@@ -71,6 +71,7 @@ def read_events(root: Path) -> tuple[list[dict[str, Any]], list[str]]:
         try:
             obj = json.loads(line)
             if isinstance(obj, dict):
+                obj.setdefault("seq", ln)
                 events.append(obj)
         except json.JSONDecodeError as exc:
             issues.append(f"line {ln}: {exc.msg}")
@@ -309,6 +310,57 @@ def _latest_by_message(events: list[dict[str, Any]]) -> dict[str, dict[str, Any]
     return states
 
 
+def cmd_events(root: Path, args: argparse.Namespace) -> int:
+    """Incremental event retrieval using a monotonic log cursor (seq)."""
+    events, issues = read_events(root)
+    rows = []
+    for e in events:
+        if int(e.get("seq") or 0) <= args.after_seq:
+            continue
+        if args.thread and e.get("thread") != args.thread:
+            continue
+        if args.role == "orchestrator" and e.get("event") != "reply":
+            continue
+        if args.role == "developer" and e.get("event") != "message":
+            continue
+        rows.append(e)
+    rows.sort(key=lambda e: int(e.get("seq") or 0))
+    returned = rows[:max(1, args.limit)]
+    if returned:
+        next_seq = int(returned[-1].get("seq") or args.after_seq)
+    else:
+        next_seq = max([args.after_seq] + [int(e.get("seq") or 0) for e in events])
+    exported = []
+    for e in returned:
+        if args.full:
+            exported.append(e)
+        else:
+            c = dict(e)
+            for key in ("summary", "text"):
+                if isinstance(c.get(key), str) and len(c[key]) > args.max_chars:
+                    c[key] = c[key][:max(0, args.max_chars - 1)].rstrip() + "?"
+            exported.append(c)
+    result = {"schema": "mitsake-orchestration-events/v1", "role": args.role,
+              "after_seq": args.after_seq, "next_seq": next_seq,
+              "has_more": len(rows) > len(returned), "events": exported,
+              "truncated": not args.full,
+              "parse_issues": issues}
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        for e in returned:
+            ev = e.get("event")
+            if ev == "reply":
+                arts = (" artifacts=" + ",".join(e.get("artifacts") or [])) if e.get("artifacts") else ""
+                print(f"seq={e.get('seq')} reply [{e.get('status')}] {e.get('thread')}: {str(e.get('summary',''))[:300]}{arts}")
+            elif ev == "message":
+                print(f"seq={e.get('seq')} message {e.get('thread')} {e.get('from')}->{e.get('to')}: {str(e.get('text',''))[:300].replace(chr(10),' ')}")
+            else:
+                print(f"seq={e.get('seq')} {ev} {e.get('thread') or ''} {e.get('message_id') or e.get('reply_id') or ''} ok={e.get('ok')}")
+        print(f"next_seq={next_seq} has_more={result['has_more']}")
+    return 0
+
+
 def cmd_pending(root: Path, args: argparse.Namespace) -> int:
     events, _ = read_events(root)
     states = _latest_by_message(events)
@@ -363,18 +415,24 @@ def cmd_thread(root: Path, args: argparse.Namespace) -> int:
 
 def cmd_wait(root: Path, args: argparse.Namespace) -> int:
     deadline = time.time() + args.timeout
+    last_seen_seq = args.after_seq
     while True:
         events, _ = read_events(root)
         replies = [e for e in events if e.get("event") == "reply" and e.get("thread") == args.thread
-                   and e.get("status") in VALID_STATUSES]
+                   and e.get("status") in VALID_STATUSES
+                   and int(e.get("seq") or 0) > args.after_seq]
         if replies:
             last = replies[-1]
-            print(json.dumps({"ok": True, "thread": args.thread, "reply": last}, indent=2, ensure_ascii=False) if args.json else
+            last_seen_seq = int(last.get("seq") or last_seen_seq)
+            print(json.dumps({"ok": True, "thread": args.thread, "next_seq": last_seen_seq, "reply": last},
+                             indent=2, ensure_ascii=False) if args.json else
                   f"reply {last.get('id')} [{last.get('status')}]: {last.get('summary')}")
             return 0
         if time.time() >= deadline:
-            print(json.dumps({"ok": False, "thread": args.thread, "error": "timeout waiting for reply"}, indent=2) if args.json else
-                  f"timeout waiting for reply on {args.thread}")
+            print(json.dumps({"ok": False, "thread": args.thread, "after_seq": args.after_seq,
+                              "next_seq": max([args.after_seq] + [int(e.get("seq") or 0) for e in events]),
+                              "error": "timeout waiting for reply"}, indent=2) if args.json else
+                  f"timeout waiting for new reply on {args.thread} after seq {args.after_seq}")
             return 1
         time.sleep(max(0.2, args.poll))
 
@@ -398,6 +456,7 @@ def cmd_status(root: Path, args: argparse.Namespace) -> int:
         "roles": roles,
         "log": LOG_REL,
         "events": len(events),
+        "last_seq": max([0] + [int(e.get("seq") or 0) for e in events]),
         "parse_issues": issues,
         "pending_for_developer": pending_dev,
         "replies": pending_orch[-10:],
@@ -447,6 +506,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-resume", action="store_true")
     p.add_argument("--json", action="store_true")
 
+    p = sub.add_parser("events", help="incremental events after a log sequence cursor")
+    p.add_argument("--after-seq", type=int, default=0)
+    p.add_argument("--role", choices=["any", "orchestrator", "developer"], default="any")
+    p.add_argument("--thread", default=None)
+    p.add_argument("--limit", type=int, default=20)
+    p.add_argument("--max-chars", type=int, default=500, help="truncate summary/text unless --full")
+    p.add_argument("--full", action="store_true", help="include untruncated event payloads")
+    p.add_argument("--json", action="store_true")
+
     p = sub.add_parser("pending", help="list orchestration messages")
     p.add_argument("--role", choices=["developer", "orchestrator"], default="developer")
     p.add_argument("--thread", default=None)
@@ -459,6 +527,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("wait", help="wait for a reply on a thread")
     p.add_argument("--thread", required=True)
+    p.add_argument("--after-seq", type=int, default=0)
     p.add_argument("--timeout", type=float, default=600)
     p.add_argument("--poll", type=float, default=2)
     p.add_argument("--json", action="store_true")
@@ -476,6 +545,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "send": return cmd_send(root, args)
         if args.cmd == "deliver": return cmd_deliver(root, args)
         if args.cmd == "reply": return cmd_reply(root, args)
+        if args.cmd == "events": return cmd_events(root, args)
         if args.cmd == "pending": return cmd_pending(root, args)
         if args.cmd == "thread": return cmd_thread(root, args)
         if args.cmd == "wait": return cmd_wait(root, args)

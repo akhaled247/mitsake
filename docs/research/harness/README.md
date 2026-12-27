@@ -18,6 +18,14 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs\research\tools\harness_support.py seed-next
 & $py docs\research\tools\harness_support.py seed-reserve --experiment M#### --count <n> --description "<text>"
 & $py docs\research\tools\harness_support.py seed-transition --experiment M#### --start <seed> --to INVOKED_RETIRED
+& $py docs\research\tools\harness_support.py changes --limit 10
+& $py docs\research\tools\harness_support.py changes --base <rev> --symbols --json
+& $py docs\research\tools\harness_support.py artifacts --query anytime --limit 20
+& $py docs\research\tools\harness_support.py agent-usage
+& $py docs\research\tools\code_nav.py symbol <name>
+& $py docs\research\tools\code_nav.py context <name> --limit 2 --refs 5
+& $py docs\research\tools\code_nav.py changed --base HEAD --symbols
+& $py docs\research\tools\orchestrate.py events --role orchestrator --after-seq 0
 
 # 2) Evidence / seed-ledger / compact status (local SQLite FTS5; read-only queries)
 & $py docs\research\tools\research_evidence.py status
@@ -61,6 +69,10 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 | `docs/research/harness/evaluation/autonomy_first_eval.py` | Deterministic workflow + instruction-surface evaluation |
 | `docs/research/harness/evaluation/AUTONOMY_FIRST_EVALUATION.md` | Evaluation report |
 | `docs/research/tools/harness_support.py` | Brief, capabilities, provenance snapshot, lightweight capture, and deterministic seed lifecycle |
+| `docs/research/tools/code_nav.py` | Branch/rev-aware lightweight symbol index, refs, bounded source context, changed-symbol map |
+| `docs/research/tools/orchestrate.py` | Astra?DeepSeek bridge with durable log, incremental `events`, `wait`, and replies |
+| `docs/research/harness/ASTRA_INFERENCE_LEVERAGE_AUDIT_2026-12-27.md` | Trace-based overhead audit, implementation, and limits |
+| `docs/research/harness/evaluation/astra_trace_audit_2026-12-27.json` | Aggregate trace snapshot used for the audit |
 | `docs/research/METHODOLOGY.md` | Authoritative four-stage methodology and anti-bypass contract |
 | `docs/research/STAGE_AWARE_TRANSITION_2026-12-27.md` | Concise transition instructions for Astra/DeepSeek |
 | `docs/research/harness/evaluation/stage_aware_eval.py` | Deterministic before/after stage-aware behavior + context-overhead evaluation |

@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -159,6 +160,64 @@ class HarnessSupportTests(unittest.TestCase):
         self.assertEqual(rc, 0, err)
         data = json.loads(out)
         self.assertTrue(any("seed-reserve" in r["invoke"] for r in data["operations"]))
+
+    def test_changes_brief_and_changed_symbols_git_fixture(self):
+        root = Path(tempfile.mkdtemp(prefix="mitsake-changes-test-"))
+        (root / "mitsake" / "scrabble_engine").mkdir(parents=True)
+        f = root / "mitsake" / "scrabble_engine" / "sample.py"
+        f.write_text("def alpha():\n    return 1\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(root), "init", "-q"], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.email=t@e.invalid", "-c", "user.name=T",
+                        "commit", "-q", "-m", "init"], check=True)
+        f.write_text("def alpha():\n    return 2\n\ndef beta():\n    return alpha()\n", encoding="utf-8")
+        rc, out, err = run_cli(["--root", str(root), "changes", "--limit", "3", "--symbols", "--json"])
+        self.assertEqual(rc, 0, err)
+        data = json.loads(out)
+        self.assertEqual(data["git"]["dirty"], True)
+        self.assertTrue(any(c["subject"] == "init" for c in data["commits"]))
+        self.assertTrue(any(x["path"].endswith("sample.py") for x in data["changed_files"]))
+        names = [s["name"] for row in data.get("changed_symbols", []) for s in row.get("symbols", [])]
+        self.assertIn("beta", names)
+
+    def test_artifact_index_auto_refreshes_and_is_queryable(self):
+        root = make_fixture()
+        d = root / "docs" / "research" / "discovery"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "ANYTIME_EXAMPLE.md").write_text("one\n", encoding="utf-8")
+        res = hs.query_artifacts(root, query="anytime", limit=5)
+        self.assertEqual(res["matched"], 1)
+        self.assertEqual(res["artifacts"][0]["path"], "docs/research/discovery/ANYTIME_EXAMPLE.md")
+        self.assertTrue((root / hs.ARTIFACT_CACHE_REL).is_file())
+        (d / "M9999_results.md").write_text("new\n", encoding="utf-8")
+        res2 = hs.query_artifacts(root, query="M9999", limit=5)
+        self.assertEqual(res2["matched"], 1)
+        self.assertEqual(res2["artifacts"][0]["id"], "M9999")
+        cache = json.loads((root / hs.ARTIFACT_CACHE_REL).read_text(encoding="utf-8"))
+        self.assertGreaterEqual(cache["count"], 2)
+
+    def test_codex_usage_extracts_compact_latest_record(self):
+        root = make_fixture()
+        rollout = root / "rollout-fixture.jsonl"
+        rows = [
+            {"timestamp": "2026-12-27T19:00:00Z", "type": "event_msg", "payload": {"type": "token_count",
+             "info": {"model_context_window": 1000, "last_token_usage": {"input_tokens": 10, "output_tokens": 2, "total_tokens": 12},
+                      "total_token_usage": {"input_tokens": 10, "output_tokens": 2, "total_tokens": 12}},
+             "rate_limits": {"primary": {"used_percent": 10.0, "window_minutes": 300, "resets_at": 123},
+                             "secondary": {"used_percent": 20.0, "window_minutes": 10080, "resets_at": 456},
+                             "limit_id": "codex", "plan_type": "plus"}}},
+            {"timestamp": "2026-12-27T19:01:00Z", "type": "token_usage_record",
+             "payload": {"model": "gpt-test", "usage": {"input_tokens": 20, "output_tokens": 4, "total_tokens": 24},
+                         "thread_token_usage": {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120}}},
+        ]
+        rollout.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+        data = hs.codex_usage(rollout)
+        self.assertEqual(data["model"], "gpt-test")
+        self.assertEqual(data["last_token_usage"]["total_tokens"], 12)
+        self.assertEqual(data["rate_limits"]["primary"]["used_percent"], 10.0)
+        text = hs.format_usage(data)
+        self.assertIn("Thread total", text)
+        self.assertLess(len(text), 1200)
 
     def test_brief_is_compact_and_contains_orientation_fields(self):
         rc, out, err = run_cli(["--root", str(ROOT), "brief", "--json"])

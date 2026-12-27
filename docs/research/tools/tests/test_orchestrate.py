@@ -134,6 +134,33 @@ class OrchestrateTests(unittest.TestCase):
         deliveries = [e for e in events if e.get("event") == "delivery" and e.get("message_id") == msg_id]
         self.assertEqual([d["ok"] for d in deliveries], [False, True])
 
+    def test_incremental_events_and_wait_after_cursor(self):
+        root = make_root()
+        _, out, _ = run_cli(["--root", str(root), "send", "--thread", "T-5", "--text", "First",
+                             "--no-deliver", "--json"])
+        msg_id = json.loads(out)["message_id"]
+        rc, o, _ = run_cli(["--root", str(root), "events", "--role", "developer", "--after-seq", "0", "--json"])
+        self.assertEqual(rc, 0)
+        d = json.loads(o)
+        self.assertEqual(len(d["events"]), 1)
+        self.assertGreaterEqual(d["next_seq"], 1)
+        cursor = d["next_seq"]
+        rc2, o2, _ = run_cli(["--root", str(root), "events", "--role", "developer", "--after-seq", str(cursor), "--json"])
+        self.assertEqual(rc2, 0)
+        self.assertEqual(json.loads(o2)["events"], [])
+        run_cli(["--root", str(root), "reply", "--message-id", msg_id, "--status", "completed",
+                 "--summary", "done", "--no-notify", "--json"])
+        rc3, o3, _ = run_cli(["--root", str(root), "events", "--role", "orchestrator", "--after-seq", "0", "--json"])
+        self.assertEqual(rc3, 0)
+        rep = json.loads(o3)
+        self.assertEqual(len(rep["events"]), 1)
+        self.assertEqual(rep["events"][0]["event"], "reply")
+        reply_seq = rep["events"][0]["seq"]
+        rc4, o4, _ = run_cli(["--root", str(root), "wait", "--thread", "T-5", "--after-seq", str(reply_seq),
+                              "--timeout", "0.2", "--poll", "0.1", "--json"])
+        self.assertEqual(rc4, 1)
+        self.assertIn("timeout", o4)
+
     def test_status_reports_roles_and_counts(self):
         root = make_root()
         _, out, _ = run_cli(["--root", str(root), "send", "--text", "Status check", "--no-deliver", "--json"])

@@ -157,6 +157,25 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(arm["complete"])
         self.assertIn("timing-sensitive", st["advisory"])
 
+    def test_ensure_db_auto_refreshes_when_sources_change(self):
+        root = make_fixture()
+        index = root / "docs" / "research" / "tools" / "index" / "auto.sqlite"
+        re_tool.ensure_db(root, index)
+        self.assertFalse(re_tool.ensure_db(root, index))
+        with (root / "docs" / "research" / "EXPERIMENTS.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"experiment": "M9004", "date": "2026-01-04",
+                                "hypothesis": "fresh artifact keyword alpha",
+                                "mechanism": "new mechanism", "outcome": "diagnostic"}) + "\n")
+        (root / "ai-vault-scrabble" / "AI_Vault" / "experiments" / "M9004_results.md").write_text(
+            "# M9004 results\n\nFresh refresh marker zeta.\n", encoding="utf-8")
+        self.assertTrue(re_tool.ensure_db(root, index))
+        con = re_tool.connect(index)
+        try:
+            rows = re_tool.search_docs(con, "refresh marker zeta", limit=5)
+            self.assertTrue(any(r.get("experiment_id") == "M9004" for r in rows), rows)
+        finally:
+            con.close()
+
     def test_cli_search_and_ledger_json(self):
         base = [sys.executable, str(TOOLS / "research_evidence.py")]
         common = ["--root", str(self.root), "--index", str(self.index)]

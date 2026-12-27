@@ -29,6 +29,10 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs\research\tools\orchestrate.py thread T-001
 & $py docs\research\tools\orchestrate.py wait --thread T-001 --timeout 900
 
+# Incremental retrieval for polling loops (preferred over tailing messages.jsonl)
+& $py docs\research\tools\orchestrate.py events --role orchestrator --after-seq 0 --limit 20 --json
+& $py docs\research\tools\orchestrate.py wait --thread T-001 --after-seq <next_seq> --timeout 900 --json
+
 # Retry a failed delivery
 & $py docs\research\tools\orchestrate.py deliver --message-id <MSG-ID>
 ```

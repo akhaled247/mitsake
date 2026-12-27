@@ -400,6 +400,22 @@ class ScientificSupportTests(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_request_next_claim_lifecycle(self):
+        base = {"required_operation": "retrieve", "scope": "fixture",
+                "acceptance_criteria": "bounded result", "priority": "normal"}
+        ss.create_request(self.root, dict(base, request_id="REQ-NEXT-NORMAL",
+                                          scientific_question="Normal fixture question"))
+        ss.create_request(self.root, dict(base, request_id="REQ-NEXT-HIGH", priority="high",
+                                          scientific_question="High fixture question"))
+        chosen = ss.next_request(self.root, claim=True)
+        self.assertIsNotNone(chosen)
+        self.assertEqual(chosen["request_id"], "REQ-NEXT-HIGH")
+        self.assertEqual(chosen["status"], "running")
+        nxt = ss.next_request(self.root)
+        self.assertIsNotNone(nxt)
+        self.assertEqual(nxt["request_id"], "REQ-NEXT-NORMAL")
+        self.assertEqual(nxt["status"], "pending")
+
     def test_handoff_request_idempotency_and_response_schema(self):
         spec = {
             "request_id": "REQ-TEST-001", "scientific_question": "Fixture question",

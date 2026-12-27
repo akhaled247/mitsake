@@ -2568,6 +2568,30 @@ def update_request(root: Path, request_id: str, update: dict[str, Any]) -> dict[
     return req
 
 
+def next_request(root: Path, priority: str | None = None, claim: bool = False) -> dict[str, Any] | None:
+    """Select the next pending request by priority then age; optionally claim it."""
+    req_dir = handoff_dir(root)
+    rows = []
+    if req_dir.is_dir():
+        for p in sorted(req_dir.glob("*.json")):
+            try:
+                obj = json.loads(p.read_text(encoding="utf-8", errors="replace"))
+                if isinstance(obj, dict) and obj.get("status") == "pending":
+                    rows.append(obj)
+            except Exception:
+                pass
+    if priority:
+        rows = [r for r in rows if str(r.get("priority", "")).lower() == priority.lower()]
+    rank = {"high": 0, "normal": 1, "low": 2}
+    rows.sort(key=lambda r: (rank.get(str(r.get("priority", "")).lower(), 3), str(r.get("created_at", "")), str(r.get("request_id", ""))))
+    if not rows:
+        return None
+    chosen = rows[0]
+    if claim:
+        chosen = update_request(root, chosen["request_id"], {"status": "running"})
+    return chosen
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -2682,6 +2706,12 @@ def main(argv: list[str] | None = None) -> int:
     add_root(p)
     p.add_argument("request_id")
     p.add_argument("--json", action="store_true")
+    p = sub.add_parser("request-next", help="show/claim the next pending handoff request")
+    add_root(p)
+    p.add_argument("--priority", default=None)
+    p.add_argument("--claim", action="store_true", help="mark the selected request running")
+    p.add_argument("--json", action="store_true")
+
     p = sub.add_parser("request-update", help="record response/status for a handoff request")
     add_root(p)
     p.add_argument("request_id")
@@ -3045,7 +3075,9 @@ def main(argv: list[str] | None = None) -> int:
             "existing_tools": [
                 "docs/research/SUPPORT_MANIFEST.md (intent -> validated support invocation; verify with harness_support.py verify)",
                 "docs/research/METHODOLOGY.md (stage-aware research methodology and anti-bypass contract)",
-                "docs/research/tools/harness_support.py (brief/capabilities/snapshot/capture/seed-next/seed-reserve/seed-transition)",
+                "docs/research/tools/harness_support.py (brief/capabilities/snapshot/capture/seed lifecycle/changes/artifacts/agent-usage)",
+                "docs/research/tools/code_nav.py (branch/rev-aware symbol index, refs, context, changed-symbol map)",
+                "docs/research/tools/orchestrate.py (Astra->DeepSeek orchestration; incremental events/wait)",
                 "docs/research/tools/research_evidence.py (FTS search/related/closed/ledger/status; stage-aware reconsideration fields)",
                 "docs/research/tools/position_lab.py (hidden-info-safe public position corpus)",
                 "docs/research/tools/scientific_support.py (this evidence-support bundle and retrieval)",
@@ -3100,6 +3132,17 @@ def main(argv: list[str] | None = None) -> int:
         for r in rows:
             print(f"{r.get('request_id')} [{r.get('status')}] priority={r.get('priority')} {excerpt(r.get('scientific_question'), 140)}")
         if not rows: print("no handoff requests")
+        return 0
+    if args.cmd == "request-next":
+        req_dir = handoff_dir(root)
+        obj = next_request(root, priority=args.priority, claim=args.claim)
+        if obj is None:
+            print(json.dumps({"ok": True, "request": None}) if args.json else "no pending handoff requests")
+            return 0
+        if args.json:
+            print(json.dumps(obj, ensure_ascii=False, indent=2))
+        else:
+            print(f"{obj.get('request_id')} [{obj.get('status')}] priority={obj.get('priority')}\n{obj.get('scientific_question')}\noperation={obj.get('required_operation')}\nscope={obj.get('scope')}\nacceptance={obj.get('acceptance_criteria')}")
         return 0
     if args.cmd == "request-show":
         pth = handoff_dir(root) / f"{re.sub(r'[^A-Za-z0-9_.-]+', '-', args.request_id)}.json"

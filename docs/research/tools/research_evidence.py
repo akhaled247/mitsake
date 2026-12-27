@@ -17,6 +17,7 @@ python docs/research/tools/research_evidence.py status
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -205,8 +206,49 @@ def normalize_fts(text: str) -> str:
 # Index building
 # ---------------------------------------------------------------------------
 
+def source_signature(root: Path) -> str:
+    """Cheap signature of the paths indexed by build_index; used for auto-refresh."""
+    items: list[str] = []
+    key_files = (
+        "docs/research/EXPERIMENTS.jsonl", "docs/plan/benchmark-seeds.md",
+        "ai-vault-scrabble/AI_Vault/RESEARCH_LOG.md", "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md",
+        "docs/research/discovery/transfer_library.jsonl",
+    )
+    for relp in key_files:
+        fp = root / relp
+        if fp.is_file():
+            st = fp.stat(); items.append(f"{relp}:{st.st_mtime_ns}:{st.st_size}")
+    globs = (
+        ("ai-vault-scrabble/AI_Vault/experiments", "*.md"),
+        ("mitsake/scripts", "*.py"), ("mitsake/scrabble_engine", "*.py"),
+        ("docs/research/tools", "*.py"), ("observability", "*.py"),
+        ("docs/research/reliability/records", "*.json"),
+        ("docs/research/reliability/matrices", "*.json"),
+    )
+    for relp, pattern in globs:
+        d = root / relp
+        if not d.is_dir():
+            items.append(f"{relp}:{pattern}:0:missing")
+            continue
+        files = sorted(d.glob(pattern))
+        # Include count and digest of names/mtimes/sizes; catches additions, deletions and edits.
+        stat_list = []
+        for fp in files:
+            try:
+                st = fp.stat(); stat_list.append((fp.name, st.st_mtime_ns, st.st_size))
+            except OSError:
+                pass
+        if not stat_list:
+            items.append(f"{relp}:{pattern}:0:missing")
+            continue
+        digest = hashlib.sha256(repr(stat_list).encode("utf-8", errors="replace")).hexdigest()[:16]
+        items.append(f"{relp}:{pattern}:{len(stat_list)}:{digest}")
+    return hashlib.sha256("|".join(items).encode("utf-8", errors="replace")).hexdigest()
+
+
 def build_index(root: Path, index_path: Path) -> dict[str, Any]:
     started = time.perf_counter()
+    sig = source_signature(root)
     helper = load_discovery_helper(root)
     docs: dict[str, dict[str, Any]] = {}
     seed_rows: list[dict[str, Any]] = []
@@ -477,6 +519,7 @@ def build_index(root: Path, index_path: Path) -> dict[str, Any]:
             "docs": len(docs),
             "seed_rows": len(seed_rows),
             "parse_issues": parse_issues,
+            "source_signature": sig,
             "kinds": sorted({d["kind"] for d in docs.values()}),
         }
         for k, v in meta.items():
@@ -490,9 +533,23 @@ def build_index(root: Path, index_path: Path) -> dict[str, Any]:
     return meta
 
 
-def ensure_db(root: Path, index_path: Path) -> None:
+def ensure_db(root: Path, index_path: Path, *, auto_refresh: bool = True) -> bool:
+    """Build if missing; with auto_refresh rebuild when indexed sources changed."""
     if not index_path.is_file():
         build_index(root, index_path)
+        return True
+    if not auto_refresh:
+        return False
+    try:
+        con = sqlite3.connect(f"file:{index_path}?mode=ro", uri=True)
+        row = con.execute("select value from meta where key='source_signature'").fetchone()
+        con.close()
+        if row and row[0] == source_signature(root):
+            return False
+    except Exception:
+        pass
+    build_index(root, index_path)
+    return True
 
 
 def connect(index_path: Path) -> sqlite3.Connection:
