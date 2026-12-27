@@ -1,0 +1,23 @@
+{
+  "schema": "mitsake-exploration-record/v1",
+  "research_stage": "exploration",
+  "experiment_id": "EXPL-1488",
+  "date": "2026-12-27",
+  "claim_scope": "exploratory_only",
+  "question": "Does the frozen M1373 WDL model zero-shot decision-state signal replicate on untouched released M1474/M1475 controls and by phase?",
+  "investigation": "Retrospective zero-shot evaluation of frozen M1373 candidate on all Search decisions from audited M1474 and M1475 main control turns (1,461 and 1,458 rows respectively; pre-move public board, owner map, rack, scores, bag) with same feature contract as EXPL-1487; no retraining or official seeds.",
+  "observations": "M1474: logloss 0.4988, accuracy 0.7536, Brier 0.3233 (constant prior 0.6911/0.4980); M1475: 0.5031/0.7517/0.3212 (constant prior 0.6746/0.4816). Late phases strongest across both: bag0 logloss 0.169/0.255 and accuracy 0.937/0.904; bag1-6 0.308/0.416 and 0.856/0.864; bag7-14 0.424/0.433 and 0.860/0.829; bag31+ weakest 0.611/0.582 and 0.663/0.688. Model hash and both turn hashes matched; reconstruction errors 0.",
+  "uncertainty": "Retrospective zero-shot calibration on two released control cohorts; no action/causal inference; model trained on self-play post-action states; orientation mismatch and kind=play placeholder remain; outcomes used only for evaluation metrics, not state features.",
+  "privileged_information": false,
+  "isolation": "public-only",
+  "artifacts": [
+    "ai-vault-scrabble/AI_Vault/experiments/EXPL1488_cross_cohort_probe.json",
+    "mitsake/scripts/m1488_m1373_cross_cohort_probe.py"
+  ],
+  "provenance": {
+    "revision": "a85b227a-dirty-owner-stage-aware-worktree",
+    "environment": "Python 3.15.2, torch 2.14.0+cpu, local NWL23 data, audited M1474/M1475 control turns",
+    "method": "mitsake/scripts/m1488_m1373_cross_cohort_probe.py"
+  },
+  "next_step": "Mechanism-development prototype: evaluate the model as a late-game leaf value after a sampled opponent reply inside depth-1/1.5 candidate comparison on a fresh development cohort; measure action changes and local continuation proxy before any engine integration."
+}

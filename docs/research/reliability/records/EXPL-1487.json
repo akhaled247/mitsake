@@ -1,0 +1,23 @@
+{
+  "schema": "mitsake-exploration-record/v1",
+  "research_stage": "exploration",
+  "experiment_id": "EXPL-1487",
+  "date": "2026-12-27",
+  "claim_scope": "exploratory_only",
+  "question": "Does the frozen M1373 candidate WDL model retain zero-shot outcome signal on pre-move Macondo decision states, and how does that signal vary by game phase?",
+  "investigation": "Retrospective public-state diagnostic on 2,412 Search decisions from 200 audited M1476 control games. Reconstructed pre-move board, owner map, rack, scores, bag count from public turns only; evaluated frozen M1373 candidate (hash 5b6e4485...) zero-shot without retraining; reported overall and by bag phase.",
+  "observations": "Overall mean WDL logloss 0.5911, accuracy 0.7073, Brier 0.3816 vs constant prior logloss 0.7115/Brier 0.4969. By phase: bag0 0.3407/0.8826/0.1896, bag1-6 0.4511/0.8216/0.2680, bag7-14 0.5531/0.7828/0.3147, bag15-30 0.5781/0.7493/0.3619, bag31+ 0.6754/0.6290/0.4556. Model has strong late-game ordering signal and weaker early-game signal despite orientation shift from post-action training states.",
+  "uncertainty": "Retrospective zero-shot evaluation; model was trained on self-play post-action states and applied here to pre-move states with kind=play placeholder; outcomes correlate with public state but not causal action value; no hidden rack or time-split; no confirmation claim.",
+  "privileged_information": false,
+  "isolation": "public-only",
+  "artifacts": [
+    "ai-vault-scrabble/AI_Vault/experiments/EXPL1487_decision_state_probe.json",
+    "mitsake/scripts/m1487_m1373_decision_state_probe.py"
+  ],
+  "provenance": {
+    "revision": "a85b227a-dirty-owner-stage-aware-worktree",
+    "environment": "Python 3.15.2, torch 2.14.0+cpu, local NWL23 data, M1476 audited control turns",
+    "method": "mitsake/scripts/m1487_m1373_decision_state_probe.py"
+  },
+  "next_step": "Mechanism-development probe on untouched released control decisions (e.g. M1474/M1475) to test whether late-game M1373 zero-shot ranking improves candidate selection under a local continuation, before any engine integration."
+}
