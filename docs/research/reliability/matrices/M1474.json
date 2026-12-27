@@ -1,0 +1,59 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1474",
+  "revision": "M1474-freeze-62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1474_pareto_pool_confirmation_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "M1474 independently confirms the M1473 Pareto score/leave/exposure candidate-pool screen on a fresh 60-cluster block with identical arms and frozen sources.",
+      "expected_behavior": "Control uses champion equity pool; candidate differs only by --search-candidate-pool pareto_score_leave_exposure; same 6x4 depth-1 legacy settings, opponent, clocks and 2,100 ms ceiling; no M1473 seed/output reused.",
+      "invariant": "Only M1473 candidate-pool difference under fresh seeds 20304334-20304393; smoke 20304394; freeze hashes verified before smoke/main; both arms audited before outcome analysis.",
+      "failure_mode": "Config drift, source mutation after freeze, seed reuse, clock overrun or outcome analysis before audit.",
+      "implementation_location": "mitsake/scripts/m1474_panel_tools.py; M1474_pareto_pool_confirmation_preregistration.md; docs/plan/benchmark-seeds.md",
+      "test_or_verification": "m1474_panel_tools.py check-ledger/freeze/verify/invoke-smoke/run/audit/invoke-main/run/audit/analyze/consume-main",
+      "expected_result": "Freeze 205 files sha256 62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61 verified; smoke and both 120-game main audits integrity_pass; main seeds CONSUMED and smoke INVOKED_RETIRED; zero >2100 ms; Search max control 2044.891 ms (1 >2000, zero >2050/2100), candidate 1987.284 ms (zero >2000).",
+      "acceptance_criterion": "All audits/freeze pass and no post-result source/config change.",
+      "error_and_boundary_cases": [
+        "frozen-source mismatch",
+        "wrong candidate pool",
+        "clock >2100 ms",
+        "seed collision/reuse",
+        "missing audit before analysis"
+      ],
+      "certification": {
+        "command": "m1474_panel_tools.py freeze/verify/invoke-smoke/run smoke/audit smoke/invoke-main/run main/audit main/analyze/consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1474_source_freeze.json; M1474_smoke_*_audit.json; M1474_main_*_audit.json; M1474_summary.json",
+        "result": "freeze 205 files verified; smoke 2 games/arm and main 120 games/arm both arms integrity_pass; zero >2100 ms; ledger smoke INVOKED_RETIRED and main CONSUMED",
+        "revision": "M1474-freeze-62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "Apply the preregistered confirmation gate unchanged and record the negative confirmation without adoption/default change.",
+      "expected_behavior": "Compute paired cluster MP delta/95% CI, spread delta/95% CI, W/D/L, clocks and action differences; pass only if audits pass, delta MP >= +0.03, CI lower > 0 and spread delta > 0.",
+      "invariant": "No gate retuning after outcomes; failed confirmation closes the Pareto candidate-pool route on these seeds; no champion/default change.",
+      "failure_mode": "Post-hoc criterion change, promotion from failed confirmation or seed reuse.",
+      "implementation_location": "mitsake/scripts/m1474_panel_tools.py analyze; M1474_pareto_pool_confirmation_preregistration.md",
+      "test_or_verification": "m1474_panel_tools.py analyze; M1474_summary.json; M1474_results.md",
+      "expected_result": "Control 56-0-64 vs candidate 56-1-63; paired MP delta +0.0042 (95% CI [-0.1000,+0.1083]); mean spread delta -4.850 (95% CI [-23.883,+14.250]); confirmation_gate_passed=false; adoption_authorized=false; 118/120 game sequences differed.",
+      "acceptance_criterion": "Summary integrity PASS_BEFORE_OUTCOME_ANALYSIS, gate false and route closed honestly.",
+      "error_and_boundary_cases": [
+        "screen signal non-replication",
+        "CI crossing zero",
+        "negative spread point estimate"
+      ],
+      "certification": {
+        "command": "m1474_panel_tools.py analyze; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1474_summary.json; M1474_results.md; docs/research/EXPERIMENTS.jsonl M1474 record",
+        "result": "confirmation gate false (delta MP +0.0042 < +0.03, CI lower -0.1000, spread -4.850); no adoption/default change; main CONSUMED",
+        "revision": "M1474-freeze-62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}

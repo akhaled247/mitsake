@@ -25,15 +25,22 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   `20304333` **INVOKED_RETIRED**. Evidence:
   `ai-vault-scrabble/AI_Vault/experiments/M1473_results.md`,
   `M1473_summary.json`, audits, freeze, reliability matrix/record.
-- **M1474 independent confirmation ACTIVE (do not duplicate).** Identical
-  Pareto-pool vs equity arms on fresh seeds `20304334-20304393` (60 clusters /
-  120 games per arm) with smoke `20304394`; prereg
-  `ai-vault-scrabble/AI_Vault/experiments/M1474_pareto_pool_confirmation_preregistration.md`;
-  source freeze sha256 `62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61`
-  verified; smoke audits passed; main background job is running sequential
-  control/candidate arms and audits. Confirmation gate: both audits pass,
-  paired MP delta >= +0.03, 95% CI lower > 0, spread delta > 0; no adoption or
-  default change authorized. See live checkpoint for exact state.
+- **M1474 CLOSED / CONFIRMATION FAILED / NO ADVANCE.** Fresh 60-cluster
+  confirmation (120 games/arm, seeds `20304334-20304393` **CONSUMED**; smoke
+  `20304394` **INVOKED_RETIRED**) passed both blind audits and freeze
+  verification, but candidate 56-1-63 vs control 56-0-64 gave paired MP delta
+  +0.0042 (95% CI [-0.1000, +0.1083]) and spread delta -4.850 ([-23.883,
+  +14.250]); confirmation gate false. M1473 screen did not replicate; Pareto
+  candidate-pool route closed on these seeds with no adoption/default change.
+  Evidence: `M1474_results.md`, `M1474_summary.json`, audits, freeze,
+  reliability matrix/record.
+- **Next route being prepared: M1475 bagless-horizon endgame search.** Existing
+  opt-in native common-depth known-rack alpha-beta passed local feasibility
+  (M807) and panel integration (M808-M810) but has never had a competitive
+  strength screen. Scope its opt-in guard/budget to the champion 6x4 depth-1
+  equity court with remaining 2,000 ms deadline, validate focused tests,
+  preregister, and run an outcome-blind clock/action-change preflight before
+  any fresh seed reservation. No default change.
 - **M1472 closed / integrity stop / no strength inference.** Candidate clock
   audit failed at games 28/29; no paired outcome analysis. Main seeds
   `20304291-20304310` and smokes `20304311`/`20304312` remain

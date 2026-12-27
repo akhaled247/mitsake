@@ -19,14 +19,14 @@ checkpoints, and `docs/archive/`.
   `docs/plan/mitsake-integration-efficiency-mission.md`.
 - **Phase:** foundational integrity remediation closed/verified (all 11 items
   closed, no release blockers or active restrictions; no strength claim or
-  default change). M1473 Pareto score/leave/exposure candidate-pool screen
-  passed its preregistered gate after exact front-peeling clock repair
-  (`d3f20b49`), but CI crosses zero and requires fresh-seed confirmation; no
-  adoption/default change. M1474 independent confirmation is currently active
-  on fresh seeds, with smoke audits passed and main running sequentially.
-  M1472 remains closed `INTEGRITY STOP` with its seeds/smokes retired. Do not
-  launch duplicate M1474 or inspect outcomes before audits. Main agent owns
-  engine changes/research; blockers/restrictions are in
+  default change). M1473 Pareto score/leave/exposure screen passed its gate,
+  but the fresh-seed M1474 confirmation failed cleanly (+0.0042 MP, 95% CI
+  [-0.1000,+0.1083], spread -4.850; both 120-game audits/freeze passed); the
+  Pareto candidate-pool route is closed on those seeds with no adoption/default
+  change. M1472 remains closed `INTEGRITY STOP`. Next route: scope and
+  preregister M1475 bagless-horizon endgame search on the champion court after
+  focused tests/preflight; do not change defaults. Main agent owns engine
+  changes/research; blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
   (main-owned, refreshed at boundaries) and
