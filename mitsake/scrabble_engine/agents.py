@@ -487,6 +487,7 @@ class SearchAgent:
         terminal_rollout_guard: bool = False,
         terminal_rollout_bagless_min_tiles: int = 7,
         terminal_rollout_bagless_max_tiles: int = 14,
+        terminal_rollout_bagless_candidates: int = 24,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1457,6 +1458,12 @@ class SearchAgent:
             raise ValueError(
                 "terminal_rollout_bagless tile range must satisfy 0 <= min <= max <= 14"
             )
+        if isinstance(terminal_rollout_bagless_candidates, bool) or not 1 <= int(
+            terminal_rollout_bagless_candidates
+        ) <= 64:
+            raise ValueError(
+                "terminal_rollout_bagless_candidates must be between 1 and 64"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1484,6 +1491,7 @@ class SearchAgent:
         self.terminal_rollout_guard = bool(terminal_rollout_guard)
         self.terminal_rollout_bagless_min_tiles = int(terminal_rollout_bagless_min_tiles)
         self.terminal_rollout_bagless_max_tiles = int(terminal_rollout_bagless_max_tiles)
+        self.terminal_rollout_bagless_candidates = int(terminal_rollout_bagless_candidates)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2215,10 +2223,22 @@ class SearchAgent:
         from .native_bridge import native_rank_search_candidates
         from .terminal_rollout import evaluate_candidates
 
+        bag_count = int(view.bag_count)
+        rack_total = len(view.rack) + int(view.opponent_rack_size)
+        candidate_count = (
+            self.terminal_rollout_bagless_candidates
+            if (
+                bag_count == 0
+                and self.terminal_rollout_bagless_min_tiles
+                <= rack_total
+                <= self.terminal_rollout_bagless_max_tiles
+            )
+            else self.candidates
+        )
         moves = list(
             native_rank_search_candidates(
                 view,
-                candidates=self.candidates,
+                candidates=candidate_count,
                 candidate_pool=self.candidate_pool,
             )
         )
@@ -2267,6 +2287,7 @@ class SearchAgent:
             )
             move = moves[result["selected_index"]]
         stats.terminal_rollout_active = True
+        stats.candidates = len(moves)
         stats.terminal_rollout_candidates = len(moves)
         stats.terminal_rollout_worlds_completed = int(result["worlds_completed"])
         stats.terminal_rollout_selected_index = result["selected_index"]

@@ -43,8 +43,36 @@ production opt-in path using `1` effective world for bag-empty decisions:
   (`terminal_rollout_eval=False`).
 - Focused and related tests: **37 passed**.
 
+## Top-24 bag-empty candidate slate
+
+Because the bag-empty rollout is deterministic and cheap, the engine option
+`terminal_rollout_bagless_candidates=24` (default for the opt-in path) expands
+only the bag-empty candidate slate from 6 to 24 while keeping bag 1–6 at 6 and
+14 worlds.
+
+- Scripted 128-root comparison on `seed_start=938000000` (same roots, top-k
+  subsets derived from stored means):
+  - `top6 unguard`: changed 68, ΔMP +.00781 `[0.0, +.02344]`, Δspread +10.93
+    `[+7.73, +14.77]`
+  - `top12 unguard`: changed 76, ΔMP +.00781 `[0.0, +.02344]`, Δspread +12.89
+    `[+9.52, +16.83]`
+  - `top24 unguard`: changed 82, ΔMP +.01563 `[0.0, +.03906]`, Δspread +14.50
+    `[+10.94, +18.58]`; selection wall max 625.9 ms.
+- Production engine path, fresh `128` roots `seed_start=941000000`:
+  - Changed `88/128`; **ΔMP +0.04297** CI `[+0.01172, +0.08203]`;
+    **Δspread +13.453** CI `[+10.844, +16.227]`; zero negative spread changes.
+  - Decision wall mean `215.0 ms`, p95 `394.5 ms`, max `893.3 ms`; **0/128 over
+    2,000 ms**; all active with 1 world, 0 fallbacks.
+  - Focused + related tests: **37 passed**.
+
+The top-24 slate strengthened the local proxy result and remains well under
+the 2,000 ms clock. External Macondo validation is still required and is run in
+separate sub-600 s fresh-local batches.
+
 ## Artifacts
 
+- `TERMINAL_ROLLOUT_ENGINE_BAG0_TOP24_128_2026-12-27.json`
+- `TERMINAL_ROLLOUT_BAG0_TOP24_SCRIPTED_128_2026-12-27.json`
 - `TERMINAL_ROLLOUT_BAG0_7_14_128_2026-12-27.json`
 - `TERMINAL_ROLLOUT_ENGINE_BAG0_128_2026-12-27.json`
 - `docs/research/tools/terminal_rollout_probe.py`

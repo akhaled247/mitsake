@@ -124,6 +124,7 @@ def _search_agent(
     terminal_rollout_guard: bool = False,
     terminal_rollout_bagless_min_tiles: int = 7,
     terminal_rollout_bagless_max_tiles: int = 14,
+    terminal_rollout_bagless_candidates: int = 24,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -204,6 +205,7 @@ def _search_agent(
         terminal_rollout_guard=terminal_rollout_guard,
         terminal_rollout_bagless_min_tiles=terminal_rollout_bagless_min_tiles,
         terminal_rollout_bagless_max_tiles=terminal_rollout_bagless_max_tiles,
+        terminal_rollout_bagless_candidates=terminal_rollout_bagless_candidates,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -301,6 +303,7 @@ def play_search_vs_macondo(
     search_terminal_rollout_guard: bool = False,
     search_terminal_rollout_bagless_min_tiles: int = 7,
     search_terminal_rollout_bagless_max_tiles: int = 14,
+    search_terminal_rollout_bagless_candidates: int = 24,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -448,6 +451,7 @@ def play_search_vs_macondo(
         terminal_rollout_guard=search_terminal_rollout_guard,
         terminal_rollout_bagless_min_tiles=search_terminal_rollout_bagless_min_tiles,
         terminal_rollout_bagless_max_tiles=search_terminal_rollout_bagless_max_tiles,
+        terminal_rollout_bagless_candidates=search_terminal_rollout_bagless_candidates,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,

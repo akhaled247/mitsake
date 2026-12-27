@@ -101,6 +101,16 @@ def test_terminal_rollout_validation():
             terminal_rollout_bagless_min_tiles=10,
             terminal_rollout_bagless_max_tiles=8,
         )
+    with pytest.raises(ValueError):
+        SearchAgent(
+            **_champion_kwargs(),
+            terminal_rollout_bagless_candidates=0,
+        )
+    with pytest.raises(ValueError):
+        SearchAgent(
+            **_champion_kwargs(),
+            terminal_rollout_bagless_candidates=65,
+        )
     bad_pool = _champion_kwargs()
     bad_pool["candidate_pool"] = "equity_score_union"
     with pytest.raises(ValueError):
@@ -152,12 +162,13 @@ def test_terminal_rollout_bagless_window_activates_with_one_world():
     )
     move = agent.choose(view)
     support = native_rank_search_candidates(
-        view, candidates=6, candidate_pool="equity"
+        view, candidates=24, candidate_pool="equity"
     )
     assert any(move == candidate for candidate in support)
     stats = agent.last_stats
     assert stats is not None
     assert stats.terminal_rollout_active is True
+    assert stats.terminal_rollout_candidates == min(24, len(support))
     assert stats.terminal_rollout_worlds_completed == 1
     assert stats.terminal_rollout_fallback is False
     assert stats.decision_deadline_overrun_ms == 0.0
