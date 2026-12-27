@@ -1,6 +1,12 @@
 # Handoff to Astra — temporary primary engine-development transfer (2026-12-27)
 
-**Status:** owner-directed temporary transfer; autonomous engine modifications and new research initiatives are **suspended** until explicit owner resume or narrow assignment. The machine-readable pause control is `docs/research/persistence/USER_CONTROL.json` (`status: paused`, updated `2026-12-27T13:08:56.619000+00:00` by `supervisor.py --action pause`). The scheduled persistence tick reads this control and will remain `PAUSED_BY_USER`; do not bypass it or resume old controllers.
+> **Historical record — superseded.** The temporary pause/transfer described below
+> ended when the owner resumed development; `USER_CONTROL.json` is active for
+> **rev2 Mitsake Development**. Do not treat the paused status or transfer
+> restrictions below as current policy. Current authority is `AGENTS.md`,
+> `CONSTRAINTS.md`, `TASK.md`, and `AGENT_CURRENT.md`.
+
+**Original status:** owner-directed temporary transfer; autonomous engine modifications and new research initiatives are **suspended** until explicit owner resume or narrow assignment. The machine-readable pause control is `docs/research/persistence/USER_CONTROL.json` (`status: paused`, updated `2026-12-27T13:08:56.619000+00:00` by `supervisor.py --action pause`). The scheduled persistence tick reads this control and will remain `PAUSED_BY_USER`; do not bypass it or resume old controllers.
 
 ## Exact state at pause
 

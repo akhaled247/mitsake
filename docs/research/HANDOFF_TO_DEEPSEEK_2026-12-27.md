@@ -1,6 +1,11 @@
 # DeepSeek research handoff · 2026-12-27
 
-**Paused by owner.** This transfers context only. Leave development,
+> **Historical record — superseded.** The owner resumed development; this pause
+> instruction is not current policy. Current authority is `AGENTS.md`,
+> `CONSTRAINTS.md`, `TASK.md`, and `AGENT_CURRENT.md`; `USER_CONTROL.json` is
+> active for rev2 Mitsake Development.
+
+**Original status: paused by owner.** This transfers context only. Leave development,
 controllers, agents, experiments and seed reservations paused until the
 owner authorizes resumption. No engine source, champion, clock, deployment,
 policy or registration changed. Preserve unrelated dirty files. The
