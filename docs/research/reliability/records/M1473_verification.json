@@ -1,0 +1,110 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1473",
+  "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+  "risk_tier": 2,
+  "hypothesis": "Pareto score/leave/exposure candidate pool improves match points vs champion equity pool on Macondo go auto after exact front-peeling clock repair",
+  "expected_mechanism": "Exposure-aware Pareto-nondominated score/leave/exposure candidates enter the six-candidate-request root support and run unchanged depth-1 legacy rollouts; exact front peeling removes the clock overrun while preserving candidate-pool semantics",
+  "competing_explanations": [
+    "Screen gain is sampling noise (CI crosses zero)",
+    "Candidate spends more game-total search time (1497.6 vs 1099.4 ms) at the same 2000ms decision clock, so confirmation must test fair-clock robustness",
+    "M1473 source fix changed behavior relative to the intended existing Pareto pool"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults; same fresh seeds/clocks/opponent; equity candidate pool vs pareto_score_leave_exposure",
+  "acceptance_criterion": "Screen gate: both audits pass, delta MP >= +0.02, spread delta > 0; fresh independent confirmation required before any adoption/default consideration",
+  "stopping_rule": "20 fresh clusters / 40 games per arm; no interim outcome inspection",
+  "budget": "2000ms actor clocks, 20ms reserve, 4 workers each, 2100ms audit ceiling; game-total Search mean 1099.4/1497.6ms, Macondo 18443.3/17932.3ms",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1473 exact front-peeling clock repair preserves Pareto support semantics and removes the archived M1472 clock overruns.",
+      "level": "Unit-tested",
+      "evidence": {
+        "command": "cargo test --release --manifest-path mitsake/scrabble_native/Cargo.toml --lib pareto_support_tests; pytest tests/test_search_candidate_pool.py with SCRABBLE_NATIVE=1; python mitsake/scripts/m1473_development_diagnostic.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1473_development_diagnostic.json; tests/test_search_candidate_pool.py",
+        "result": "2 Rust tests passed (brute-reference front peeling equality and expired-deadline control fallback); 4 Python tests passed including native/Python order parity; archived M1472 overruns 2951.26/11480.40/3750.40ms -> 302.64/556.42/334.68ms (zero >2000ms)",
+        "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1473 smoke and both main arms passed independent blind integrity/configuration/KLV2/clock audits against the verified source freeze.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1473_panel_tools.py verify/audit smoke/main; preflight m1473_pareto_pool_preflight.py",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1473_source_freeze.json; M1473_development_preflight.json; M1473_smoke_control_audit.json; M1473_smoke_candidate_audit.json; M1473_main_control_audit.json; M1473_main_candidate_audit.json",
+        "result": "preflight 14/60 action changes, candidate max 280.181ms zero >2100ms; all four audits integrity_pass; main 40 games/arm; Search decision max 1989.431/752.803ms zero >2000ms; Macondo max 2005.351/2023.476ms zero >2100ms",
+        "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1473 screen passed its preregistered gate but requires fresh-seed confirmation; no adoption or default change was made.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1473_panel_tools.py analyze",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1473_summary.json; M1473_results.md",
+        "result": "control 17-1-22 vs candidate 19-1-20; delta MP +0.0500 CI [-0.1000,+0.2000]; spread delta +19.600 CI [-18.550,+56.700]; advance_screen=true; adoption_authorized=false; 37/40 sequences differed",
+        "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1473.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Old Pareto support built a full O(n^2) dominance graph before any deadline check; archived M1472 candidate arm exceeded the 2100ms clock ceiling on games 28/29.",
+      "mutant_or_defect_application": "Observed on frozen pre-fix source in M1472 main candidate panel and reproduced on archived public states: 2951.26ms, 11480.40ms, 3750.40ms; corrected exact front peeling produces 302.64/556.42/334.68ms on the same states.",
+      "observed_failure": "M1472 candidate blind audit integrity_failed with decision/turn clock limit errors at games 28/29; M1473 diagnostic all_overruns_removed_under_2000ms=true.",
+      "reproduced": true
+    },
+    {
+      "id": "TD2",
+      "incorrect_implementation": "Replacing only the graph with a wrong dominance/front order or dropping the expired-deadline fallback changes support/order or returns non-control candidates.",
+      "mutant_or_defect_application": "Rust brute-reference equivalence test compares outputs against the old full dominance graph across widths, rotations, ties and multi-front cases; expired-deadline test asserts the exact control support and that it differs from exact support.",
+      "observed_failure": "Tests fail on order/membership mismatch or if expired deadline returns exact rather than control support; retained as pareto_support_tests.",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "a260f564a26a004b5a99e6443854f4c0a6a7f50d",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "independent",
+    "packet": "M1473 preregistration, source freeze, pre-fix/new diff, brute-reference and deadline tests, archived M1472 clock diagnostic, preflight, smoke/main audits and summary",
+    "findings": [
+      "Exact front-peeling implementation matches brute-force full dominance-graph support across tested widths/rotations/ties and obeys the deadline fallback test.",
+      "Both M1473 arms passed independent blind audits; screen positive estimate has CI crossing zero and is screen-only, requiring fresh confirmation."
+    ],
+    "reproduced_findings": []
+  },
+  "adversarial_testing": [
+    {
+      "attempt": "Search for archived dense-board/high-play-count states that triggered the old O(n^2) clock overrun",
+      "scope": "Three archived M1472 candidate public states (32,951 unique plays on worst state) and 60 fresh local preflight states",
+      "result": "No state remained over 2000ms after repair (max 556.424ms archived, 280.181ms preflight); support equivalence held on synthetic ties/multi-front/rotation cases",
+      "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1473_development_diagnostic.json; M1473_development_preflight.json"
+    }
+  ],
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": 0.05,
+    "ci_low": -0.1,
+    "ci_high": 0.2,
+    "independent_validation_seeds": "20304313-20304332",
+    "preregistered": true,
+    "stopping_rule": "fixed 20 clusters / 40 games per arm; no interim outcomes",
+    "outcome": "inconclusive",
+    "confirmatory_validation": false
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1473_summary.json",
+  "outcome": "inconclusive",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

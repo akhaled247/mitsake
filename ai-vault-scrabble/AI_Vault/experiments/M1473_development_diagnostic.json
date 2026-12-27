@@ -1,0 +1,66 @@
+{
+  "experiment": "M1473",
+  "stage": "development_clock_diagnostic",
+  "source": "archived M1472 main candidate public pre-move states and timing fields only",
+  "outcome_fields_read": false,
+  "official_seeds_used": false,
+  "local_agent_seed": 1,
+  "targets": [
+    {
+      "game_index": 28,
+      "turn_index": 6
+    },
+    {
+      "game_index": 28,
+      "turn_index": 8
+    },
+    {
+      "game_index": 29,
+      "turn_index": 7
+    }
+  ],
+  "states": [
+    {
+      "game_index": 28,
+      "turn_index": 6,
+      "recorded_m1472_candidate_decision_ms": 2951.26,
+      "recorded_m1472_candidate_native_call_ms": 2950.4112997092307,
+      "repaired_equity_ms": 204.268,
+      "repaired_pareto_ms": 302.64,
+      "repaired_pareto_over_2000": false,
+      "repaired_pareto_over_2100": false
+    },
+    {
+      "game_index": 28,
+      "turn_index": 8,
+      "recorded_m1472_candidate_decision_ms": 11480.396,
+      "recorded_m1472_candidate_native_call_ms": 11479.540600441396,
+      "repaired_equity_ms": 362.059,
+      "repaired_pareto_ms": 556.424,
+      "repaired_pareto_over_2000": false,
+      "repaired_pareto_over_2100": false
+    },
+    {
+      "game_index": 29,
+      "turn_index": 7,
+      "recorded_m1472_candidate_decision_ms": 3750.403,
+      "recorded_m1472_candidate_native_call_ms": 3749.4141003116965,
+      "repaired_equity_ms": 249.742,
+      "repaired_pareto_ms": 334.675,
+      "repaired_pareto_over_2000": false,
+      "repaired_pareto_over_2100": false
+    }
+  ],
+  "all_overruns_removed_under_2000ms": true,
+  "fix_tests": [
+    "cargo test --release --manifest-path mitsake/scrabble_native/Cargo.toml --lib pareto_support_tests",
+    "tests/test_search_candidate_pool.py::test_pareto_front_peeling_matches_full_dominance_reference",
+    "tests/test_search_candidate_pool.py::test_native_pareto_candidate_support_matches_python_order"
+  ],
+  "source_sha256": {
+    "mitsake/scrabble_native/src/search.rs": "343ffaf888aec3f6ffd31e814b626b22583721739d43bdfc2e398a407ae7c770",
+    "mitsake/scrabble_engine/agents.py": "19ceb7be108124d4591e2316b9a8ab7ec225e0d2750f794ebbe3ff3783c1846c",
+    "mitsake/tests/test_search_candidate_pool.py": "b453fc55b9a2b3292896b24f1ca98dee9b15287abd97901f76cad5aa6a10f155"
+  },
+  "created_utc": "2026-12-27T03:49:35Z"
+}

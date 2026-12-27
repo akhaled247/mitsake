@@ -1,0 +1,90 @@
+{
+  "schema": "mitsake-requirements-to-test-matrix/v1",
+  "experiment_id": "M1473",
+  "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+  "risk_tier": 2,
+  "spec_reference": "ai-vault-scrabble/AI_Vault/experiments/M1473_pareto_pool_clockfix_screen_preregistration.md",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "Pareto score/leave/exposure root support preserves the former dominance-graph support semantics while removing O(n^2) graph construction and bounding deadline behavior.",
+      "expected_behavior": "Front peeling returns the exact former support/order across candidate widths, input rotations, metric ties and multi-front cases; an expired decision deadline returns the non-empty legal equity/score control support; legacy search root ranking receives the remaining decision deadline.",
+      "invariant": "Exact selected placement identities/order equal brute-force full dominance-graph reference when deadline is available; fallback support is legal, duplicate-free and drawn from input plays; no full O(n^2) adjacency graph is materialized.",
+      "failure_mode": "Full dominance graph over ~33k plays exceeds the 2000ms decision clock and fails blind audit; incorrect front peeling changes support membership/order; missing deadline check lets root support run unbounded.",
+      "implementation_location": "mitsake/scrabble_native/src/search.rs: pareto_score_leave_exposure_support, rank_search_candidates_until, search_choose_legacy; mitsake/scrabble_engine/agents.py: _rank_search_candidates",
+      "test_or_verification": "cargo test --release --manifest-path mitsake/scrabble_native/Cargo.toml --lib pareto_support_tests; pytest tests/test_search_candidate_pool.py with SCRABBLE_NATIVE=1; mitsake/scripts/m1473_development_diagnostic.py",
+      "expected_result": "Rust tests 2 passed (brute-reference equivalence across n=8/20/64/120 and widths 1/2/6/12, rotations, ties; expired deadline control fallback); Python tests 4 passed including native/Python order parity; archived M1472 overrun states 2951.26/11480.40/3750.40ms become 302.64/556.42/334.68ms with zero >2000ms; full excluded-import pytest 37 failed (36 documented baseline plus borderline m1026, isolated rerun passes), 1989 passed, 10 skipped.",
+      "acceptance_criterion": "All focused/cargo tests pass; archived over-counts remain under 2000ms and zero >2100ms; no new engine-source failure.",
+      "error_and_boundary_cases": [
+        "empty play list",
+        "zero candidate width",
+        "duplicate placements",
+        "equal-metric metric ties",
+        "multi-front selection when front smaller than target",
+        "expired deadline before metrics or between fronts",
+        "non-finite leave/exposure rejection",
+        "large play list (32,951 unique plays)"
+      ],
+      "certification": {
+        "command": "cargo test --release --manifest-path mitsake/scrabble_native/Cargo.toml --lib pareto_support_tests; pytest tests/test_search_candidate_pool.py; python mitsake/scripts/m1473_development_diagnostic.py; excluded-import full pytest",
+        "artifact": "M1473_development_diagnostic.json; tests/test_search_candidate_pool.py; search.rs tests; m1473-engine-full.xml",
+        "result": "front-peeling equivalence and deadline fallback verified; archived overruns reduced to 302.6/556.4/334.7ms; full gate no new engine-source failures",
+        "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": "M1473 arms differ from the champion configuration only by the candidate-pool setting, and both blind audits must pass before outcome analysis.",
+      "expected_behavior": "Preflight reports action changes and zero candidate >2100ms; smoke and main control/candidate panels pass independent legality/deal/config/KLV2/clock audits under 2100ms ceiling; freeze verified before each run.",
+      "invariant": "Frozen source/asset hashes match; only search_candidate_pool differs (equity vs pareto_score_leave_exposure); all other champion defaults unchanged; no outcome fields in audit.",
+      "failure_mode": "Wrong arm config/default leakage, clock overrun, KLV2/config mismatch, seed reuse, or source changed after freeze.",
+      "implementation_location": "mitsake/scripts/m1473_panel_tools.py; mitsake/scripts/m1473_pareto_pool_preflight.py; mitsake/scripts/ex043_macondo_panel.py; docs/plan/benchmark-seeds.md",
+      "test_or_verification": "m1473_panel_tools.py check-ledger/freeze/verify/invoke-smoke/run/audit/invoke-main/run/audit; M1473_development_preflight.json; M1473_main_*_audit.json",
+      "expected_result": "Preflight 14/60 action changes, candidate max 280.181ms zero >2000/2100ms; smoke 2 games/arm both integrity_pass; main 40 games/arm both integrity_pass; decision max Search 1989.431/752.803ms, Macondo 2005.351/2023.476ms, zero >2050/2100ms; freeze sha256 67b6ca0c... verified.",
+      "acceptance_criterion": "Preflight gate passes and all four blind arm audits pass with freeze verified.",
+      "error_and_boundary_cases": [
+        "changed frozen source",
+        "wrong pool in either arm",
+        "missing output absence check",
+        "decision >2100ms",
+        "seed ledger collision or reuse",
+        "smoke audit failure prevents main invocation"
+      ],
+      "certification": {
+        "command": "m1473_panel_tools.py check-ledger/freeze/invoke-smoke/run smoke/audit smoke/invoke-main/run main/audit main",
+        "artifact": "M1473_development_preflight.json; M1473_source_freeze.json; M1473_smoke_*_audit.json; M1473_main_*_audit.json",
+        "result": "preflight 14/60 changes max 280.181ms; smoke/main all four audits integrity_pass; freeze verified; ledger smoke INVOKED_RETIRED and main CONSUMED",
+        "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": "M1473 outcome analysis applies only the preregistered screen gate and reports uncertainty without adoption or default change.",
+      "expected_behavior": "After both main audits pass, report paired cluster MP delta/CI, spread delta/CI, W/D/L, clocks and action differences; advance only if delta MP >= +0.02 and spread delta > 0; confirmation required on fresh seeds; adoption_authorized false.",
+      "invariant": "Analysis inputs hash-match audited panels/progress/turns; no post-result criterion change or retune; fresh confirmation gate delta MP >= +0.03, 95% CI lower > 0, spread delta > 0.",
+      "failure_mode": "Post-hoc gate/CI change, analysis before audits, or adoption/default change from screen.",
+      "implementation_location": "mitsake/scripts/m1473_panel_tools.py analyze; M1473_pareto_pool_clockfix_screen_preregistration.md",
+      "test_or_verification": "m1473_panel_tools.py analyze; M1473_summary.json; M1473_results.md",
+      "expected_result": "control 17-1-22 vs candidate 19-1-20; delta MP +0.0500 CI [-0.1000,+0.2000]; delta spread +19.600 CI [-18.550,+56.700]; integrity PASS_BEFORE_OUTCOME_ANALYSIS; advance_screen=true; adoption_authorized=false; CI crosses zero so confirmation required.",
+      "acceptance_criterion": "Summary integrity pass and gate evaluated exactly as preregistered; no default change.",
+      "error_and_boundary_cases": [
+        "wide CI crossing zero",
+        "screen pass without confirmation",
+        "premature adoption",
+        "missing audit input hash"
+      ],
+      "certification": {
+        "command": "m1473_panel_tools.py analyze; m1473_panel_tools.py consume-main",
+        "artifact": "M1473_summary.json; M1473_results.md; docs/research/EXPERIMENTS.jsonl M1473 record",
+        "result": "screen gate true with delta MP +0.05, CI [-0.1,+0.2], spread +19.6; adoption false; M1474 confirmation required",
+        "revision": "M1473-freeze-67b6ca0c2f40a864ae21ece9a6882d6c8f6e84fd5101c3833b31f666ee4dbcc8",
+        "exit_code": 0,
+        "status": "certified"
+      }
+    }
+  ]
+}
