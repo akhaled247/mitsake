@@ -79,6 +79,11 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   EV on 48 fresh local roots changed 7/48 actions; held-out mean delta -0.378
   (CI [-1.499,+0.574]), CVaR25 delta -0.294 (CI [-1.747,+1.134]); closed
   without retuning or official seeds.
+- **Post-M1483 reconsideration:** trigger scan remained high severity; bounded
+  synthesis (`docs/research/discovery/RECONSIDERATION_2026-12-27_M1479_M1483.md`)
+  checked recent Macondo leaf-endgame/inference PRs and external learned
+  evaluator claims, and found no new seed-ready mechanism without owner
+  resource/data authorization.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no

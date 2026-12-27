@@ -46,8 +46,9 @@ checkpoints, and `docs/archive/`.
   before further seed spend. Discovery reconsideration:
   `docs/research/discovery/RECONSIDERATION_2026-12-27.md`; evaluator decision
   (no faster static-continuation proxy; validity not speed is the bottleneck):
-  `docs/research/discovery/EVALUATOR_DECISION_2026-12-27.md`. Main agent owns
-  engine changes/research;
+  `docs/research/discovery/EVALUATOR_DECISION_2026-12-27.md`. Post-M1483
+  reconsideration: `docs/research/discovery/RECONSIDERATION_2026-12-27_M1479_M1483.md`.
+  Main agent owns engine changes/research;
   blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
