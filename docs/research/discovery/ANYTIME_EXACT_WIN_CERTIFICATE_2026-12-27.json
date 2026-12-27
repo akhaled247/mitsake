@@ -1,0 +1,991 @@
+{
+  "schema": "mitsake-anytime-exact-win-certificate-probe/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "bounded_local_public_archived_crossing_certificate_probe_no_official_seeds_no_panel",
+  "engine_revision": "74d750b5fbc0ffc69894ae4542139247692fdf01",
+  "source_artifact": "docs/research/discovery/ANYTIME_EXACT_WDL_FIRST_ELIGIBLE_2026-12-27.json",
+  "input_provenance": {
+    "docs/research/discovery/ANYTIME_EXACT_WDL_FIRST_ELIGIBLE_2026-12-27.json": "7e0856cbf4b868f973958c58192b60fb94c06fbead42311bde9e63676809a8d2",
+    "ai-vault-scrabble/AI_Vault/experiments/M1474_main_control_turns.jsonl": "6b737ed0ca5e0ae783040189999b3a6f021018a91b09c53afe134356e89cf3c7",
+    "ai-vault-scrabble/AI_Vault/experiments/M1476_main_control_turns.jsonl": "08665397cb8db7c6b28c9b430225712526f3a77d41ce8ccdd42ab81ec31a63d4"
+  },
+  "config": {
+    "candidate_budget_ms": 1800,
+    "reference_budget_ms": 4000,
+    "proof_budget_ms": 1800,
+    "proof_reference_ms": 12000,
+    "child_fast_budget_ms": 4000,
+    "child_fast_reference_ms": 12000,
+    "max_rack_tiles": 14,
+    "score_perspective": "root search player; solver score_diff includes current game margin; child proofs pass root_player=root search player while child turn is opponent"
+  },
+  "summary": {
+    "crossings_tested": 5,
+    "fast_reference_winning_actions_verified_on_actual_child": 5,
+    "legacy_outcome_root_win_certificates_at_realistic_budget": 5,
+    "legacy_action_verified_on_actual_child": 5,
+    "legacy_action_matches_fast_action": 4,
+    "timed_exact_spread_complete_at_candidate_budget": 3,
+    "legacy_root_elapsed_ms": [
+      343.2,
+      3.0,
+      2.7,
+      166.4,
+      6.8
+    ],
+    "legacy_root_wall_ms": [
+      345.5,
+      3.9,
+      3.3,
+      167.9,
+      7.7
+    ],
+    "legacy_root_max_elapsed_ms": 343.2,
+    "legacy_root_max_wall_ms": 345.5,
+    "terminal_actions": 1,
+    "all_winning_actions_are_plays": true,
+    "fast_child_legacy_proof_elapsed_ms": [
+      313.3,
+      null,
+      2.1,
+      160.5,
+      74.0
+    ],
+    "all_actions_verified": true,
+    "official_seeds_used": false,
+    "new_match_panel": false,
+    "strength_inference_permitted": false
+  },
+  "rows": [
+    {
+      "source": "M1474_main_control_turns.jsonl",
+      "seed": 20304348,
+      "game_index": 29,
+      "turn_index": 21,
+      "total_tiles": 9,
+      "root_player": 1,
+      "root_turn": 1,
+      "root_current_margin": -7,
+      "recorded_spread_search_before": -7,
+      "recorded_opt_diff": 9,
+      "recorded_champion_diff": -7,
+      "recorded_champion_outcome": -1,
+      "timed_exact_spread": {
+        "budget_ms": 1800,
+        "complete": false,
+        "score_diff": null,
+        "nodes": 259530,
+        "elapsed_ms": 1800.2,
+        "wall_ms": 1801.4,
+        "returned_move": {
+          "kind": "play",
+          "score": 32,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 0,
+              "col": 11,
+              "letter": "V",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 11,
+              "letter": "E",
+              "is_blank": true
+            },
+            {
+              "row": 3,
+              "col": 11,
+              "letter": "P",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "returned_move_is_pass": false,
+        "returned_move_is_certified": false,
+        "incomplete_fallback_move_present": true
+      },
+      "fast_reference": {
+        "budget_ms": 4000,
+        "complete": true,
+        "score_diff": 9,
+        "nodes": 287744,
+        "elapsed_ms": 2366.1,
+        "wall_ms": 2367.2,
+        "winning_action": {
+          "kind": "play",
+          "score": 32,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 0,
+              "col": 11,
+              "letter": "V",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 11,
+              "letter": "E",
+              "is_blank": true
+            },
+            {
+              "row": 3,
+              "col": 11,
+              "letter": "P",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "winning_action_is_pass": false,
+        "matches_recorded_opt": true
+      },
+      "fast_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 32,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": -7,
+        "child_margin_search_perspective": 25,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_legacy_threshold": {
+          "path": "legacy_prove_outcome_value_bounded",
+          "root_player_for_proof": 1,
+          "child_turn_at_proof": 0,
+          "budget_ms": 1800,
+          "category": 1,
+          "complete": true,
+          "nodes": 1580,
+          "elapsed_ms": 313.3,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "legacy_prove_outcome_value_bounded"
+      },
+      "legacy_outcome_root": {
+        "budget_ms": 1800,
+        "category": 1,
+        "complete": true,
+        "nodes": 1695,
+        "elapsed_ms": 343.2,
+        "wall_ms": 345.5,
+        "move": {
+          "kind": "play",
+          "score": 32,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 0,
+              "col": 11,
+              "letter": "V",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 11,
+              "letter": "E",
+              "is_blank": true
+            },
+            {
+              "row": 3,
+              "col": 11,
+              "letter": "P",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "move_is_pass": false,
+        "matches_fast_winning_action": true,
+        "certifies_win": true
+      },
+      "legacy_action_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 32,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": -7,
+        "child_margin_search_perspective": 25,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_fast_exact": {
+          "path": "fast_exact_child_solver",
+          "budget_ms": 4000,
+          "complete": true,
+          "score_diff": 9,
+          "nodes": 303,
+          "elapsed_ms": 5.4,
+          "wall_ms": 6.1,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "fast_exact_child_solver"
+      }
+    },
+    {
+      "source": "M1474_main_control_turns.jsonl",
+      "seed": 20304372,
+      "game_index": 76,
+      "turn_index": 20,
+      "total_tiles": 8,
+      "root_player": 0,
+      "root_turn": 0,
+      "root_current_margin": -56,
+      "recorded_spread_search_before": -56,
+      "recorded_opt_diff": 1,
+      "recorded_champion_diff": -31,
+      "recorded_champion_outcome": -1,
+      "timed_exact_spread": {
+        "budget_ms": 1800,
+        "complete": false,
+        "score_diff": null,
+        "nodes": 440839,
+        "elapsed_ms": 1800.6,
+        "wall_ms": 1801.4,
+        "returned_move": {
+          "kind": "play",
+          "score": 25,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 5,
+              "col": 12,
+              "letter": "S",
+              "is_blank": true
+            },
+            {
+              "row": 6,
+              "col": 12,
+              "letter": "T",
+              "is_blank": false
+            },
+            {
+              "row": 7,
+              "col": 12,
+              "letter": "E",
+              "is_blank": false
+            },
+            {
+              "row": 8,
+              "col": 12,
+              "letter": "M",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "returned_move_is_pass": false,
+        "returned_move_is_certified": false,
+        "incomplete_fallback_move_present": true
+      },
+      "fast_reference": {
+        "budget_ms": 4000,
+        "complete": true,
+        "score_diff": 1,
+        "nodes": 498053,
+        "elapsed_ms": 2705.7,
+        "wall_ms": 2706.7,
+        "winning_action": {
+          "kind": "play",
+          "score": 25,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 5,
+              "col": 12,
+              "letter": "S",
+              "is_blank": true
+            },
+            {
+              "row": 6,
+              "col": 12,
+              "letter": "T",
+              "is_blank": false
+            },
+            {
+              "row": 7,
+              "col": 12,
+              "letter": "E",
+              "is_blank": false
+            },
+            {
+              "row": 8,
+              "col": 12,
+              "letter": "M",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "winning_action_is_pass": false,
+        "matches_recorded_opt": true
+      },
+      "fast_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 25,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": false,
+        "child_is_opponent_to_move": false,
+        "root_player": 0,
+        "root_current_margin": -56,
+        "child_margin_search_perspective": 1,
+        "margin_equals_root_plus_action_score": false,
+        "action_score_accounting_delta": 32,
+        "child_bag_count": 0,
+        "child_over": true,
+        "child_terminal_win_sign": 1,
+        "win_verified": true,
+        "verification_path": "terminal_score_after_action"
+      },
+      "legacy_outcome_root": {
+        "budget_ms": 1800,
+        "category": 1,
+        "complete": true,
+        "nodes": 0,
+        "elapsed_ms": 3.0,
+        "wall_ms": 3.9,
+        "move": {
+          "kind": "play",
+          "score": 25,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 5,
+              "col": 12,
+              "letter": "S",
+              "is_blank": true
+            },
+            {
+              "row": 6,
+              "col": 12,
+              "letter": "T",
+              "is_blank": false
+            },
+            {
+              "row": 7,
+              "col": 12,
+              "letter": "E",
+              "is_blank": false
+            },
+            {
+              "row": 8,
+              "col": 12,
+              "letter": "M",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "move_is_pass": false,
+        "matches_fast_winning_action": true,
+        "certifies_win": true
+      },
+      "legacy_action_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 25,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": false,
+        "child_is_opponent_to_move": false,
+        "root_player": 0,
+        "root_current_margin": -56,
+        "child_margin_search_perspective": 1,
+        "margin_equals_root_plus_action_score": false,
+        "action_score_accounting_delta": 32,
+        "child_bag_count": 0,
+        "child_over": true,
+        "child_terminal_win_sign": 1,
+        "win_verified": true,
+        "verification_path": "terminal_score_after_action"
+      }
+    },
+    {
+      "source": "M1476_main_control_turns.jsonl",
+      "seed": 20304471,
+      "game_index": 31,
+      "turn_index": 21,
+      "total_tiles": 8,
+      "root_player": 1,
+      "root_turn": 1,
+      "root_current_margin": 14,
+      "recorded_spread_search_before": 14,
+      "recorded_opt_diff": 23,
+      "recorded_champion_diff": 0,
+      "recorded_champion_outcome": 0,
+      "timed_exact_spread": {
+        "budget_ms": 1800,
+        "complete": true,
+        "score_diff": 23,
+        "nodes": 214,
+        "elapsed_ms": 3.9,
+        "wall_ms": 4.7,
+        "returned_move": {
+          "kind": "play",
+          "score": 28,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 9,
+              "col": 11,
+              "letter": "C",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 11,
+              "letter": "A",
+              "is_blank": false
+            },
+            {
+              "row": 11,
+              "col": 11,
+              "letter": "R",
+              "is_blank": false
+            },
+            {
+              "row": 13,
+              "col": 11,
+              "letter": "X",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "returned_move_is_pass": false,
+        "returned_move_is_certified": true,
+        "incomplete_fallback_move_present": false
+      },
+      "fast_reference": {
+        "budget_ms": 4000,
+        "complete": true,
+        "score_diff": 23,
+        "nodes": 214,
+        "elapsed_ms": 3.6,
+        "wall_ms": 4.3,
+        "winning_action": {
+          "kind": "play",
+          "score": 28,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 9,
+              "col": 11,
+              "letter": "C",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 11,
+              "letter": "A",
+              "is_blank": false
+            },
+            {
+              "row": 11,
+              "col": 11,
+              "letter": "R",
+              "is_blank": false
+            },
+            {
+              "row": 13,
+              "col": 11,
+              "letter": "X",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "winning_action_is_pass": false,
+        "matches_recorded_opt": true
+      },
+      "fast_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 28,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": 14,
+        "child_margin_search_perspective": 42,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_legacy_threshold": {
+          "path": "legacy_prove_outcome_value_bounded",
+          "root_player_for_proof": 1,
+          "child_turn_at_proof": 0,
+          "budget_ms": 1800,
+          "category": 1,
+          "complete": true,
+          "nodes": 6,
+          "elapsed_ms": 2.1,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "legacy_prove_outcome_value_bounded"
+      },
+      "legacy_outcome_root": {
+        "budget_ms": 1800,
+        "category": 1,
+        "complete": true,
+        "nodes": 6,
+        "elapsed_ms": 2.7,
+        "wall_ms": 3.3,
+        "move": {
+          "kind": "play",
+          "score": 28,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 9,
+              "col": 11,
+              "letter": "C",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 11,
+              "letter": "A",
+              "is_blank": false
+            },
+            {
+              "row": 11,
+              "col": 11,
+              "letter": "R",
+              "is_blank": false
+            },
+            {
+              "row": 13,
+              "col": 11,
+              "letter": "X",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "move_is_pass": false,
+        "matches_fast_winning_action": true,
+        "certifies_win": true
+      },
+      "legacy_action_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 28,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": 14,
+        "child_margin_search_perspective": 42,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_fast_exact": {
+          "path": "fast_exact_child_solver",
+          "budget_ms": 4000,
+          "complete": true,
+          "score_diff": 23,
+          "nodes": 5,
+          "elapsed_ms": 1.3,
+          "wall_ms": 2.1,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "fast_exact_child_solver"
+      }
+    },
+    {
+      "source": "M1476_main_control_turns.jsonl",
+      "seed": 20304472,
+      "game_index": 33,
+      "turn_index": 21,
+      "total_tiles": 8,
+      "root_player": 1,
+      "root_turn": 1,
+      "root_current_margin": 10,
+      "recorded_spread_search_before": 10,
+      "recorded_opt_diff": 1,
+      "recorded_champion_diff": -7,
+      "recorded_champion_outcome": -1,
+      "timed_exact_spread": {
+        "budget_ms": 1800,
+        "complete": true,
+        "score_diff": 1,
+        "nodes": 12896,
+        "elapsed_ms": 143.0,
+        "wall_ms": 143.9,
+        "returned_move": {
+          "kind": "play",
+          "score": 28,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 10,
+              "col": 1,
+              "letter": "J",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 3,
+              "letter": "F",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 4,
+              "letter": "E",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "returned_move_is_pass": false,
+        "returned_move_is_certified": true,
+        "incomplete_fallback_move_present": false
+      },
+      "fast_reference": {
+        "budget_ms": 4000,
+        "complete": true,
+        "score_diff": 1,
+        "nodes": 12896,
+        "elapsed_ms": 149.0,
+        "wall_ms": 150.0,
+        "winning_action": {
+          "kind": "play",
+          "score": 28,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 10,
+              "col": 1,
+              "letter": "J",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 3,
+              "letter": "F",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 4,
+              "letter": "E",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "winning_action_is_pass": false,
+        "matches_recorded_opt": true
+      },
+      "fast_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 28,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": 10,
+        "child_margin_search_perspective": 38,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_legacy_threshold": {
+          "path": "legacy_prove_outcome_value_bounded",
+          "root_player_for_proof": 1,
+          "child_turn_at_proof": 0,
+          "budget_ms": 1800,
+          "category": 1,
+          "complete": true,
+          "nodes": 1091,
+          "elapsed_ms": 160.5,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "legacy_prove_outcome_value_bounded"
+      },
+      "legacy_outcome_root": {
+        "budget_ms": 1800,
+        "category": 1,
+        "complete": true,
+        "nodes": 1091,
+        "elapsed_ms": 166.4,
+        "wall_ms": 167.9,
+        "move": {
+          "kind": "play",
+          "score": 28,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 10,
+              "col": 1,
+              "letter": "J",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 3,
+              "letter": "F",
+              "is_blank": false
+            },
+            {
+              "row": 10,
+              "col": 4,
+              "letter": "E",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "move_is_pass": false,
+        "matches_fast_winning_action": true,
+        "certifies_win": true
+      },
+      "legacy_action_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 28,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": 10,
+        "child_margin_search_perspective": 38,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_fast_exact": {
+          "path": "fast_exact_child_solver",
+          "budget_ms": 4000,
+          "complete": true,
+          "score_diff": 1,
+          "nodes": 1064,
+          "elapsed_ms": 9.8,
+          "wall_ms": 10.8,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "fast_exact_child_solver"
+      }
+    },
+    {
+      "source": "M1476_main_control_turns.jsonl",
+      "seed": 20304549,
+      "game_index": 187,
+      "turn_index": 19,
+      "total_tiles": 9,
+      "root_player": 1,
+      "root_turn": 1,
+      "root_current_margin": 11,
+      "recorded_spread_search_before": 11,
+      "recorded_opt_diff": 9,
+      "recorded_champion_diff": -2,
+      "recorded_champion_outcome": -1,
+      "timed_exact_spread": {
+        "budget_ms": 1800,
+        "complete": true,
+        "score_diff": 9,
+        "nodes": 954,
+        "elapsed_ms": 22.2,
+        "wall_ms": 23.1,
+        "returned_move": {
+          "kind": "play",
+          "score": 6,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 12,
+              "col": 2,
+              "letter": "T",
+              "is_blank": false
+            },
+            {
+              "row": 13,
+              "col": 2,
+              "letter": "A",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "returned_move_is_pass": false,
+        "returned_move_is_certified": true,
+        "incomplete_fallback_move_present": false
+      },
+      "fast_reference": {
+        "budget_ms": 4000,
+        "complete": true,
+        "score_diff": 9,
+        "nodes": 954,
+        "elapsed_ms": 20.1,
+        "wall_ms": 21.2,
+        "winning_action": {
+          "kind": "play",
+          "score": 6,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 12,
+              "col": 2,
+              "letter": "T",
+              "is_blank": false
+            },
+            {
+              "row": 13,
+              "col": 2,
+              "letter": "A",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "winning_action_is_pass": false,
+        "matches_recorded_opt": true
+      },
+      "fast_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 6,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": 11,
+        "child_margin_search_perspective": 17,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_legacy_threshold": {
+          "path": "legacy_prove_outcome_value_bounded",
+          "root_player_for_proof": 1,
+          "child_turn_at_proof": 0,
+          "budget_ms": 1800,
+          "category": 1,
+          "complete": true,
+          "nodes": 339,
+          "elapsed_ms": 74.0,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "legacy_prove_outcome_value_bounded"
+      },
+      "legacy_outcome_root": {
+        "budget_ms": 1800,
+        "category": 1,
+        "complete": true,
+        "nodes": 40,
+        "elapsed_ms": 6.8,
+        "wall_ms": 7.7,
+        "move": {
+          "kind": "play",
+          "score": 15,
+          "is_pass": false,
+          "placements": [
+            {
+              "row": 1,
+              "col": 0,
+              "letter": "O",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "letter": "S",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "letter": "T",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 3,
+              "letter": "I",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 4,
+              "letter": "A",
+              "is_blank": false
+            }
+          ],
+          "exchange": []
+        },
+        "move_is_pass": false,
+        "matches_fast_winning_action": false,
+        "certifies_win": true
+      },
+      "legacy_action_child": {
+        "action_applied": true,
+        "action_kind": "play",
+        "action_score": 15,
+        "action_is_pass": false,
+        "child_turn": 0,
+        "child_turn_switched": true,
+        "child_is_opponent_to_move": true,
+        "root_player": 1,
+        "root_current_margin": 11,
+        "child_margin_search_perspective": 26,
+        "margin_equals_root_plus_action_score": true,
+        "action_score_accounting_delta": 0,
+        "child_bag_count": 0,
+        "child_over": false,
+        "child_terminal_win_sign": null,
+        "proof_by_fast_exact": {
+          "path": "fast_exact_child_solver",
+          "budget_ms": 4000,
+          "complete": true,
+          "score_diff": 3,
+          "nodes": 39,
+          "elapsed_ms": 1.4,
+          "wall_ms": 2.1,
+          "win_verified": true
+        },
+        "win_verified": true,
+        "verification_path": "fast_exact_child_solver"
+      }
+    }
+  ]
+}

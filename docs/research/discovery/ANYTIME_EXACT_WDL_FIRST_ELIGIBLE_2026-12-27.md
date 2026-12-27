@@ -129,9 +129,32 @@ recomputed here; **27/27 `opt_diff` and 27/27 `champion_diff` matched exactly**.
   to earlier-game decision quality; further mining of already-decided bag-empty
   margins has low expected match-point yield.
 
+## Corrections (2026-12-27, explicit; original fields preserved)
+
+- **`optimal_is_pass` was invalid.** The diagnostic computed it as
+  `ref_res.move is None`, but `native_bridge.py` returns `pass_move()` for pass
+  results, so `move` is never `None` and the field was always `false` (236
+  resolved rows). The original values are preserved as
+  `optimal_is_pass_historical_invalid`; `optimal_is_pass` is now `null` and
+  the correct predicate is `move.kind == "pass"`. The five crossing winning
+  actions were independently rechecked as plays in
+  `ANYTIME_EXACT_WIN_CERTIFICATE_2026-12-27.json`; no pre-move pass count is
+  inferred for the other rows.
+- **Incomplete candidate returns carry legal fallback moves, not certificates.**
+  The 22 incomplete selected candidate returns all have a legal fallback move
+  from the bridge (immediate-score fallback or `pass_move`); `candidate_has_move`
+  is not evidence of exact completion. `candidate_diff` stays `null` and
+  `candidate_captures_crossing` already required `candidate_complete`, so no
+  incomplete return was counted as a capture. All numeric results above are
+  unchanged.
+
 ## Artifacts
 
 - Diagnostic data: `ANYTIME_EXACT_WDL_FIRST_ELIGIBLE_2026-12-27.json`
-- Reproducible script: `docs/research/tools/anytime_exact_wdl_diagnostic.py`
+- Win-certificate follow-up:
+  `ANYTIME_EXACT_WIN_CERTIFICATE_2026-12-27.json` and `.md`
+- Reproducible scripts:
+  `docs/research/tools/anytime_exact_wdl_diagnostic.py`,
+  `docs/research/tools/anytime_exact_win_certificate_probe.py`
 - Engine revision: `568ab797978170769eab43a6065efb69a91f0b2f`; input panel/turn
   SHA-256 hashes are recorded in the JSON `input_provenance`.
