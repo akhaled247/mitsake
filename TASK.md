@@ -16,6 +16,14 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 
 ## Current phase (as of 2026-12-27)
 
+- **OWNER-DIRECTED PAUSE / TEMPORARY TRANSFER TO ASTRA (2026-12-27 13:08 UTC).**
+  `docs/research/persistence/USER_CONTROL.json` is **paused**; autonomous engine
+  modifications and new research initiatives are suspended until explicit owner
+  resume or narrow assignment. No active experiment/seed reservation. Read
+  `docs/research/HANDOFF_TO_ASTRA_2026-12-27.md` and
+  `docs/research/SESSION_CHECKPOINT.md` before any assigned work; preserve all
+  dirty unrelated M1472/persistence/observability files and current session/
+  worktree state.
 - **M1473 SCREEN PASSED / CONFIRMATION REQUIRED / NO ADOPTION.** After exact
   Pareto front-peeling clock repair (`d3f20b49`), both smoke and both 40-game
   main arm audits passed with zero Search decisions over 2,000 ms. Control
