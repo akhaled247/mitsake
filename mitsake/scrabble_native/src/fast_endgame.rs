@@ -467,7 +467,22 @@ impl<'a> SearchCtx<'a> {
         true
     }
 
-    fn order_actions(&self, actions: &mut Vec<FAction>, _player: usize, tt_best: Option<FAction>) {
+    fn order_actions(
+        &self,
+        actions: &mut Vec<FAction>,
+        _player: usize,
+        tt_best: Option<FAction>,
+        rack_len: usize,
+    ) {
+        actions.sort_by(|a, b| {
+            let ar = if rack_len > 0 && a.len as usize == rack_len { 1u8 } else { 0u8 };
+            let br = if rack_len > 0 && b.len as usize == rack_len { 1u8 } else { 0u8 };
+            let ha = if a.is_pass() { 0 } else { self.history[action_history_hash(a)] };
+            let hb = if b.is_pass() { 0 } else { self.history[action_history_hash(b)] };
+            br.cmp(&ar)
+                .then_with(|| b.score.cmp(&a.score))
+                .then_with(|| hb.cmp(&ha))
+        });
         if let Some(best) = tt_best {
             if let Some(index) = actions.iter().position(|action| action.same_move(&best)) {
                 if index > 0 {
@@ -476,11 +491,6 @@ impl<'a> SearchCtx<'a> {
                 }
             }
         }
-        actions.sort_by(|a, b| {
-            let ha = if a.is_pass() { 0 } else { self.history[action_history_hash(a)] };
-            let hb = if b.is_pass() { 0 } else { self.history[action_history_hash(b)] };
-            b.score.cmp(&a.score).then_with(|| hb.cmp(&ha))
-        });
     }
 
     fn alphabeta(
@@ -532,7 +542,11 @@ impl<'a> SearchCtx<'a> {
             }
         }
         actions.push(FAction::pass());
-        self.order_actions(&mut actions, node.turn as usize, tt_best);
+        let rack_len: usize = node.racks[node.turn as usize]
+            .iter()
+            .map(|&count| count as usize)
+            .sum();
+        self.order_actions(&mut actions, node.turn as usize, tt_best, rack_len);
         let mut best_action: Option<FAction> = None;
         let height_bonus = ((remaining_tiles as u32) * (remaining_tiles as u32)).max(1);
         let value = if maximizing {
