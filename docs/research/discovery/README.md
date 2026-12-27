@@ -14,6 +14,7 @@ Installed skill:
 
 | Path | Role |
 | --- | --- |
+| [PLATEAU_2026-12-27.md](PLATEAU_2026-12-27.md) | Guarded search, screen selection, opening geometry and bag timing. Includes reproducible offline checks and the paused research handoff. |
 | `CAPABILITY_AUDIT.md` | Audit of existing skills/tools, support vs guidance-only, redundancies, historical stagnation evidence, gaps |
 | `EXTERNAL_RESOURCES.md` | Verified external frameworks/libraries/skills.sh check, maintenance/license/dependency/security notes, disposition |
 | `PROTOCOL.md` | Bounded discovery protocol: divergence/convergence, 10-field transfer, math contract, triggers, portfolio, automated search, literature, knowledge transfer, independent perspective |

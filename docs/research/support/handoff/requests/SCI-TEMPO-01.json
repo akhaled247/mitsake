@@ -1,0 +1,14 @@
+{
+  "acceptance_criteria": "Reconstruct spent tiles by board differences and refill accounting independent of move labels. State unknown opponent eligibility explicitly. No conditioning on results. Check all denominators, archive hashes and at least one counterexample to simplistic tempo claims.",
+  "created_at": "2026-12-27T13:57:16.531334+00:00",
+  "expected_output": "Bounded aggregate table plus integrity diagnostics and provenance. No per-word or private data.",
+  "priority": "high",
+  "request_id": "SCI-TEMPO-01",
+  "required_operation": "Independently verify transitions from 2-6 bag tiles to exactly one. Count legal, top-six, guard-eligible and recorded spend-k-minus-one choices. Verify playout and settlement counts, including any scoreless termination.",
+  "resource_restrictions": "Local deterministic work only under C:/GitHub. No games, new seeds, embargoed data, network, new dependencies, paid inference, controller changes, engine edits or promotion. No changes to originals. Respect existing ownership.",
+  "response": null,
+  "scientific_question": "Does the leave-one asymmetry survive independent event reconstruction and board-opportunity adjustment?",
+  "scope": "Released M1476 control log only, every turn, cluster=paired deal. Compare 17/141 Search vs 67/134 opponent and 153/200 emptied by Search. Use public before/after boards and bag counts. Only Search public hand is available. Never reconstruct opponent hands.",
+  "status": "pending",
+  "updated_at": "2026-12-27T13:57:16.531334+00:00"
+}
