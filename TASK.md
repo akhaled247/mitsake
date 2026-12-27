@@ -84,6 +84,9 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   checked recent Macondo leaf-endgame/inference PRs and external learned
   evaluator claims, and found no new seed-ready mechanism without owner
   resource/data authorization.
+- **M1484 CLOSED / FEASIBILITY GATE FAILED.** T09 leaf-endgame enumeration on
+  20 fresh local bag1-3 roots: 0/20 complete within 2,000 ms (median wall
+  1,999.07 ms); closed without retuning or official seeds.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no
