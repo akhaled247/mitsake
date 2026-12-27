@@ -403,6 +403,7 @@ class SearchAgent:
         exact_endgame: bool = True,
         exact_endgame_tile_threshold: int = EXACT_ENDGAME_TILE_THRESHOLD,
         exact_endgame_anytime_tiles: int = 0,
+        exact_endgame_anytime_win_certificate_ms: int = 0,
         exact_endgame_keep_completed_action: bool = False,
         exact_endgame_root_order: int = 0,
         opponent_rack_model: str = "uniform",
@@ -503,6 +504,19 @@ class SearchAgent:
         if exact_endgame_anytime_tiles > 0 and (not exact_endgame or not rust_engine_enabled()):
             raise ValueError(
                 "exact_endgame_anytime_tiles requires exact_endgame and the Rust search backend"
+            )
+        if isinstance(exact_endgame_anytime_win_certificate_ms, bool) or not isinstance(
+            exact_endgame_anytime_win_certificate_ms, int
+        ):
+            raise ValueError("exact_endgame_anytime_win_certificate_ms must be an integer")
+        if not 0 <= exact_endgame_anytime_win_certificate_ms <= 10_000:
+            raise ValueError(exact_endgame_anytime_win_certificate_ms)
+        if exact_endgame_anytime_win_certificate_ms > 0 and (
+            exact_endgame_anytime_tiles <= 0 or not exact_endgame or not rust_engine_enabled()
+        ):
+            raise ValueError(
+                "exact_endgame_anytime_win_certificate_ms requires "
+                "exact_endgame_anytime_tiles > 0, exact_endgame, and the Rust search backend"
             )
         if exact_endgame_root_order not in (0, 13):
             raise ValueError("exact_endgame_root_order must be 0 or 13")
@@ -1436,6 +1450,9 @@ class SearchAgent:
         self.exact_endgame = exact_endgame
         self.exact_endgame_tile_threshold = int(exact_endgame_tile_threshold)
         self.exact_endgame_anytime_tiles = int(exact_endgame_anytime_tiles)
+        self.exact_endgame_anytime_win_certificate_ms = int(
+            exact_endgame_anytime_win_certificate_ms
+        )
         self.bagless_horizon_endgame = bool(bagless_horizon_endgame)
         self.bagless_horizon_workers = int(bagless_horizon_workers)
         self.bagless_horizon_conservation = bool(bagless_horizon_conservation)
@@ -1552,6 +1569,10 @@ class SearchAgent:
         self.cumulative_exact_endgame_solves = 0
         self.cumulative_exact_endgame_nodes = 0
         self.cumulative_exact_endgame_seconds = 0.0
+        self.cumulative_exact_endgame_win_certificate_attempts = 0
+        self.cumulative_exact_endgame_win_certificate_solves = 0
+        self.cumulative_exact_endgame_win_certificate_nodes = 0
+        self.cumulative_exact_endgame_win_certificate_seconds = 0.0
         self.cumulative_posterior_updates = 0
         self.cumulative_posterior_fallbacks = 0
         self.cumulative_posterior_particles = 0
@@ -1788,6 +1809,16 @@ class SearchAgent:
         self.cumulative_exact_endgame_solves += stats.exact_solves
         self.cumulative_exact_endgame_nodes += stats.exact_nodes
         self.cumulative_exact_endgame_seconds += stats.exact_seconds
+        self.cumulative_exact_endgame_win_certificate_attempts += int(
+            stats.exact_win_certificate_attempted
+        )
+        self.cumulative_exact_endgame_win_certificate_solves += int(
+            stats.exact_win_certificate_completed
+        )
+        self.cumulative_exact_endgame_win_certificate_nodes += stats.exact_win_certificate_nodes
+        self.cumulative_exact_endgame_win_certificate_seconds += (
+            stats.exact_win_certificate_seconds
+        )
         self.cumulative_posterior_particles += stats.posterior_particles
         self.cumulative_posterior_choice_survivors += stats.posterior_choice_survivors
         self.cumulative_bingo_extension_trials += stats.depth2_bingo_extension_trials
@@ -2461,6 +2492,7 @@ class SearchAgent:
             from .native_bridge import (
                 native_search_choose,
                 native_search_choose_depth2,
+                native_solve_endgame_outcome_bounded,
                 native_solve_exact_fast_bounded,
             )
 
@@ -2523,6 +2555,13 @@ class SearchAgent:
             anytime_exact_completed = False
             anytime_exact_nodes = 0
             anytime_exact_ms = 0.0
+            anytime_win_certificate_requested_ms = int(
+                self.exact_endgame_anytime_win_certificate_ms
+            )
+            anytime_win_certificate_attempted = False
+            anytime_win_certificate_completed = False
+            anytime_win_certificate_nodes = 0
+            anytime_win_certificate_ms = 0.0
             anytime_tiles = self.exact_endgame_anytime_tiles
             anytime_total = len(view.rack) + int(view.opponent_rack_size)
             if (
@@ -2544,31 +2583,116 @@ class SearchAgent:
                     elapsed_ms = (time.perf_counter() - started) * 1000.0
                     remaining_ms = self.rollout_depth_ms_cap - elapsed_ms - 15.0
                 remaining_ms = max(0.0, remaining_ms)
+                game = None
+                anytime_settled = False
                 if remaining_ms >= 5.0:
-                    anytime_exact_attempted = True
-                    exact_started = time.perf_counter()
-                    try:
-                        game = game_from_public_view(view)
-                        result, completed, elapsed_native_ms = native_solve_exact_fast_bounded(
-                            game,
-                            time_budget_ms=int(remaining_ms),
-                            root_player=view.player,
-                            max_rack_tiles=anytime_tiles,
-                            preserve_completed_root_action=False,
-                            root_order=0,
-                        )
-                        anytime_exact_ms = (time.perf_counter() - exact_started) * 1000.0
-                        anytime_exact_nodes = int(result.nodes)
-                        stats.exact_seconds += anytime_exact_ms / 1000.0
-                        stats.exact_nodes += int(result.nodes)
-                        stats.exact_solves += int(bool(completed))
-                        if completed and result.move is not None:
-                            move = result.move
-                            anytime_exact_completed = True
+                    win_certificate_reserve_ms = (
+                        float(anytime_win_certificate_requested_ms)
+                        if anytime_win_certificate_requested_ms > 0
+                        else 0.0
+                    )
+                    spread_budget_ms = (
+                        remaining_ms - win_certificate_reserve_ms
+                        if win_certificate_reserve_ms > 0
+                        else remaining_ms
+                    )
+                    if spread_budget_ms >= 5.0:
+                        anytime_exact_attempted = True
+                        exact_started = time.perf_counter()
+                        try:
+                            game = game_from_public_view(view)
+                            result, completed, elapsed_native_ms = native_solve_exact_fast_bounded(
+                                game,
+                                time_budget_ms=int(spread_budget_ms),
+                                root_player=view.player,
+                                max_rack_tiles=anytime_tiles,
+                                preserve_completed_root_action=False,
+                                root_order=0,
+                            )
+                            anytime_exact_ms = (time.perf_counter() - exact_started) * 1000.0
+                            anytime_exact_nodes = int(result.nodes)
+                            stats.exact_seconds += anytime_exact_ms / 1000.0
+                            stats.exact_nodes += int(result.nodes)
+                            stats.exact_solves += int(bool(completed))
+                            if completed and result.move is not None:
+                                move = result.move
+                                anytime_exact_completed = True
+                                anytime_settled = True
+                        except Exception:
+                            anytime_exact_ms = (time.perf_counter() - exact_started) * 1000.0
+                    if (
+                        anytime_win_certificate_requested_ms > 0
+                        and not anytime_settled
+                    ):
+                        if (
+                            self._active_decision_started is not None
+                            and self.total_decision_deadline_ms is not None
+                        ):
+                            elapsed_total_ms = (
+                                time.perf_counter() - self._active_decision_started
+                            ) * 1000.0
+                            cert_remaining_ms = (
+                                self.total_decision_deadline_ms
+                                - elapsed_total_ms
+                                - self.search_decision_deadline_reserve_ms
+                                - 15.0
+                            )
                         else:
-                            stats.exact_endgame_fallback = True
-                    except Exception:
-                        anytime_exact_ms = (time.perf_counter() - exact_started) * 1000.0
+                            elapsed_total_ms = (time.perf_counter() - started) * 1000.0
+                            cert_remaining_ms = (
+                                self.rollout_depth_ms_cap - elapsed_total_ms - 15.0
+                            )
+                        cert_budget_ms = min(
+                            float(anytime_win_certificate_requested_ms),
+                            max(0.0, cert_remaining_ms),
+                        )
+                        if cert_budget_ms >= 5.0:
+                            anytime_win_certificate_attempted = True
+                            cert_started = time.perf_counter()
+                            try:
+                                if game is None:
+                                    game = game_from_public_view(view)
+                                (
+                                    cert_category,
+                                    cert_move,
+                                    cert_completed,
+                                    cert_nodes,
+                                    cert_elapsed_native_ms,
+                                ) = native_solve_endgame_outcome_bounded(
+                                    game,
+                                    time_budget_ms=int(cert_budget_ms),
+                                    root_player=view.player,
+                                    max_rack_tiles=anytime_tiles,
+                                )
+                                anytime_win_certificate_ms = (
+                                    time.perf_counter() - cert_started
+                                ) * 1000.0
+                                anytime_win_certificate_nodes = int(cert_nodes)
+                                stats.exact_win_certificate_nodes += int(cert_nodes)
+                                stats.exact_win_certificate_seconds += (
+                                    anytime_win_certificate_ms / 1000.0
+                                )
+                                if (
+                                    cert_completed
+                                    and cert_category == 1
+                                    and cert_move is not None
+                                ):
+                                    move = cert_move
+                                    anytime_win_certificate_completed = True
+                                    anytime_settled = True
+                            except Exception:
+                                anytime_win_certificate_ms = (
+                                    time.perf_counter() - cert_started
+                                ) * 1000.0
+                    stats.exact_win_certificate_attempted = bool(
+                        anytime_win_certificate_attempted
+                    )
+                    stats.exact_win_certificate_completed = bool(
+                        anytime_win_certificate_completed
+                    )
+                    if (
+                        anytime_exact_attempted or anytime_win_certificate_attempted
+                    ) and not anytime_settled:
                         stats.exact_endgame_fallback = True
             if self.decision_trace:
                 root_ids = list(stats.depth2_candidate_root_ids)
@@ -2589,6 +2713,21 @@ class SearchAgent:
                     "exact_anytime_completed": bool(anytime_exact_completed),
                     "exact_anytime_nodes": int(anytime_exact_nodes),
                     "exact_anytime_ms": float(anytime_exact_ms),
+                    "exact_anytime_win_certificate_requested_ms": int(
+                        anytime_win_certificate_requested_ms
+                    ),
+                    "exact_anytime_win_certificate_attempted": bool(
+                        anytime_win_certificate_attempted
+                    ),
+                    "exact_anytime_win_certificate_completed": bool(
+                        anytime_win_certificate_completed
+                    ),
+                    "exact_anytime_win_certificate_nodes": int(
+                        anytime_win_certificate_nodes
+                    ),
+                    "exact_anytime_win_certificate_ms": float(
+                        anytime_win_certificate_ms
+                    ),
                     "candidate_count": len(root_ids),
                     "candidates": [
                         {

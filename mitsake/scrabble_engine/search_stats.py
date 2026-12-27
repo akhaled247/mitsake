@@ -167,6 +167,10 @@ class SearchStats:
     exact_solves: int = 0
     exact_nodes: int = 0
     exact_endgame_fallback: bool = False
+    exact_win_certificate_attempted: bool = False
+    exact_win_certificate_completed: bool = False
+    exact_win_certificate_nodes: int = 0
+    exact_win_certificate_seconds: float = 0.0
     bagless_horizon_calls: int = 0
     bagless_horizon_candidate_count: int = 0
     bagless_horizon_valid_candidates: int = 0
@@ -354,6 +358,10 @@ class SearchStats:
             "exact_solves": self.exact_solves,
             "exact_nodes": self.exact_nodes,
             "exact_endgame_fallback": self.exact_endgame_fallback,
+            "exact_win_certificate_attempted": self.exact_win_certificate_attempted,
+            "exact_win_certificate_completed": self.exact_win_certificate_completed,
+            "exact_win_certificate_nodes": self.exact_win_certificate_nodes,
+            "exact_win_certificate_seconds": round(self.exact_win_certificate_seconds, 6),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

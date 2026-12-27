@@ -228,6 +228,18 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "exact_endgame_solves": int(agent.cumulative_exact_endgame_solves),
         "exact_endgame_nodes": int(agent.cumulative_exact_endgame_nodes),
         "exact_endgame_seconds": round(agent.cumulative_exact_endgame_seconds, 6),
+        "exact_endgame_win_certificate_attempts": int(
+            getattr(agent, "cumulative_exact_endgame_win_certificate_attempts", 0)
+        ),
+        "exact_endgame_win_certificate_solves": int(
+            getattr(agent, "cumulative_exact_endgame_win_certificate_solves", 0)
+        ),
+        "exact_endgame_win_certificate_nodes": int(
+            getattr(agent, "cumulative_exact_endgame_win_certificate_nodes", 0)
+        ),
+        "exact_endgame_win_certificate_seconds": round(
+            float(getattr(agent, "cumulative_exact_endgame_win_certificate_seconds", 0.0)), 6
+        ),
         "posterior_updates": int(agent.cumulative_posterior_updates),
         "posterior_particles": int(agent.cumulative_posterior_particles),
         "posterior_choice_survivors": int(agent.cumulative_posterior_choice_survivors),
