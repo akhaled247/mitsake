@@ -166,6 +166,75 @@ def test_m808_config_guard_keeps_route_on_frozen_court():
         )
 
 
+def test_m1475_champion_horizon_court_guard_and_deadline_budget(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    view = _view(["A", "T", "E", "E", "E", "E", "E"], 7)
+    expected = generate_plays(view.board, view.rack, view.lexicon)[0]
+    seen = {}
+
+    def horizon(_view, **kwargs):
+        seen.update(kwargs)
+        return expected, {
+            "candidate_count": 6,
+            "valid_candidates": 6,
+            "completed_depth": 2,
+            "value": 0,
+            "nodes": 10,
+            "elapsed_ms": 5.0,
+            "fallback": False,
+        }
+
+    monkeypatch.setattr(
+        "scrabble_engine.native_bridge.native_bagless_horizon_search", horizon
+    )
+    agent = SearchAgent(
+        seed=1475,
+        candidates=6,
+        trials=4,
+        exact_endgame=True,
+        exact_endgame_tile_threshold=6,
+        candidate_pool="equity",
+        reply_eval="max_score",
+        rollout_utility="legacy",
+        rollout_depth=1,
+        rollout_depth_ms_cap=2500.0,
+        total_decision_deadline_ms=2000.0,
+        search_decision_deadline_reserve_ms=20.0,
+        bagless_horizon_endgame=True,
+    )
+    move = agent.choose(view)
+
+    assert move == expected
+    assert agent.last_stats.bagless_horizon_calls == 1
+    assert 0 < seen["budget_ms"] <= 1980
+    assert seen["candidates"] == 6
+    assert seen["candidate_pool"] == "equity"
+    assert seen["workers"] == 1
+
+    with pytest.raises(ValueError, match="bagless_horizon_endgame"):
+        SearchAgent(
+            candidates=6,
+            trials=4,
+            candidate_pool="equity",
+            rollout_depth=1,
+            rollout_depth_ms_cap=2500.0,
+            total_decision_deadline_ms=3000.0,
+            search_decision_deadline_reserve_ms=20.0,
+            bagless_horizon_endgame=True,
+        )
+    with pytest.raises(ValueError, match="bagless_horizon_endgame"):
+        SearchAgent(
+            candidates=6,
+            trials=4,
+            candidate_pool="equity",
+            rollout_depth=1,
+            rollout_depth_ms_cap=2500.0,
+            total_decision_deadline_ms=2000.0,
+            search_decision_deadline_reserve_ms=10.0,
+            bagless_horizon_endgame=True,
+        )
+
+
 def test_m817_parallel_workers_require_opt_in_horizon_route():
     with pytest.raises(ValueError, match="bagless_horizon_endgame"):
         SearchAgent(

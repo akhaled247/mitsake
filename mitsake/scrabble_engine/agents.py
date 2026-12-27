@@ -585,19 +585,53 @@ class SearchAgent:
             raise ValueError(
                 "bagless_horizon_conservation_fast_scan requires bagless_horizon_conservation"
             )
-        if bagless_horizon_endgame and (
-            not rust_engine_enabled()
-            or not exact_endgame
-            or exact_endgame_tile_threshold != EXACT_ENDGAME_TILE_THRESHOLD
-            or rollout_depth != 2
-            or candidates not in (12, 24)
-            or candidate_pool != "equity_score_union"
-            or rollout_depth_ms_cap != 6000.0
-            or total_decision_deadline_ms is not None
-        ):
+        legacy_horizon_court = (
+            rust_engine_enabled()
+            and exact_endgame
+            and exact_endgame_tile_threshold == EXACT_ENDGAME_TILE_THRESHOLD
+            and rollout_depth == 2
+            and candidates in (12, 24)
+            and candidate_pool == "equity_score_union"
+            and rollout_depth_ms_cap == 6000.0
+            and total_decision_deadline_ms is None
+        )
+        champion_horizon_court = (
+            rust_engine_enabled()
+            and exact_endgame
+            and exact_endgame_tile_threshold == EXACT_ENDGAME_TILE_THRESHOLD
+            and rollout_depth == 1
+            and candidates == 6
+            and trials == 4
+            and candidate_pool == "equity"
+            and rollout_depth_ms_cap == 2500.0
+            and total_decision_deadline_ms == 2000.0
+            and search_decision_deadline_reserve_ms == 20.0
+            and reply_eval == "max_score"
+            and rollout_utility == "legacy"
+            and opponent_rack_model == "uniform"
+            and not pair_trial_samples
+            and not isolated_trial_sampling
+            and exact_endgame_root_order == 0
+            and not exact_endgame_keep_completed_action
+            and not equity_reply_flip
+            and equity_lead_floor is None
+            and not consider_exchanges
+            and not search_parallel_rollouts
+            and not search_complete_game_rollouts
+            and not search_depth2_mccfr_rack_response
+            and not search_depth2_ismcts_rack_response
+            and not adaptive_early_game_depth4
+            and not adaptive_late_game_depth
+            and not search_gumbel_root_policy_improvement
+            and not search_depth2_symmetric_root_support
+            and search_clock_policy == "flat"
+            and search_depth2_allocator == "uniform"
+        )
+        if bagless_horizon_endgame and not (legacy_horizon_court or champion_horizon_court):
             raise ValueError(
-                "bagless_horizon_endgame requires Rust, exact threshold 6, "
-                "the 12- or 24-candidate equity-score-union depth-2 court, and a 6000 ms cap"
+                "bagless_horizon_endgame requires Rust, exact threshold 6, and either "
+                "the 12- or 24-candidate equity-score-union depth-2 6000 ms court or "
+                "the champion 6x4 equity depth-1 2000 ms court (20 ms reserve)"
             )
         if total_decision_deadline_ms is not None and (
             not math.isfinite(total_decision_deadline_ms)
