@@ -62,6 +62,11 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   exchanges vs Macondo 14; no new causal mechanism or official seeds.
   Evidence: `M1479_retrospective_postmortem_closeout.md` and
   `M1479_postmortem.json`.
+- **M1480 CLOSED / DEVELOPMENT GATE FAILED.** Majority-of-three independent
+  depth-1 6x4 searches on 48 fresh local roots changed only 4/48 actions
+  (unanimous 36, two-same 10, distinct 2), with paired terminal proxy MP
+  -0.00521 (CI [-0.03125,+0.01563]), spread -1.401; clock p95/max
+  410.6/1,091.2 ms passed. Route closed without retuning or official seeds.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no

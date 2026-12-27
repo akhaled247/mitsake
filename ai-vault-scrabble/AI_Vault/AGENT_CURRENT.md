@@ -32,8 +32,9 @@ checkpoints, and `docs/archive/`.
   CI [-0.0974,+0.317]); no official seeds. M1478 conditional depth-2 proxy
   closed (MP -0.0025, CI crosses zero; 17/100 changes). M1479 postmortem of
   200 M1476 control games replicated deal/opening and bingo-opportunity gap
-  with small median-0 max-score regret and no new policy route. Strategic
-  plateau: no
+  with small median-0 max-score regret and no new policy route. M1480
+  majority-of-three ensemble closed (4/48 changes, proxy MP -0.0052, CI
+  crosses zero) without official seeds. Strategic plateau: no
   active seed reservation or panel; small mechanisms closed on tested cohorts,
   and a materially new source-backed mechanism or resource decision is required
   before further seed spend. Discovery reconsideration:
