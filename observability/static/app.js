@@ -809,10 +809,12 @@
 
   function gitSyncTone(g) {
     if (!g.available) return 'neutral';
-    if (g.halted || g.status === 'blocked') return 'bad';
-    if (g.status === 'error' || g.consecutive_failures) return 'warn';
+    const st = g.effective_status || g.status || 'unknown';
+    if (g.halted || st === 'blocked') return 'bad';
+    if (st === 'error' || g.consecutive_failures) return 'warn';
     if (g.overdue) return 'warn';
-    if (g.status === 'pushed' || g.status === 'up_to_date') return 'good';
+    if (st === 'pending_next_sync') return 'warn';
+    if (st === 'pushed' || st === 'up_to_date') return 'good';
     return 'neutral';
   }
 
@@ -826,7 +828,7 @@
       return card;
     }
     card.appendChild(h('div', { class: 'pill-row' },
-      badge(g.status || 'unknown', gitSyncTone(g)),
+      badge(g.effective_status || g.status || 'unknown', gitSyncTone(g)),
       g.halted ? badge('HALTED', 'bad') : null,
       g.overdue ? badge('OVERDUE', 'warn') : null,
       g.branch ? h('span', { class: 'mono' }, g.branch) : null));
@@ -834,9 +836,11 @@
       ['Remote', g.remote || '-'],
       ['Branch role', g.branch_role || '-'],
       ['Protected integration branches', (g.protected_branches || []).join(', ') || 'main'],
-      ['Local HEAD', (g.local_head || '-').slice(0, 12)],
+      ['State snapshot branch/HEAD', `${g.branch || '-'} @ ${(g.local_head || '-').slice(0, 12)}`],
+      ['Current local branch/HEAD', `${g.current_branch || g.branch || '-'} @ ${(g.current_local_head || g.local_head || '-').slice(0, 12)}`],
       ['Remote HEAD', (g.remote_head || '-').slice(0, 12)],
-      ['Ahead', g.ahead_count ?? '-'],
+      ['Ahead at last sync', g.ahead_count ?? '-'],
+      ['Unpushed commits since last sync', g.unpushed_since_last_sync ?? (g.local_head_changed_since_sync ? 'yes (pending)' : '0')],
       ['Last attempt', g.last_attempt_at ? `${fmtTime(g.last_attempt_at)} (${fmtRel(g.last_attempt_at)})` : '-'],
       ['Last success', g.last_success_at ? `${fmtTime(g.last_success_at)} (${fmtRel(g.last_success_at)})` : '-'],
       ['Last push', g.last_push_at ? `${fmtTime(g.last_push_at)} (${fmtRel(g.last_push_at)})` : '-'],

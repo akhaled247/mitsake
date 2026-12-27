@@ -352,8 +352,14 @@ def extract_experiment_ids_from_command(command):
     m = re.search(r"foreach\s*\(\s*\$arm\s+in\s+@\(([^)]*)\)", s, re.I)
     if m:
         arms = re.findall(r"['\"]([^'\"]+)['\"]", m.group(1))
-    base_ids = sorted(set(re.findall(r"(?<![A-Za-z0-9])(M\d{3,4})(?![0-9])", s)))
-    return {"base_ids": base_ids, "arm_ids": sorted(set(raw)), "arms": arms}
+    base_ids = set(re.findall(r"(?<![A-Za-z0-9])(M\d{3,4})(?![0-9])", s))
+    # Newer panel wrappers launch lowercase script names such as
+    # scripts\m1473_panel_tools.py without an uppercase --experiment-id flag.
+    # Recognize those filenames as the same base experiment id.
+    lower_scripts = re.findall(r"(?i)(?<![A-Za-z0-9])m(\d{3,4})_[A-Za-z0-9_.-]+\.py\b", s)
+    for digits in lower_scripts:
+        base_ids.add("M" + digits)
+    return {"base_ids": sorted(base_ids), "arm_ids": sorted(set(raw)), "arms": arms}
 
 
 def parse_job_command_features(command):
@@ -418,18 +424,19 @@ def attribution_for_process(proc, active_experiments, ancestor_map):
         return {"group": "harness", "experiment_id": None, "confidence": "direct", "reason": "harness/infrastructure command path"}
     if "mitsake/dev support" in low or "luna" in low and "opencode" in low:
         return {"group": "harness", "experiment_id": None, "confidence": "low", "reason": "support-session heuristic"}
+    cmd_low = cmd.lower()
     for exp in active_experiments:
         base = exp.get("base_id") or exp.get("id")
-        if base and base in cmd:
+        if base and str(base).lower() in cmd_low:
             arm = None
             for a in exp.get("arm_tokens") or []:
-                if a and a in cmd:
+                if a and str(a).lower() in cmd_low:
                     arm = a
                     break
             # exact full arm id match if available
             expid = None
             for aid in exp.get("arm_ids") or []:
-                if aid and aid in cmd:
+                if aid and str(aid).lower() in cmd_low:
                     expid = aid
                     break
             return {"group": "main_job", "experiment_id": expid or base, "base_id": base, "arm": arm,

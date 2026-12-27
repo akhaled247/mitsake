@@ -103,6 +103,20 @@ class ParserTests(unittest.TestCase):
         paused = parsers.eta_from_completion_times([], 5, wall_times_s=None)
         self.assertFalse(paused["available"]); self.assertEqual(paused["remaining_units"], 5)
 
+    def test_lowercase_m_script_command_extracts_base_id(self):
+        f = parsers.parse_job_command_features(
+            "$log='x'; & .\\.venv\\Scripts\\python.exe scripts\\m1473_panel_tools.py run main control"
+        )
+        ids = f.get("experiment_ids", {})
+        self.assertIn("M1473", ids.get("base_ids", []))
+        # case-insensitive process attribution for lowercase script paths
+        a = parsers.attribution_for_process(
+            {"pid": 1, "ppid": 0, "name": "python.exe",
+             "command": "python.exe scripts\\m1473_panel_tools.py run main control"},
+            [{"base_id": "M1473", "id": "M1473", "arm_ids": ["M1473_main_control"]}], {})
+        self.assertEqual(a["group"], "main_job")
+        self.assertIn("M1473", a.get("experiment_id") or "")
+
     def test_command_feature_extraction_and_prereg(self):
         cmd = r'''$experiments=...; foreach($arm in @('control','candidate')) { $id="M9004_main_$arm"; $argsList=@('scripts\ex043_macondo_panel.py','--base-seed','20304001','--games','120','--search-workers','4','--search-total-decision-deadline-ms','2000'); if($arm -eq 'candidate'){$argsList += '--search-pair-trial-samples'} }'''
         f = parsers.parse_job_command_features(cmd)
@@ -428,6 +442,34 @@ class GitSyncObservabilityTests(unittest.TestCase):
         self.assertTrue(old["overdue"])
         self.assertGreater(old["last_attempt_age_seconds"], 4000)
 
+    def test_collector_marks_pending_next_sync_when_local_head_changed(self):
+        d = mk_temp()
+        now_ms = int(time.time() * 1000)
+        p = d / "state.json"
+        p.write_text(json.dumps({
+            "schema": "mitsake-git-sync-state/v1", "status": "up_to_date", "branch": "develop",
+            "local_head": "a" * 40, "remote_head": "a" * 40, "ahead_count": 0,
+            "halted": False, "last_attempt_at_ms": now_ms,
+        }), encoding="utf-8")
+        calls = []
+        def fake_git(args):
+            calls.append(args)
+            if args[:2] == ["rev-parse", "--abbrev-ref"]:
+                return 0, "develop", ""
+            if args == ["rev-parse", "HEAD"]:
+                return 0, "b" * 40, ""
+            if args[:2] == ["rev-list", "--count"]:
+                return 0, "2", ""
+            return 1, "", "unexpected"
+        data = collectors.GitSyncCollector(p, git_runner=fake_git).collect()
+        self.assertTrue(data["available"])
+        self.assertEqual(data["status"], "up_to_date")
+        self.assertEqual(data["effective_status"], "pending_next_sync")
+        self.assertTrue(data["local_head_changed_since_sync"])
+        self.assertEqual(data["current_local_head"], "b" * 40)
+        self.assertEqual(data["unpushed_since_last_sync"], 2)
+        self.assertEqual(len(calls), 3)
+
     def test_snapshot_surfaces_git_sync_blocked_error_and_stale_alerts(self):
         class FakeCollector:
             def __init__(self, data):
@@ -488,7 +530,9 @@ class GitSyncObservabilityTests(unittest.TestCase):
         for token in ("renderGitSync", "gitSyncTone", "Git synchronization",
                       "Git sync state unavailable", "Last pushed commits", "Policy violations",
                       "Branch role", "Protected integration branches",
-                      "never main; allow develop, harness/*, explicitly designated research/*"):
+                      "never main; allow develop, harness/*, explicitly designated research/*",
+                      "pending_next_sync", "Current local branch/HEAD",
+                      "Unpushed commits since last sync"):
             self.assertIn(token, app)
         self.assertIn("renderGitSync()", app)
 

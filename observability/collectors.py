@@ -1344,9 +1344,11 @@ class FoundationHealthCollector(BaseCollector):
 class GitSyncCollector(BaseCollector):
     """Read-only view of local Git sync state written outside the repository."""
 
-    def __init__(self, state_path=None):
+    def __init__(self, state_path=None, repo_root=None, git_runner=None):
         super().__init__("git_sync", interval=30, stale_after_s=120)
         self.state_path = Path(state_path) if state_path else self._default_state_path()
+        self.repo_root = Path(repo_root) if repo_root else ROOT
+        self.git_runner = git_runner
 
     @staticmethod
     def _default_state_path() -> Path:
@@ -1357,6 +1359,22 @@ class GitSyncCollector(BaseCollector):
         if local:
             return Path(local) / "Mitsake" / "git_sync" / "state.json"
         return Path.home() / ".local" / "share" / "mitsake" / "git_sync" / "state.json"
+
+    def _git(self, args):
+        if self.git_runner is not None:
+            try:
+                return self.git_runner(args)
+            except Exception:
+                return 1, "", "runner failed"
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(self.repo_root), *args],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5,
+                check=False,
+            )
+            return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
+        except Exception as exc:
+            return 1, "", str(exc)
 
     def collect(self):
         collected = iso_from_ms(now_ms())
@@ -1384,6 +1402,31 @@ class GitSyncCollector(BaseCollector):
             overdue = age_s > 4500.0  # 75 min: 2.5x the 30-min interval
         data["last_attempt_age_seconds"] = round(age_s, 1) if age_s is not None else None
         data["overdue"] = overdue
+        # Read-only live repo identity so rapid commits between 30-minute sync
+        # windows do not make the dashboard falsely claim the old state is current.
+        br_rc, br_out, _ = self._git(["rev-parse", "--abbrev-ref", "HEAD"])
+        hd_rc, hd_out, _ = self._git(["rev-parse", "HEAD"])
+        current_branch = br_out if br_rc == 0 and br_out else None
+        current_head = hd_out if hd_rc == 0 and len(hd_out) == 40 else None
+        data["current_branch"] = current_branch
+        data["current_local_head"] = current_head
+        changed = bool(current_head and data.get("local_head") and current_head != data.get("local_head"))
+        data["local_head_changed_since_sync"] = changed
+        unpushed = None
+        remote_head = data.get("remote_head")
+        if changed and current_head and isinstance(remote_head, str) and len(remote_head) == 40:
+            cnt_rc, cnt_out, _ = self._git(["rev-list", "--count", f"{remote_head}..{current_head}"])
+            if cnt_rc == 0:
+                try:
+                    unpushed = int(cnt_out)
+                except ValueError:
+                    unpushed = None
+        data["unpushed_since_last_sync"] = unpushed
+        status = str(data.get("status") or "unknown")
+        if changed and not data.get("halted") and status in ("up_to_date", "pushed"):
+            data["effective_status"] = "pending_next_sync"
+        else:
+            data["effective_status"] = status
         return data
 
 
@@ -1606,7 +1649,7 @@ class DashboardService:
                                "message": f"Git sync state unavailable: {git_sync.get('reason', 'missing')}",
                                "source": gs_source})
             else:
-                gs_status = str(git_sync.get("status") or "unknown")
+                gs_status = str(git_sync.get("effective_status") or git_sync.get("status") or "unknown")
                 gs_reason = git_sync.get("stop_reason")
                 gs_error = git_sync.get("last_error")
                 if git_sync.get("halted") or gs_status == "blocked":
