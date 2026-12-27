@@ -131,21 +131,61 @@ pub fn update_cross_masks(
     trie: &Trie,
 ) -> usize {
     debug_assert_eq!(masks.len(), CELLS * 2);
-    let mut affected = [false; CELLS * 2];
+    // A cross mask is a function only of the contiguous perpendicular occupied
+    // segment adjacent to that empty cell. Placing tiles can therefore change
+    // masks only on the newly occupied squares themselves and on the empty
+    // boundary squares immediately beyond the runs containing each placement.
+    // Tracking those boundaries avoids rescanning/recomputing entire rows and
+    // columns after every move.
+    let mut dirty = [0u64; (CELLS * 2 + 63) / 64];
+    let mut mark = |index: usize| {
+        dirty[index >> 6] |= 1u64 << (index & 63);
+    };
     for &(row, col, _, _) in placements {
         let cell = row * BOARD_SIZE + col;
-        affected[cell * 2] = true;
-        affected[cell * 2 + 1] = true;
-        for r in 0..BOARD_SIZE {
-            affected[(r * BOARD_SIZE + col) * 2] = true;
+        masks[cell * 2] = 0;
+        masks[cell * 2 + 1] = 0;
+
+        let mut r = row;
+        while r > 0 && board[(r - 1) * BOARD_SIZE + col] != 0 {
+            r -= 1;
         }
-        for c in 0..BOARD_SIZE {
-            affected[(row * BOARD_SIZE + c) * 2 + 1] = true;
+        if r > 0 {
+            mark(((r - 1) * BOARD_SIZE + col) * 2);
+        }
+        let mut r = row;
+        while r + 1 < BOARD_SIZE && board[(r + 1) * BOARD_SIZE + col] != 0 {
+            r += 1;
+        }
+        if r + 1 < BOARD_SIZE {
+            mark(((r + 1) * BOARD_SIZE + col) * 2);
+        }
+
+        let mut c = col;
+        while c > 0 && board[row * BOARD_SIZE + c - 1] != 0 {
+            c -= 1;
+        }
+        if c > 0 {
+            mark((row * BOARD_SIZE + c - 1) * 2 + 1);
+        }
+        let mut c = col;
+        while c + 1 < BOARD_SIZE && board[row * BOARD_SIZE + c + 1] != 0 {
+            c += 1;
+        }
+        if c + 1 < BOARD_SIZE {
+            mark((row * BOARD_SIZE + c + 1) * 2 + 1);
         }
     }
     let mut updated = 0;
-    for index in 0..affected.len() {
-        if affected[index] {
+    for (word_index, &bits) in dirty.iter().enumerate() {
+        let mut bits = bits;
+        while bits != 0 {
+            let bit = bits.trailing_zeros() as usize;
+            bits &= bits - 1;
+            let index = word_index * 64 + bit;
+            if index >= CELLS * 2 {
+                break;
+            }
             let cell = index / 2;
             masks[index] = cross_mask_at(
                 board,

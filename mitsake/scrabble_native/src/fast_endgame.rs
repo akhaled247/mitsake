@@ -29,7 +29,20 @@ struct FAction {
     score: i32,
     horizontal: bool,
     len: u8,
+    hash: u16,
     packed: [u16; 7],
+}
+
+#[inline]
+fn action_identity_hash(packed: &[u16; 7], len: u8, horizontal: bool) -> u16 {
+    if len == 0 {
+        return 0x5678;
+    }
+    let mut h = mix64((horizontal as u64) << 1 ^ (len as u64));
+    for i in 0..len as usize {
+        h = mix64(h ^ ((packed[i] as u64) << (i * 7)));
+    }
+    (h as usize & 0xffff) as u16
 }
 
 impl FAction {
@@ -38,6 +51,7 @@ impl FAction {
             score: 0,
             horizontal: true,
             len: 0,
+            hash: 0x5678,
             packed: [0; 7],
         }
     }
@@ -67,6 +81,7 @@ impl FAction {
             score: play.score,
             horizontal: play.horizontal,
             len: play.len,
+            hash: action_identity_hash(&play.packed, play.len, play.horizontal),
             packed: play.packed,
         }
     }
@@ -417,17 +432,6 @@ fn probe_entry(entry: TTEntry, alpha: &mut i32, beta: &mut i32) -> Option<i32> {
     }
 }
 
-#[inline]
-fn action_history_hash(action: &FAction) -> usize {
-    let mut h = if action.is_pass() { 0x1234_5678u64 } else {
-        mix64((action.horizontal as u64) << 1 ^ (action.len as u64))
-    };
-    for i in 0..action.len as usize {
-        h = mix64(h ^ ((action.packed[i] as u64) << (i * 7)));
-    }
-    (h as usize) & 0xffff
-}
-
 struct SearchCtx<'a> {
     root_player: usize,
     trie: &'a Trie,
@@ -477,8 +481,8 @@ impl<'a> SearchCtx<'a> {
         actions.sort_by(|a, b| {
             let ar = if rack_len > 0 && a.len as usize == rack_len { 1u8 } else { 0u8 };
             let br = if rack_len > 0 && b.len as usize == rack_len { 1u8 } else { 0u8 };
-            let ha = if a.is_pass() { 0 } else { self.history[action_history_hash(a)] };
-            let hb = if b.is_pass() { 0 } else { self.history[action_history_hash(b)] };
+            let ha = if a.is_pass() { 0 } else { self.history[a.hash as usize] };
+            let hb = if b.is_pass() { 0 } else { self.history[b.hash as usize] };
             br.cmp(&ar)
                 .then_with(|| b.score.cmp(&a.score))
                 .then_with(|| hb.cmp(&ha))
@@ -570,7 +574,7 @@ impl<'a> SearchCtx<'a> {
                 }
                 if a >= b {
                     if !action.is_pass() {
-                        let h = &mut self.history[action_history_hash(action)];
+                        let h = &mut self.history[action.hash as usize];
                         *h = h.saturating_add(height_bonus);
                     }
                     break;
@@ -598,7 +602,7 @@ impl<'a> SearchCtx<'a> {
                 }
                 if a >= b {
                     if !action.is_pass() {
-                        let h = &mut self.history[action_history_hash(action)];
+                        let h = &mut self.history[action.hash as usize];
                         *h = h.saturating_add(height_bonus);
                     }
                     break;
@@ -857,7 +861,7 @@ pub fn solve_fast_bounded(
                         &chunk_actions,
                         maximizing,
                     );
-                    let mapped = best.map(|(value, local_index, action)| {
+                                let mapped = best.map(|(value, local_index, action)| {
                         (value, chunk[local_index].0, action)
                     });
                     (mapped, complete, ctx.nodes)

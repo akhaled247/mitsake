@@ -76,6 +76,36 @@ fn occupant_at(
     })
 }
 
+#[inline]
+fn occupant_at_generated(
+    board: &[u8; CELLS],
+    placed: &[(usize, usize, u8, bool)],
+    row: usize,
+    col: usize,
+) -> Option<Occupant> {
+    // Generated placements always occupy previously empty squares, so existing
+    // board tiles can be decoded directly without scanning the placed slice.
+    let cell = board[row * BOARD_SIZE + col];
+    if cell != 0 {
+        let (letter_idx, is_blank) = cell_letter(cell)?;
+        return Some(Occupant {
+            letter_idx,
+            is_blank,
+            is_new: false,
+        });
+    }
+    for &(pr, pc, letter_idx, is_blank) in placed {
+        if pr == row && pc == col {
+            return Some(Occupant {
+                letter_idx,
+                is_blank,
+                is_new: true,
+            });
+        }
+    }
+    None
+}
+
 fn accumulate_square(occ: Occupant, row: usize, col: usize, letter_sum: &mut i32, word_mult: &mut i32) {
     let mut value = face_value(occ.letter_idx, occ.is_blank);
     if occ.is_new {
@@ -318,7 +348,7 @@ pub fn placement_score_generated(
     let mut word_mult = 1i32;
     for idx in start..=end {
         let (row, col) = if axis_h { (fixed, idx) } else { (idx, fixed) };
-        let occ = occupant_at(board, placed, row, col)?;
+        let occ = occupant_at_generated(board, placed, row, col)?;
         if occ.letter_idx >= 26 {
             return None;
         }
@@ -336,7 +366,7 @@ pub fn placement_score_generated(
         {
             let nr = (start_r - dr) as usize;
             let nc = (start_c - dc) as usize;
-            if occupant_at(board, placed, nr, nc).is_none() {
+            if occupant_at_generated(board, placed, nr, nc).is_none() {
                 break;
             }
             start_r -= dr;
@@ -351,7 +381,7 @@ pub fn placement_score_generated(
         {
             let nr = (end_r + dr) as usize;
             let nc = (end_c + dc) as usize;
-            if occupant_at(board, placed, nr, nc).is_none() {
+            if occupant_at_generated(board, placed, nr, nc).is_none() {
                 break;
             }
             end_r += dr;
@@ -367,7 +397,7 @@ pub fn placement_score_generated(
         loop {
             let r = cr as usize;
             let c = cc as usize;
-            let occ = occupant_at(board, placed, r, c)?;
+            let occ = occupant_at_generated(board, placed, r, c)?;
             if occ.letter_idx >= 26 {
                 return None;
             }

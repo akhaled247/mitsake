@@ -2093,7 +2093,7 @@ pub fn generate_plays_max_score_profiled(
                 continue;
             }
             let walk_started = Instant::now();
-            scan_line_inner::<true, true>(
+            scan_line_inner::<true, true, true>(
                 board,
                 trie,
                 &mut counts,
@@ -4261,7 +4261,7 @@ fn generate_plays_best_with_context_profiled(
                 )
             });
             #[cfg(feature = "maxscore-profile")]
-            scan_line_inner::<true, true>(
+            scan_line_inner::<true, true, true>(
                 board,
                 trie,
                 &mut counts,
@@ -4303,7 +4303,7 @@ fn generate_plays_best_with_context_profiled(
                 });
             }
             #[cfg(not(feature = "maxscore-profile"))]
-            scan_line_inner::<true, false>(
+            scan_line_inner::<true, false, true>(
                 board,
                 trie,
                 &mut counts,
@@ -5372,7 +5372,7 @@ impl CompactWorkspace {
                         count += 1;
                     }
                 }
-                scan_line(
+                scan_line_inner::<false, false, false>(
                     board,
                     trie,
                     &mut counts,
@@ -5689,7 +5689,7 @@ fn scan_line(
     cross_masks: &[u32],
     stream_callback: Option<&mut dyn FnMut(&ScoredPlacement) -> bool>,
 ) -> bool {
-    scan_line_inner::<false, false>(
+    scan_line_inner::<false, false, true>(
         board,
         trie,
         counts,
@@ -5703,22 +5703,73 @@ fn scan_line(
     )
 }
 
-fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
+fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool, const CHECK_DEADLINE: bool>(
     board: &[u8; CELLS],
     trie: &Trie,
     counts: &mut [i32; 27],
-    #[cfg_attr(not(feature = "maxscore-profile"), allow(unused_variables))]
     anchors: &std::collections::HashSet<(usize, usize)>,
     horizontal: bool,
     fixed: usize,
     anchor_indexes: &[usize],
     acc: &mut ScanAcc,
     cross_masks: &[u32],
+    stream_callback: Option<&mut dyn FnMut(&ScoredPlacement) -> bool>,
+) -> bool {
+    if horizontal {
+        scan_line_inner_oriented::<PROFILE, WALK_SPLIT, CHECK_DEADLINE, true>(
+            board,
+            trie,
+            counts,
+            anchors,
+            fixed,
+            anchor_indexes,
+            acc,
+            cross_masks,
+            stream_callback,
+        )
+    } else {
+        scan_line_inner_oriented::<PROFILE, WALK_SPLIT, CHECK_DEADLINE, false>(
+            board,
+            trie,
+            counts,
+            anchors,
+            fixed,
+            anchor_indexes,
+            acc,
+            cross_masks,
+            stream_callback,
+        )
+    }
+}
+
+fn scan_line_inner_oriented<
+    const PROFILE: bool,
+    const WALK_SPLIT: bool,
+    const CHECK_DEADLINE: bool,
+    const HORIZONTAL: bool,
+>(
+    board: &[u8; CELLS],
+    trie: &Trie,
+    counts: &mut [i32; 27],
+    #[cfg_attr(not(feature = "maxscore-profile"), allow(unused_variables))]
+    anchors: &std::collections::HashSet<(usize, usize)>,
+    fixed: usize,
+    anchor_indexes: &[usize],
+    acc: &mut ScanAcc,
+    cross_masks: &[u32],
     mut stream_callback: Option<&mut dyn FnMut(&ScoredPlacement) -> bool>,
 ) -> bool {
+    let horizontal = HORIZONTAL;
     let stopped = Cell::new(false);
-    let board_empty = board_empty(board);
     let lane_mask = lane_anchor_mask(anchor_indexes);
+    let mut empty_mask = 0u16;
+    for index in 0..BOARD_SIZE {
+        let (row, col) = coord(fixed, index, horizontal);
+        if board[row * BOARD_SIZE + col] == 0 {
+            empty_mask |= 1u16 << index;
+        }
+    }
+    let total_rack_tiles: usize = counts.iter().map(|&c| c.max(0) as usize).sum();
 
     let mask_at = |index: usize| -> u32 {
         let (row, col) = coord(fixed, index, horizontal);
@@ -5726,23 +5777,12 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         cross_masks.get(idx).copied().unwrap_or(0)
     };
 
-    let covers = |placed: &[(usize, usize, u8, bool)]| -> bool {
-        #[cfg(feature = "maxscore-profile")]
-        bump_covers_eval();
-        if board_empty {
-            return placed
-                .iter()
-                .any(|&(row, col, _, _)| row == CENTER && col == CENTER);
-        }
-        placed.iter().any(|&(row, col, _, _)| {
-            (lane_mask & (1u16 << lane_index(row, col, horizontal))) != 0
-        })
-    };
-
-    let mut record = |placed: &[(usize, usize, u8, bool)]| {
+    let mut record = |placed: &[(usize, usize, u8, bool)], covered: bool| {
         #[cfg(feature = "maxscore-profile")]
         bump_record_call();
-        if placed.is_empty() || !covers(placed) {
+        #[cfg(feature = "maxscore-profile")]
+        bump_covers_eval();
+        if placed.is_empty() || !covered {
             #[cfg(feature = "maxscore-profile")]
             if !placed.is_empty() {
                 capture_covers_false_if_armed(
@@ -5768,9 +5808,18 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
             return;
         }
         if acc.track_compact_all {
-            let key = compact_placement_key(placed);
-            if !acc.compact_seen.insert(key) {
-                return;
+            // Multi-tile plays have a unique orientation/lane and are emitted
+            // at most once by the deterministic lane walk. Only single-tile
+            // plays can be generated in both orientations, so confine the
+            // dedup hash lookup to that case.
+            if placed.len() == 1 {
+                let (row, col, letter, is_blank) = placed[0];
+                let key = (((row * BOARD_SIZE + col) as u128) << 6)
+                    | ((letter as u128) << 1)
+                    | (is_blank as u128);
+                if !acc.compact_seen.insert(key) {
+                    return;
+                }
             }
             if let Some(score) =
                 crate::score::placement_score_generated(board, placed, horizontal)
@@ -5905,6 +5954,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         }
     };
 
+    #[inline(always)]
     fn cell_at(board: &[u8; CELLS], fixed: usize, index: usize, horizontal: bool) -> u8 {
         let (row, col) = coord(fixed, index, horizontal);
         board[row * BOARD_SIZE + col]
@@ -5950,24 +6000,58 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         }
     }
 
-    fn walk<const SPLIT: bool>(
+    fn walk<
+        const SPLIT: bool,
+        const CHECK_DEADLINE: bool,
+        const HORIZONTAL: bool,
+        M: Fn(usize) -> u32,
+        R: FnMut(&[(usize, usize, u8, bool)], bool),
+    >(
         trie: &Trie,
         board: &[u8; CELLS],
         counts: &mut [i32; 27],
-        horizontal: bool,
         fixed: usize,
+        lane_mask: u16,
         node: u32,
         index: usize,
         placed: &mut PlacedStack,
-        mask_at: &dyn Fn(usize) -> u32,
-        record: &mut dyn FnMut(&[(usize, usize, u8, bool)]),
+        mask_at: &M,
+        record: &mut R,
         stopped: &Cell<bool>,
+        covered: bool,
+        empty_mask: u16,
+        total_rack_tiles: usize,
     ) {
-        if MOVEGEN_NODE_COUNT_ENABLED.with(Cell::get) {
+        let horizontal = HORIZONTAL;
+        if CHECK_DEADLINE && MOVEGEN_NODE_COUNT_ENABLED.with(Cell::get) {
             MOVEGEN_NODE_COUNT.with(|count| count.set(count.get().saturating_add(1)));
         }
-        if movegen_deadline_expired() {
+        if CHECK_DEADLINE && movegen_deadline_expired() {
             return;
+        }
+        if !covered {
+            // Any legal move from this start must eventually place a tile on an
+            // anchor. Empty cells between here and the next anchor all need
+            // rack tiles, so if that exceeds the remaining rack the branch is
+            // dead. Occupied cells are free bridges.
+            if index >= BOARD_SIZE {
+                return;
+            }
+            let anchors = lane_mask & (0xffffu16 << index);
+            if anchors == 0 {
+                return;
+            }
+            let next_anchor = anchors.trailing_zeros() as usize;
+            let span = if next_anchor >= BOARD_SIZE - 1 {
+                0xffffu16
+            } else {
+                (1u16 << (next_anchor + 1)) - 1
+            };
+            let from = span & !((1u16 << index) - 1);
+            let empty_needed = (empty_mask & span & from).count_ones() as usize;
+            if empty_needed > total_rack_tiles.saturating_sub(placed.as_slice().len()) {
+                return;
+            }
         }
         if index > 0 || !placed.is_empty() {
             if SPLIT {
@@ -5976,8 +6060,8 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     let next_empty =
                         index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
                     if next_empty {
-                        record(placed.as_slice());
-                        if stopped.get() {
+                        record(placed.as_slice(), covered);
+                        if CHECK_DEADLINE && stopped.get() {
                             walk_split_terminal_end::<SPLIT>(terminal_clock);
                             return;
                         }
@@ -5988,8 +6072,8 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                 let next_empty =
                     index == BOARD_SIZE || cell_at(board, fixed, index, horizontal) == 0;
                 if next_empty {
-                    record(placed.as_slice());
-                    if stopped.get() {
+                    record(placed.as_slice(), covered);
+                    if CHECK_DEADLINE && stopped.get() {
                         return;
                     }
                 }
@@ -6009,34 +6093,40 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                 };
                 walk_split_occupied_end::<SPLIT>(occupied_clock);
                 if let Some(child) = child {
-                    walk::<SPLIT>(
+                    walk::<SPLIT, CHECK_DEADLINE, HORIZONTAL, M, R>(
                         trie,
                         board,
                         counts,
-                        horizontal,
                         fixed,
+                        lane_mask,
                         child,
                         index + 1,
                         placed,
                         mask_at,
                         record,
                         stopped,
+                        covered,
+                        empty_mask,
+                        total_rack_tiles,
                     );
                 }
             } else if let Some((letter_idx, _)) = cell_letter(cell) {
                 if let Some(child) = trie.child(node, letter_idx) {
-                    walk::<SPLIT>(
+                    walk::<SPLIT, CHECK_DEADLINE, HORIZONTAL, M, R>(
                         trie,
                         board,
                         counts,
-                        horizontal,
                         fixed,
+                        lane_mask,
                         child,
                         index + 1,
                         placed,
                         mask_at,
                         record,
                         stopped,
+                        covered,
+                        empty_mask,
+                        total_rack_tiles,
                     );
                 }
             }
@@ -6047,6 +6137,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
             let mask = mask_at(index);
             let (row, col) = coord(fixed, index, horizontal);
             let (letters, children) = trie.edges(node);
+            let new_covered = covered || (lane_mask & (1u16 << index)) != 0;
             for (pos, &letter_idx) in letters.iter().enumerate() {
                 if (mask & (1u32 << letter_idx)) == 0 {
                     continue;
@@ -6058,25 +6149,28 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     #[cfg(feature = "maxscore-profile")]
                     walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                     empty_timer.pause();
-                    walk::<SPLIT>(
+                    walk::<SPLIT, CHECK_DEADLINE, HORIZONTAL, M, R>(
                         trie,
                         board,
                         counts,
-                        horizontal,
                         fixed,
+                        lane_mask,
                         children[pos],
                         index + 1,
                         placed,
                         mask_at,
                         record,
                         stopped,
+                        new_covered,
+                        empty_mask,
+                        total_rack_tiles,
                     );
                     empty_timer.resume();
                     placed.pop();
                     counts[letter_idx as usize] = on_rack;
                     #[cfg(feature = "maxscore-profile")]
                     walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
-                    if stopped.get() {
+                    if CHECK_DEADLINE && stopped.get() {
                         walk_split_empty_end::<SPLIT>(empty_timer);
                         return;
                     }
@@ -6093,24 +6187,27 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     #[cfg(feature = "maxscore-profile")]
                     walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
                     empty_timer.pause();
-                    walk::<SPLIT>(
+                    walk::<SPLIT, CHECK_DEADLINE, HORIZONTAL, M, R>(
                         trie,
                         board,
                         counts,
-                        horizontal,
                         fixed,
+                        lane_mask,
                         children[pos],
                         index + 1,
                         placed,
                         mask_at,
                         record,
                         stopped,
+                        new_covered,
+                        empty_mask,
+                        total_rack_tiles,
                     );
                     empty_timer.resume();
                     placed.pop();
                     #[cfg(feature = "maxscore-profile")]
                     walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
-                    if stopped.get() {
+                    if CHECK_DEADLINE && stopped.get() {
                         counts[BLANK_RACK_IDX] = blanks;
                         #[cfg(feature = "maxscore-profile")]
                         walk_split_placed_stack_mutation::<SPLIT>(&empty_timer);
@@ -6127,6 +6224,7 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
             let mask = mask_at(index);
             let (row, col) = coord(fixed, index, horizontal);
             let (letters, children) = trie.edges(node);
+            let new_covered = covered || (lane_mask & (1u16 << index)) != 0;
             for (pos, &letter_idx) in letters.iter().enumerate() {
                 if (mask & (1u32 << letter_idx)) == 0 {
                     continue;
@@ -6135,22 +6233,25 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                 if on_rack > 0 {
                     counts[letter_idx as usize] = on_rack - 1;
                     placed.push((row, col, letter_idx, false));
-                    walk::<SPLIT>(
+                    walk::<SPLIT, CHECK_DEADLINE, HORIZONTAL, M, R>(
                         trie,
                         board,
                         counts,
-                        horizontal,
                         fixed,
+                        lane_mask,
                         children[pos],
                         index + 1,
                         placed,
                         mask_at,
                         record,
                         stopped,
+                        new_covered,
+                        empty_mask,
+                        total_rack_tiles,
                     );
                     placed.pop();
                     counts[letter_idx as usize] = on_rack;
-                    if stopped.get() {
+                    if CHECK_DEADLINE && stopped.get() {
                         return;
                     }
                 }
@@ -6163,21 +6264,24 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
                     }
                     counts[BLANK_RACK_IDX] = blanks - 1;
                     placed.push((row, col, letter_idx, true));
-                    walk::<SPLIT>(
+                    walk::<SPLIT, CHECK_DEADLINE, HORIZONTAL, M, R>(
                         trie,
                         board,
                         counts,
-                        horizontal,
                         fixed,
+                        lane_mask,
                         children[pos],
                         index + 1,
                         placed,
                         mask_at,
                         record,
                         stopped,
+                        new_covered,
+                        empty_mask,
+                        total_rack_tiles,
                     );
                     placed.pop();
-                    if stopped.get() {
+                    if CHECK_DEADLINE && stopped.get() {
                         counts[BLANK_RACK_IDX] = blanks;
                         return;
                     }
@@ -6193,26 +6297,42 @@ fn scan_line_inner<const PROFILE: bool, const WALK_SPLIT: bool>(
         if start > 0 && cell_at(board, fixed, start - 1, horizontal) != 0 {
             continue;
         }
-        if anchor_indexes.iter().all(|&a| a < start) {
+        let anchors = lane_mask & (0xffffu16 << start);
+        if anchors == 0 {
             continue;
+        }
+        {
+            let next_anchor = anchors.trailing_zeros() as usize;
+            let span = if next_anchor >= BOARD_SIZE - 1 {
+                0xffffu16
+            } else {
+                (1u16 << (next_anchor + 1)) - 1
+            };
+            let from = span & !((1u16 << start) - 1);
+            if (empty_mask & span & from).count_ones() as usize > total_rack_tiles {
+                continue;
+            }
         }
         placed.clear();
         #[cfg(feature = "maxscore-profile")]
         set_covers_origin_walk(horizontal, fixed, start);
-        walk::<WALK_SPLIT>(
+        walk::<WALK_SPLIT, CHECK_DEADLINE, HORIZONTAL, _, _>(
             trie,
             board,
             counts,
-            horizontal,
             fixed,
+            lane_mask,
             0,
             start,
             &mut placed,
             &mask_at,
             &mut record,
             &stopped,
+            false,
+            empty_mask,
+            total_rack_tiles,
         );
-        if stopped.get() {
+        if CHECK_DEADLINE && stopped.get() {
             return true;
         }
     }
