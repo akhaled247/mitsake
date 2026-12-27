@@ -452,7 +452,7 @@ class GitSync:
             "policy_violations": [], "consecutive_failures": 0, "ahead_count": 0,
             "commit_count_pushed": len(commits), "pushed_commits": commits[:100],
             "last_pushed_commits": commits[:100], "last_push_at": now_iso,
-            "last_success_at": now_iso, "local_head": local_head,
+            "last_success_at": now_iso, "local_head": local_head, "remote_head": local_head,
         })
         return {"ok": True, "status": "pushed", "branch": branch, "remote": remote,
                 "local_head": local_head, "pushed_commits": commits[:100],

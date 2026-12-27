@@ -145,6 +145,7 @@ class GitSyncTests(unittest.TestCase):
         self.assertEqual(state_data["status"], "pushed")
         self.assertFalse(state_data["halted"])
         self.assertEqual(state_data["ahead_count"], 0)
+        self.assertEqual(state_data["remote_head"], new_head)
         self.assertIn(new_head, state_data["last_pushed_commits"])
 
     def test_policy_violation_blocks_and_latches_until_clear(self):
