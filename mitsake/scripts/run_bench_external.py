@@ -25,6 +25,10 @@ from scrabble_engine.search_diagnostics import aggregate_search_diagnostics
 
 _SEARCH_DIAG_KEYS = (
     "search_decisions",
+    "terminal_rollout_decisions",
+    "terminal_rollout_worlds_completed",
+    "terminal_rollout_fallbacks",
+    "terminal_rollout_elapsed_ms",
     "depth2_cap_hits",
     "depth2_cap_hit_fraction",
     "depth2_trials_full",

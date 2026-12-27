@@ -1,0 +1,97 @@
+{
+  "schema": "mitsake-terminal-rollout-value/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "fresh_local_paired_proxy_positive_development_only_no_official_seeds_no_strength_claim",
+  "mechanism": "candidate-set paired public-world terminal rollout evaluation; top-6 equity candidates advanced into identical sampled opponent-rack/ordered-bag worlds and played to settlement with native static-equity continuation; rank by mean terminal spread; local deadline 1700 ms",
+  "config": {
+    "roots": 128,
+    "selection_worlds": 14,
+    "eval_worlds": 16,
+    "min_bag": 1,
+    "max_bag": 6,
+    "seed_start": 926000000,
+    "sel_base": 926100000,
+    "eval_base": 926200000,
+    "agent_seed_base": 926300000,
+    "deadline_ms": 1700.0
+  },
+  "summary": {
+    "roots": 128,
+    "min_bag": 1,
+    "max_bag": 6,
+    "root_prefix_policy": "native_static_equity_prefix",
+    "selection_worlds_requested": 14,
+    "eval_worlds": 16,
+    "mean_selection_worlds_completed": 13.6640625,
+    "selection_worlds_min": 5,
+    "selection_worlds_max": 14,
+    "control_wall_ms_mean": 52.1978125,
+    "control_wall_ms_max": 470.82,
+    "selection_wall_ms_mean": 1020.1740625,
+    "selection_wall_ms_p95": 1708.93,
+    "selection_wall_ms_max": 1737.96,
+    "eval_wall_ms_mean": 1182.04703125,
+    "over_2000ms": 0,
+    "root_collect_s": 11.4,
+    "elapsed_s": 300.0,
+    "official_seeds_used": false,
+    "strength_inference_permitted": false,
+    "spread_guard": {
+      "changed": 42,
+      "mp_mean": 0.018798828125,
+      "mp_ci95": [
+        0.004638671875,
+        0.0361328125
+      ],
+      "spread_mean": 1.970703125,
+      "spread_ci95": [
+        0.21337890625,
+        3.74951171875
+      ]
+    },
+    "spread_unguard": {
+      "changed": 76,
+      "mp_mean": 0.032958984375,
+      "mp_ci95": [
+        0.012451171875,
+        0.054931640625
+      ],
+      "spread_mean": 5.0234375,
+      "spread_ci95": [
+        2.8017578125,
+        7.33154296875
+      ]
+    },
+    "mp_guard": {
+      "changed": 41,
+      "mp_mean": 0.01708984375,
+      "mp_ci95": [
+        0.0029296875,
+        0.0341796875
+      ],
+      "spread_mean": 0.0078125,
+      "spread_ci95": [
+        -1.81591796875,
+        1.74462890625
+      ]
+    },
+    "mp_unguard": {
+      "changed": 60,
+      "mp_mean": 0.025390625,
+      "mp_ci95": [
+        0.008056640625,
+        0.044677734375
+      ],
+      "spread_mean": -0.0927734375,
+      "spread_ci95": [
+        -2.20166015625,
+        1.96630859375
+      ]
+    }
+  },
+  "artifacts": [
+    "TERMINAL_ROLLOUT_ACTION_128_2026-12-27.json",
+    "terminal_rollout_probe.py"
+  ],
+  "official_seeds_used": false
+}

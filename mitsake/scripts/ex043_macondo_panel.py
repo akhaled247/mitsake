@@ -158,6 +158,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-decision-deadline-reserve-ms", type=float, default=0.0)
     parser.add_argument("--search-immediate-rackout-override", action="store_true")
     parser.add_argument(
+        "--search-terminal-rollout-eval",
+        action="store_true",
+        help="Opt in to paired public-world terminal rollout evaluation in the late bag window",
+    )
+    parser.add_argument("--search-terminal-rollout-max-bag", type=int, default=6)
+    parser.add_argument("--search-terminal-rollout-worlds", type=int, default=14)
+    parser.add_argument("--search-terminal-rollout-deadline-ms", type=float, default=1700.0)
+    parser.add_argument("--search-terminal-rollout-guard", action="store_true")
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
@@ -595,10 +604,23 @@ def main(argv: list[str] | None = None) -> int:
     search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
     search_endgame_aware_eval = bool(args.search_endgame_aware_eval)
     search_pre_endgame_aware_eval = bool(args.search_pre_endgame_aware_eval)
+    search_terminal_rollout_eval = bool(args.search_terminal_rollout_eval)
+    search_terminal_rollout_max_bag = int(args.search_terminal_rollout_max_bag)
+    search_terminal_rollout_worlds = int(args.search_terminal_rollout_worlds)
+    search_terminal_rollout_deadline_ms = float(args.search_terminal_rollout_deadline_ms)
+    search_terminal_rollout_guard = bool(args.search_terminal_rollout_guard)
+    if not 1 <= search_terminal_rollout_max_bag <= 14:
+        parser.error("--search-terminal-rollout-max-bag must be between 1 and 14")
+    if search_terminal_rollout_worlds < 1:
+        parser.error("--search-terminal-rollout-worlds must be positive")
+    if search_terminal_rollout_deadline_ms <= 0.0:
+        parser.error("--search-terminal-rollout-deadline-ms must be positive")
     search_skip_sole_feasible_guard = bool(args.search_skip_sole_feasible_guard)
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
         parser.error("--search-recompute-equity-for-rank-comparisons requires --search-candidate-pool equity_score_union")
+    if search_terminal_rollout_eval and search_candidate_pool != "equity":
+        parser.error("--search-terminal-rollout-eval requires --search-candidate-pool equity")
     search_equity_lead_floor = args.search_equity_lead_floor
     search_depth2_equity_gap_max = args.search_depth2_equity_gap_max
     search_match_margin_weight = args.search_match_margin_weight
@@ -797,6 +819,11 @@ def main(argv: list[str] | None = None) -> int:
             search_cached_equity_rank_keys=not args.search_recompute_equity_for_rank_comparisons,
             search_decision_diagnostics=args.search_decision_diagnostics,
             search_immediate_rackout_override=args.search_immediate_rackout_override,
+            search_terminal_rollout_eval=search_terminal_rollout_eval,
+            search_terminal_rollout_max_bag=search_terminal_rollout_max_bag,
+            search_terminal_rollout_worlds=search_terminal_rollout_worlds,
+            search_terminal_rollout_deadline_ms=search_terminal_rollout_deadline_ms,
+            search_terminal_rollout_guard=search_terminal_rollout_guard,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -889,6 +916,11 @@ def main(argv: list[str] | None = None) -> int:
     report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
     report["search_endgame_aware_eval"] = search_endgame_aware_eval
     report["search_immediate_rackout_override"] = bool(args.search_immediate_rackout_override)
+    report["search_terminal_rollout_eval"] = search_terminal_rollout_eval
+    report["search_terminal_rollout_max_bag"] = search_terminal_rollout_max_bag
+    report["search_terminal_rollout_worlds"] = search_terminal_rollout_worlds
+    report["search_terminal_rollout_deadline_ms"] = search_terminal_rollout_deadline_ms
+    report["search_terminal_rollout_guard"] = search_terminal_rollout_guard
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

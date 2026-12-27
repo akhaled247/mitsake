@@ -480,6 +480,11 @@ class SearchAgent:
         endgame_aware_eval: bool = False,
         pre_endgame_aware_eval: bool = False,
         immediate_rackout_override: bool = False,
+        terminal_rollout_eval: bool = False,
+        terminal_rollout_max_bag: int = 6,
+        terminal_rollout_worlds: int = 14,
+        terminal_rollout_deadline_ms: float = 1700.0,
+        terminal_rollout_guard: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1440,11 +1445,33 @@ class SearchAgent:
                 raise ValueError(
                     "match_margin_weight requires depth-2 legacy max_score linear spread utility"
                 )
+        if isinstance(terminal_rollout_max_bag, bool) or not 1 <= int(terminal_rollout_max_bag) <= 14:
+            raise ValueError("terminal_rollout_max_bag must be between 1 and 14")
+        if (
+            isinstance(terminal_rollout_worlds, bool)
+            or not isinstance(terminal_rollout_worlds, int)
+            or terminal_rollout_worlds < 1
+        ):
+            raise ValueError("terminal_rollout_worlds must be a positive integer")
+        if (
+            not math.isfinite(float(terminal_rollout_deadline_ms))
+            or float(terminal_rollout_deadline_ms) <= 0.0
+        ):
+            raise ValueError("terminal_rollout_deadline_ms must be finite and positive")
+        if terminal_rollout_eval and not rust_engine_enabled():
+            raise ValueError("terminal_rollout_eval requires the Rust search backend")
+        if terminal_rollout_eval and candidate_pool != "equity":
+            raise ValueError("terminal_rollout_eval requires candidate_pool='equity'")
         self.rng = random.Random(seed)
         self._search_seed = seed
         self.endgame_aware_eval = bool(endgame_aware_eval)
         self.pre_endgame_aware_eval = bool(pre_endgame_aware_eval)
         self.immediate_rackout_override = bool(immediate_rackout_override)
+        self.terminal_rollout_eval = bool(terminal_rollout_eval)
+        self.terminal_rollout_max_bag = int(terminal_rollout_max_bag)
+        self.terminal_rollout_worlds = int(terminal_rollout_worlds)
+        self.terminal_rollout_deadline_ms = float(terminal_rollout_deadline_ms)
+        self.terminal_rollout_guard = bool(terminal_rollout_guard)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -1639,6 +1666,10 @@ class SearchAgent:
         self.cumulative_full_game_rollouts_won = 0
         self.cumulative_full_game_rollout_spread_sum = 0.0
         self.cumulative_full_game_rollout_elapsed_ms = 0.0
+        self.cumulative_terminal_rollout_decisions = 0
+        self.cumulative_terminal_rollout_worlds_completed = 0
+        self.cumulative_terminal_rollout_fallback_count = 0
+        self.cumulative_terminal_rollout_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -1906,6 +1937,10 @@ class SearchAgent:
         self.cumulative_full_game_rollouts_won += stats.full_game_rollouts_won
         self.cumulative_full_game_rollout_spread_sum += stats.full_game_rollout_spread_sum
         self.cumulative_full_game_rollout_elapsed_ms += stats.full_game_rollout_elapsed_ms
+        self.cumulative_terminal_rollout_decisions += int(stats.terminal_rollout_active)
+        self.cumulative_terminal_rollout_worlds_completed += stats.terminal_rollout_worlds_completed
+        self.cumulative_terminal_rollout_fallback_count += int(stats.terminal_rollout_fallback)
+        self.cumulative_terminal_rollout_elapsed_ms += stats.terminal_rollout_elapsed_ms
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
@@ -2162,6 +2197,89 @@ class SearchAgent:
         else:
             self._current_rack_posterior = None
 
+    def _choose_terminal_rollout(
+        self, view: PublicView, stats: SearchStats, started: float
+    ) -> Move:
+        from .native_bridge import native_rank_search_candidates
+        from .terminal_rollout import evaluate_candidates
+
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        decision_started = (
+            self._active_decision_started
+            if self._active_decision_started is not None
+            else started
+        )
+        budget_ms = self.terminal_rollout_deadline_ms
+        if self.total_decision_deadline_ms is not None:
+            budget_ms = min(
+                budget_ms,
+                max(
+                    0.0,
+                    self.total_decision_deadline_ms
+                    - self.search_decision_deadline_reserve_ms,
+                ),
+            )
+        deadline = decision_started + budget_ms / 1000.0
+        if not moves:
+            move = _fallback_exchange(view)
+            result = {
+                "selected_index": None,
+                "worlds_completed": 0,
+                "fallback": True,
+            }
+        else:
+            world_seed_base = (
+                (int(self._search_seed) * 1_000_003)
+                ^ (int(self.decision_index) * 9_176)
+                ^ 0x5445524D
+            ) & 0x7FFF_FFFF_FFFF_FFFF
+            result = evaluate_candidates(
+                view,
+                moves,
+                worlds=self.terminal_rollout_worlds,
+                world_seed_base=world_seed_base,
+                deadline=deadline,
+                guard_score_limit=(
+                    moves[0].score if self.terminal_rollout_guard else None
+                ),
+            )
+            move = moves[result["selected_index"]]
+        stats.terminal_rollout_active = True
+        stats.terminal_rollout_candidates = len(moves)
+        stats.terminal_rollout_worlds_completed = int(result["worlds_completed"])
+        stats.terminal_rollout_selected_index = result["selected_index"]
+        stats.terminal_rollout_fallback = bool(result["fallback"])
+        stats.simulations = int(result["worlds_completed"]) * len(moves)
+        stats.wall_seconds = time.perf_counter() - started
+        stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+        stats.terminal_rollout_elapsed_ms = stats.rollout_elapsed_ms
+        if self.total_decision_deadline_ms is not None:
+            stats.decision_deadline_overrun_ms = max(
+                0.0, stats.rollout_elapsed_ms - self.total_decision_deadline_ms
+            )
+        self._accumulate_decision_stats(stats)
+        self.last_stats = stats
+        if self.decision_trace:
+            self.last_decision_diagnostics = {
+                "schema": "terminal-rollout-decision-v1",
+                "decision_index": int(self.decision_index),
+                "selected_notation": notation(view.board, move),
+                "candidate_count": len(moves),
+                "worlds_completed": int(result["worlds_completed"]),
+                "fallback": bool(result["fallback"]),
+                "selected_index": result["selected_index"],
+                "elapsed_ms": float(stats.rollout_elapsed_ms),
+            }
+        self.decision_index += 1
+        _remember_placement_key(self, move)
+        return move
+
     def choose(self, view: PublicView) -> Move:
         full_decision_started = time.perf_counter()
         self.last_m695_stats = {}
@@ -2385,6 +2503,11 @@ class SearchAgent:
             except FuturesTimeoutError:
                 stats.exact_seconds = time.perf_counter() - exact_started
                 stats.exact_endgame_fallback = True
+        if (
+            self.terminal_rollout_eval
+            and 1 <= int(view.bag_count) <= self.terminal_rollout_max_bag
+        ):
+            return self._choose_terminal_rollout(view, stats, started)
         if (
             self.bagless_horizon_endgame
             and view.bag_count == 0

@@ -179,6 +179,12 @@ class SearchStats:
     bagless_horizon_value: int | None = None
     bagless_horizon_fallback: bool = False
     bagless_horizon_elapsed_ms: float = 0.0
+    terminal_rollout_active: bool = False
+    terminal_rollout_candidates: int = 0
+    terminal_rollout_worlds_completed: int = 0
+    terminal_rollout_selected_index: int | None = None
+    terminal_rollout_fallback: bool = False
+    terminal_rollout_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -362,6 +368,12 @@ class SearchStats:
             "exact_win_certificate_completed": self.exact_win_certificate_completed,
             "exact_win_certificate_nodes": self.exact_win_certificate_nodes,
             "exact_win_certificate_seconds": round(self.exact_win_certificate_seconds, 6),
+            "terminal_rollout_active": self.terminal_rollout_active,
+            "terminal_rollout_candidates": self.terminal_rollout_candidates,
+            "terminal_rollout_worlds_completed": self.terminal_rollout_worlds_completed,
+            "terminal_rollout_selected_index": self.terminal_rollout_selected_index,
+            "terminal_rollout_fallback": self.terminal_rollout_fallback,
+            "terminal_rollout_elapsed_ms": round(self.terminal_rollout_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

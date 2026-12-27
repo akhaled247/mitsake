@@ -25,6 +25,18 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             board_prob_counts[index] += 1
     return {
         "search_decisions": decisions,
+        "terminal_rollout_decisions": int(
+            getattr(agent, "cumulative_terminal_rollout_decisions", 0)
+        ),
+        "terminal_rollout_worlds_completed": int(
+            getattr(agent, "cumulative_terminal_rollout_worlds_completed", 0)
+        ),
+        "terminal_rollout_fallbacks": int(
+            getattr(agent, "cumulative_terminal_rollout_fallback_count", 0)
+        ),
+        "terminal_rollout_elapsed_ms": round(
+            float(getattr(agent, "cumulative_terminal_rollout_elapsed_ms", 0.0)), 3
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
