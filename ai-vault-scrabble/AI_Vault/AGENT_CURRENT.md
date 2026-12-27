@@ -23,11 +23,13 @@ checkpoints, and `docs/archive/`.
   but the fresh-seed M1474 confirmation failed cleanly (+0.0042 MP, 95% CI
   [-0.1000,+0.1083], spread -4.850; both 120-game audits/freeze passed); the
   Pareto candidate-pool route is closed on those seeds with no adoption/default
-  change. M1472 remains closed `INTEGRITY STOP`. Next route: scope and
-  preregister M1475 bagless-horizon endgame search on the champion court after
-  focused tests/preflight; do not change defaults. Main agent owns engine
-  changes/research; blockers/restrictions are in
-  `docs/research/foundation/REMEDIATION_REGISTER.json`.
+  change. M1472 remains closed `INTEGRITY STOP`. M1475 bagless-horizon
+  endgame search is active on the champion court: engine scoping committed
+  (`2fe69515`), outcome-blind preflight passed (37/60 changed, max 1,985 ms,
+  zero >2,000), freeze verified, smoke audits passed, and the 60-cluster main
+  run is in flight. Do not duplicate or inspect outcomes before audits; no
+  default change. Main agent owns engine changes/research; blockers/restrictions
+  are in `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
   (main-owned, refreshed at boundaries) and
   `docs/research/persistence/EXECUTION_STATE.json`. Read them before acting;

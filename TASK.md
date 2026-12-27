@@ -34,6 +34,19 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   candidate-pool route closed on these seeds with no adoption/default change.
   Evidence: `M1474_results.md`, `M1474_summary.json`, audits, freeze,
   reliability matrix/record.
+- **M1475 ACTIVE / BAGLESS-HORIZON ENDGAME PANEL IN PROGRESS (do not
+  duplicate).** Engine scoping to the champion 6x4 depth-1 equity court landed
+  in `2fe69515`; focused tests and full baseline-exception suite passed with no
+  new failures. Outcome-blind preflight on 60 fresh local bag-empty states
+  passed: 37/60 actions changed, candidate max 1,985.184 ms (zero >2,000), all
+  legal. Source freeze sha256
+  `94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265` verified;
+  smoke audits passed; main seeds `20304395-20304454` (60 clusters / 120 games
+  per arm) and smoke `20304455` are `INVOKED_RETIRED` with background
+  sequential control/candidate run + audits in flight. Gate: both audits pass,
+  paired MP delta >= +0.03, 95% CI lower > 0, spread delta > 0; ~80% power only
+  for true effects near +0.10 MP; no adoption/default change. See live
+  checkpoint for exact state.
 - **Next route being prepared: M1475 bagless-horizon endgame search.** Existing
   opt-in native common-depth known-rack alpha-beta passed local feasibility
   (M807) and panel integration (M808-M810) but has never had a competitive
