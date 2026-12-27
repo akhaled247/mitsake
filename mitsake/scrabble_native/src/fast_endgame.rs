@@ -607,6 +607,91 @@ impl<'a> SearchCtx<'a> {
         self.action_pool.push(actions);
         Some(value)
     }
+
+    fn evaluate_root_actions(
+        &mut self,
+        root_node: &FNode,
+        root_remaining: usize,
+        actions: &[FAction],
+        maximizing: bool,
+    ) -> (Option<(i32, usize, FAction)>, bool) {
+        let mut best: Option<(i32, usize, FAction)> = None;
+        let mut alpha = -1_000_000_000i32;
+        let mut beta = 1_000_000_000i32;
+        let mut first = true;
+        for (index, action) in actions.iter().enumerate() {
+            if self.timed_out || Instant::now() >= self.deadline {
+                self.timed_out = true;
+                return (best, false);
+            }
+            let mut child = root_node.clone();
+            let terminal = apply_action(&mut child, action, self.root_player, self.trie);
+            let child_remaining = root_remaining.saturating_sub(action.placements_len());
+            let value = match terminal {
+                Some(value) => Some(value),
+                None => {
+                    if first {
+                        self.alphabeta(&child, alpha, beta, child_remaining)
+                    } else if maximizing {
+                        match self.alphabeta(
+                            &child,
+                            alpha,
+                            alpha.saturating_add(1),
+                            child_remaining,
+                        ) {
+                            None => None,
+                            Some(probe_value) => {
+                                if probe_value > alpha {
+                                    self.alphabeta(&child, alpha, 1_000_000_000, child_remaining)
+                                } else {
+                                    Some(probe_value)
+                                }
+                            }
+                        }
+                    } else {
+                        match self.alphabeta(
+                            &child,
+                            beta.saturating_sub(1),
+                            beta,
+                            child_remaining,
+                        ) {
+                            None => None,
+                            Some(probe_value) => {
+                                if probe_value < beta {
+                                    self.alphabeta(&child, -1_000_000_000, beta, child_remaining)
+                                } else {
+                                    Some(probe_value)
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            let Some(value) = value else {
+                return (best, false);
+            };
+            first = false;
+            let better = match &best {
+                None => true,
+                Some((best_value, _, _)) => {
+                    if maximizing {
+                        value > *best_value
+                    } else {
+                        value < *best_value
+                    }
+                }
+            };
+            if better {
+                best = Some((value, index, *action));
+                if maximizing {
+                    alpha = alpha.max(value);
+                } else {
+                    beta = beta.min(value);
+                }
+            }
+        }
+        (best, true)
+    }
 }
 
 fn select_fallback(actions: &[FAction]) -> FAction {
@@ -713,90 +798,103 @@ pub fn solve_fast_bounded(
         });
         actions = keyed.iter().map(|&(_, _, _, i)| actions[i]).collect();
     }
-    let mut ctx = SearchCtx::new(root_player, trie, deadline);
-    let mut best_value = if maximizing {
-        -1_000_000_000i32
+    let requested_workers = std::env::var("MITSAKE_SEARCH_PARALLEL_WORKERS")
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .unwrap_or(4)
+        .max(1);
+    let available_workers = std::thread::available_parallelism()
+        .map(|count| count.get())
+        .unwrap_or(1);
+    let parallel_eligible = !preserve_completed_root_action
+        && budget >= Duration::from_millis(20)
+        && actions.len() >= 4
+        && requested_workers > 1
+        && available_workers > 1;
+    let worker_count = if parallel_eligible {
+        requested_workers.min(available_workers).min(actions.len()).max(1)
     } else {
-        1_000_000_000i32
+        1
     };
-    let mut best_action: Option<FAction> = None;
-    let mut alpha = -1_000_000_000i32;
-    let mut beta = 1_000_000_000i32;
-    let use_pvs = true;
-    for (action_index, action) in actions.iter().enumerate() {
-        if Instant::now() >= deadline {
-            ctx.timed_out = true;
-            break;
+    let (overall_best, complete, total_nodes) = if worker_count <= 1 {
+        let mut ctx = SearchCtx::new(root_player, trie, deadline);
+        let (best, complete) =
+            ctx.evaluate_root_actions(&root_node, root_remaining, &actions, maximizing);
+        (best, complete, ctx.nodes)
+    } else {
+        let mut chunks: Vec<Vec<(usize, FAction)>> =
+            (0..worker_count).map(|_| Vec::new()).collect();
+        for (index, action) in actions.iter().enumerate() {
+            chunks[index % worker_count].push((index, *action));
         }
-        let mut child = root_node.clone();
-        let terminal = apply_action(&mut child, action, root_player, trie);
-        let child_remaining = root_remaining.saturating_sub(action.placements_len());
-        let value = match terminal {
-            Some(value) => Some(value),
-            None => {
-                if use_pvs && action_index > 0 {
+        let results = std::thread::scope(|scope| {
+            let mut handles = Vec::with_capacity(worker_count);
+            for chunk in chunks.iter() {
+                let chunk_actions: Vec<FAction> =
+                    chunk.iter().map(|&(_, action)| action).collect();
+                let root_node_ref = &root_node;
+                let trie_ref = trie;
+                let worker_deadline = deadline;
+                handles.push(scope.spawn(move || {
+                    let mut ctx = SearchCtx::new(root_player, trie_ref, worker_deadline);
+                    let (best, complete) = ctx.evaluate_root_actions(
+                        root_node_ref,
+                        root_remaining,
+                        &chunk_actions,
+                        maximizing,
+                    );
+                    let mapped = best.map(|(value, local_index, action)| {
+                        (value, chunk[local_index].0, action)
+                    });
+                    (mapped, complete, ctx.nodes)
+                }));
+            }
+            handles
+                .into_iter()
+                .map(|handle| handle.join().expect("fast endgame worker panicked"))
+                .collect::<Vec<_>>()
+        });
+        let mut overall_best: Option<(i32, usize, FAction)> = None;
+        let mut complete = true;
+        let mut total_nodes = 0u64;
+        for (best, worker_complete, nodes) in results {
+            total_nodes += nodes;
+            complete &= worker_complete;
+            let Some((value, index, action)) = best else {
+                continue;
+            };
+            let take = match &overall_best {
+                None => true,
+                Some((best_value, best_index, _)) => {
                     if maximizing {
-                        let probe = ctx.alphabeta(&child, alpha, alpha.saturating_add(1), child_remaining);
-                        match probe {
-                            None => None,
-                            Some(probe_value) => {
-                                if probe_value > alpha {
-                                    ctx.alphabeta(&child, alpha, 1_000_000_000, child_remaining)
-                                } else {
-                                    Some(probe_value)
-                                }
-                            }
-                        }
+                        value > *best_value || (value == *best_value && index < *best_index)
                     } else {
-                        let probe = ctx.alphabeta(&child, beta.saturating_sub(1), beta, child_remaining);
-                        match probe {
-                            None => None,
-                            Some(probe_value) => {
-                                if probe_value < beta {
-                                    ctx.alphabeta(&child, -1_000_000_000, beta, child_remaining)
-                                } else {
-                                    Some(probe_value)
-                                }
-                            }
-                        }
+                        value < *best_value || (value == *best_value && index < *best_index)
                     }
-                } else {
-                    ctx.alphabeta(&child, alpha, beta, child_remaining)
                 }
+            };
+            if take {
+                overall_best = Some((value, index, action));
             }
-        };
-        let Some(value) = value else {
-            break;
-        };
-        stats.completed_root_actions += 1;
-        if (maximizing && value > best_value) || (!maximizing && value < best_value) {
-            best_value = value;
-            best_action = Some(*action);
         }
-        if maximizing {
-            alpha = alpha.max(best_value);
-        } else {
-            beta = beta.min(best_value);
-        }
-        if ctx.timed_out {
-            break;
-        }
-    }
-    if ctx.timed_out || best_action.is_none() {
+        (overall_best, complete && overall_best.is_some(), total_nodes)
+    };
+    if !complete || overall_best.is_none() {
         if preserve_completed_root_action {
-            if let Some(action) = best_action.as_ref() {
-                return make_fallback(Some((action, best_value)), ctx.nodes, &stats);
+            if let Some((value, _, action)) = overall_best.as_ref() {
+                return make_fallback(Some((action, *value)), total_nodes, &stats);
             }
         }
-        return make_fallback(None, ctx.nodes, &stats);
+        return make_fallback(None, total_nodes, &stats);
     }
-    let action = best_action.unwrap();
+    let (best_value, _, action) = overall_best.unwrap();
+    stats.completed_root_actions = actions.len() as u64;
     let best_play = action.to_scored(&root_node.board, trie)?;
     let result = EndgameSolveResult {
         score_diff: best_value,
         best_play,
         is_pass: action.is_pass(),
-        nodes: ctx.nodes,
+        nodes: total_nodes,
     };
     Ok((result, true, started.elapsed().as_secs_f64() * 1000.0, stats))
 }
