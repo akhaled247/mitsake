@@ -1,0 +1,1483 @@
+{
+  "schema": "mitsake-premove-pairwise-probe/v1",
+  "config": {
+    "train_states": 300,
+    "cand_count": 4,
+    "train_worlds": 4,
+    "roots": 48,
+    "train_world_base": 920500000,
+    "seed_start": 921000000,
+    "world_base": 921100000,
+    "proxy_base": 921200000,
+    "agent_seed_base": 921300000
+  },
+  "summary": {
+    "train_states_requested": 300,
+    "training_states_used": 159,
+    "training_pairs": 645,
+    "roots": 48,
+    "changed_guard": 12,
+    "changed_unguard": 33,
+    "proxy_mp_guard_mean": 0.0026041666666666665,
+    "proxy_mp_guard_ci95": [
+      -0.005208333333333333,
+      0.013020833333333334
+    ],
+    "proxy_mp_unguard_mean": -0.01171875,
+    "proxy_mp_unguard_ci95": [
+      -0.045572916666666664,
+      0.016927083333333332
+    ],
+    "mean_spearman_model_vs_proxy": 0.2285487209703796,
+    "pairwise_accuracy": 0.6359223300970874,
+    "pairwise_total": 206,
+    "select_wall_ms_mean": 9.258958333333334,
+    "select_wall_ms_p95": 20.74,
+    "select_wall_ms_max": 49.89,
+    "elapsed_s": 353.1,
+    "official_seeds_used": false,
+    "strength_inference_permitted": false
+  },
+  "rows": [
+    {
+      "root_index": 0,
+      "seed": 921000000,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        0.9589,
+        1.5069,
+        0.9807,
+        1.5119,
+        1.4656,
+        1.3937
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 9.35,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 1,
+      "seed": 921000001,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.5565,
+        -1.3348,
+        -1.3055,
+        -0.3836,
+        -1.5378,
+        -1.4026
+      ],
+      "proxy_means": [
+        0.875,
+        0.625,
+        0.5,
+        0.25,
+        0.6875,
+        0.5
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 6.48,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": -0.625
+    },
+    {
+      "root_index": 2,
+      "seed": 921000002,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        0.4139,
+        -1.0648,
+        -1.3197,
+        -1.1782,
+        0.3846,
+        -1.3753
+      ],
+      "proxy_means": [
+        0.875,
+        0.875,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 4.29,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 3,
+      "seed": 921000003,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.4273,
+        -0.8832,
+        -1.2932,
+        -1.4209,
+        -0.9943,
+        0.6526
+      ],
+      "proxy_means": [
+        0.875,
+        1.0,
+        0.875,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 5,
+      "unguard_idx": 5,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 4.82,
+      "proxy_mp_guard": 0.125,
+      "proxy_mp_unguard": 0.125
+    },
+    {
+      "root_index": 4,
+      "seed": 921000004,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        2.1354,
+        -1.5202,
+        -1.7009,
+        -2.8686,
+        -2.7679,
+        -1.5799
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 8.98,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 5,
+      "seed": 921000005,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        1.4305,
+        -0.8119,
+        -1.4584,
+        -1.4681,
+        -0.3863,
+        -0.4942
+      ],
+      "proxy_means": [
+        1.0,
+        0.75,
+        0.875,
+        0.75,
+        0.875,
+        0.75
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 5.09,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 6,
+      "seed": 921000006,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.3025,
+        0.3626,
+        -0.4794,
+        0.5244,
+        0.3544,
+        -0.8861
+      ],
+      "proxy_means": [
+        1.0,
+        0.875,
+        1.0,
+        1.0,
+        0.875,
+        0.875
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.8,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 7,
+      "seed": 921000007,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        1.2466,
+        0.3678,
+        -0.0708,
+        -0.8844,
+        0.0103,
+        0.0449
+      ],
+      "proxy_means": [
+        0.125,
+        0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 15.09,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 8,
+      "seed": 921000009,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.1785,
+        -1.6203,
+        -1.6203,
+        -1.3412,
+        -1.3412,
+        -0.1219
+      ],
+      "proxy_means": [
+        0.5,
+        0.5,
+        0.4375,
+        0.875,
+        0.875,
+        0.5
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 5,
+      "unguard_idx": 5,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 4.26,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 9,
+      "seed": 921000010,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        0.4125,
+        0.0551,
+        -0.8088,
+        0.7207,
+        -0.2047,
+        -0.7154
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.95,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 10,
+      "seed": 921000011,
+      "bag": 2,
+      "n_candidates": 6,
+      "model_scores": [
+        -2.069,
+        -2.4117,
+        -2.1191,
+        -2.1241,
+        -2.1797,
+        -2.1847
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 6.83,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 11,
+      "seed": 921000012,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        1.2406,
+        0.7436,
+        -0.5166,
+        1.1513,
+        0.5376,
+        -0.3453
+      ],
+      "proxy_means": [
+        0.25,
+        0.0,
+        0.125,
+        0.125,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 5.72,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 12,
+      "seed": 921000013,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.048,
+        -0.7439,
+        -1.0833,
+        -1.2026,
+        -1.1666,
+        -1.0771
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 5.6,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 13,
+      "seed": 921000014,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        0.2126,
+        0.0656,
+        0.2201,
+        -1.13,
+        -1.3759,
+        -1.1763
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 2,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.13,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 14,
+      "seed": 921000015,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -2.8834,
+        -3.2143,
+        -2.5518,
+        -2.6287,
+        -2.1145,
+        -2.1819
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 4,
+      "unguard_idx": 4,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 3.86,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 15,
+      "seed": 921000016,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.0191,
+        -0.0808,
+        -1.6278,
+        -1.5682,
+        -2.0718,
+        -1.019
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        0.625,
+        0.875,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 5.33,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 16,
+      "seed": 921000017,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        1.9143,
+        0.5198,
+        0.0153,
+        -0.1268,
+        -0.6434,
+        0.0751
+      ],
+      "proxy_means": [
+        0.625,
+        0.125,
+        0.0,
+        0.25,
+        0.0,
+        0.125
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 6.74,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 17,
+      "seed": 921000018,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        0.4163,
+        -1.5553,
+        -1.5553,
+        -1.5505,
+        -1.4972,
+        -0.9082
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.875
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 6.67,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 18,
+      "seed": 921000019,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.0758,
+        -0.8737,
+        -1.3447,
+        -0.9134,
+        -0.2643,
+        -1.0229
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 4,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.59,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 19,
+      "seed": 921000020,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.8146,
+        -2.0889,
+        -1.1325,
+        -1.1757,
+        -2.1662,
+        -1.0017
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 5,
+      "unguard_idx": 5,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 4.77,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 20,
+      "seed": 921000021,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        0.1029,
+        -1.6355,
+        -1.6009,
+        -0.3012,
+        -0.1507,
+        -1.5316
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 6.1,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 21,
+      "seed": 921000022,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.1411,
+        -0.7297,
+        -1.2521,
+        -0.6349,
+        -1.1417,
+        -0.2617
+      ],
+      "proxy_means": [
+        0.625,
+        0.5,
+        0.125,
+        0.25,
+        0.0,
+        0.375
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 5,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 5.54,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": -0.25
+    },
+    {
+      "root_index": 22,
+      "seed": 921000023,
+      "bag": 2,
+      "n_candidates": 6,
+      "model_scores": [
+        2.1704,
+        -0.2673,
+        2.1012,
+        0.956,
+        2.0629,
+        1.1769
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 1,
+      "guard_idx": 1,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 7.17,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 23,
+      "seed": 921000024,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.2453,
+        -1.1397,
+        -0.9523,
+        0.3126,
+        -0.5916,
+        -0.5914
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 3,
+      "guard_idx": 3,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 4.58,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 24,
+      "seed": 921000025,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        0.5771,
+        0.5771,
+        1.4485,
+        -3.2042,
+        -2.6831,
+        -3.6077
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 1,
+      "guard_idx": 1,
+      "unguard_idx": 2,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 47.21,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 25,
+      "seed": 921000026,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.174,
+        -1.7878,
+        -0.1589,
+        -1.6261,
+        -0.7937,
+        -1.1049
+      ],
+      "proxy_means": [
+        1.0,
+        0.75,
+        0.875,
+        1.0,
+        1.0,
+        0.875
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 2,
+      "unguard_idx": 2,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 5.14,
+      "proxy_mp_guard": -0.125,
+      "proxy_mp_unguard": -0.125
+    },
+    {
+      "root_index": 26,
+      "seed": 921000027,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.1021,
+        -1.0244,
+        -0.5921,
+        -0.8074,
+        -0.2479,
+        -0.9371
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.375
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 5.25,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 27,
+      "seed": 921000028,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        1.2007,
+        -0.5399,
+        0.7775,
+        -0.7035,
+        -1.2793,
+        1.6436
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 5,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 20.21,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 28,
+      "seed": 921000029,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.6314,
+        -0.1931,
+        -0.4423,
+        1.7942,
+        -0.7638,
+        0.039
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 5,
+      "guard_idx": 3,
+      "unguard_idx": 3,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 4.05,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 29,
+      "seed": 921000030,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        2.835,
+        0.1371,
+        0.7322,
+        1.5014,
+        2.7104,
+        0.6461
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 1,
+      "guard_idx": 1,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.68,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 30,
+      "seed": 921000031,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        0.565,
+        0.0874,
+        -0.285,
+        0.9054,
+        0.8521,
+        1.0484
+      ],
+      "proxy_means": [
+        1.0,
+        0.875,
+        0.5,
+        1.0,
+        1.0,
+        0.875
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 5,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.88,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": -0.125
+    },
+    {
+      "root_index": 31,
+      "seed": 921000032,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        1.3258,
+        1.7651,
+        1.8081,
+        2.3435,
+        2.2565,
+        2.3865
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 5,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 8.49,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 32,
+      "seed": 921000033,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.0174,
+        -0.8303,
+        -0.9551,
+        -1.672,
+        -1.5723,
+        -1.6995
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 1,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.96,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 33,
+      "seed": 921000034,
+      "bag": 1,
+      "n_candidates": 6,
+      "model_scores": [
+        5.5435,
+        5.3395,
+        5.3395,
+        5.3395,
+        4.9832,
+        4.9832
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 49.89,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 34,
+      "seed": 921000035,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        -2.0697,
+        -1.9409,
+        -2.3447,
+        -2.2627,
+        -1.0831,
+        -2.2489
+      ],
+      "proxy_means": [
+        0.125,
+        0.125,
+        0.0,
+        0.0,
+        0.125,
+        0.125
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 4,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 6.36,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 35,
+      "seed": 921000036,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        0.935,
+        3.713,
+        3.423,
+        3.2577,
+        3.1686,
+        2.9538
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 1,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 21.37,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 36,
+      "seed": 921000037,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.7289,
+        -1.7289,
+        -1.9028,
+        -2.0273,
+        -2.1392,
+        -2.1252
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        0.875,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 1,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 5.18,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 37,
+      "seed": 921000038,
+      "bag": 2,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.433,
+        -2.0408,
+        -1.6506,
+        -1.0816,
+        -1.2873,
+        -1.7283
+      ],
+      "proxy_means": [
+        0.0,
+        0.125,
+        0.0,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 3,
+      "unguard_idx": 3,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 4.25,
+      "proxy_mp_guard": 0.125,
+      "proxy_mp_unguard": 0.125
+    },
+    {
+      "root_index": 38,
+      "seed": 921000039,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.6362,
+        -1.5316,
+        -2.1629,
+        -1.021,
+        -1.5853,
+        -1.4885
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.3125,
+        0.0,
+        0.125
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 6.81,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.3125
+    },
+    {
+      "root_index": 39,
+      "seed": 921000040,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        0.7281,
+        -0.0018,
+        0.0637,
+        -0.4593,
+        0.5567,
+        0.1754
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 5,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 7.55,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 40,
+      "seed": 921000041,
+      "bag": 3,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.1281,
+        -1.4868,
+        -1.9029,
+        -0.9616,
+        -2.0407,
+        -2.0407
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 3,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.19,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 41,
+      "seed": 921000043,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        -0.8598,
+        -1.1814,
+        -1.206,
+        -0.9496,
+        -1.7135,
+        -1.1747
+      ],
+      "proxy_means": [
+        0.125,
+        0.375,
+        0.25,
+        0.375,
+        0.125,
+        0.625
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 0,
+      "changed_guard": false,
+      "changed_unguard": false,
+      "select_wall_ms": 5.48,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 42,
+      "seed": 921000044,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -2.2432,
+        -2.7552,
+        -2.7882,
+        -3.2535,
+        -2.015,
+        -2.8794
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 4,
+      "unguard_idx": 4,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 15.84,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 43,
+      "seed": 921000045,
+      "bag": 5,
+      "n_candidates": 6,
+      "model_scores": [
+        -2.619,
+        -2.884,
+        -2.5916,
+        -3.0496,
+        -2.6294,
+        -2.5142
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 5,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 4.81,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 44,
+      "seed": 921000046,
+      "bag": 2,
+      "n_candidates": 6,
+      "model_scores": [
+        -1.2851,
+        -0.7391,
+        -0.1467,
+        -0.786,
+        0.3084,
+        -0.2257
+      ],
+      "proxy_means": [
+        0.0,
+        0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 4,
+      "unguard_idx": 4,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 15.65,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 45,
+      "seed": 921000047,
+      "bag": 1,
+      "n_candidates": 6,
+      "model_scores": [
+        0.2509,
+        -1.4367,
+        0.7589,
+        -0.8041,
+        -0.5085,
+        0.9672
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 5,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 20.74,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 46,
+      "seed": 921000048,
+      "bag": 6,
+      "n_candidates": 6,
+      "model_scores": [
+        -2.6603,
+        -1.7756,
+        -1.8494,
+        -1.8404,
+        0.2547,
+        -2.5229
+      ],
+      "proxy_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ctrl_idx": 2,
+      "guard_idx": 4,
+      "unguard_idx": 4,
+      "changed_guard": true,
+      "changed_unguard": true,
+      "select_wall_ms": 20.26,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    },
+    {
+      "root_index": 47,
+      "seed": 921000049,
+      "bag": 4,
+      "n_candidates": 6,
+      "model_scores": [
+        0.1937,
+        -0.4364,
+        -0.6906,
+        0.3083,
+        0.9285,
+        -0.125
+      ],
+      "proxy_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ctrl_idx": 0,
+      "guard_idx": 0,
+      "unguard_idx": 4,
+      "changed_guard": false,
+      "changed_unguard": true,
+      "select_wall_ms": 5.44,
+      "proxy_mp_guard": 0.0,
+      "proxy_mp_unguard": 0.0
+    }
+  ]
+}

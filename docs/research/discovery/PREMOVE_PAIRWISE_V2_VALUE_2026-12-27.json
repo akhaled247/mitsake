@@ -1,0 +1,120 @@
+{
+  "schema": "mitsake-premove-pairwise-v2-value/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "fresh_local_paired_action_probe_no_official_seeds_no_strength_claim",
+  "training": {
+    "schema": "mitsake-premove-pairwise-v2-training/v1",
+    "stage": "exploration_mechanism_development",
+    "meta": {
+      "states_available": 655,
+      "states_kept": 655,
+      "train_groups": 305,
+      "val_groups": 60,
+      "train_groups_usable": 305,
+      "val_groups_usable": 60,
+      "train_rows": 1830,
+      "val_rows": 360,
+      "train_worlds": 8,
+      "val_worlds": 12,
+      "cand_count": 6,
+      "min_bag": 1,
+      "max_bag": 10,
+      "input_dim": 83,
+      "build_s": 489.0
+    },
+    "baseline_train": {
+      "pairwise_acc": 0.600453661697991,
+      "pairs": 3086
+    },
+    "baseline_val": {
+      "pairwise_acc": 0.5585284280936454,
+      "pairs": 598
+    },
+    "models": {
+      "linear": {
+        "path": "docs/research/discovery/premove_model/premove_pairwise_v2_linear.pt",
+        "epoch": 10,
+        "train": {
+          "pairwise_acc": 0.5991574854180168,
+          "pairs": 3086
+        },
+        "val": {
+          "pairwise_acc": 0.6137123745819398,
+          "pairs": 598
+        },
+        "loss": 0.6594159007072449
+      },
+      "mlp32": {
+        "path": "docs/research/discovery/premove_model/premove_pairwise_v2_mlp32.pt",
+        "epoch": 60,
+        "train": {
+          "pairwise_acc": 0.7903434867141931,
+          "pairs": 3086
+        },
+        "val": {
+          "pairwise_acc": 0.6622073578595318,
+          "pairs": 598
+        },
+        "loss": 0.44223591685295105
+      },
+      "mlp64": {
+        "path": "docs/research/discovery/premove_model/premove_pairwise_v2_mlp64.pt",
+        "epoch": 100,
+        "train": {
+          "pairwise_acc": 0.9018146467919637,
+          "pairs": 3086
+        },
+        "val": {
+          "pairwise_acc": 0.637123745819398,
+          "pairs": 598
+        },
+        "loss": 0.12301650643348694
+      }
+    },
+    "seed_policy": "archived M1474/M1475/M1476 public states for training/validation only; no official seeds",
+    "official_seeds_used": false,
+    "elapsed_s": 498.5
+  },
+  "fresh_action_probe": {
+    "model": "docs/research/discovery/premove_model/premove_pairwise_v2_mlp32.pt",
+    "roots": 128,
+    "proxy_worlds": 16,
+    "min_bag": 1,
+    "max_bag": 6,
+    "changed_guard": 44,
+    "changed_unguard": 80,
+    "proxy_mp_guard_mean": 0.006103515625,
+    "proxy_mp_guard_ci95": [
+      -0.0029296875,
+      0.017333984375
+    ],
+    "proxy_mp_unguard_mean": -0.0048828125,
+    "proxy_mp_unguard_ci95": [
+      -0.017822265625,
+      0.00927734375
+    ],
+    "mean_spearman_model_vs_proxy": 0.0962341518101218,
+    "pairwise_accuracy": 0.6096385542168675,
+    "pairwise_total": 415,
+    "install_wall_ms_mean": 8.545625,
+    "install_wall_ms_p95": 17.92,
+    "install_wall_ms_max": 143.79,
+    "total_wall_ms_mean": 55.520625,
+    "total_wall_ms_p95": 164.79,
+    "total_wall_ms_max": 316.42,
+    "over_2000ms": 0,
+    "root_collect_s": 519.3,
+    "elapsed_s": 678.3,
+    "official_seeds_used": false,
+    "strength_inference_permitted": false
+  },
+  "artifacts": [
+    "premove_pairwise_v2_train.json",
+    "premove_pairwise_v2_probe.json",
+    "premove_model/premove_pairwise_v2_mlp32.pt",
+    "premove_model/premove_pairwise_v2_linear.pt",
+    "premove_model/premove_pairwise_v2_mlp64.pt",
+    "premove_pairwise_v2_train.py",
+    "premove_pairwise_v2_probe.py"
+  ]
+}

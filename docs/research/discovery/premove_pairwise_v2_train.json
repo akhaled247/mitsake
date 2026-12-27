@@ -1,0 +1,73 @@
+{
+  "schema": "mitsake-premove-pairwise-v2-training/v1",
+  "stage": "exploration_mechanism_development",
+  "meta": {
+    "states_available": 655,
+    "states_kept": 655,
+    "train_groups": 305,
+    "val_groups": 60,
+    "train_groups_usable": 305,
+    "val_groups_usable": 60,
+    "train_rows": 1830,
+    "val_rows": 360,
+    "train_worlds": 8,
+    "val_worlds": 12,
+    "cand_count": 6,
+    "min_bag": 1,
+    "max_bag": 10,
+    "input_dim": 83,
+    "build_s": 489.0
+  },
+  "baseline_train": {
+    "pairwise_acc": 0.600453661697991,
+    "pairs": 3086
+  },
+  "baseline_val": {
+    "pairwise_acc": 0.5585284280936454,
+    "pairs": 598
+  },
+  "models": {
+    "linear": {
+      "path": "C:\\Users\\abdul\\AppData\\Local\\Temp\\opencode\\premove_pairwise_v2_linear.pt",
+      "epoch": 10,
+      "train": {
+        "pairwise_acc": 0.5991574854180168,
+        "pairs": 3086
+      },
+      "val": {
+        "pairwise_acc": 0.6137123745819398,
+        "pairs": 598
+      },
+      "loss": 0.6594159007072449
+    },
+    "mlp32": {
+      "path": "C:\\Users\\abdul\\AppData\\Local\\Temp\\opencode\\premove_pairwise_v2_mlp32.pt",
+      "epoch": 60,
+      "train": {
+        "pairwise_acc": 0.7903434867141931,
+        "pairs": 3086
+      },
+      "val": {
+        "pairwise_acc": 0.6622073578595318,
+        "pairs": 598
+      },
+      "loss": 0.44223591685295105
+    },
+    "mlp64": {
+      "path": "C:\\Users\\abdul\\AppData\\Local\\Temp\\opencode\\premove_pairwise_v2_mlp64.pt",
+      "epoch": 100,
+      "train": {
+        "pairwise_acc": 0.9018146467919637,
+        "pairs": 3086
+      },
+      "val": {
+        "pairwise_acc": 0.637123745819398,
+        "pairs": 598
+      },
+      "loss": 0.12301650643348694
+    }
+  },
+  "seed_policy": "archived M1474/M1475/M1476 public states for training/validation only; no official seeds",
+  "official_seeds_used": false,
+  "elapsed_s": 498.5
+}
