@@ -1,0 +1,37 @@
+{
+  "schema": "mitsake-foundation-verification/v1",
+  "check_id": "subsystem_coverage",
+  "status": "pass",
+  "method": "deterministic_remediation_gate",
+  "item_ids": [
+    "FOUND-SUBSYSTEMS-10"
+  ],
+  "depends_on": [
+    "source",
+    "config"
+  ],
+  "dependency_hashes": {
+    "source": "0e48dc88358b2dd0079536453d5dd223bfc52edcc5eede17e28a1b453ce4a969",
+    "config": "bd187dc9a0c567183a4319b89b27f35b5c885035e6df54265134190fc9391bc6"
+  },
+  "timestamp": "2026-12-27T02:41:10Z",
+  "duration_seconds": 0.0,
+  "description": "All 24 subsystem rows carry invariants, dependencies, coverage, risks, relevance, owner and status dispositions; deterministic gate validates required fields.",
+  "evidence": {
+    "gate_result": {
+      "ok": true,
+      "errors": [],
+      "items": 11,
+      "open_items": [],
+      "subsystems": 24,
+      "release_blockers": [],
+      "completion_claimed": true
+    },
+    "subsystem_rows": 24,
+    "note": "Gate result re-run after integrated register reconciliation."
+  },
+  "worktree_status": "dirty",
+  "git_head": "51e5c7cd4d710bb511f80fbc7608d96b4066ab40",
+  "native_source_newer_than_binary": false,
+  "caveat": "Recorded focused verification evidence from the integrated remediation review; not a full-suite or strength claim."
+}

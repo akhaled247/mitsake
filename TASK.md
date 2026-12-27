@@ -3,7 +3,7 @@ title: Current research task
 audience: agent
 agent_load: default
 status: active
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Current research task
@@ -14,7 +14,7 @@ primary competitive signal and spread as supporting evidence. Full owner
 directive: [`docs/plan/mitsake-integration-efficiency-mission.md`](docs/plan/mitsake-integration-efficiency-mission.md).
 Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 
-## Current phase (as of 2026-12-26)
+## Current phase (as of 2026-12-27)
 
 - **M1472 closed / integrity stop / no strength inference.** Candidate clock
   audit failed at games 28/29; no paired outcome analysis. Main seeds
@@ -22,21 +22,25 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   `INVOKED_RETIRED`; never reuse. Evidence:
   `ai-vault-scrabble/AI_Vault/experiments/M1472_closeout.md` and
   `M1472_main_candidate_audit.json`.
-- **Active work is foundational integrity remediation**, tracked in
-  [`docs/research/foundation/REMEDIATION_REGISTER.json`](docs/research/foundation/REMEDIATION_REGISTER.json)
-  (main-owned) with independent evidence in
-  [`docs/research/foundation/`](docs/research/foundation/). Four production
-  release blockers remain open: `FOUND-INFO-01`, `FOUND-ATOM-02`,
-  `FOUND-INV-03`, `FOUND-EXACT-04`; active experiment restrictions apply as
-  listed in the register. Read the register for live status before acting.
+- **Foundational integrity remediation CLOSED / VERIFIED (2026-12-27 UTC).**
+  [The remediation register](docs/research/foundation/REMEDIATION_REGISTER.json)
+  records all 11 items closed with zero production release blockers and zero
+  active experiment restrictions; deterministic gate `ok: true`; independent
+  evidence and the integrated review resolution are in
+  [`docs/research/foundation/`](docs/research/foundation/) (see
+  `REMEDIATION_CLOSEOUT.md`). This closes correctness remediation only; no
+  strength panel, seed reservation, default change or promotion was run.
 - **Live next action and exact in-progress state are authoritative in**
   [`docs/research/SESSION_CHECKPOINT.md`](docs/research/SESSION_CHECKPOINT.md)
   (main research agent refreshes it at boundaries) and
-  `docs/research/persistence/EXECUTION_STATE.json` (supervisor state). Do not
-  duplicate or fabricate a newer next action here. The main agent owns engine
-  changes and remediation; the harness thread may add infrastructure/docs only.
-- Do not launch a new strength panel while the active restrictions/blockers
-  apply; no default/champion promotion is authorized by this state.
+  `docs/research/persistence/EXECUTION_STATE.json` (supervisor state). Resume
+  competitive research from the checkpoint under the live gates: choose the
+  next evidence-supported preregistered route with fresh seeds after checking
+  the ledger and active processes. Do not duplicate or fabricate a newer next
+  action here. The main agent owns engine changes and remediation; the harness
+  thread may add infrastructure/docs only.
+- No default/champion promotion is authorized by this state; follow the
+  adoption gate and fresh preregistration for any strength experiment.
 
 ## Canonical authorities (use these rather than stale copies)
 

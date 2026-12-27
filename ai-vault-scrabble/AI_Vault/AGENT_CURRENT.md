@@ -3,7 +3,7 @@ title: Agent current routing
 audience: agent
 agent_load: default
 status: active
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Current routing (concise)
@@ -17,9 +17,11 @@ checkpoints, and `docs/archive/`.
 - **Objective:** maximize validated Mitsake playing strength under fair clocks;
   see root [`TASK.md`](../../TASK.md) and owner mission
   `docs/plan/mitsake-integration-efficiency-mission.md`.
-- **Phase:** post-M1472 foundational integrity remediation. M1472 closed
-  `INTEGRITY STOP` with no strength inference; its seeds/smokes remain retired.
-  Main agent owns engine remediation; blockers/restrictions are in
+- **Phase:** post-M1472 foundational integrity remediation has been re-reviewed,
+  corrected and closed/verified (2026-12-27 UTC; all 11 register items closed,
+  no release blockers or active restrictions; no strength claim or default
+  change). M1472 remains closed `INTEGRITY STOP` with its seeds/smokes retired.
+  Main agent owns engine changes/research; blockers/restrictions are in
   `docs/research/foundation/REMEDIATION_REGISTER.json`.
 - **Live checkpoint / next action:** `docs/research/SESSION_CHECKPOINT.md`
   (main-owned, refreshed at boundaries) and

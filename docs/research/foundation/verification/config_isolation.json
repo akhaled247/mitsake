@@ -1,0 +1,38 @@
+{
+  "schema": "mitsake-foundation-verification/v1",
+  "check_id": "config_isolation",
+  "status": "pass",
+  "method": "raii_guard_and_invalid_config_reentry_tests",
+  "item_ids": [
+    "FOUND-CONFIG-07"
+  ],
+  "depends_on": [
+    "source",
+    "config"
+  ],
+  "dependency_hashes": {
+    "source": "0e48dc88358b2dd0079536453d5dd223bfc52edcc5eede17e28a1b453ce4a969",
+    "config": "bd187dc9a0c567183a4319b89b27f35b5c885035e6df54265134190fc9391bc6"
+  },
+  "timestamp": "2026-12-27T02:41:10Z",
+  "duration_seconds": 0.0,
+  "description": "Depth-2 thread-local and movegen context-cache configuration restored on error/exit; shared native assets lock-protected and generation-invalidated.",
+  "evidence": {
+    "cargo_tests": [
+      "depth2_config_guard_restores_previous_thread_configuration",
+      "boundary_nested_movegen_cache_restores_entries_and_counters"
+    ],
+    "python_tests": [
+      "tests/test_foundational_integrity.py::test_invalid_depth2_config_does_not_leak_thread_config_to_later_agent",
+      "tests/test_m1462_canonical_unseen.py",
+      "tests/test_search_boundaries.py::test_two_callers_cannot_swap_lexicons_during_packing",
+      "tests/test_search_boundaries.py::test_intervening_direct_asset_load_is_detected",
+      "tests/test_state_boundaries.py::test_lexical_revision_invalidates_caches_and_traversal"
+    ],
+    "result": "passed"
+  },
+  "worktree_status": "dirty",
+  "git_head": "51e5c7cd4d710bb511f80fbc7608d96b4066ab40",
+  "native_source_newer_than_binary": false,
+  "caveat": "Recorded focused verification evidence from the integrated remediation review; not a full-suite or strength claim."
+}
