@@ -16,14 +16,15 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
 
 ## Current phase (as of 2026-12-27)
 
-- **OWNER-DIRECTED PAUSE / TEMPORARY TRANSFER TO ASTRA (2026-12-27 13:08 UTC).**
-  `docs/research/persistence/USER_CONTROL.json` is **paused**; autonomous engine
-  modifications and new research initiatives are suspended until explicit owner
-  resume or narrow assignment. No active experiment/seed reservation. Read
-  `docs/research/HANDOFF_TO_ASTRA_2026-12-27.md` and
-  `docs/research/SESSION_CHECKPOINT.md` before any assigned work; preserve all
-  dirty unrelated M1472/persistence/observability files and current session/
-  worktree state.
+- **RESUMED AFTER ASTRA HANDOFF / OPENING-GEOMETRY LEAD CLOSED.** Owner
+  delivered `docs/research/HANDOFF_TO_DEEPSEEK_2026-12-27.md` and directed
+  continuation (`USER_CONTROL.json` active 14:33:55Z). Ran pending
+  `opening_geometry.py --horizon` (static horizon net +0.6944 points) and an
+  independent greedy-continuation check on 60 fresh local deals (opponent
+  saved +0.2000, own next gain -0.2781, net -0.0781), failing the preregistered
+  gate; **stop defense-only opening-geometry work**. No official seeds/engine/
+  default change; support queue requests pending. Preserve all dirty unrelated
+  M1472/persistence/observability files and large turn logs.
 - **M1473 SCREEN PASSED / CONFIRMATION REQUIRED / NO ADOPTION.** After exact
   Pareto front-peeling clock repair (`d3f20b49`), both smoke and both 40-game
   main arm audits passed with zero Search decisions over 2,000 ms. Control

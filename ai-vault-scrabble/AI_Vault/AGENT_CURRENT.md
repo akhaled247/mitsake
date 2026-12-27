@@ -14,11 +14,12 @@ checkpoints, and `docs/archive/`.
 
 ## Current state
 
-- **OWNER-DIRECTED PAUSE / TEMPORARY TRANSFER TO ASTRA (2026-12-27 13:08 UTC):**
-  `docs/research/persistence/USER_CONTROL.json` is **paused**; no autonomous
-  engine modifications or new research until explicit owner resume or narrow
-  assignment. See `docs/research/HANDOFF_TO_ASTRA_2026-12-27.md` and
-  `docs/research/SESSION_CHECKPOINT.md`; preserve all dirty work/state.
+- **RESUMED AFTER ASTRA HANDOFF / OPENING-GEOMETRY LEAD CLOSED (2026-12-27):**
+  `USER_CONTROL.json` active after owner-delivered handoff; pending horizon and
+  independent greedy-continuation checks completed and defense-only opening
+  geometry stopped (net -0.0781). No official seeds/engine/default change;
+  preserve dirty work/state. See `HANDOFF_TO_DEEPSEEK_2026-12-27.md` and
+  `OPENING_GEOMETRY_INDEPENDENT_RESULT_2026-12-27.md`.
 - **Objective:** maximize validated Mitsake playing strength under fair clocks;
   see root [`TASK.md`](../../TASK.md) and owner mission
   `docs/plan/mitsake-integration-efficiency-mission.md`.
