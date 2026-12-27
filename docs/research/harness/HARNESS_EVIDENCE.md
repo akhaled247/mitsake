@@ -307,3 +307,20 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   ls-remote + unpushed commit validation + push when ahead.
 - **Rollback:** remove git_sync call from `scheduled_tick.cmd`/workflow/dashboard
   additions; clear local state/latch; no history rewrite.
+
+
+## H-017 - Protected main and corrected sync branch allowlist
+
+- **Correction:** `main` is protected integration; automatic sync NEVER pushes
+  main (rejected as `protected_branch` even for compliant commits; policy
+  patterns matching main are invalid). Allowlist is `develop`, `harness/*`, and
+  exact `explicit_research_branches` entries for `research/*`.
+- **Migration:** inspect preflight found `main == origin/main == 30732d74`, no
+  unpushed commits, 36 dirty/untracked main-agent files and 0 active jobs; created
+  `develop` at the same commit and switched shared worktree preserving all dirty
+  work; detached worktrees untouched; no history rewrite/push to main.
+- **Verification:** 12 workflow tests (incl. compliant-main rejection and
+  explicit research designation), 29 observability tests, context hygiene ok;
+  dashboard shows branch role/protected main/auto-push policy.
+- **Remaining:** remote commits already on main stay as published history; main
+  advances only by reviewed PR + explicit owner approval; owner controls merge.

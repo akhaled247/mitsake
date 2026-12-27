@@ -461,6 +461,8 @@ class GitSyncObservabilityTests(unittest.TestCase):
 
         blocked = snap_for({"available": True, "status": "blocked", "halted": True,
                             "stop_reason": "policy_violation", "last_error": "bad message",
+                            "branch": "main", "branch_role": "protected_integration",
+                            "protected_branches": ["main"],
                             "state_path": "fixture/state.json", "overdue": False,
                             "consecutive_failures": 1})
         alerts = {(a["kind"], a["severity"]) for a in blocked["alerts"]}
@@ -484,7 +486,9 @@ class GitSyncObservabilityTests(unittest.TestCase):
     def test_git_sync_ui_rendering_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("renderGitSync", "gitSyncTone", "Git synchronization",
-                      "Git sync state unavailable", "Last pushed commits", "Policy violations"):
+                      "Git sync state unavailable", "Last pushed commits", "Policy violations",
+                      "Branch role", "Protected integration branches",
+                      "never main; allow develop, harness/*, explicitly designated research/*"):
             self.assertIn(token, app)
         self.assertIn("renderGitSync()", app)
 

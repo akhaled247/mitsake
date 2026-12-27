@@ -832,6 +832,8 @@
       g.branch ? h('span', { class: 'mono' }, g.branch) : null));
     card.appendChild(kv([
       ['Remote', g.remote || '-'],
+      ['Branch role', g.branch_role || '-'],
+      ['Protected integration branches', (g.protected_branches || []).join(', ') || 'main'],
       ['Local HEAD', (g.local_head || '-').slice(0, 12)],
       ['Remote HEAD', (g.remote_head || '-').slice(0, 12)],
       ['Ahead', g.ahead_count ?? '-'],
@@ -842,6 +844,7 @@
       ['Consecutive failures', g.consecutive_failures ?? 0],
       ['Last error', g.last_error || 'none'],
       ['Policy violations', (g.policy_violations || []).slice(0, 5).join('; ') || 'none'],
+      ['Auto-push policy', 'never main; allow develop, harness/*, explicitly designated research/*'],
       ['State path', g.state_path || '-'],
     ], true));
     if ((g.last_pushed_commits || []).length) {

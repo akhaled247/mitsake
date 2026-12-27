@@ -38,8 +38,11 @@ keeps producing its normal research records; the dashboard consumes them.
   - `GitSyncCollector` (30 s): read-only local state file from
     `docs/research/workflow/git_sync.py` at
     `%LOCALAPPDATA%\Mitsake\git_sync\state.json` (or
-    `MITSAKE_GIT_SYNC_STATE_DIR`); reports branch/head/ahead/halted/error/overdue
-    and raises git-sync alerts. No network calls from the dashboard.
+    `MITSAKE_GIT_SYNC_STATE_DIR`); reports branch role, protected integration
+    branches (`main`), head/ahead/halted/error/overdue and raises git-sync
+    alerts. Automatic sync never pushes `main`; allowlist is `develop`,
+    `harness/*`, and explicitly designated `research/*`. No network calls from
+    the dashboard.
 - **Backend (`observability/server.py`):** stdlib `ThreadingHTTPServer` bound to
   `127.0.0.1`; precomputed snapshots served JSON; strict read-only (POST/PUT/
   DELETE/PATCH return 405); `/api/health`; CSP/security headers; artifact viewer
