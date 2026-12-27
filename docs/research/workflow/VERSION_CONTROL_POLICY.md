@@ -117,16 +117,23 @@ When remote operations are authorized:
 - Clearly distinguish exploratory results from validated competitive evidence; never invent
   measurements or claim independent verification performed only by the implementer.
 
-Standing owner authorization (2026-12-26) permits **unattended Git
+Standing owner authorization (corrected 2026-12-26) permits **unattended Git
 synchronization** only through `docs/research/workflow/git_sync.py` on the
 existing authorized remote (`origin` =
-`https://github.com/akhaled247/mitsake.git`), designated development branch
-`main`, and harness branches `harness/*`. It pushes only existing,
-policy-compliant fast-forward commits when unpushed changes exist; it never
-stages, commits, pulls, merges, rebases, force-pushes, bypasses hooks, or modifies
-repository contents, and stops (latching blocked state) on remote divergence or
-policy violations. Policy, bounded retries, scheduling (existing persistence task
-throttled to 30 minutes), state, and dashboard reporting are in
+`https://github.com/akhaled247/mitsake.git`). `main` is the **protected
+integration branch**; automatic synchronization must **NEVER push directly to
+`main`**, even if its commits are compliant. `develop` is the primary continuous
+engine-development branch, `harness/*` are designated harness branches, and
+`research/*` branches are allowed only when explicitly listed in
+`explicit_research_branches` in `git_sync_policy.json`. Routine engine
+development occurs on `develop` or a designated branch. Integration into `main`
+occurs only through reviewed pull requests and explicit owner approval. The sync
+tool pushes only existing, policy-compliant fast-forward commits when unpushed
+changes exist; it never stages, commits, pulls, merges, rebases, force-pushes,
+bypasses hooks, or modifies repository contents, and stops (latching blocked
+state) on remote divergence, protected-branch targeting, or policy violations.
+Policy, bounded retries, scheduling (existing persistence task throttled to 30
+minutes), state, and dashboard reporting are in
 [`GIT_SYNC_POLICY.md`](GIT_SYNC_POLICY.md). The owner retains control over
 merging into `main`.
 

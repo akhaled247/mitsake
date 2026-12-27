@@ -34,9 +34,9 @@ def make_repo_with_remote():
     tmp = Path(tempfile.mkdtemp(prefix="mitsake-git-sync-test-"))
     bare = tmp / "remote.git"
     work = tmp / "work"
-    subprocess.run(["git", "init", "--bare", "--initial-branch=main", str(bare)], check=True,
+    subprocess.run(["git", "init", "--bare", "--initial-branch=develop", str(bare)], check=True,
                    capture_output=True, text=True)
-    subprocess.run(["git", "init", "-b", "main", str(work)], check=True,
+    subprocess.run(["git", "init", "-b", "develop", str(work)], check=True,
                    capture_output=True, text=True)
     run_git(work, "config", "user.name", "Fixture User")
     run_git(work, "config", "user.email", "fixture@example.invalid")
@@ -46,13 +46,19 @@ def make_repo_with_remote():
     run_git(work, "commit", "-m", "docs: initial fixture")
     remote_url = bare.resolve().as_uri()
     run_git(work, "remote", "add", "origin", remote_url)
-    run_git(work, "push", "-u", "origin", "main")
+    run_git(work, "push", "-u", "origin", "develop")
     policy = {
         "schema": GS.POLICY_SCHEMA,
         "authorized_remote": "origin",
         "authorized_remote_url": remote_url,
-        "branch_designations": {"development": ["main"], "harness": ["harness/*"]},
-        "allowed_branch_patterns": ["main", "harness/*"],
+        "protected_branches": ["main"],
+        "branch_designations": {
+            "protected_integration": ["main"],
+            "development": ["develop"],
+            "harness": ["harness/*"],
+        },
+        "allowed_branch_patterns": ["develop", "harness/*"],
+        "explicit_research_branches": [],
         "allow_branch_creation": True,
         "min_interval_seconds": 1800,
         "max_retries": 2,
@@ -82,7 +88,7 @@ def make_commit(work: Path, rel: str, content: str, message: str, no_verify: boo
     return run_git(work, "rev-parse", "HEAD").stdout.strip()
 
 
-def remote_head(bare: Path, branch: str = "main") -> str:
+def remote_head(bare: Path, branch: str = "develop") -> str:
     r = run_git(bare, "rev-parse", f"refs/heads/{branch}", check=False)
     return r.stdout.strip() if r.returncode == 0 else ""
 
@@ -140,7 +146,7 @@ class GitSyncTests(unittest.TestCase):
         self.assertEqual(remote_head(bare), new_head)
         st_after = run_git(work, "status", "--porcelain").stdout
         self.assertEqual(st_before, st_after)
-        self.assertNotIn("dirty", run_git(bare, "ls-tree", "-r", "--name-only", "main").stdout)
+        self.assertNotIn("dirty", run_git(bare, "ls-tree", "-r", "--name-only", "develop").stdout)
         state_data = json.loads((state / "state.json").read_text(encoding="utf-8"))
         self.assertEqual(state_data["status"], "pushed")
         self.assertFalse(state_data["halted"])
@@ -176,7 +182,7 @@ class GitSyncTests(unittest.TestCase):
         run_git(other, "config", "user.name", "Other User")
         run_git(other, "config", "user.email", "other@example.invalid")
         make_commit(other, "remote.txt", "remote\n", "feat(engine): remote commit")
-        run_git(other, "push", "origin", "main")
+        run_git(other, "push", "origin", "develop")
         remote_before = remote_head(bare)
         local_head = run_git(work, "rev-parse", "HEAD").stdout.strip()
         eng = GS.GitSync(work, policy_path=policy, state_dir=state, sleep_func=lambda _: None)
@@ -268,7 +274,11 @@ class GitSyncTests(unittest.TestCase):
             "schema": GS.POLICY_SCHEMA,
             "authorized_remote": "origin",
             "authorized_remote_url": "https://github.com/example/wrong.git",
-            "allowed_branch_patterns": ["main"],
+            "protected_branches": ["main"],
+            "branch_designations": {"protected_integration": ["main"], "development": ["develop"],
+                                     "harness": ["harness/*"]},
+            "allowed_branch_patterns": ["develop", "harness/*"],
+            "explicit_research_branches": [],
             "min_interval_seconds": 1800,
             "max_retries": 0,
             "retry_backoff_seconds": 0,
@@ -280,13 +290,76 @@ class GitSyncTests(unittest.TestCase):
         self.assertEqual(rc2, 1, out2)
         self.assertEqual(out2["stop_reason"], "remote_url_mismatch")
 
+    def test_protected_main_rejected_even_when_commits_are_compliant(self):
+        tmp, bare, work, policy, state = make_repo_with_remote()
+        base = remote_head(bare)
+        run_git(work, "push", "origin", "develop:refs/heads/main")
+        run_git(work, "checkout", "-b", "main", "develop")
+        new_head = make_commit(work, "compliant.txt", "compliant\n",
+                               "feat(engine): compliant commit on protected branch")
+        self.assertEqual(VCP.validate_commits(work, [new_head]), [])
+        eng = GS.GitSync(work, policy_path=policy, state_dir=state, sleep_func=lambda _: None)
+        rc, out = eng.sync(force=True)
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(out["status"], "blocked")
+        self.assertEqual(out["stop_reason"], "protected_branch")
+        self.assertTrue(out["halted"])
+        self.assertEqual(remote_head(bare, "main"), base)
+        self.assertEqual(remote_head(bare, "develop"), base)
+        st = eng.status()
+        self.assertEqual(st["branch"], "main")
+        self.assertEqual(st["branch_role"], "protected_integration")
+        self.assertIn("main", st["protected_branches"])
+        self.assertIn("never pushes to main", st["last_error"])
+
+    def test_explicit_research_branch_designation_required(self):
+        tmp, bare, work, policy, state = make_repo_with_remote()
+        data = json.loads(policy.read_text(encoding="utf-8"))
+        data["explicit_research_branches"] = ["research/exp1"]
+        policy.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        # designated research branch allowed
+        run_git(work, "checkout", "-b", "research/exp1", "develop")
+        make_commit(work, "research1.txt", "r1\n", "research(engine): designated experiment branch change")
+        eng = GS.GitSync(work, policy_path=policy, state_dir=state, sleep_func=lambda _: None)
+        rc, out = eng.sync(force=True)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(out["status"], "pushed")
+        self.assertEqual(remote_head(bare, "research/exp1"), out["local_head"])
+        # non-designated research branch blocked
+        run_git(work, "checkout", "-b", "research/exp2", "develop")
+        make_commit(work, "research2.txt", "r2\n", "research(engine): undesignated experiment branch change")
+        eng2 = GS.GitSync(work, policy_path=policy, state_dir=tmp / "state2", sleep_func=lambda _: None)
+        rc2, out2 = eng2.sync(force=True)
+        self.assertEqual(rc2, 1, out2)
+        self.assertEqual(out2["stop_reason"], "branch_not_authorized")
+        self.assertEqual(remote_head(bare, "research/exp2"), "")
+        self.assertTrue(out2["halted"])
+
+    def test_policy_rejects_allow_pattern_matching_protected_main(self):
+        tmp, bare, work, policy, state = make_repo_with_remote()
+        data = json.loads(policy.read_text(encoding="utf-8"))
+        data["allowed_branch_patterns"] = ["develop", "harness/*", "main"]
+        policy.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        eng = GS.GitSync(work, policy_path=policy, state_dir=state, sleep_func=lambda _: None)
+        self.assertIsNotNone(eng.policy_error)
+        self.assertIn("protected", eng.policy_error.lower())
+        rc, out = eng.sync(force=True)
+        self.assertEqual(rc, 1, out)
+        self.assertEqual(out["stop_reason"], "policy_invalid")
+
     def test_repository_policy_and_scheduler_wrapper(self):
         eng = GS.GitSync(ROOT, state_dir=Path(tempfile.mkdtemp(prefix="mitsake-git-sync-root-")))
         self.assertIsNone(eng.policy_error)
         self.assertEqual(eng.policy["authorized_remote"], "origin")
         self.assertEqual(eng.policy["authorized_remote_url"], "https://github.com/akhaled247/mitsake.git")
-        self.assertIn("main", eng.policy["allowed_branch_patterns"])
+        self.assertIn("develop", eng.policy["allowed_branch_patterns"])
         self.assertIn("harness/*", eng.policy["allowed_branch_patterns"])
+        self.assertNotIn("main", eng.policy["allowed_branch_patterns"])
+        self.assertIn("main", eng.policy["protected_branches"])
+        self.assertIsNone(GS._branch_role("main", eng.policy))
+        self.assertEqual(GS._branch_role("develop", eng.policy), "development")
+        self.assertEqual(GS._branch_role("harness/demo", eng.policy), "harness")
+        self.assertIsNone(GS._branch_role("research/demo", eng.policy))
         self.assertTrue(eng.policy["owner_retains_merge_control"])
         wrapper = (ROOT / "docs" / "research" / "persistence" / "scheduled_tick.cmd").read_text(encoding="utf-8")
         self.assertIn("git_sync.py", wrapper)

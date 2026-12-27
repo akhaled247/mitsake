@@ -1,12 +1,26 @@
 {
-  "schema": "mitsake-git-sync-policy/v1",
+  "schema": "mitsake-git-sync-policy/v2",
   "authorized_remote": "origin",
   "authorized_remote_url": "https://github.com/akhaled247/mitsake.git",
+  "protected_branches": [
+    "main"
+  ],
   "branch_designations": {
-    "development": ["main"],
-    "harness": ["harness/*"]
+    "protected_integration": [
+      "main"
+    ],
+    "development": [
+      "develop"
+    ],
+    "harness": [
+      "harness/*"
+    ]
   },
-  "allowed_branch_patterns": ["main", "harness/*"],
+  "allowed_branch_patterns": [
+    "develop",
+    "harness/*"
+  ],
+  "explicit_research_branches": [],
   "allow_branch_creation": true,
   "min_interval_seconds": 1800,
   "max_retries": 3,
@@ -24,5 +38,5 @@
     "clean",
     "branch-switch"
   ],
-  "authorization_note": "Repository owner explicitly authorized unattended fast-forward Git pushes to the existing authorized GitHub remote for designated development (main) and harness (harness/*) branches; owner retains control over merging into main. Sync pushes only existing compliant commits; it never stages, commits, pulls, merges, rebases, force-pushes, or modifies working-tree/index contents."
+  "authorization_note": "Repository owner explicitly authorized unattended fast-forward Git pushes to the existing authorized GitHub remote for develop (primary continuous development), harness/* (designated harness branches), and explicitly listed research/* branches only. main is the protected integration branch: automatic synchronization must NEVER push to main. Integration into main occurs only through reviewed pull requests and explicit owner approval. Sync pushes only existing compliant commits; it never stages, commits, pulls, merges, rebases, force-pushes, or modifies working-tree/index contents."
 }

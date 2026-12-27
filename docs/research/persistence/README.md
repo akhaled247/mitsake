@@ -9,7 +9,9 @@
 - Runtime state: `EXECUTION_STATE.json`, `EXECUTION_METRICS.jsonl`,
   `USER_CONTROL.json` (created on tick/pause/resume), `supervisor.lock`
 - Unattended Git synchronization: `docs/research/workflow/git_sync.py` (30-minute
-  throttle inside the existing persistence task wrapper; state/out-of-repo logs in
+  throttle inside the existing persistence task wrapper; pushes only designated
+  `develop`/`harness/*`/explicitly listed `research/*` branches; `main` is
+  protected and never auto-pushed; state/out-of-repo logs in
   `%LOCALAPPDATA%\Mitsake\git_sync\`; policy in
   `docs/research/workflow/GIT_SYNC_POLICY.md`)
 - Tests: `test_supervisor.py` with mock local OpenCode API (no real model calls)

@@ -150,4 +150,6 @@ validation, fast-forward-only push, bounded transient retries, halted stop
 conditions, and local state/log under `%LOCALAPPDATA%\Mitsake\git_sync\`.
 No new scheduled task/automation/service or model inference was created. See
 `docs/research/workflow/GIT_SYNC_POLICY.md` for authorization/branch/stop rules
-and dashboard visibility.
+and dashboard visibility. Corrected policy (2026-12-26): `main` is protected and
+automatic sync NEVER pushes `main`; only `develop`, `harness/*`, and explicitly
+designated `research/*` branches may be pushed.
