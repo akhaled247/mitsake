@@ -36,7 +36,9 @@ checkpoints, and `docs/archive/`.
   majority-of-three ensemble closed (4/48 changes, proxy MP -0.0052, CI
   crosses zero) without official seeds. M1481 equal-work adaptive allocation
   closed (3/48 changes, reference delta -0.356, proxy MP +0.005) without
-  official seeds. Strategic plateau: no
+  official seeds. M1482 root-level exchange selection closed (32/48 changes,
+  holdout MP +0.039 CI crosses zero, spread -2.854, selection max 2639 ms)
+  without official seeds. Strategic plateau: no
   active seed reservation or panel; small mechanisms closed on tested cohorts,
   and a materially new source-backed mechanism or resource decision is required
   before further seed spend. Discovery reconsideration:

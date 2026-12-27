@@ -71,6 +71,10 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   allocation changed 3/48 actions, reference value delta -0.3558 (CI
   [-0.8629,0.0]), proxy MP +0.00521 (CI [0,+0.01563]); clock passed. Route
   closed without retuning or official seeds.
+- **M1482 CLOSED / DEVELOPMENT GATE FAILED.** Root-level exchange selection on
+  48 fresh local roots changed 32/48 actions; holdout MP +0.03906 (CI
+  [-0.04167,+0.11979]), spread -2.854, selection max 2,639 ms over clock;
+  closed without retuning or official seeds.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no
