@@ -17,8 +17,10 @@ checkpoints, and `docs/archive/`.
 - **RESUMED AFTER ASTRA HANDOFF / OPENING-GEOMETRY LEAD CLOSED (2026-12-27):**
   `USER_CONTROL.json` active after owner-delivered handoff; pending horizon and
   independent greedy-continuation checks completed and defense-only opening
-  geometry stopped (net -0.0781). No official seeds/engine/default change;
-  preserve dirty work/state. See `HANDOFF_TO_DEEPSEEK_2026-12-27.md` and
+  geometry stopped (net -0.0781). Fixed 18 close leave-one alternatives also
+  failed static (-0.0903 MP) and greedy (-0.0347 MP) continuation gates; closed.
+  No official seeds/engine/default change; all 5 support requests pending.
+  Preserve dirty work/state. See `HANDOFF_TO_DEEPSEEK_2026-12-27.md` and
   `OPENING_GEOMETRY_INDEPENDENT_RESULT_2026-12-27.md`.
 - **Objective:** maximize validated Mitsake playing strength under fair clocks;
   see root [`TASK.md`](../../TASK.md) and owner mission

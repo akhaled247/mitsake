@@ -22,9 +22,12 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   `opening_geometry.py --horizon` (static horizon net +0.6944 points) and an
   independent greedy-continuation check on 60 fresh local deals (opponent
   saved +0.2000, own next gain -0.2781, net -0.0781), failing the preregistered
-  gate; **stop defense-only opening-geometry work**. No official seeds/engine/
-  default change; support queue requests pending. Preserve all dirty unrelated
-  M1472/persistence/observability files and large turn logs.
+  gate; **stop defense-only opening-geometry work**. Fixed 18 close leave-one
+  alternatives also failed both static (-0.0903 MP, CI crosses) and greedy
+  (-0.0347 MP, CI crosses) continuation gates; leave-one lead closed. No
+  official seeds/engine/default change; support queue requests pending.
+  Preserve all dirty unrelated M1472/persistence/observability files and large
+  turn logs.
 - **M1473 SCREEN PASSED / CONFIRMATION REQUIRED / NO ADOPTION.** After exact
   Pareto front-peeling clock repair (`d3f20b49`), both smoke and both 40-game
   main arm audits passed with zero Search decisions over 2,000 ms. Control
