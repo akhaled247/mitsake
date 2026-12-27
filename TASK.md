@@ -51,6 +51,10 @@ Binding gates: [`CONSTRAINTS.md`](CONSTRAINTS.md).
   retuning or default change. Evidence `M1476_results.md`,
   `M1476_summary.json`, `M1476_development_preflight.json`, audits, freeze,
   reliability matrix/record.
+- **M1478 CLOSED / DEVELOPMENT GATE FAILED.** Fresh conditional depth-2
+  proxy on 100 roots from archived M1476 public views gave 17/100 action
+  changes, MP -0.0025 (CI [-0.025,+0.015]), spread +0.950; closed without
+  official seeds or default change.
 - **Strategic plateau / no active seed route (2026-12-27).** Discovery trigger
   scan and bounded reconsideration
   (`docs/research/discovery/RECONSIDERATION_2026-12-27.md`) found no

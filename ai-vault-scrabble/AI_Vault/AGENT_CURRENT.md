@@ -29,9 +29,10 @@ checkpoints, and `docs/archive/`.
   static-equity closed gate-failed with clean audits (candidate 71-0-129 vs
   control 86-1-113, MP delta -0.0775); no default change. M1477 strict
   score-gain guard local diagnostic failed (35/320 changed, mean +0.0993,
-  CI [-0.0974,+0.317]); no official seeds. Strategic plateau: no active seed
-  reservation or panel; small mechanisms closed on tested cohorts, and a
-  materially new source-backed mechanism or resource decision is required
+  CI [-0.0974,+0.317]); no official seeds. M1478 conditional depth-2 proxy
+  closed (MP -0.0025, CI crosses zero; 17/100 changes). Strategic plateau: no
+  active seed reservation or panel; small mechanisms closed on tested cohorts,
+  and a materially new source-backed mechanism or resource decision is required
   before further seed spend. Discovery reconsideration:
   `docs/research/discovery/RECONSIDERATION_2026-12-27.md`. Main agent owns
   engine changes/research;
