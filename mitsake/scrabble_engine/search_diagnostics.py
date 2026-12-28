@@ -283,6 +283,47 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "a101_elapsed_ms": round(
             float(getattr(agent, "cumulative_a101_elapsed_ms", 0.0)), 3
         ),
+        "g01_eligible": int(getattr(agent, "cumulative_g01_eligible", 0)),
+        "g01_active": int(getattr(agent, "cumulative_g01_active", 0)),
+        "g01_fallbacks": int(getattr(agent, "cumulative_g01_fallbacks", 0)),
+        "g01_other_available": int(
+            getattr(agent, "cumulative_g01_other_available", 0)
+        ),
+        "g01_distinct_boards": int(
+            getattr(agent, "cumulative_g01_distinct_boards", 0)
+        ),
+        "g01_switched": int(getattr(agent, "cumulative_g01_switched", 0)),
+        "g01_incumbent_reply_mean_sum": round(
+            float(getattr(agent, "cumulative_g01_incumbent_reply_mean_sum", 0.0)),
+            6,
+        ),
+        "g01_selected_reply_mean_sum": round(
+            float(getattr(agent, "cumulative_g01_selected_reply_mean_sum", 0.0)),
+            6,
+        ),
+        "g01_improvement_sum": round(
+            float(getattr(agent, "cumulative_g01_improvement_sum", 0.0)), 6
+        ),
+        "g01_shrunk_improvement_sum": round(
+            float(getattr(agent, "cumulative_g01_shrunk_improvement_sum", 0.0)),
+            6,
+        ),
+        "g01_rack_draws": int(getattr(agent, "cumulative_g01_rack_draws", 0)),
+        "g01_elapsed_ms": round(
+            float(getattr(agent, "cumulative_g01_elapsed_ms", 0.0)), 3
+        ),
+        "g01_opening_eligible": int(
+            getattr(agent, "cumulative_g01_opening_eligible", 0)
+        ),
+        "g01_opening_switched": int(
+            getattr(agent, "cumulative_g01_opening_switched", 0)
+        ),
+        "g01_subsequent_eligible": int(
+            getattr(agent, "cumulative_g01_subsequent_eligible", 0)
+        ),
+        "g01_subsequent_switched": int(
+            getattr(agent, "cumulative_g01_subsequent_switched", 0)
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),

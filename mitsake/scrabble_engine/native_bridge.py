@@ -350,6 +350,69 @@ def native_mlmc_turn_pair_values(
 
 
 @_native_call
+def native_g01_geometry_alternative(
+    view,
+    base_move,
+    seed: int,
+    *,
+    time_budget_ms: float | None = None,
+):
+    """Native G01 same-score/same-tile geometry alternative selector."""
+    import scrabble_native
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    placements = [
+        (
+            int(p.row),
+            int(p.col),
+            LETTERS.index(p.letter.upper()),
+            bool(p.is_blank),
+        )
+        for p in base_move.placements
+    ]
+    unseen = [
+        (str(token), int(count))
+        for token, count in sorted(view.unseen.items())
+        if int(count) > 0
+    ]
+    (
+        packed,
+        completed,
+        other_available,
+        distinct_boards,
+        incumbent_mean,
+        selected_mean,
+        improvement,
+        shrunk,
+        rack_draws,
+        elapsed_ms,
+    ) = scrabble_native.g01_geometry_alternative(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        int(view.opponent_rack_size),
+        placements,
+        int(base_move.score),
+        int(seed),
+        time_budget_ms=time_budget_ms,
+    )
+    selected = scored_tuple_to_move(packed) if packed is not None else None
+    return (
+        selected,
+        bool(completed),
+        bool(other_available),
+        int(distinct_boards),
+        float(incumbent_mean),
+        float(selected_mean),
+        float(improvement),
+        float(shrunk),
+        int(rack_draws),
+        float(elapsed_ms),
+    )
+
+
+@_native_call
 def native_board_has_legal_bingos(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
 ) -> list[bool]:

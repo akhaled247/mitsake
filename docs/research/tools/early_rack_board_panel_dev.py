@@ -27,6 +27,7 @@ def parse_args():
     p.add_argument("--counter-exposure", action="store_true")
     p.add_argument("--bingo-access", action="store_true")
     p.add_argument("--mlmc-turn-pair", action="store_true")
+    p.add_argument("--g01-geometry", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -64,6 +65,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-bingo-access-residual"]
     elif args.mlmc_turn_pair:
         candidate = ["--search-mlmc-turn-pair"]
+    elif args.g01_geometry:
+        candidate = ["--search-g01-same-score-geometry"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -180,6 +183,24 @@ def aggregate(args):
             "cand_mlmc_elapsed_ms": add(cand, "mlmc_elapsed_ms"),
             "ctrl_mlmc_active": int(add(ctrl, "mlmc_active")),
             "ctrl_mlmc_changed_vs_native": int(add(ctrl, "mlmc_changed_vs_native")),
+            "cand_g01_eligible": int(add(cand, "g01_eligible")),
+            "cand_g01_active": int(add(cand, "g01_active")),
+            "cand_g01_fallbacks": int(add(cand, "g01_fallbacks")),
+            "cand_g01_other_available": int(add(cand, "g01_other_available")),
+            "cand_g01_distinct_boards": int(add(cand, "g01_distinct_boards")),
+            "cand_g01_switched": int(add(cand, "g01_switched")),
+            "cand_g01_incumbent_reply_mean_sum": add(cand, "g01_incumbent_reply_mean_sum"),
+            "cand_g01_selected_reply_mean_sum": add(cand, "g01_selected_reply_mean_sum"),
+            "cand_g01_improvement_sum": add(cand, "g01_improvement_sum"),
+            "cand_g01_shrunk_improvement_sum": add(cand, "g01_shrunk_improvement_sum"),
+            "cand_g01_rack_draws": int(add(cand, "g01_rack_draws")),
+            "cand_g01_elapsed_ms": add(cand, "g01_elapsed_ms"),
+            "cand_g01_opening_eligible": int(add(cand, "g01_opening_eligible")),
+            "cand_g01_opening_switched": int(add(cand, "g01_opening_switched")),
+            "cand_g01_subsequent_eligible": int(add(cand, "g01_subsequent_eligible")),
+            "cand_g01_subsequent_switched": int(add(cand, "g01_subsequent_switched")),
+            "ctrl_g01_active": int(add(ctrl, "g01_active")),
+            "ctrl_g01_switched": int(add(ctrl, "g01_switched")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -268,6 +289,35 @@ def aggregate(args):
         "cand_mlmc_elapsed_ms_total": round(sum(r["cand_mlmc_elapsed_ms"] for r in rows), 3),
         "ctrl_mlmc_active_total": sum(r["ctrl_mlmc_active"] for r in rows),
         "ctrl_mlmc_changed_vs_native_total": sum(r["ctrl_mlmc_changed_vs_native"] for r in rows),
+        "cand_g01_eligible_total": sum(r["cand_g01_eligible"] for r in rows),
+        "cand_g01_active_total": sum(r["cand_g01_active"] for r in rows),
+        "cand_g01_fallbacks_total": sum(r["cand_g01_fallbacks"] for r in rows),
+        "cand_g01_other_available_total": sum(r["cand_g01_other_available"] for r in rows),
+        "cand_g01_distinct_boards_total": sum(r["cand_g01_distinct_boards"] for r in rows),
+        "cand_g01_switched_total": sum(r["cand_g01_switched"] for r in rows),
+        "cand_g01_incumbent_reply_mean_sum": round(sum(r["cand_g01_incumbent_reply_mean_sum"] for r in rows), 6),
+        "cand_g01_selected_reply_mean_sum": round(sum(r["cand_g01_selected_reply_mean_sum"] for r in rows), 6),
+        "cand_g01_improvement_sum": round(sum(r["cand_g01_improvement_sum"] for r in rows), 6),
+        "cand_g01_shrunk_improvement_sum": round(sum(r["cand_g01_shrunk_improvement_sum"] for r in rows), 6),
+        "cand_g01_rack_draws_total": sum(r["cand_g01_rack_draws"] for r in rows),
+        "cand_g01_elapsed_ms_total": round(sum(r["cand_g01_elapsed_ms"] for r in rows), 3),
+        "cand_g01_opening_eligible_total": sum(r["cand_g01_opening_eligible"] for r in rows),
+        "cand_g01_opening_switched_total": sum(r["cand_g01_opening_switched"] for r in rows),
+        "cand_g01_subsequent_eligible_total": sum(r["cand_g01_subsequent_eligible"] for r in rows),
+        "cand_g01_subsequent_switched_total": sum(r["cand_g01_subsequent_switched"] for r in rows),
+        "cand_g01_switch_rate_eligible": (
+            sum(r["cand_g01_switched"] for r in rows)
+            / sum(r["cand_g01_eligible"] for r in rows)
+            if sum(r["cand_g01_eligible"] for r in rows) else None
+        ),
+        "cand_g01_other_available_rate": (
+            sum(r["cand_g01_other_available"] for r in rows)
+            / sum(r["cand_g01_active"] for r in rows)
+            if sum(r["cand_g01_active"] for r in rows) else None
+        ),
+        "ctrl_g01_active_total": sum(r["ctrl_g01_active"] for r in rows),
+        "ctrl_g01_switched_total": sum(r["ctrl_g01_switched"] for r in rows),
+        "g01_geometry": bool(args.g01_geometry),
         "cand_mlmc_switch_rate_eligible": (
             sum(r["cand_mlmc_changed_vs_native"] for r in rows)
             / sum(r["cand_mlmc_active"] for r in rows)

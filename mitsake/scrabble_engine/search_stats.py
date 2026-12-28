@@ -261,6 +261,29 @@ class SearchStats:
     a101_score_guard_overrides: int = 0
     a101_selected_model_score: float = 0.0
     a101_elapsed_ms: float = 0.0
+    g01_eligible: bool = False
+    g01_active: bool = False
+    g01_fallback: bool = False
+    g01_other_available: bool = False
+    g01_distinct_boards: int = 0
+    g01_switched: bool = False
+    g01_incumbent_reply_mean: float = 0.0
+    g01_selected_reply_mean: float = 0.0
+    g01_improvement: float = 0.0
+    g01_shrunk_improvement: float = 0.0
+    g01_rack_draws: int = 0
+    g01_elapsed_ms: float = 0.0
+    g01_opening_eligible: bool = False
+    g01_opening_switched: bool = False
+    g01_subsequent_eligible: bool = False
+    g01_subsequent_switched: bool = False
+    a103_eligible: bool = False
+    a103_active: bool = False
+    a103_fallback: bool = False
+    a103_candidates: int = 0
+    a103_changed_vs_native: bool = False
+    a103_selected_value: float = 0.0
+    a103_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -526,6 +549,29 @@ class SearchStats:
             "a101_score_guard_overrides": self.a101_score_guard_overrides,
             "a101_selected_model_score": round(self.a101_selected_model_score, 6),
             "a101_elapsed_ms": round(self.a101_elapsed_ms, 3),
+            "g01_eligible": self.g01_eligible,
+            "g01_active": self.g01_active,
+            "g01_fallback": self.g01_fallback,
+            "g01_other_available": self.g01_other_available,
+            "g01_distinct_boards": self.g01_distinct_boards,
+            "g01_switched": self.g01_switched,
+            "g01_incumbent_reply_mean": round(self.g01_incumbent_reply_mean, 6),
+            "g01_selected_reply_mean": round(self.g01_selected_reply_mean, 6),
+            "g01_improvement": round(self.g01_improvement, 6),
+            "g01_shrunk_improvement": round(self.g01_shrunk_improvement, 6),
+            "g01_rack_draws": self.g01_rack_draws,
+            "g01_elapsed_ms": round(self.g01_elapsed_ms, 3),
+            "g01_opening_eligible": self.g01_opening_eligible,
+            "g01_opening_switched": self.g01_opening_switched,
+            "g01_subsequent_eligible": self.g01_subsequent_eligible,
+            "g01_subsequent_switched": self.g01_subsequent_switched,
+            "a103_eligible": self.a103_eligible,
+            "a103_active": self.a103_active,
+            "a103_fallback": self.a103_fallback,
+            "a103_candidates": self.a103_candidates,
+            "a103_changed_vs_native": self.a103_changed_vs_native,
+            "a103_selected_value": round(self.a103_selected_value, 6),
+            "a103_elapsed_ms": round(self.a103_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

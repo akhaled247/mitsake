@@ -4224,6 +4224,87 @@ fn diagnostic_rack_has_legal_bingo_fast(
 }
 
 #[pyfunction]
+#[pyo3(signature = (board, rack_counts, unseen, opponent_rack_size, base_placements, base_score, seed, time_budget_ms=None))]
+fn g01_geometry_alternative(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    mut unseen: Vec<(String, u32)>,
+    opponent_rack_size: usize,
+    base_placements: Vec<(usize, usize, u8, bool)>,
+    base_score: i32,
+    seed: u64,
+    time_budget_ms: Option<f64>,
+) -> PyResult<(
+    Option<(
+        i32,
+        String,
+        usize,
+        usize,
+        String,
+        Vec<(usize, usize, u8, bool)>,
+        Vec<String>,
+    )>,
+    bool,
+    bool,
+    u32,
+    f64,
+    f64,
+    f64,
+    f64,
+    u32,
+    f64,
+)> {
+    if time_budget_ms.is_some_and(|budget| !budget.is_finite() || budget < 0.0) {
+        return Err(PyValueError::new_err(
+            "time_budget_ms must be finite and nonnegative",
+        ));
+    }
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    unseen.sort_by(|left, right| left.0.cmp(&right.0));
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    let (
+        selected,
+        completed,
+        other_available,
+        distinct_boards,
+        incumbent_mean,
+        selected_mean,
+        improvement,
+        shrunk,
+        rack_draws,
+        elapsed_ms,
+    ) = search::g01_geometry_alternative(
+        &board_arr,
+        &rack,
+        &unseen,
+        opponent_rack_size,
+        &base_placements,
+        base_score,
+        seed,
+        time_budget_ms,
+        trie,
+    )?;
+    Ok((
+        selected.map(|play| scored_to_tuple(&play)),
+        completed,
+        other_available,
+        distinct_boards,
+        incumbent_mean,
+        selected_mean,
+        improvement,
+        shrunk,
+        rack_draws,
+        elapsed_ms,
+    ))
+}
+
+#[pyfunction]
 #[pyo3(signature = (scores, means, lead_floor=None))]
 fn constrained_score_guard_index(
     scores: Vec<i32>,
@@ -4719,6 +4800,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(bingo_access_residuals, m)?)?;
     m.add_function(wrap_pyfunction!(mlmc_turn_pair_values, m)?)?;
     m.add_function(wrap_pyfunction!(diagnostic_rack_has_legal_bingo_fast, m)?)?;
+    m.add_function(wrap_pyfunction!(g01_geometry_alternative, m)?)?;
     m.add_function(wrap_pyfunction!(constrained_score_guard_index, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;

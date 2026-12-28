@@ -2240,6 +2240,247 @@ pub fn mlmc_turn_pair_values(
 
 
 
+pub const G01_RACK_DRAWS: usize = 32;
+pub const G01_SHRINK_Z: f64 = 0.25;
+
+fn canonical_board_d4(board: &[u8; CELLS]) -> [u8; CELLS] {
+    let mut best = [0u8; CELLS];
+    for transform in 0..8usize {
+        let mut out = [0u8; CELLS];
+        for row in 0..BOARD_SIZE {
+            for col in 0..BOARD_SIZE {
+                let (nr, nc) = match transform {
+                    0 => (row, col),
+                    1 => (col, BOARD_SIZE - 1 - row),
+                    2 => (BOARD_SIZE - 1 - row, BOARD_SIZE - 1 - col),
+                    3 => (BOARD_SIZE - 1 - col, row),
+                    4 => (row, BOARD_SIZE - 1 - col),
+                    5 => (BOARD_SIZE - 1 - row, col),
+                    6 => (col, row),
+                    _ => (BOARD_SIZE - 1 - col, BOARD_SIZE - 1 - row),
+                };
+                out[nr * BOARD_SIZE + nc] = board[row * BOARD_SIZE + col];
+            }
+        }
+        if transform == 0 || out < best {
+            best = out;
+        }
+    }
+    best
+}
+
+fn placement_lex_key(placements: &[(usize, usize, u8, bool)]) -> Vec<(usize, usize, u8, bool)> {
+    let mut key = placements.to_vec();
+    key.sort_unstable();
+    key
+}
+
+fn mean_and_se(values: &[f64]) -> (f64, f64) {
+    if values.is_empty() {
+        return (0.0, 0.0);
+    }
+    let mean = values.iter().sum::<f64>() / values.len() as f64;
+    if values.len() < 2 {
+        return (mean, 0.0);
+    }
+    let variance = values
+        .iter()
+        .map(|value| (value - mean) * (value - mean))
+        .sum::<f64>()
+        / (values.len() - 1) as f64;
+    (mean, (variance / values.len() as f64).sqrt())
+}
+
+/// G01: after the guarded base choice, reopen all legal placements with the
+/// identical raw score and physical tile multiset (including blanks), dedupe
+/// boards modulo true D4 board symmetries, and select an alternative only if
+/// its paired reduction in expected opponent max-score exposure survives a
+/// one-standard-error shrink toward the incumbent.
+#[allow(clippy::too_many_arguments)]
+pub fn g01_geometry_alternative(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    opponent_rack_size: usize,
+    base_placements: &[(usize, usize, u8, bool)],
+    base_score: i32,
+    seed: u64,
+    time_budget_ms: Option<f64>,
+    trie: &Trie,
+) -> PyResult<(
+    Option<ScoredPlacement>,
+    bool,
+    bool,
+    u32,
+    f64,
+    f64,
+    f64,
+    f64,
+    u32,
+    f64,
+)> {
+    let started = Instant::now();
+    let expired = |started: &Instant| {
+        time_budget_ms.is_some_and(|budget| distance_ms(*started) >= budget)
+    };
+    if base_placements.is_empty() || base_placements.len() > 7 {
+        return Ok((None, true, false, 0, 0.0, 0.0, 0.0, 0.0, 0, 0.0));
+    }
+    let mut spent_counts = [0i32; 27];
+    for &(_, _, letter_idx, is_blank) in base_placements {
+        spent_counts[if is_blank { 26 } else { letter_idx as usize }] += 1;
+    }
+    let leave_counts = subtract_placements_counts(rack_counts, base_placements);
+    if leave_counts.iter().any(|&value| value < 0) {
+        return Err(PyValueError::new_err("g01 base placements exceed rack"));
+    }
+    let masks_before = pack_cross_masks(board, trie);
+    let base_board = apply_placements_to_board(board, base_placements);
+    let incumbent_key = canonical_board_d4(&base_board);
+    let spent_total = base_placements.len();
+    let all = generate_plays_all(board, &spent_counts, &masks_before, trie);
+    let mut alternatives: BTreeMap<[u8; CELLS], ScoredPlacement> = BTreeMap::new();
+    for play in all.plays {
+        if play.placements.len() != spent_total || play.score != base_score {
+            continue;
+        }
+        let board_after = apply_placements_to_board(board, &play.placements);
+        let key = canonical_board_d4(&board_after);
+        if key == incumbent_key {
+            continue;
+        }
+        match alternatives.get(&key) {
+            Some(existing)
+                if placement_lex_key(&existing.placements)
+                    <= placement_lex_key(&play.placements) => {}
+            _ => {
+                alternatives.insert(key, play);
+            }
+        }
+    }
+    let distinct_other_boards = alternatives.len() as u32;
+    if alternatives.is_empty() {
+        return Ok((
+            None,
+            true,
+            false,
+            0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0,
+            distance_ms(started),
+        ));
+    }
+    let available = unseen_letter_counts(unseen);
+    let mut rack_draws: Vec<[i32; 27]> = Vec::with_capacity(G01_RACK_DRAWS);
+    for draw_index in 0..G01_RACK_DRAWS {
+        let mut rng = hash_counts_pair(seed, draw_index as u64, 0x6017_0E0A);
+        rack_draws.push(sample_rack_from_counts(
+            &available,
+            opponent_rack_size,
+            &mut rng,
+        ));
+    }
+    let masks_base = pack_cross_masks(&base_board, trie);
+    let mut incumbent_scores = Vec::with_capacity(G01_RACK_DRAWS);
+    for rack in rack_draws.iter() {
+        if expired(&started) {
+            return Ok((
+                None,
+                false,
+                true,
+                distinct_other_boards,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                distance_ms(started),
+            ));
+        }
+        incumbent_scores.push(
+            generate_plays_max_score(&base_board, rack, &masks_base, trie).max_score as f64,
+        );
+    }
+    let (incumbent_mean, _) = mean_and_se(&incumbent_scores);
+    let mut best_shrunk = f64::NEG_INFINITY;
+    let mut best_improvement = 0.0;
+    let mut best_alt_mean = incumbent_mean;
+    let mut best_placement: Option<ScoredPlacement> = None;
+    for play in alternatives.values() {
+        if expired(&started) {
+            return Ok((
+                None,
+                false,
+                true,
+                distinct_other_boards,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                distance_ms(started),
+            ));
+        }
+        let board_alt = apply_placements_to_board(board, &play.placements);
+        let masks_alt = pack_cross_masks(&board_alt, trie);
+        let mut diffs = Vec::with_capacity(G01_RACK_DRAWS);
+        let mut alt_scores = Vec::with_capacity(G01_RACK_DRAWS);
+        for (draw_index, rack) in rack_draws.iter().enumerate() {
+            if expired(&started) {
+                return Ok((
+                    None,
+                    false,
+                    true,
+                    distinct_other_boards,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0,
+                    distance_ms(started),
+                ));
+            }
+            let score =
+                generate_plays_max_score(&board_alt, rack, &masks_alt, trie).max_score as f64;
+            alt_scores.push(score);
+            diffs.push(incumbent_scores[draw_index] - score);
+        }
+        let (mean_improvement, se) = mean_and_se(&diffs);
+        let shrunk_improvement = mean_improvement - G01_SHRINK_Z * se;
+        if shrunk_improvement > best_shrunk {
+            best_shrunk = shrunk_improvement;
+            best_improvement = mean_improvement;
+            best_alt_mean = alt_scores.iter().sum::<f64>() / alt_scores.len() as f64;
+            best_placement = Some(play.clone());
+        }
+    }
+    let selected = if best_shrunk > 0.0 {
+        best_placement
+    } else {
+        None
+    };
+    let (selected_mean, improvement, shrunk) = if selected.is_some() {
+        (best_alt_mean, best_improvement, best_shrunk)
+    } else {
+        (incumbent_mean, 0.0, best_shrunk)
+    };
+    Ok((
+        selected,
+        true,
+        true,
+        distinct_other_boards,
+        incumbent_mean,
+        selected_mean,
+        improvement,
+        shrunk,
+        G01_RACK_DRAWS as u32,
+        distance_ms(started),
+    ))
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct CounterExposureStats {
     pub active_decisions: u64,
