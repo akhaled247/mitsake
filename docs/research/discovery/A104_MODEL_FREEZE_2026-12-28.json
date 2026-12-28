@@ -1,0 +1,80 @@
+{
+  "schema": "mitsake-a104-model-freeze/v1",
+  "experiment": "A104",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "mitsake/scrabble_engine/a104_td_weights.json",
+  "weights_sha256": "0c475fb29f69b35849746f1e977a20119d9359ba5d2df1cf3d0ee40f30fe7b90",
+  "feature_names": [
+    "margin",
+    "sqrt_tiles_unseen",
+    "margin_sqrt_tiles_unseen",
+    "leave_value",
+    "max_play_score",
+    "board_tiles",
+    "blank_count",
+    "s_count",
+    "vowels",
+    "duplicates",
+    "last_reply_score",
+    "last_own_score",
+    "rack_points"
+  ],
+  "base_feature_names": [
+    "margin",
+    "sqrt_tiles_unseen",
+    "margin_sqrt_tiles_unseen"
+  ],
+  "td_candidate_weights": [
+    78.68137015016066,
+    -46.51727514465638,
+    -114.20102072751163,
+    7.37749295426482,
+    24.058763047619664,
+    4.792771694083422,
+    -3.3213717390602646,
+    -0.7282371136765782,
+    -3.3395120229465336,
+    -1.624863490739033,
+    20.082160497687642,
+    -8.682772198334932,
+    -1.7932845805249331
+  ],
+  "td_base_weights": [
+    91.91818937354087,
+    5.443930351564809,
+    -164.4426580089937
+  ],
+  "supervised_base_weights": [
+    17.33142752243332,
+    48.3698090002291,
+    3.5295538567082803,
+    2.920884110463937
+  ],
+  "ridge_alpha": 1.0,
+  "seed_bands": {
+    "train_start": 9200000001,
+    "train_last": 9200000400,
+    "train_games": 400,
+    "calib_start": 9200100001,
+    "calib_games": 120,
+    "root_start": 9200200001,
+    "root_max": 9200200160,
+    "roots": 80,
+    "selection_start": 9200300001,
+    "selection_worlds": 12,
+    "eval_start": 9200400001,
+    "eval_worlds": 16,
+    "agent_start": 9200500001,
+    "bootstrap_seed": 9200600001
+  },
+  "training": {
+    "state_rows": 6565,
+    "transition_rows": 5765,
+    "terminal_rows": 800,
+    "decisions_logged": 6165,
+    "randomized_decisions": 3307,
+    "rows_sha256": "b406c73a16c5b120d616d836cdd8ddcbeaebd383f82af98acbf678c1222c6027",
+    "decisions_sha256": "545664cec5e97ebe5040179746b87dd23fa64811d3864fb66267400423558cf6"
+  }
+}

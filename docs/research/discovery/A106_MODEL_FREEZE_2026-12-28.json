@@ -1,0 +1,30 @@
+{
+  "schema": "mitsake-a106-model-freeze/v1",
+  "experiment": "A106",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "mitsake/scrabble_engine/a106_decomp_weights.json",
+  "weights_sha256": "01137e0bb4565e8eb69312519c3c8bc72be5156692d452174eb0d710724448ff",
+  "ridge_alpha": 1.0,
+  "seed_bands": {
+    "train_start": 9220000001,
+    "train_last": 9220000400,
+    "train_games": 400,
+    "calib_start": 9220100001,
+    "calib_games": 120,
+    "root_start": 9220200001,
+    "root_max": 9220200240,
+    "roots": 80,
+    "selection_start": 9220300001,
+    "selection_worlds": 12,
+    "eval_start": 9220400001,
+    "eval_worlds": 16,
+    "agent_start": 9220500001,
+    "bootstrap_seed": 9220600001
+  },
+  "training": {
+    "states": 6567,
+    "decisions_logged": 6152,
+    "randomized_decisions": 3301
+  }
+}

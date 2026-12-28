@@ -1,0 +1,139 @@
+{
+  "schema": "mitsake-a102-model-freeze/v1",
+  "experiment": "A102",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "mitsake/scrabble_engine/a102_match_equity_weights.json",
+  "weights_sha256": "019cedcc78603c38f2c7d241c227eec3809facad202e76a7f91d579f90cb112e",
+  "model_source_sha256": "10dd8e747bffafa69b91b887b945d26bcc46445d364bc48a78efc3daa8df99ab",
+  "classes": [
+    "loss",
+    "tie",
+    "win"
+  ],
+  "feature_names": [
+    "margin",
+    "sqrt_tiles_unseen",
+    "margin_sqrt_tiles_unseen",
+    "leave_value",
+    "max_play_score",
+    "board_tiles",
+    "blank_count",
+    "s_count",
+    "vowels",
+    "duplicates",
+    "last_reply_score",
+    "last_own_score",
+    "rack_points"
+  ],
+  "base_feature_names": [
+    "margin",
+    "sqrt_tiles_unseen",
+    "margin_sqrt_tiles_unseen"
+  ],
+  "candidate_weights": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -20.82294726410028,
+      4.700624610070834e-15,
+      2.2365114677742253e-16,
+      2.8174069874890927e-15,
+      1.8469874740187069e-16,
+      3.5361146288241923e-16,
+      -3.029908939876509e-16,
+      1.7769500925910797e-16,
+      1.1422555535839045e-16,
+      -6.390397250992267e-17,
+      -1.5947063480949866e-16,
+      -4.7944134531354885e-16,
+      3.519080548600736e-16,
+      4.026690786624197e-18
+    ],
+    [
+      -0.26365021526418986,
+      2.5639376733126635,
+      -0.24349307019870517,
+      -1.911843080078356,
+      0.7645936758838975,
+      1.0235931033169476,
+      0.3183732540559278,
+      -0.32845486424557824,
+      0.0717278644337505,
+      -0.7497813987941677,
+      0.0012000110874386552,
+      -0.008708360445367005,
+      0.04557080510498257,
+      0.2639841552010839
+    ]
+  ],
+  "baseline_weights": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -20.813028769032055,
+      5.037280974164995e-15,
+      2.513160371245474e-16,
+      3.0075212844834746e-15
+    ],
+    [
+      0.823063576379059,
+      2.4180124131431713,
+      -0.5266714992116954,
+      -1.7972655322518307
+    ]
+  ],
+  "l2_regularization": 1.0,
+  "seed_bands": {
+    "train_game_start": 9170000001,
+    "train_game_last": 9170000400,
+    "train_games": 400,
+    "calib_game_start": 9170100001,
+    "calib_games": 120,
+    "root_start": 9170200001,
+    "root_max": 9170200160,
+    "roots": 80,
+    "selection_world_start": 9170300001,
+    "selection_worlds": 12,
+    "eval_world_start": 9170400001,
+    "eval_worlds": 16,
+    "agent_start": 9170500001,
+    "bootstrap_seed": 9170600001
+  },
+  "training": {
+    "rows": 6595,
+    "label_counts": [
+      3284,
+      0,
+      3311
+    ],
+    "decisions_logged": 6201,
+    "randomized_decisions": 3335,
+    "train_candidate_brier": 0.32595265273246127,
+    "train_baseline_brier": 0.3450419680405345,
+    "train_candidate_accuracy": 0.7455648218347233,
+    "train_baseline_accuracy": 0.7241849886277483,
+    "candidate_objective": 0.4883638338310991,
+    "baseline_objective": 0.5124659038506296,
+    "rows_sha256": "816cc07340ee05e9719739e62766bae100445305c08b15d2bdf132c5523e366e",
+    "decisions_sha256": "6e0e949798e558b7969474412dde4d8889ba06e779e982c5c699dc41ea2ae508"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "mitsake-value102-model-freeze/v1",
+  "experiment": "VALUE-102",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "classes": [
+    "loss",
+    "tie",
+    "win"
+  ],
+  "feature_names": [
+    "margin",
+    "sqrt_tiles_unseen",
+    "margin_sqrt_tiles_unseen",
+    "leave_value",
+    "max_play_score",
+    "board_tiles",
+    "blank_count",
+    "s_count",
+    "vowels",
+    "duplicates",
+    "last_reply_score",
+    "last_own_score",
+    "rack_points"
+  ],
+  "base_feature_names": [
+    "margin",
+    "sqrt_tiles_unseen",
+    "margin_sqrt_tiles_unseen"
+  ],
+  "candidate_weights": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -8.690014978322088,
+      0.40642620922838474,
+      -0.29679337435398323,
+      0.17320223334838689,
+      0.40116572322384453,
+      1.6876368878512038,
+      0.3343583991771214,
+      0.3771274358696133,
+      -0.2844805799659448,
+      -0.04852864968814282,
+      0.4014956811047334,
+      1.044898131059178,
+      1.4011169252843234,
+      -0.039039927283541866
+    ],
+    [
+      -0.3057148965319194,
+      2.087512917798436,
+      -0.21978086213459286,
+      -1.1951047767725644,
+      0.3195586595372107,
+      1.0435662200382578,
+      0.11173119121904507,
+      0.09691805967984056,
+      0.0993149299609834,
+      0.034529124343968265,
+      -0.2354405022932293,
+      0.018832132785010173,
+      -0.013110277299899492,
+      -0.062161802286634024
+    ]
+  ],
+  "baseline_weights": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -4.6262574975722,
+      0.3396299754633021,
+      -0.33669358839018876,
+      0.16411141423630027
+    ],
+    [
+      0.6547057786012774,
+      2.0320358420226845,
+      -0.2807932100808221,
+      -1.2182354549300998
+    ]
+  ],
+  "l2_regularization": 1.0,
+  "weights_file": "mitsake/scrabble_engine/value102_conversion_weights.json",
+  "weights_sha256": "398f8745bcd2d09d9c2afaff4f4f21c8834cd591201ae4fd027c08e8c4dfc618",
+  "model_source_sha256": "10dd8e747bffafa69b91b887b945d26bcc46445d364bc48a78efc3daa8df99ab",
+  "seed_bands": {
+    "train_game_start": 9110000001,
+    "train_game_max": 9110000400,
+    "train_games_used": 320,
+    "train_game_first": 9110000001,
+    "train_game_last": 9110000320,
+    "holdout_brier_game_start": 9110100001,
+    "holdout_brier_games": 120,
+    "holdout_root_start": 9110200001,
+    "holdout_root_max": 9110200160,
+    "holdout_roots": 80,
+    "selection_world_start": 9110300001,
+    "selection_worlds_per_root": 12,
+    "evaluation_world_start": 9110400001,
+    "evaluation_worlds_per_root": 16,
+    "holdout_agent_start": 9110500001,
+    "bootstrap_seed": 9110600001,
+    "panel_seed_start": 9110700001,
+    "panel_clusters": 80
+  },
+  "training": {
+    "games": 320,
+    "state_rows": 5291,
+    "label_counts": [
+      2626,
+      14,
+      2651
+    ],
+    "decisions_logged": 4975,
+    "randomized_decisions": 2678,
+    "propensity_values": [
+      0.16666666666666666,
+      0.2,
+      0.25,
+      0.3333333333333333,
+      0.5
+    ],
+    "train_candidate_brier": 0.3305257775422491,
+    "train_baseline_brier": 0.34970944077648475,
+    "train_candidate_accuracy": 0.7442827442827443,
+    "train_baseline_accuracy": 0.7267057267057268,
+    "candidate_objective": 0.5029872989820604,
+    "baseline_objective": 0.5286967585089671,
+    "rows_file_sha256": "ba36c7f8a4aab64d928a072a9d383f4b924bff680e06416216fcbed8d5250bf0",
+    "decisions_file_sha256": "090a3018871caffe4a8dfe0798f411c4fafff27f42f3a93b936d997fbdfa02cf"
+  }
+}

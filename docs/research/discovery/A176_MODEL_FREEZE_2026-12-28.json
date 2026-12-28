@@ -1,0 +1,28 @@
+{
+  "schema": "mitsake-a118-model-freeze/v1",
+  "experiment": "A176",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "mitsake/scrabble_engine/a176_seat_weights.json",
+  "weights_sha256": "489004240868353104a7afa1b0e183b9a2108c932bb32489655bb04513ec93bc",
+  "sigma": 15.0,
+  "ridge_alpha": 10.0,
+  "train_rows": 4957,
+  "train_brier_candidate": 0.17033804775036376,
+  "train_brier_control": 0.17070767083681743,
+  "seed_bands": {
+    "train_start": 9990000001,
+    "train_games": 300,
+    "calib_start": 9990100001,
+    "calib_games": 120,
+    "root_start": 9990200001,
+    "root_max": 9990200240,
+    "roots": 60,
+    "selection_start": 9990300001,
+    "selection_worlds": 12,
+    "eval_start": 9990400001,
+    "eval_worlds": 16,
+    "agent_start": 9990500001,
+    "bootstrap_seed": 9990600001
+  }
+}

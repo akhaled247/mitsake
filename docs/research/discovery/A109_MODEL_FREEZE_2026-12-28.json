@@ -1,0 +1,49 @@
+{
+  "schema": "mitsake-a109-model-freeze/v1",
+  "experiment": "A109",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "mitsake/scrabble_engine/a109_hazard_weights.json",
+  "weights_sha256": "64d96535b67f86c8014e4b7e2a6ee4fb5f8ead02fae2b04876df8e30e51b8812",
+  "l2": 1.0,
+  "seed_bands": {
+    "train_start": 9250000001,
+    "train_games": 400,
+    "calib_start": 9250100001,
+    "calib_games": 120,
+    "root_start": 9250200001,
+    "root_max": 9250200240,
+    "roots": 60,
+    "selection_start": 9250300001,
+    "selection_worlds": 12,
+    "eval_start": 9250400001,
+    "eval_worlds": 16,
+    "agent_start": 9250500001,
+    "bootstrap_seed": 9250600001
+  },
+  "training": {
+    "rows": 6180,
+    "priors": {
+      "own": [
+        0.0354368932038835,
+        0.7718446601941747,
+        0.19271844660194173
+      ],
+      "rival": [
+        0.03333333333333333,
+        0.7726537216828478,
+        0.19401294498381877
+      ]
+    },
+    "own_label_counts": [
+      219,
+      4770,
+      1191
+    ],
+    "rival_label_counts": [
+      206,
+      4775,
+      1199
+    ]
+  }
+}
