@@ -34,13 +34,35 @@ terminal-rollout planning:
 - Selection wall mean `355.9 ms`, p95 `957.1 ms`, max `1,084.2 ms`; **0/64 over
   2,000 ms**.
 
+## High-time-budget follow-up (owner time-budget update)
+
+After the owner removed the fixed 2,000 ms development ceiling, the same
+per-candidate exact WDL certification was retested with a 900 ms per-candidate
+slice (nominal 5.4 s selection budget) on `32` fresh close-margin bag-empty
+roots (`seed_start=958000000`, 900 ms reference):
+
+- Reference WDL resolved on `28/32` roots; candidate proofs completed `171/192`
+  attempts; changed `3/32` actions.
+- Reference WDL delta `+0.14286`, CI `[0.0, +0.35714]` (2 positive, 0 negative;
+  one change unresolved in the reference).
+- Static spread delta `+0.875`, CI `[0.0, +2.125]`.
+- Selection wall mean `1,241.7 ms`, p95 `4,353.3 ms`, max `5,420.5 ms`;
+  `7/32` decisions exceeded the historical 2,000 ms threshold (allowed under
+  the updated development policy, but recorded).
+- Root collection took `133 s` for 32 eligible close-margin roots.
+
+The point estimate is positive but action activation is very low (`3/32`) and
+both intervals touch zero; this remains insufficient for external panel work.
+Evidence: `BAG0_EXACT_WDL_HIGHBUDGET_32_2026-12-27.json`.
+
 ## Disposition
 
-The local paired proxy does not show a positive WDL interval or spread gain:
-the 95% CI crosses zero and the point estimate on static spread is negative.
-Do not advance to a Macondo panel; close this per-candidate exact WDL
-certification variant on this cohort. The existing compact exact solver and
-anytime options remain opt-in and unchanged.
+The original 180 ms local paired proxy did not show a positive WDL interval or
+spread gain; the high-budget follow-up is directionally positive on only three
+changed actions with intervals touching zero and multi-second tail cost. Do not
+advance this per-candidate exact WDL certification variant to a Macondo panel;
+keep the existing compact exact solver and anytime options opt-in and
+unchanged.
 
 ## Artifacts
 
