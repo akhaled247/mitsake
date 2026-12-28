@@ -814,7 +814,6 @@
       ['overview', 'Overview', renderOverview()],
       ['efficiency', 'Context & allowance', renderEfficiency()],
       ['system', 'Git synchronization', renderSystem()],
-      ['foundation', 'Foundation health', renderFoundation()],
     ];
     for (const [id, title, view] of sections) {
       const block = h('section', { class: 'page-block', id: `section-${id}`, dataset: { section: id } },
