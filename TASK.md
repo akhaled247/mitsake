@@ -13,6 +13,31 @@ playing strength; the harness supports you and does not require permission for
 routine engineering or exploration. Read [`AGENTS.md`](AGENTS.md) for the
 mandate and [`CONSTRAINTS.md`](CONSTRAINTS.md) for non-negotiable boundaries.
 
+## 0. Experiment-tree work queue (owner directive, 2026-12-28)
+
+Do not select independent experiments. The experiment tree at
+`docs/research/orchestration/experiment_tree.json` is the exclusive source of
+work items for this session until all options are exhausted.
+
+1. Run
+   `mitsake\.venv\Scripts\python.exe docs\research\tools\experiment_tree.py next --claim --json`.
+   If it returns an existing `running` node, resume that node instead of
+   claiming another. If it returns `exhausted`, stop research work and report
+   tree exhaustion; do not invent or substitute independent directions.
+2. Execute only the claimed node's hypothesis, mechanism, codebase targets, and
+   predeclared gate under the existing stage, seed, clock, correctness, and
+   safeguard rules. Do not add new experiment nodes or choose a different
+   direction on your own; record a `blocked` status with the reason and move to
+   the next node if a node cannot be executed safely or unambiguously.
+3. Record the result with
+   `experiment_tree.py update --id <ID> --status <success|fail|inconclusive|stopped|blocked|excluded> --summary "..."`
+   and attach artifact paths. Keep exactly one node active (`running`) at a
+   time.
+4. Immediately claim and execute the next node. Continue until `next` returns
+   `exhausted`; then update the checkpoint/handoff with the exhausted tree state
+   and stop instead of starting independent exploration. Preserve all existing
+   evidence and unrelated work.
+
 ## 1. Start here
 
 1. Run `mitsake\.venv\Scripts\python.exe docs\research\tools\harness_support.py brief`

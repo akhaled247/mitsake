@@ -280,6 +280,27 @@ def frontier(tree: dict[str, Any], statuses: tuple[str, ...]) -> list[dict[str, 
     return rows
 
 
+def claim_next(tree: dict[str, Any], *, claim: bool = False) -> tuple[dict[str, Any] | None, str]:
+    """Return the single active node, else the highest-priority proposed node.
+
+    With claim=True, a proposed node is atomically marked running. A node that
+    is already running is returned unchanged, enforcing one active experiment.
+    Returns (node, state) where state is running/claimed/exhausted.
+    """
+    running = frontier(tree, ("running",))
+    if running:
+        return running[0], "running"
+    proposed = frontier(tree, ("proposed",))
+    if not proposed:
+        return None, "exhausted"
+    node = proposed[0]
+    if claim:
+        update_node(tree, node["id"], status="running")
+        node = tree["nodes"][node["id"]]
+        return node, "claimed"
+    return node, "proposed"
+
+
 def format_tree(tree: dict[str, Any]) -> str:
     nodes = tree.get("nodes", {})
     lines: list[str] = []
@@ -397,6 +418,34 @@ def cmd_frontier(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_next(args: argparse.Namespace) -> int:
+    path = Path(args.path)
+    tree = load_tree(path)
+    node, state = claim_next(tree, claim=args.claim)
+    if args.claim and state == "claimed":
+        save_tree(path, tree)
+    out = {
+        "ok": True,
+        "path": str(path),
+        "state": state,
+        "exhausted": state == "exhausted",
+        "node": None if node is None else {
+            "id": node["id"], "parent": node.get("parent"), "area": node.get("area"),
+            "rank": AREA_RANK.get(node.get("area")), "title": node.get("title"),
+            "status": node.get("status"), "hypothesis": node.get("hypothesis"),
+            "gate": node.get("gate"), "summary": node.get("summary"),
+            "artifacts": node.get("artifacts", []),
+        },
+    }
+    if args.json:
+        _print_json(out)
+    elif node is None:
+        print("exhausted: no proposed or running experiment nodes")
+    else:
+        print(f"{state}: {node['id']} ({node.get('area')}) {node.get('title')}")
+    return 0
+
+
 def cmd_tree(args: argparse.Namespace) -> int:
     tree = load_tree(Path(args.path))
     print(format_tree(tree))
@@ -448,6 +497,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--status", action="append", choices=STATUSES, default=None)
     p.add_argument("--json", action="store_true")
 
+    p = sub.add_parser("next", help="select or claim the next running/proposed experiment")
+    p.add_argument("--claim", action="store_true", help="mark the selected proposed node running")
+    p.add_argument("--json", action="store_true")
+
     p = sub.add_parser("tree", help="render the tree as text")
     return ap
 
@@ -461,6 +514,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "validate": return cmd_validate(args)
         if args.cmd == "summary": return cmd_summary(args)
         if args.cmd == "frontier": return cmd_frontier(args)
+        if args.cmd == "next": return cmd_next(args)
         if args.cmd == "tree": return cmd_tree(args)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}) if getattr(args, "json", False)

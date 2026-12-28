@@ -56,6 +56,8 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs\research\tools\experiment_tree.py validate --json
 & $py docs\research\tools\experiment_tree.py summary --json
 & $py docs\research\tools\experiment_tree.py frontier --json
+& $py docs\research\tools\experiment_tree.py next --json          # preview next work item
+& $py docs\research\tools\experiment_tree.py next --claim --json  # mark one proposed item running
 & $py docs\research\tools\experiment_tree.py tree
 
 # Add a proposed child branch under an existing parent (ROOT or experiment id)

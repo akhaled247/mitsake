@@ -92,6 +92,45 @@ class ExperimentTreeTests(unittest.TestCase):
         self.assertEqual(d["audit_count"], 1)
         self.assertEqual(d["by_status"]["excluded"], 0)
 
+    def test_next_claim_enforces_single_active_and_exhaustion(self):
+        root = Path(tempfile.mkdtemp(prefix="mitsake-experiment-tree-test-"))
+        path = root / "docs" / "research" / "orchestration" / "experiment_tree.json"
+        run_cli(["--path", str(path), "init", "--json"])
+        run_cli(["--path", str(path), "add", "--parent", "ROOT", "--id", "E01",
+                 "--area", "early_midgame_eval", "--title", "first", "--json"])
+        run_cli(["--path", str(path), "add", "--parent", "ROOT", "--id", "E02",
+                 "--area", "early_midgame_eval", "--title", "second", "--json"])
+        # Preview does not mutate.
+        rc, out, _ = run_cli(["--path", str(path), "next", "--json"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(out)["state"], "proposed")
+        tree = et.load_tree(path)
+        self.assertEqual(tree["nodes"]["E01"]["status"], "proposed")
+        # Claim marks first node running.
+        rc, out, _ = run_cli(["--path", str(path), "next", "--claim", "--json"])
+        self.assertEqual(rc, 0)
+        d = json.loads(out)
+        self.assertEqual(d["state"], "claimed")
+        self.assertEqual(d["node"]["id"], "E01")
+        # Calling again returns the existing running node, not E02.
+        rc, out, _ = run_cli(["--path", str(path), "next", "--claim", "--json"])
+        self.assertEqual(rc, 0)
+        d = json.loads(out)
+        self.assertEqual(d["state"], "running")
+        self.assertEqual(d["node"]["id"], "E01")
+        # Finish E01, claim E02, finish E02, then exhaustion.
+        run_cli(["--path", str(path), "update", "--id", "E01", "--status", "fail",
+                 "--summary", "closed", "--json"])
+        rc, out, _ = run_cli(["--path", str(path), "next", "--claim", "--json"])
+        self.assertEqual(json.loads(out)["node"]["id"], "E02")
+        run_cli(["--path", str(path), "update", "--id", "E02", "--status", "success",
+                 "--summary", "done", "--json"])
+        rc, out, _ = run_cli(["--path", str(path), "next", "--claim", "--json"])
+        self.assertEqual(rc, 0)
+        d = json.loads(out)
+        self.assertTrue(d["exhausted"])
+        self.assertIsNone(d["node"])
+
     def test_validation_catches_bad_parent_cycle_and_duplicate_add(self):
         root = Path(tempfile.mkdtemp(prefix="mitsake-experiment-tree-test-"))
         path = root / "docs" / "research" / "orchestration" / "experiment_tree.json"

@@ -20,9 +20,14 @@ research diary.
   [`docs/research/SUPPORT_MANIFEST.md`](../../docs/research/SUPPORT_MANIFEST.md)
   for deterministic support; run `harness_support.py brief` for a compact live
   snapshot.
-- **Experiment status:** between experiments; no active panel, no reserved
-  official seed block. Historical routes remain evidence, not standing bans.
-  The next unused official seed is reported by `harness_support.py seed-next`.
+- **Experiment queue (owner directive, 2026-12-28):** the experiment tree at
+  `docs/research/orchestration/experiment_tree.json` is the exclusive work
+  queue. Use `experiment_tree.py next --claim --json` to resume/claim one node
+  at a time, execute only that node, update its status/artifacts, and repeat
+  until `next` returns `exhausted`. Do not choose independent experiments or
+  add nodes; when exhausted, report and stop. Historical routes remain
+  evidence, not standing bans. No active panel or reserved official seed block;
+  the next unused official seed is reported by `harness_support.py seed-next`.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
