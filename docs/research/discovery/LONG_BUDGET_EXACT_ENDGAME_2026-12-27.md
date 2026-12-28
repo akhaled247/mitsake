@@ -38,8 +38,25 @@ fresh-local Macondo development panel (separate sub-600 s batch, cli disclose
 per-decision budget and extra compute vs 2,000 ms historical panels). No
 promotion or official seed reservation follows from local evidence.
 
+## Bounded Macondo development panel (10 clusters)
+
+Fresh local seeds `962000001–962000010` in two 5-cluster sub-600 s batches;
+both arms used a 5,000 ms Search deadline and 5,000 ms SIU movetime (matched
+clocks, disclosed high-time development protocol); candidate additionally used
+`exact_endgame_anytime_tiles=10`:
+
+- MP: control `0.5000` vs candidate `0.5000`; **ΔMP `0.0000`**, CI
+  `[0.0000, 0.0000]`
+- Spread: control `+6.10` vs candidate `+10.55`; **Δspread `+4.45`**, CI
+  `[+2.05, +6.95]`
+- Exact solves: control `7`, candidate `19`; mean Search time per pair
+  `1,626.7 ms` vs `3,133.4 ms`; max deadline overrun `0.0 ms`.
+- No MP movement on this cohort; keep exact endgame as secondary and opt-in.
+  Artifact: `LONG_BUDGET_EXACT_ENDGAME_PANEL_10_2026-12-28.json`.
+
 ## Artifacts
 
+- `LONG_BUDGET_EXACT_ENDGAME_PANEL_10_2026-12-28.json`
 - `BAG0_LONG_EXACT_7_10_16_2026-12-27.json`
 - `BAG0_LONG_EXACT_11_14_16_2026-12-27.json`
 - `docs/research/tools/bag0_long_exact_probe.py`
