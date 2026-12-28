@@ -239,6 +239,19 @@ class SearchStats:
     bingo_access_score_guard_overrides: int = 0
     bingo_access_selected_residual: float = 0.0
     bingo_access_elapsed_ms: float = 0.0
+    mlmc_eligible: bool = False
+    mlmc_active: bool = False
+    mlmc_fallback: bool = False
+    mlmc_candidates: int = 0
+    mlmc_level1_worlds: int = 0
+    mlmc_level2_worlds: int = 0
+    mlmc_changed_vs_native: bool = False
+    mlmc_selected_not_equity_top: bool = False
+    mlmc_score_guard_overrides: int = 0
+    mlmc_selected_value: float = 0.0
+    mlmc_level1_ms: float = 0.0
+    mlmc_level2_ms: float = 0.0
+    mlmc_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -482,6 +495,19 @@ class SearchStats:
             "bingo_access_score_guard_overrides": self.bingo_access_score_guard_overrides,
             "bingo_access_selected_residual": round(self.bingo_access_selected_residual, 6),
             "bingo_access_elapsed_ms": round(self.bingo_access_elapsed_ms, 3),
+            "mlmc_eligible": self.mlmc_eligible,
+            "mlmc_active": self.mlmc_active,
+            "mlmc_fallback": self.mlmc_fallback,
+            "mlmc_candidates": self.mlmc_candidates,
+            "mlmc_level1_worlds": self.mlmc_level1_worlds,
+            "mlmc_level2_worlds": self.mlmc_level2_worlds,
+            "mlmc_changed_vs_native": self.mlmc_changed_vs_native,
+            "mlmc_selected_not_equity_top": self.mlmc_selected_not_equity_top,
+            "mlmc_score_guard_overrides": self.mlmc_score_guard_overrides,
+            "mlmc_selected_value": round(self.mlmc_selected_value, 6),
+            "mlmc_level1_ms": round(self.mlmc_level1_ms, 3),
+            "mlmc_level2_ms": round(self.mlmc_level2_ms, 3),
+            "mlmc_elapsed_ms": round(self.mlmc_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

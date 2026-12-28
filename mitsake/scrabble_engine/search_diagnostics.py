@@ -231,6 +231,38 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             float(getattr(agent, "cumulative_bingo_access_elapsed_ms", 0.0)), 3
         ),
         "realized_bingos": int(getattr(agent, "cumulative_realized_bingos", 0)),
+        "mlmc_eligible": int(getattr(agent, "cumulative_mlmc_eligible", 0)),
+        "mlmc_active": int(getattr(agent, "cumulative_mlmc_active", 0)),
+        "mlmc_fallbacks": int(getattr(agent, "cumulative_mlmc_fallbacks", 0)),
+        "mlmc_candidates": int(getattr(agent, "cumulative_mlmc_candidates", 0)),
+        "mlmc_instances": int(getattr(agent, "cumulative_mlmc_instances", 0)),
+        "mlmc_level1_worlds": int(
+            getattr(agent, "cumulative_mlmc_level1_worlds", 0)
+        ),
+        "mlmc_level2_worlds": int(
+            getattr(agent, "cumulative_mlmc_level2_worlds", 0)
+        ),
+        "mlmc_changed_vs_native": int(
+            getattr(agent, "cumulative_mlmc_changed_vs_native", 0)
+        ),
+        "mlmc_selected_not_equity_top": int(
+            getattr(agent, "cumulative_mlmc_selected_not_equity_top", 0)
+        ),
+        "mlmc_score_guard_overrides": int(
+            getattr(agent, "cumulative_mlmc_score_guard_overrides", 0)
+        ),
+        "mlmc_selected_value_sum": round(
+            float(getattr(agent, "cumulative_mlmc_selected_value_sum", 0.0)), 6
+        ),
+        "mlmc_level1_ms": round(
+            float(getattr(agent, "cumulative_mlmc_level1_ms", 0.0)), 3
+        ),
+        "mlmc_level2_ms": round(
+            float(getattr(agent, "cumulative_mlmc_level2_ms", 0.0)), 3
+        ),
+        "mlmc_elapsed_ms": round(
+            float(getattr(agent, "cumulative_mlmc_elapsed_ms", 0.0)), 3
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),

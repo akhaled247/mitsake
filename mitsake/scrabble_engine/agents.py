@@ -55,6 +55,8 @@ NWL23_EQUITY_STATIC_LEAD_FLOOR = 1e9
 BINGO_ACCESS_WORLDS = 4
 BINGO_ACCESS_DRAWS_PER_WORLD = 8
 BINGO_ACCESS_VALUE = 50.0
+MLMC_LEVEL1_WORLDS = 8
+MLMC_LEVEL2_WORLDS = 2
 from .game import PublicView
 from .moves import (
     Move,
@@ -507,6 +509,7 @@ class SearchAgent:
         learned_score_sacrifice_guard: bool = False,
         reply_counter_exposure: bool = False,
         bingo_access_residual: bool = False,
+        mlmc_turn_pair: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1782,6 +1785,41 @@ class SearchAgent:
                 "bingo_access_residual requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
+        if mlmc_turn_pair and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or reply_counter_exposure
+            or bingo_access_residual
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "mlmc_turn_pair requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1846,6 +1884,7 @@ class SearchAgent:
         self.learned_score_sacrifice_guard = bool(learned_score_sacrifice_guard)
         self.reply_counter_exposure = bool(reply_counter_exposure)
         self.bingo_access_residual = bool(bingo_access_residual)
+        self.mlmc_turn_pair = bool(mlmc_turn_pair)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2097,6 +2136,20 @@ class SearchAgent:
         self.cumulative_bingo_access_selected_residual_sum = 0.0
         self.cumulative_bingo_access_elapsed_ms = 0.0
         self.cumulative_realized_bingos = 0
+        self.cumulative_mlmc_eligible = 0
+        self.cumulative_mlmc_active = 0
+        self.cumulative_mlmc_fallbacks = 0
+        self.cumulative_mlmc_candidates = 0
+        self.cumulative_mlmc_instances = 0
+        self.cumulative_mlmc_level1_worlds = 0
+        self.cumulative_mlmc_level2_worlds = 0
+        self.cumulative_mlmc_changed_vs_native = 0
+        self.cumulative_mlmc_selected_not_equity_top = 0
+        self.cumulative_mlmc_score_guard_overrides = 0
+        self.cumulative_mlmc_selected_value_sum = 0.0
+        self.cumulative_mlmc_level1_ms = 0.0
+        self.cumulative_mlmc_level2_ms = 0.0
+        self.cumulative_mlmc_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2503,6 +2556,29 @@ class SearchAgent:
                 stats.bingo_access_selected_residual
             )
         self.cumulative_bingo_access_elapsed_ms += stats.bingo_access_elapsed_ms
+        self.cumulative_mlmc_eligible += int(stats.mlmc_eligible)
+        self.cumulative_mlmc_active += int(stats.mlmc_active)
+        self.cumulative_mlmc_fallbacks += int(stats.mlmc_fallback)
+        self.cumulative_mlmc_candidates += int(stats.mlmc_candidates)
+        if stats.mlmc_active:
+            self.cumulative_mlmc_instances += 1
+            self.cumulative_mlmc_level1_worlds += int(stats.mlmc_level1_worlds)
+            self.cumulative_mlmc_level2_worlds += int(stats.mlmc_level2_worlds)
+            self.cumulative_mlmc_changed_vs_native += int(
+                stats.mlmc_changed_vs_native
+            )
+            self.cumulative_mlmc_selected_not_equity_top += int(
+                stats.mlmc_selected_not_equity_top
+            )
+            self.cumulative_mlmc_score_guard_overrides += int(
+                stats.mlmc_score_guard_overrides
+            )
+            self.cumulative_mlmc_selected_value_sum += float(
+                stats.mlmc_selected_value
+            )
+        self.cumulative_mlmc_level1_ms += stats.mlmc_level1_ms
+        self.cumulative_mlmc_level2_ms += stats.mlmc_level2_ms
+        self.cumulative_mlmc_elapsed_ms += stats.mlmc_elapsed_ms
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
@@ -3554,6 +3630,107 @@ class SearchAgent:
         stats.bingo_access_elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return chosen
 
+    def _apply_mlmc_turn_pair(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .native_bridge import (
+            native_mlmc_turn_pair_values,
+            native_rank_search_candidates,
+        )
+
+        stats.mlmc_eligible = True
+        t0 = time.perf_counter()
+        decision_started = (
+            self._active_decision_started
+            if self._active_decision_started is not None
+            else started
+        )
+
+        def remaining_budget_ms() -> float:
+            if self.total_decision_deadline_ms is None:
+                return math.inf
+            return (
+                self.total_decision_deadline_ms
+                - (time.perf_counter() - decision_started) * 1000.0
+                - self.search_decision_deadline_reserve_ms
+            )
+
+        def abort() -> Move:
+            stats.mlmc_fallback = True
+            stats.mlmc_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+
+        if remaining_budget_ms() < 300.0:
+            return abort()
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        if not moves or any(move.kind != "play" for move in moves):
+            return abort()
+        budget = remaining_budget_ms() - 150.0
+        if not math.isinf(budget) and budget <= 0.0:
+            return abort()
+        (
+            values,
+            _v1_means,
+            _paired_v1_means,
+            _paired_v2_means,
+            completed,
+            level1_ms,
+            level2_ms,
+            worlds1,
+            worlds2,
+        ) = native_mlmc_turn_pair_values(
+            view,
+            moves,
+            mix_seed(self._search_seed, self.decision_index, 0x502),
+            time_budget_ms=None if math.isinf(budget) else budget,
+            level1_worlds=MLMC_LEVEL1_WORLDS,
+            level2_worlds=MLMC_LEVEL2_WORLDS,
+        )
+        if not completed or len(values) != len(moves):
+            return abort()
+        best_index = 0
+        best_value = values[0]
+        for index in range(1, len(values)):
+            if values[index] > best_value:
+                best_index = index
+                best_value = values[index]
+        chosen = moves[best_index]
+        guard_overridden = False
+        if (
+            self.reject_score_sacrifice_override
+            and chosen.score < moves[0].score
+        ):
+            chosen = moves[0]
+            guard_overridden = True
+
+        def same_move(left: Move, right: Move) -> bool:
+            return (
+                left.kind == right.kind
+                and left.placements == right.placements
+                and tuple(sorted(left.exchange)) == tuple(sorted(right.exchange))
+            )
+
+        stats.mlmc_active = True
+        stats.mlmc_candidates = len(moves)
+        stats.mlmc_level1_worlds = int(worlds1)
+        stats.mlmc_level2_worlds = int(worlds2)
+        stats.mlmc_changed_vs_native = not same_move(chosen, native_move)
+        stats.mlmc_selected_not_equity_top = not same_move(chosen, moves[0])
+        stats.mlmc_score_guard_overrides = int(guard_overridden)
+        stats.mlmc_selected_value = float(
+            values[0] if guard_overridden else values[best_index]
+        )
+        stats.mlmc_level1_ms = float(level1_ms)
+        stats.mlmc_level2_ms = float(level2_ms)
+        stats.mlmc_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        return chosen
+
     def _choose_exact_small_bag(
         self, view: PublicView, stats: SearchStats, started: float
     ) -> Move | None:
@@ -4173,6 +4350,15 @@ class SearchAgent:
                 and int(view.opponent_rack_size) > 0
             ):
                 move = self._apply_bingo_access_residual(
+                    view, move, stats, started
+                )
+            if (
+                self.mlmc_turn_pair
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+                and move is not None
+            ):
+                move = self._apply_mlmc_turn_pair(
                     view, move, stats, started
                 )
             anytime_exact_attempted = False

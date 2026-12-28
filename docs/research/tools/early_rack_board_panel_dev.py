@@ -26,6 +26,7 @@ def parse_args():
     p.add_argument("--learned-guard", action="store_true")
     p.add_argument("--counter-exposure", action="store_true")
     p.add_argument("--bingo-access", action="store_true")
+    p.add_argument("--mlmc-turn-pair", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -61,6 +62,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-reply-counter-exposure"]
     elif args.bingo_access:
         candidate = ["--search-bingo-access-residual"]
+    elif args.mlmc_turn_pair:
+        candidate = ["--search-mlmc-turn-pair"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -161,6 +164,22 @@ def aggregate(args):
             "cand_ba_realized_bingos": int(add(cand, "realized_bingos")),
             "ctrl_ba_realized_bingos": int(add(ctrl, "realized_bingos")),
             "ctrl_ba_active": int(add(ctrl, "bingo_access_active")),
+            "cand_mlmc_eligible": int(add(cand, "mlmc_eligible")),
+            "cand_mlmc_active": int(add(cand, "mlmc_active")),
+            "cand_mlmc_fallbacks": int(add(cand, "mlmc_fallbacks")),
+            "cand_mlmc_candidates": int(add(cand, "mlmc_candidates")),
+            "cand_mlmc_instances": int(add(cand, "mlmc_instances")),
+            "cand_mlmc_level1_worlds": int(add(cand, "mlmc_level1_worlds")),
+            "cand_mlmc_level2_worlds": int(add(cand, "mlmc_level2_worlds")),
+            "cand_mlmc_changed_vs_native": int(add(cand, "mlmc_changed_vs_native")),
+            "cand_mlmc_not_equity_top": int(add(cand, "mlmc_selected_not_equity_top")),
+            "cand_mlmc_guard_overrides": int(add(cand, "mlmc_score_guard_overrides")),
+            "cand_mlmc_selected_value_sum": add(cand, "mlmc_selected_value_sum"),
+            "cand_mlmc_level1_ms": add(cand, "mlmc_level1_ms"),
+            "cand_mlmc_level2_ms": add(cand, "mlmc_level2_ms"),
+            "cand_mlmc_elapsed_ms": add(cand, "mlmc_elapsed_ms"),
+            "ctrl_mlmc_active": int(add(ctrl, "mlmc_active")),
+            "ctrl_mlmc_changed_vs_native": int(add(ctrl, "mlmc_changed_vs_native")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -233,6 +252,33 @@ def aggregate(args):
         "cand_ba_elapsed_ms_total": round(sum(r["cand_ba_elapsed_ms"] for r in rows), 3),
         "cand_ba_realized_bingos_total": sum(r["cand_ba_realized_bingos"] for r in rows),
         "ctrl_ba_realized_bingos_total": sum(r["ctrl_ba_realized_bingos"] for r in rows),
+        "cand_mlmc_eligible_total": sum(r["cand_mlmc_eligible"] for r in rows),
+        "cand_mlmc_active_total": sum(r["cand_mlmc_active"] for r in rows),
+        "cand_mlmc_fallbacks_total": sum(r["cand_mlmc_fallbacks"] for r in rows),
+        "cand_mlmc_candidates_total": sum(r["cand_mlmc_candidates"] for r in rows),
+        "cand_mlmc_instances_total": sum(r["cand_mlmc_instances"] for r in rows),
+        "cand_mlmc_level1_worlds_total": sum(r["cand_mlmc_level1_worlds"] for r in rows),
+        "cand_mlmc_level2_worlds_total": sum(r["cand_mlmc_level2_worlds"] for r in rows),
+        "cand_mlmc_changed_vs_native_total": sum(r["cand_mlmc_changed_vs_native"] for r in rows),
+        "cand_mlmc_not_equity_top_total": sum(r["cand_mlmc_not_equity_top"] for r in rows),
+        "cand_mlmc_guard_overrides_total": sum(r["cand_mlmc_guard_overrides"] for r in rows),
+        "cand_mlmc_selected_value_sum": round(sum(r["cand_mlmc_selected_value_sum"] for r in rows), 6),
+        "cand_mlmc_level1_ms_total": round(sum(r["cand_mlmc_level1_ms"] for r in rows), 3),
+        "cand_mlmc_level2_ms_total": round(sum(r["cand_mlmc_level2_ms"] for r in rows), 3),
+        "cand_mlmc_elapsed_ms_total": round(sum(r["cand_mlmc_elapsed_ms"] for r in rows), 3),
+        "ctrl_mlmc_active_total": sum(r["ctrl_mlmc_active"] for r in rows),
+        "ctrl_mlmc_changed_vs_native_total": sum(r["ctrl_mlmc_changed_vs_native"] for r in rows),
+        "cand_mlmc_switch_rate_eligible": (
+            sum(r["cand_mlmc_changed_vs_native"] for r in rows)
+            / sum(r["cand_mlmc_active"] for r in rows)
+            if sum(r["cand_mlmc_active"] for r in rows) else None
+        ),
+        "cand_mlmc_all_turn_coverage": (
+            sum(r["cand_mlmc_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "mlmc_turn_pair": bool(args.mlmc_turn_pair),
         "cand_ba_switch_rate_eligible": (
             sum(r["cand_ba_changed_vs_native"] for r in rows)
             / sum(r["cand_ba_active"] for r in rows)

@@ -1976,6 +1976,270 @@ fn distance_ms(started: Instant) -> f64 {
     started.elapsed().as_secs_f64() * 1000.0
 }
 
+pub const MLMC_LEVEL1_WORLDS: usize = 8;
+pub const MLMC_LEVEL2_WORLDS: usize = 2;
+const MLMC_BAG_PREFIX_TOKENS: usize = 16;
+
+fn subtract_placements_counts(
+    base: &[i32; 27],
+    placements: &[(usize, usize, u8, bool)],
+) -> [i32; 27] {
+    let mut out = *base;
+    for &(_, _, letter_idx, is_blank) in placements {
+        let idx = if is_blank { 26 } else { letter_idx as usize };
+        out[idx] -= 1;
+    }
+    out
+}
+
+fn add_index_tokens(base: &[i32; 27], tokens: &[usize]) -> [i32; 27] {
+    let mut out = *base;
+    for &idx in tokens {
+        if idx < 27 {
+            out[idx] += 1;
+        }
+    }
+    out
+}
+
+struct MlMcWorld {
+    opponent_rack: [i32; 27],
+    bag_prefix: Vec<usize>,
+}
+
+/// Multilevel Monte Carlo continuation over complete turn pairs.
+/// Level 1: cheap value after the first opponent reply (net spread + leave
+/// differential at that horizon) over `level1_worlds` coherent public deals.
+/// Level 2: correction `V2 - V1` over the first `level2_worlds` matched paths
+/// after simulating one more complete turn pair with actor-local policies.
+#[allow(clippy::too_many_arguments)]
+pub fn mlmc_turn_pair_values(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    opponent_rack_size: usize,
+    candidate_placements: &[Vec<(usize, usize, u8, bool)>],
+    candidate_scores: &[i32],
+    seed: u64,
+    time_budget_ms: Option<f64>,
+    level1_worlds: usize,
+    level2_worlds: usize,
+    trie: &Trie,
+) -> PyResult<(
+    Vec<f64>,
+    Vec<f64>,
+    Vec<f64>,
+    Vec<f64>,
+    bool,
+    f64,
+    f64,
+    u32,
+    u32,
+)> {
+    if level1_worlds == 0 || level2_worlds == 0 || level2_worlds > level1_worlds {
+        return Err(PyValueError::new_err(
+            "mlmc requires 1 <= level2_worlds <= level1_worlds",
+        ));
+    }
+    let started = Instant::now();
+    let expired = |started: &Instant| {
+        time_budget_ms.is_some_and(|budget| distance_ms(*started) >= budget)
+    };
+    let available = unseen_letter_counts(unseen);
+    let total_unseen: i32 = available.iter().sum();
+    if total_unseen < opponent_rack_size as i32 {
+        return Err(PyValueError::new_err(
+            "mlmc: unseen smaller than opponent rack",
+        ));
+    }
+    let mut worlds = Vec::with_capacity(level1_worlds);
+    for world_index in 0..level1_worlds {
+        if expired(&started) {
+            return Ok((
+                vec![0.0; candidate_placements.len()],
+                vec![0.0; candidate_placements.len()],
+                vec![0.0; candidate_placements.len()],
+                vec![0.0; candidate_placements.len()],
+                false,
+                0.0,
+                0.0,
+                0,
+                0,
+            ));
+        }
+        let mut rng = hash_counts_pair(seed, world_index as u64, 0x5A17_0A11);
+        let opponent_rack = sample_rack_from_counts(&available, opponent_rack_size, &mut rng);
+        let residual_pool = subtract_counts(&available, &opponent_rack);
+        let bag_prefix = sample_rack_prefix_tokens(
+            &residual_pool,
+            MLMC_BAG_PREFIX_TOKENS,
+            &mut rng,
+        );
+        worlds.push(MlMcWorld {
+            opponent_rack,
+            bag_prefix,
+        });
+    }
+    let candidate_count = candidate_placements.len();
+    let mut values = vec![0.0f64; candidate_count];
+    let mut v1_means = vec![0.0f64; candidate_count];
+    let mut paired_v1_means = vec![0.0f64; candidate_count];
+    let mut paired_v2_means = vec![0.0f64; candidate_count];
+    let mut level1_ms = 0.0f64;
+    let mut level2_ms = 0.0f64;
+    let mut completed = true;
+    let mut completed_worlds1 = 0u32;
+    let mut completed_worlds2 = 0u32;
+    for (candidate_index, placements) in candidate_placements.iter().enumerate() {
+        if expired(&started) {
+            completed = false;
+            break;
+        }
+        let draw_count = placements.len();
+        if draw_count == 0 || draw_count > 7 {
+            completed = false;
+            break;
+        }
+        let l1_started = Instant::now();
+        let leave_counts = subtract_placements_counts(rack_counts, placements);
+        if leave_counts.iter().any(|&value| value < 0) {
+            completed = false;
+            break;
+        }
+        let board_after = apply_placements_to_board(board, placements);
+        let masks_after = pack_cross_masks(&board_after, trie);
+        let root_score = *candidate_scores
+            .get(candidate_index)
+            .ok_or_else(|| PyValueError::new_err("mlmc: missing candidate score"))?
+            as f64;
+        let leave_a = rack_counts_to_leave(&leave_counts);
+        level1_ms += l1_started.elapsed().as_secs_f64() * 1000.0;
+        let mut v1_sum = 0.0f64;
+        let mut paired_v1_sum = 0.0f64;
+        let mut paired_v2_sum = 0.0f64;
+        for (world_index, world) in worlds.iter().enumerate() {
+            if expired(&started) {
+                completed = false;
+                break;
+            }
+            let l1_world_started = Instant::now();
+            let reply =
+                generate_plays_best(&board_after, &world.opponent_rack, &masks_after, trie)
+                    .best;
+            let reply_score = reply.as_ref().map(|play| play.score).unwrap_or(0);
+            let opp_leave_counts = match &reply {
+                Some(reply_play) => {
+                    subtract_placements_counts(&world.opponent_rack, &reply_play.placements)
+                }
+                None => world.opponent_rack,
+            };
+            let opp_leave_b1 = rack_counts_to_leave(&opp_leave_counts);
+            let v1 = root_score - reply_score as f64 + leave_a - opp_leave_b1;
+            level1_ms += l1_world_started.elapsed().as_secs_f64() * 1000.0;
+            v1_sum += v1;
+            if world_index < level2_worlds {
+                let l2_world_started = Instant::now();
+                let (board_b1, masks_b1) = match &reply {
+                    Some(reply_play) if !reply_play.placements.is_empty() => {
+                        let next = apply_placements_to_board(
+                            &board_after,
+                            &reply_play.placements,
+                        );
+                        let masks = pack_cross_masks(&next, trie);
+                        (next, masks)
+                    }
+                    _ => (board_after, masks_after.clone()),
+                };
+                if world.bag_prefix.len() < draw_count {
+                    completed = false;
+                    break;
+                }
+                let our_draw_tokens = &world.bag_prefix[..draw_count];
+                let rack1 = add_index_tokens(&leave_counts, our_draw_tokens);
+                let opp_draw_count = reply
+                    .as_ref()
+                    .map(|play| play.placements.len())
+                    .unwrap_or(0);
+                if world.bag_prefix.len() < draw_count + opp_draw_count {
+                    completed = false;
+                    break;
+                }
+                let opponent_draw_tokens =
+                    &world.bag_prefix[draw_count..draw_count + opp_draw_count];
+                let opp_rack1 = add_index_tokens(&opp_leave_counts, opponent_draw_tokens);
+                let our_counter =
+                    generate_plays_best_static_equity(&board_b1, &rack1, &masks_b1, trie)
+                        .best;
+                let (counter_score, counter_leave, board_c, masks_c) = match &our_counter {
+                    Some(counter_play) if !counter_play.placements.is_empty() => {
+                        let leave_letters = subtract_placements_counts(
+                            &rack1,
+                            &counter_play.placements,
+                        );
+                        let next = apply_placements_to_board(
+                            &board_b1,
+                            &counter_play.placements,
+                        );
+                        let masks = pack_cross_masks(&next, trie);
+                        (
+                            counter_play.score,
+                            rack_counts_to_leave(&leave_letters),
+                            next,
+                            masks,
+                        )
+                    }
+                    _ => (0, rack_counts_to_leave(&rack1), board_b1, masks_b1),
+                };
+                let reply2 =
+                    generate_plays_best(&board_c, &opp_rack1, &masks_c, trie).best;
+                let reply2_score = reply2.as_ref().map(|play| play.score).unwrap_or(0);
+                let opp_leave_d2 = match &reply2 {
+                    Some(play) => rack_counts_to_leave(&subtract_placements_counts(
+                        &opp_rack1,
+                        &play.placements,
+                    )),
+                    None => rack_counts_to_leave(&opp_rack1),
+                };
+                let v2 = root_score - reply_score as f64 + counter_score as f64
+                    - reply2_score as f64 + counter_leave - opp_leave_d2;
+                level2_ms += l2_world_started.elapsed().as_secs_f64() * 1000.0;
+                paired_v1_sum += v1;
+                paired_v2_sum += v2;
+            }
+        }
+        if !completed {
+            break;
+        }
+        let v1_mean = v1_sum / level1_worlds as f64;
+        let paired_v1_mean = paired_v1_sum / level2_worlds as f64;
+        let paired_v2_mean = paired_v2_sum / level2_worlds as f64;
+        let correction_mean = paired_v2_mean - paired_v1_mean;
+        values[candidate_index] = v1_mean + correction_mean;
+        v1_means[candidate_index] = v1_mean;
+        paired_v1_means[candidate_index] = paired_v1_mean;
+        paired_v2_means[candidate_index] = paired_v2_mean;
+    }
+    if !completed {
+        values.fill(0.0);
+    } else {
+        completed_worlds1 = level1_worlds as u32;
+        completed_worlds2 = level2_worlds as u32;
+    }
+    Ok((
+        values,
+        v1_means,
+        paired_v1_means,
+        paired_v2_means,
+        completed,
+        level1_ms,
+        level2_ms,
+        completed_worlds1,
+        completed_worlds2,
+    ))
+}
+
+
+
 #[derive(Clone, Copy, Default)]
 pub struct CounterExposureStats {
     pub active_decisions: u64,

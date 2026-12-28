@@ -278,6 +278,78 @@ def native_bingo_access_residuals(
 
 
 @_native_call
+def native_mlmc_turn_pair_values(
+    view,
+    moves,
+    seed: int,
+    *,
+    time_budget_ms: float | None = None,
+    level1_worlds: int | None = None,
+    level2_worlds: int | None = None,
+) -> tuple[list[float], list[float], list[float], list[float], bool, float, float, int, int]:
+    """Native multilevel turn-pair rollout values for candidate moves (S02)."""
+    import scrabble_native
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    placements = [
+        [
+            (
+                int(p.row),
+                int(p.col),
+                LETTERS.index(p.letter.upper()),
+                bool(p.is_blank),
+            )
+            for p in move.placements
+        ]
+        for move in moves
+    ]
+    scores = [int(move.score) for move in moves]
+    unseen = [
+        (str(token), int(count))
+        for token, count in sorted(view.unseen.items())
+        if int(count) > 0
+    ]
+    kwargs = {}
+    if level1_worlds is not None:
+        kwargs["level1_worlds"] = int(level1_worlds)
+    if level2_worlds is not None:
+        kwargs["level2_worlds"] = int(level2_worlds)
+    (
+        values,
+        v1_means,
+        paired_v1_means,
+        paired_v2_means,
+        completed,
+        level1_ms,
+        level2_ms,
+        worlds1,
+        worlds2,
+    ) = scrabble_native.mlmc_turn_pair_values(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        int(view.opponent_rack_size),
+        placements,
+        scores,
+        int(seed),
+        time_budget_ms=time_budget_ms,
+        **kwargs,
+    )
+    return (
+        list(values),
+        list(v1_means),
+        list(paired_v1_means),
+        list(paired_v2_means),
+        bool(completed),
+        float(level1_ms),
+        float(level2_ms),
+        int(worlds1),
+        int(worlds2),
+    )
+
+
+@_native_call
 def native_board_has_legal_bingos(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
 ) -> list[bool]:
