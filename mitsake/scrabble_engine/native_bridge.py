@@ -1019,6 +1019,7 @@ def native_search_choose(
         root_score_diff=view.scores[view.player] - view.scores[1 - view.player],
         enable_immediate_rackout=bool(getattr(agent, "immediate_rackout_override", False)),
         double_rackout=view.endgame_mode == "wespa_double",
+        reply_equity=bool(getattr(agent, "reply_eval", "max_score") == "max_equity"),
     )
     elapsed = time.perf_counter() - started
     agent.last_native_rollout_candidate_estimates = candidate_estimates

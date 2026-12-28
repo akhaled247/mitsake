@@ -1,0 +1,140 @@
+"""Fresh local development panel: champion vs depth-1 max_equity reply model."""
+from __future__ import annotations
+
+import argparse, json, os, random, statistics, subprocess, time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+MITS = REPO / "mitsake"
+PY = MITS / ".venv" / "Scripts" / "python.exe"
+SCRIPT = MITS / "scripts" / "ex043_macondo_panel.py"
+
+
+def parse_args():
+    p = argparse.ArgumentParser()
+    p.add_argument("--base-seed", type=int, default=987000001)
+    p.add_argument("--clusters", type=int, default=10)
+    p.add_argument("--chunk-clusters", type=int, default=5)
+    p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--deadline-ms", type=int, default=2000)
+    p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\reply_equity_panel_10"))
+    return p.parse_args()
+
+
+def run_task(args, arm, start, count):
+    stem = f"{arm}_{start}_{count}"
+    panel = args.out / f"{stem}_panel.json"
+    progress = args.out / f"{stem}_progress.jsonl"
+    stdout = args.out / f"{stem}_stdout.log"
+    stderr = args.out / f"{stem}_stderr.log"
+    if panel.exists():
+        return {"arm": arm, "start": start, "count": count, "status": "exists"}
+    common = [
+        "--seat-swap-pairs", "--preserve-agent-racks",
+        "--macondo-dir", str(REPO / ".tools" / "macondo-v1.0.8" / "unpacked"),
+        "--macondo-exe", str(REPO / ".tools" / "macondo-v1.0.8" / "unpacked" / "macondo-zig.exe"),
+        "--macondo-opponent", "macondo-zig-auto",
+        "--opponent-version", "macondo-zig-v1.0.8+NWL23",
+        "--siu-data-path", str(REPO / ".tools" / "macondo-v1.0.8" / "unpacked" / "data"),
+        "--siu-model", "macondo-tf",
+        "--siu-threads", "4", "--siu-onnx-threads", "1",
+        "--siu-movetime-ms", str(args.deadline_ms),
+        "--search-workers", "4",
+        "--search-total-decision-deadline-ms", str(args.deadline_ms),
+        "--search-cooperative-movegen-deadline",
+        "--search-decision-deadline-reserve-ms", "20",
+        "--search-warmup-native",
+    ]
+    candidate = ["--search-reply-eval", "max_equity"]
+    cmd = [str(PY), str(SCRIPT), "--base-seed", str(start), "--games", str(2 * count),
+           "--experiment-id", f"EXPL_REPLY_EQUITY_{arm}", "--json-out", str(panel),
+           "--progress-jsonl-out", str(progress), "--overwrite", *common,
+           *(candidate if arm == "candidate" else [])]
+    env = os.environ.copy(); env["SCRABBLE_ENGINE"] = "rust"; env["MITSAKE_SEARCH_PARALLEL_WORKERS"] = "4"
+    t0 = time.time()
+    with stdout.open("w", encoding="utf-8") as out, stderr.open("w", encoding="utf-8") as err:
+        proc = subprocess.run(cmd, cwd=MITS, env=env, stdout=out, stderr=err)
+    return {"arm": arm, "start": start, "count": count, "status": proc.returncode, "elapsed": round(time.time() - t0, 1)}
+
+
+def aggregate(args):
+    panels = {"control": {}, "candidate": {}}
+    for arm in ("control", "candidate"):
+        for path in sorted(args.out.glob(f"{arm}_*_panel.json")):
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+            for game in data["games_detail"]:
+                panels[arm].setdefault(int(game["seed"]), []).append(game)
+    seeds = sorted(set(panels["control"]) & set(panels["candidate"]))
+    rows = []
+    for seed in seeds:
+        ctrl, cand = panels["control"][seed], panels["candidate"][seed]
+        if len(ctrl) != 2 or len(cand) != 2:
+            print("incomplete", seed, len(ctrl), len(cand)); continue
+        mp = lambda g: 1.0 if g["spread_search"] > 0 else 0.5 if g["spread_search"] == 0 else 0.0
+        rows.append({
+            "seed": seed,
+            "ctrl_mp": sum(mp(g) for g in ctrl) / 2,
+            "cand_mp": sum(mp(g) for g in cand) / 2,
+            "dmp": (sum(mp(g) for g in cand) - sum(mp(g) for g in ctrl)) / 2,
+            "ctrl_sp": sum(g["spread_search"] for g in ctrl) / 2,
+            "cand_sp": sum(g["spread_search"] for g in cand) / 2,
+            "dsp": (sum(g["spread_search"] for g in cand) - sum(g["spread_search"] for g in ctrl)) / 2,
+            "ctrl_time": sum(g["search_rollout_elapsed_ms"] for g in ctrl),
+            "cand_time": sum(g["search_rollout_elapsed_ms"] for g in cand),
+            "ctrl_decisions": sum(int(g.get("search_decisions", 0)) for g in ctrl),
+            "cand_decisions": sum(int(g.get("search_decisions", 0)) for g in cand),
+            "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
+            "ctrl_wall": sum(float(g.get("wall_seconds", 0.0)) for g in ctrl),
+            "cand_wall": sum(float(g.get("wall_seconds", 0.0)) for g in cand),
+        })
+    n = len(rows)
+    dmp = [r["dmp"] for r in rows]; dsp = [r["dsp"] for r in rows]
+    rng = random.Random(args.base_seed + 999999)
+    bm = sorted(statistics.fmean(dmp[rng.randrange(n)] for _ in range(n)) for _ in range(20000))
+    bs = sorted(statistics.fmean(dsp[rng.randrange(n)] for _ in range(n)) for _ in range(20000))
+    summary = {
+        "pairs": n,
+        "ctrl_mp_mean": statistics.fmean(r["ctrl_mp"] for r in rows),
+        "cand_mp_mean": statistics.fmean(r["cand_mp"] for r in rows),
+        "delta_mp_mean": statistics.fmean(dmp),
+        "delta_mp_ci95": [bm[500], bm[19499]],
+        "ctrl_spread_mean": statistics.fmean(r["ctrl_sp"] for r in rows),
+        "cand_spread_mean": statistics.fmean(r["cand_sp"] for r in rows),
+        "delta_spread_mean": statistics.fmean(dsp),
+        "delta_spread_ci95": [bs[500], bs[19499]],
+        "ctrl_mean_search_ms_per_pair": statistics.fmean(r["ctrl_time"] for r in rows),
+        "cand_mean_search_ms_per_pair": statistics.fmean(r["cand_time"] for r in rows),
+        "ctrl_decisions_total": sum(r["ctrl_decisions"] for r in rows),
+        "cand_decisions_total": sum(r["cand_decisions"] for r in rows),
+        "max_overrun_ms": max(r["overrun_max"] for r in rows),
+        "ctrl_total_game_wall_s": round(sum(r["ctrl_wall"] for r in rows), 1),
+        "cand_total_game_wall_s": round(sum(r["cand_wall"] for r in rows), 1),
+        "deadline_ms": args.deadline_ms,
+        "chunk_clusters": args.chunk_clusters,
+        "base_seed": args.base_seed,
+        "official_seeds_used": False,
+        "strength_inference_permitted": False,
+    }
+    (args.out / "summary.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+def main():
+    args = parse_args(); args.out.mkdir(parents=True, exist_ok=True)
+    chunks = []; off = 0
+    while off < args.clusters:
+        cnt = min(args.chunk_clusters, args.clusters - off); chunks.append((args.base_seed + off, cnt)); off += cnt
+    tasks = [(arm, start, count) for (start, count) in chunks for arm in ("control", "candidate")]
+    print(f"tasks={len(tasks)} workers={args.workers} deadline_ms={args.deadline_ms}", flush=True)
+    results = []
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for fut in as_completed([pool.submit(run_task, args, *t) for t in tasks]):
+            res = fut.result(); results.append(res); print(json.dumps(res), flush=True)
+    if any(r["status"] not in (0, "exists") for r in results):
+        raise SystemExit(1)
+    aggregate(args)
+
+
+if __name__ == "__main__":
+    main()

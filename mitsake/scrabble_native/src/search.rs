@@ -1694,6 +1694,7 @@ pub fn search_choose_legacy(
     root_score_diff: Option<i32>,
     enable_immediate_rackout: bool,
     double_rackout: bool,
+    reply_equity: bool,
 ) -> PyResult<(
     Option<ScoredPlacement>,
     Py<PyAny>,
@@ -1703,6 +1704,16 @@ pub fn search_choose_legacy(
     bool,
 )> {
     let started = Instant::now();
+    if reply_equity
+        && (pair_trial_samples
+            || pair_trial_extra_roots > 0
+            || endgame_aware_eval
+            || pre_endgame_aware_eval)
+    {
+        return Err(PyValueError::new_err(
+            "reply_equity requires single-arm legacy equity search without late-game overrides",
+        ));
+    }
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
         return Ok((None, rng_state, 0, Vec::new(), None, false));
@@ -1967,6 +1978,7 @@ pub fn search_choose_legacy(
         } else {
             None
         };
+        let our_equity = reply_equity.then(|| equity(board, rack_counts, play));
         if endgame_active && leave_letters.is_empty() {
             let mean = play.score as f64 + 2.0 * opp_face;
             candidate_estimates.push((play.score, mean));
@@ -1995,9 +2007,27 @@ pub fn search_choose_legacy(
                 rack_counts_from_tokens(&sampled)
             };
             let reply_masks = pack_cross_masks(&board_after, trie);
-            let reply = generate_plays_max_score(&board_after, &reply_counts, &reply_masks, trie);
-            let leave_term = endgame_leave.unwrap_or(leave);
-            let value = play.score as f64 - reply.max_score as f64 + leave_term + pre_endgame_adj;
+            let value = if reply_equity {
+                let reply_equity_value = generate_plays_best_static_equity(
+                    &board_after,
+                    &reply_counts,
+                    &reply_masks,
+                    trie,
+                )
+                .best
+                .map(|reply| equity(&board_after, &reply_counts, &reply))
+                .unwrap_or(0.0);
+                our_equity.unwrap_or(0.0) - reply_equity_value
+            } else {
+                let reply = generate_plays_max_score(
+                    &board_after,
+                    &reply_counts,
+                    &reply_masks,
+                    trie,
+                );
+                let leave_term = endgame_leave.unwrap_or(leave);
+                play.score as f64 - reply.max_score as f64 + leave_term + pre_endgame_adj
+            };
             total += value;
             completed_trials += 1;
             if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
@@ -8932,6 +8962,7 @@ pub fn search_choose_depth2(
                     false,
                     false,
                     None,
+                    false,
                     false,
                     false,
                 )?;

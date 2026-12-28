@@ -66,3 +66,27 @@ def test_search_agent_reply_eval_modes_are_deterministic():
     a = SearchAgent(seed=3, candidates=3, trials=2, exact_endgame=False, reply_eval="max_equity").choose(view)
     b = SearchAgent(seed=3, candidates=3, trials=2, exact_endgame=False, reply_eval="max_equity").choose(view)
     assert a.placement_key() == b.placement_key()
+
+
+def test_rust_max_equity_reply_uses_native_path(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = Game.new(WORDS, seed=11)
+    view = game.public_view()
+    kwargs = dict(
+        seed=3,
+        candidates=3,
+        trials=2,
+        exact_endgame=False,
+        reply_eval="max_equity",
+        rollout_utility="legacy",
+        total_decision_deadline_ms=2000.0,
+        search_decision_deadline_reserve_ms=20.0,
+        search_cooperative_movegen_deadline=True,
+    )
+    first = SearchAgent(**kwargs)
+    move = first.choose(view)
+    second = SearchAgent(**kwargs)
+    assert move.placement_key() == second.choose(view).placement_key()
+    assert first.last_stats is not None
+    assert first.last_stats.native_search_call_ms > 0.0
+    assert first.last_stats.decision_deadline_overrun_ms == 0.0

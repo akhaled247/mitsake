@@ -2229,8 +2229,25 @@ class SearchAgent:
             and pair_ok
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
-            and self.reply_eval in ("max_score", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
+            and self.reply_eval in ("max_score", "max_equity", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
             and self.rollout_utility == "legacy"
+            and (
+                self.reply_eval != "max_equity"
+                or (
+                    self.rollout_depth == 1
+                    and not self.pair_trial_samples
+                    and self.pair_trial_extra_roots == 0
+                    and self.opponent_rack_model == "uniform"
+                    and not self.endgame_aware_eval
+                    and not self.pre_endgame_aware_eval
+                    and not self.terminal_rollout_eval
+                    and not self.bagless_horizon_endgame
+                    and not self.bagless_wdl_certification
+                    and self.exact_small_bag_enumeration_max == 0
+                    and self.search_clock_policy == "flat"
+                    and not self.isolated_trial_sampling
+                )
+            )
             and (ignore_decision_trace or not self.decision_trace or self.rollout_depth == 2)
             and self.candidate_pool in (
                 "equity", "equity_score_union", "equity4_score8", "equity4_score8_budget96",
