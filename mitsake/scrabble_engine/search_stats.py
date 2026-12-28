@@ -198,6 +198,13 @@ class SearchStats:
     exact_small_bag_score_guard_overrides: int = 0
     exact_small_bag_selected_not_equity_top: bool = False
     exact_small_bag_elapsed_ms: float = 0.0
+    early_rack_board_trajectory_active: bool = False
+    early_rack_board_trajectory_aborted: bool = False
+    early_rack_board_trajectory_worlds: int = 0
+    early_rack_board_trajectory_candidates: int = 0
+    early_rack_board_trajectory_score_guard_overrides: int = 0
+    early_rack_board_trajectory_selected_not_equity_top: bool = False
+    early_rack_board_trajectory_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -400,6 +407,13 @@ class SearchStats:
             "exact_small_bag_score_guard_overrides": self.exact_small_bag_score_guard_overrides,
             "exact_small_bag_selected_not_equity_top": self.exact_small_bag_selected_not_equity_top,
             "exact_small_bag_elapsed_ms": round(self.exact_small_bag_elapsed_ms, 3),
+            "early_rack_board_trajectory_active": self.early_rack_board_trajectory_active,
+            "early_rack_board_trajectory_aborted": self.early_rack_board_trajectory_aborted,
+            "early_rack_board_trajectory_worlds": self.early_rack_board_trajectory_worlds,
+            "early_rack_board_trajectory_candidates": self.early_rack_board_trajectory_candidates,
+            "early_rack_board_trajectory_score_guard_overrides": self.early_rack_board_trajectory_score_guard_overrides,
+            "early_rack_board_trajectory_selected_not_equity_top": self.early_rack_board_trajectory_selected_not_equity_top,
+            "early_rack_board_trajectory_elapsed_ms": round(self.early_rack_board_trajectory_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

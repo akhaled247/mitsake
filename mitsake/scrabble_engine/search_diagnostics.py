@@ -75,6 +75,40 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "exact_small_bag_elapsed_ms": round(
             float(getattr(agent, "cumulative_exact_small_bag_elapsed_ms", 0.0)), 3
         ),
+        "early_rack_board_trajectory_decisions": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_decisions", 0)
+        ),
+        "early_rack_board_trajectory_aborted": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_aborted", 0)
+        ),
+        "early_rack_board_trajectory_worlds": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_worlds", 0)
+        ),
+        "early_rack_board_trajectory_candidates": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_candidates", 0)
+        ),
+        "early_rack_board_trajectory_score_guard_overrides": int(
+            getattr(
+                agent,
+                "cumulative_early_rack_board_trajectory_score_guard_overrides",
+                0,
+            )
+        ),
+        "early_rack_board_trajectory_selected_not_equity_top": int(
+            getattr(
+                agent,
+                "cumulative_early_rack_board_trajectory_selected_not_equity_top",
+                0,
+            )
+        ),
+        "early_rack_board_trajectory_elapsed_ms": round(
+            float(
+                getattr(
+                    agent, "cumulative_early_rack_board_trajectory_elapsed_ms", 0.0
+                )
+            ),
+            3,
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
@@ -504,6 +538,13 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     exact_small_bag_score_guard_overrides = 0
     exact_small_bag_selected_not_equity_top = 0
     exact_small_bag_elapsed_ms = 0.0
+    early_rack_board_trajectory_decisions = 0
+    early_rack_board_trajectory_aborted = 0
+    early_rack_board_trajectory_worlds = 0
+    early_rack_board_trajectory_candidates = 0
+    early_rack_board_trajectory_score_guard_overrides = 0
+    early_rack_board_trajectory_selected_not_equity_top = 0
+    early_rack_board_trajectory_elapsed_ms = 0.0
     games_with = 0
     effective_caps: list[float] = []
     for row in games:
@@ -782,6 +823,27 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         exact_small_bag_elapsed_ms += float(
             row.get("exact_small_bag_elapsed_ms", 0.0)
         )
+        early_rack_board_trajectory_decisions += int(
+            row.get("early_rack_board_trajectory_decisions", 0)
+        )
+        early_rack_board_trajectory_aborted += int(
+            row.get("early_rack_board_trajectory_aborted", 0)
+        )
+        early_rack_board_trajectory_worlds += int(
+            row.get("early_rack_board_trajectory_worlds", 0)
+        )
+        early_rack_board_trajectory_candidates += int(
+            row.get("early_rack_board_trajectory_candidates", 0)
+        )
+        early_rack_board_trajectory_score_guard_overrides += int(
+            row.get("early_rack_board_trajectory_score_guard_overrides", 0)
+        )
+        early_rack_board_trajectory_selected_not_equity_top += int(
+            row.get("early_rack_board_trajectory_selected_not_equity_top", 0)
+        )
+        early_rack_board_trajectory_elapsed_ms += float(
+            row.get("early_rack_board_trajectory_elapsed_ms", 0.0)
+        )
         for reason, count in row.get("posterior_fallback_reasons", {}).items():
             key = str(reason)
             posterior_fallback_reasons[key] = posterior_fallback_reasons.get(key, 0) + int(count)
@@ -1050,4 +1112,13 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "exact_small_bag_score_guard_overrides_total": exact_small_bag_score_guard_overrides,
         "exact_small_bag_selected_not_equity_top_total": exact_small_bag_selected_not_equity_top,
         "exact_small_bag_elapsed_ms_total": round(exact_small_bag_elapsed_ms, 3),
+        "early_rack_board_trajectory_decisions_total": early_rack_board_trajectory_decisions,
+        "early_rack_board_trajectory_aborted_total": early_rack_board_trajectory_aborted,
+        "early_rack_board_trajectory_worlds_total": early_rack_board_trajectory_worlds,
+        "early_rack_board_trajectory_candidates_total": early_rack_board_trajectory_candidates,
+        "early_rack_board_trajectory_score_guard_overrides_total": early_rack_board_trajectory_score_guard_overrides,
+        "early_rack_board_trajectory_selected_not_equity_top_total": early_rack_board_trajectory_selected_not_equity_top,
+        "early_rack_board_trajectory_elapsed_ms_total": round(
+            early_rack_board_trajectory_elapsed_ms, 3
+        ),
     }
