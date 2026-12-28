@@ -175,6 +175,15 @@ def main(argv: list[str] | None = None) -> int:
         choices=("min", "mean"),
         default="min",
     )
+    parser.add_argument("--search-bagless-wdl-certification", action="store_true")
+    parser.add_argument("--search-bagless-wdl-certification-min-tiles", type=int, default=7)
+    parser.add_argument("--search-bagless-wdl-certification-max-tiles", type=int, default=10)
+    parser.add_argument("--search-bagless-wdl-certification-margin-limit", type=int, default=30)
+    parser.add_argument(
+        "--search-bagless-wdl-certification-candidate-budget-ms",
+        type=float,
+        default=3000.0,
+    )
     parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
@@ -627,6 +636,28 @@ def main(argv: list[str] | None = None) -> int:
     search_terminal_rollout_bagless_opponent_reply_aggregate = str(
         args.search_terminal_rollout_bagless_opponent_reply_aggregate
     )
+    search_bagless_wdl_certification = bool(args.search_bagless_wdl_certification)
+    search_bagless_wdl_certification_min_tiles = int(
+        args.search_bagless_wdl_certification_min_tiles
+    )
+    search_bagless_wdl_certification_max_tiles = int(
+        args.search_bagless_wdl_certification_max_tiles
+    )
+    search_bagless_wdl_certification_margin_limit = int(
+        args.search_bagless_wdl_certification_margin_limit
+    )
+    search_bagless_wdl_certification_candidate_budget_ms = float(
+        args.search_bagless_wdl_certification_candidate_budget_ms
+    )
+    if (
+        not 0 <= search_bagless_wdl_certification_min_tiles
+        <= search_bagless_wdl_certification_max_tiles <= 14
+    ):
+        parser.error("--search-bagless-wdl-certification tile range invalid")
+    if search_bagless_wdl_certification_margin_limit < 0:
+        parser.error("--search-bagless-wdl-certification-margin-limit must be nonnegative")
+    if search_bagless_wdl_certification_candidate_budget_ms <= 0:
+        parser.error("--search-bagless-wdl-certification-candidate-budget-ms must be positive")
     if not 0 <= search_terminal_rollout_bagless_min_tiles <= search_terminal_rollout_bagless_max_tiles <= 14:
         parser.error("--search-terminal-rollout-bagless tile range must satisfy 0 <= min <= max <= 14")
     if not 1 <= search_terminal_rollout_bagless_candidates <= 64:
@@ -853,6 +884,11 @@ def main(argv: list[str] | None = None) -> int:
             search_terminal_rollout_bagless_candidates=search_terminal_rollout_bagless_candidates,
             search_terminal_rollout_bagless_opponent_replies=search_terminal_rollout_bagless_opponent_replies,
             search_terminal_rollout_bagless_opponent_reply_aggregate=search_terminal_rollout_bagless_opponent_reply_aggregate,
+            search_bagless_wdl_certification=search_bagless_wdl_certification,
+            search_bagless_wdl_certification_min_tiles=search_bagless_wdl_certification_min_tiles,
+            search_bagless_wdl_certification_max_tiles=search_bagless_wdl_certification_max_tiles,
+            search_bagless_wdl_certification_margin_limit=search_bagless_wdl_certification_margin_limit,
+            search_bagless_wdl_certification_candidate_budget_ms=search_bagless_wdl_certification_candidate_budget_ms,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -955,6 +991,11 @@ def main(argv: list[str] | None = None) -> int:
     report["search_terminal_rollout_bagless_candidates"] = search_terminal_rollout_bagless_candidates
     report["search_terminal_rollout_bagless_opponent_replies"] = search_terminal_rollout_bagless_opponent_replies
     report["search_terminal_rollout_bagless_opponent_reply_aggregate"] = search_terminal_rollout_bagless_opponent_reply_aggregate
+    report["search_bagless_wdl_certification"] = search_bagless_wdl_certification
+    report["search_bagless_wdl_certification_min_tiles"] = search_bagless_wdl_certification_min_tiles
+    report["search_bagless_wdl_certification_max_tiles"] = search_bagless_wdl_certification_max_tiles
+    report["search_bagless_wdl_certification_margin_limit"] = search_bagless_wdl_certification_margin_limit
+    report["search_bagless_wdl_certification_candidate_budget_ms"] = search_bagless_wdl_certification_candidate_budget_ms
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

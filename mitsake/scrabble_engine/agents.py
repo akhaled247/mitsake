@@ -490,6 +490,11 @@ class SearchAgent:
         terminal_rollout_bagless_candidates: int = 24,
         terminal_rollout_bagless_opponent_replies: int = 1,
         terminal_rollout_bagless_opponent_reply_aggregate: str = "min",
+        bagless_wdl_certification: bool = False,
+        bagless_wdl_certification_min_tiles: int = 7,
+        bagless_wdl_certification_max_tiles: int = 10,
+        bagless_wdl_certification_margin_limit: int = 30,
+        bagless_wdl_certification_candidate_budget_ms: float = 3000.0,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1477,6 +1482,37 @@ class SearchAgent:
                 "terminal_rollout_bagless_opponent_reply_aggregate must be 'min' or 'mean'"
             )
         if (
+            isinstance(bagless_wdl_certification_min_tiles, bool)
+            or isinstance(bagless_wdl_certification_max_tiles, bool)
+            or not 0 <= int(bagless_wdl_certification_min_tiles)
+            <= int(bagless_wdl_certification_max_tiles)
+            <= 14
+        ):
+            raise ValueError(
+                "bagless_wdl_certification tile range must satisfy 0 <= min <= max <= 14"
+            )
+        if int(bagless_wdl_certification_margin_limit) < 0:
+            raise ValueError("bagless_wdl_certification_margin_limit must be nonnegative")
+        if (
+            not math.isfinite(float(bagless_wdl_certification_candidate_budget_ms))
+            or float(bagless_wdl_certification_candidate_budget_ms) <= 0.0
+        ):
+            raise ValueError(
+                "bagless_wdl_certification_candidate_budget_ms must be finite and positive"
+            )
+        if bagless_wdl_certification and not rust_engine_enabled():
+            raise ValueError(
+                "bagless_wdl_certification requires the Rust search backend"
+            )
+        if bagless_wdl_certification and candidate_pool != "equity":
+            raise ValueError(
+                "bagless_wdl_certification requires candidate_pool='equity'"
+            )
+        if bagless_wdl_certification and terminal_rollout_eval:
+            raise ValueError(
+                "bagless_wdl_certification cannot be combined with terminal_rollout_eval"
+            )
+        if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
             or terminal_rollout_worlds < 1
@@ -1509,6 +1545,19 @@ class SearchAgent:
         )
         self.terminal_rollout_bagless_opponent_reply_aggregate = str(
             terminal_rollout_bagless_opponent_reply_aggregate
+        )
+        self.bagless_wdl_certification = bool(bagless_wdl_certification)
+        self.bagless_wdl_certification_min_tiles = int(
+            bagless_wdl_certification_min_tiles
+        )
+        self.bagless_wdl_certification_max_tiles = int(
+            bagless_wdl_certification_max_tiles
+        )
+        self.bagless_wdl_certification_margin_limit = int(
+            bagless_wdl_certification_margin_limit
+        )
+        self.bagless_wdl_certification_candidate_budget_ms = float(
+            bagless_wdl_certification_candidate_budget_ms
         )
         self.candidates = candidates
         self.trials = trials
@@ -1708,6 +1757,11 @@ class SearchAgent:
         self.cumulative_terminal_rollout_worlds_completed = 0
         self.cumulative_terminal_rollout_fallback_count = 0
         self.cumulative_terminal_rollout_elapsed_ms = 0.0
+        self.cumulative_bagless_wdl_certification_decisions = 0
+        self.cumulative_bagless_wdl_certification_attempts = 0
+        self.cumulative_bagless_wdl_certification_completions = 0
+        self.cumulative_bagless_wdl_certification_changed = 0
+        self.cumulative_bagless_wdl_certification_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -1979,6 +2033,21 @@ class SearchAgent:
         self.cumulative_terminal_rollout_worlds_completed += stats.terminal_rollout_worlds_completed
         self.cumulative_terminal_rollout_fallback_count += int(stats.terminal_rollout_fallback)
         self.cumulative_terminal_rollout_elapsed_ms += stats.terminal_rollout_elapsed_ms
+        self.cumulative_bagless_wdl_certification_decisions += int(
+            stats.bagless_wdl_certification_active
+        )
+        self.cumulative_bagless_wdl_certification_attempts += int(
+            stats.bagless_wdl_certification_attempts
+        )
+        self.cumulative_bagless_wdl_certification_completions += int(
+            stats.bagless_wdl_certification_completions
+        )
+        self.cumulative_bagless_wdl_certification_changed += int(
+            stats.bagless_wdl_certification_selected_changed
+        )
+        self.cumulative_bagless_wdl_certification_elapsed_ms += (
+            stats.bagless_wdl_certification_elapsed_ms
+        )
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
@@ -2340,6 +2409,125 @@ class SearchAgent:
         self.decision_index += 1
         _remember_placement_key(self, move)
         return move
+
+    def _apply_bagless_wdl_certification(
+        self, view: PublicView, move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .native_bridge import (
+            native_prove_endgame_outcome_bounded,
+            native_rank_search_candidates,
+        )
+
+        t0 = time.perf_counter()
+        decision_started = (
+            self._active_decision_started
+            if self._active_decision_started is not None
+            else started
+        )
+
+        def remaining_budget_ms() -> float:
+            if self.total_decision_deadline_ms is None:
+                return self.bagless_wdl_certification_candidate_budget_ms
+            elapsed_ms = (time.perf_counter() - decision_started) * 1000.0
+            return min(
+                self.bagless_wdl_certification_candidate_budget_ms,
+                self.total_decision_deadline_ms
+                - elapsed_ms
+                - self.search_decision_deadline_reserve_ms
+                - 5.0,
+            )
+
+        def same_move(left: Move, right: Move) -> bool:
+            if left.kind != right.kind or len(left.placements) != len(right.placements):
+                return False
+            lp = sorted(
+                (p.row, p.col, p.letter, bool(p.is_blank)) for p in left.placements
+            )
+            rp = sorted(
+                (p.row, p.col, p.letter, bool(p.is_blank)) for p in right.placements
+            )
+            return lp == rp and tuple(sorted(left.exchange)) == tuple(
+                sorted(right.exchange)
+            )
+
+        def prove(candidate: Move) -> int | None:
+            stats.bagless_wdl_certification_attempts += 1
+            game = game_from_public_view(view)
+            game.apply(candidate)
+            if game.over:
+                diff = int(
+                    game.scores[view.player] - game.scores[1 - view.player]
+                )
+                category = 1 if diff > 0 else 0 if diff == 0 else -1
+                stats.bagless_wdl_certification_completions += 1
+                return category
+            budget_ms = remaining_budget_ms()
+            if budget_ms < 5.0:
+                return None
+            category, _nodes, completed, _elapsed = (
+                native_prove_endgame_outcome_bounded(
+                    game,
+                    root_player=view.player,
+                    time_budget_ms=max(1, int(budget_ms)),
+                    max_rack_tiles=self.bagless_wdl_certification_max_tiles,
+                )
+            )
+            if completed and category is not None:
+                stats.bagless_wdl_certification_completions += 1
+                return int(category)
+            return None
+
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        if moves and not any(same_move(m, move) for m in moves):
+            moves.append(move)
+        if not moves:
+            stats.bagless_wdl_certification_active = True
+            stats.bagless_wdl_certification_selected_changed = False
+            stats.bagless_wdl_certification_elapsed_ms = (
+                time.perf_counter() - t0
+            ) * 1000.0
+            return move
+        ctrl_idx = next(i for i, m in enumerate(moves) if same_move(m, move))
+        control_category = prove(move)
+        selected = move
+        selected_category = control_category
+        best_draw: Move | None = None
+        if control_category != 1:
+            for index, candidate in enumerate(moves):
+                if index == ctrl_idx:
+                    continue
+                if remaining_budget_ms() < 5.0:
+                    break
+                category = prove(candidate)
+                if category == 1:
+                    selected = candidate
+                    selected_category = 1
+                    break
+                if category == 0 and best_draw is None:
+                    best_draw = candidate
+            if (
+                selected is move
+                and control_category == -1
+                and best_draw is not None
+            ):
+                selected = best_draw
+                selected_category = 0
+        stats.bagless_wdl_certification_active = True
+        stats.bagless_wdl_certification_selected_changed = not same_move(
+            selected, move
+        )
+        stats.bagless_wdl_certification_control_category = control_category
+        stats.bagless_wdl_certification_selected_category = selected_category
+        stats.bagless_wdl_certification_elapsed_ms = (
+            time.perf_counter() - t0
+        ) * 1000.0
+        return selected
 
     def choose(self, view: PublicView) -> Move:
         full_decision_started = time.perf_counter()
@@ -2743,6 +2931,20 @@ class SearchAgent:
                     move = ranked[0]
             if move is None:
                 move = _fallback_exchange(view)
+            if (
+                self.bagless_wdl_certification
+                and int(view.bag_count) == 0
+                and self.bagless_wdl_certification_min_tiles
+                <= len(view.rack) + int(view.opponent_rack_size)
+                <= self.bagless_wdl_certification_max_tiles
+                and abs(
+                    int(view.scores[view.player] - view.scores[1 - view.player])
+                )
+                <= self.bagless_wdl_certification_margin_limit
+            ):
+                move = self._apply_bagless_wdl_certification(
+                    view, move, stats, started
+                )
             anytime_exact_attempted = False
             anytime_exact_completed = False
             anytime_exact_nodes = 0

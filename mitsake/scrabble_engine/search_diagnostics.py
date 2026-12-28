@@ -37,6 +37,26 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "terminal_rollout_elapsed_ms": round(
             float(getattr(agent, "cumulative_terminal_rollout_elapsed_ms", 0.0)), 3
         ),
+        "bagless_wdl_certification_decisions": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_decisions", 0)
+        ),
+        "bagless_wdl_certification_attempts": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_attempts", 0)
+        ),
+        "bagless_wdl_certification_completions": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_completions", 0)
+        ),
+        "bagless_wdl_certification_changed": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_changed", 0)
+        ),
+        "bagless_wdl_certification_elapsed_ms": round(
+            float(
+                getattr(
+                    agent, "cumulative_bagless_wdl_certification_elapsed_ms", 0.0
+                )
+            ),
+            3,
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
@@ -455,6 +475,11 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     resample_move_ess_after_sum = 0.0
     draw_conditioned_updates = 0
     draw_conditioned_full_updates = 0
+    bagless_wdl_certification_decisions = 0
+    bagless_wdl_certification_attempts = 0
+    bagless_wdl_certification_completions = 0
+    bagless_wdl_certification_changed = 0
+    bagless_wdl_certification_elapsed_ms = 0.0
     games_with = 0
     effective_caps: list[float] = []
     for row in games:
@@ -706,6 +731,21 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         resample_move_ess_after_sum += float(row.get("resample_move_ess_after_sum", 0.0))
         draw_conditioned_updates += int(row.get("draw_conditioned_updates", 0))
         draw_conditioned_full_updates += int(row.get("draw_conditioned_full_updates", 0))
+        bagless_wdl_certification_decisions += int(
+            row.get("bagless_wdl_certification_decisions", 0)
+        )
+        bagless_wdl_certification_attempts += int(
+            row.get("bagless_wdl_certification_attempts", 0)
+        )
+        bagless_wdl_certification_completions += int(
+            row.get("bagless_wdl_certification_completions", 0)
+        )
+        bagless_wdl_certification_changed += int(
+            row.get("bagless_wdl_certification_changed", 0)
+        )
+        bagless_wdl_certification_elapsed_ms += float(
+            row.get("bagless_wdl_certification_elapsed_ms", 0.0)
+        )
         for reason, count in row.get("posterior_fallback_reasons", {}).items():
             key = str(reason)
             posterior_fallback_reasons[key] = posterior_fallback_reasons.get(key, 0) + int(count)
@@ -961,4 +1001,11 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "draw_conditioned_updates_total": draw_conditioned_updates,
         "draw_conditioned_full_updates_total": draw_conditioned_full_updates,
         "draw_conditioned_full_update_fraction": round(draw_conditioned_full_updates / draw_conditioned_updates, 4) if draw_conditioned_updates else None,
+        "bagless_wdl_certification_decisions_total": bagless_wdl_certification_decisions,
+        "bagless_wdl_certification_attempts_total": bagless_wdl_certification_attempts,
+        "bagless_wdl_certification_completions_total": bagless_wdl_certification_completions,
+        "bagless_wdl_certification_changed_total": bagless_wdl_certification_changed,
+        "bagless_wdl_certification_elapsed_ms_total": round(
+            bagless_wdl_certification_elapsed_ms, 3
+        ),
     }

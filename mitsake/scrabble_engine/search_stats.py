@@ -185,6 +185,13 @@ class SearchStats:
     terminal_rollout_selected_index: int | None = None
     terminal_rollout_fallback: bool = False
     terminal_rollout_elapsed_ms: float = 0.0
+    bagless_wdl_certification_active: bool = False
+    bagless_wdl_certification_attempts: int = 0
+    bagless_wdl_certification_completions: int = 0
+    bagless_wdl_certification_selected_changed: bool = False
+    bagless_wdl_certification_control_category: int | None = None
+    bagless_wdl_certification_selected_category: int | None = None
+    bagless_wdl_certification_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -374,6 +381,13 @@ class SearchStats:
             "terminal_rollout_selected_index": self.terminal_rollout_selected_index,
             "terminal_rollout_fallback": self.terminal_rollout_fallback,
             "terminal_rollout_elapsed_ms": round(self.terminal_rollout_elapsed_ms, 3),
+            "bagless_wdl_certification_active": self.bagless_wdl_certification_active,
+            "bagless_wdl_certification_attempts": self.bagless_wdl_certification_attempts,
+            "bagless_wdl_certification_completions": self.bagless_wdl_certification_completions,
+            "bagless_wdl_certification_selected_changed": self.bagless_wdl_certification_selected_changed,
+            "bagless_wdl_certification_control_category": self.bagless_wdl_certification_control_category,
+            "bagless_wdl_certification_selected_category": self.bagless_wdl_certification_selected_category,
+            "bagless_wdl_certification_elapsed_ms": round(self.bagless_wdl_certification_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

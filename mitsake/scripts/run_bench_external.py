@@ -25,6 +25,11 @@ from scrabble_engine.search_diagnostics import aggregate_search_diagnostics
 
 _SEARCH_DIAG_KEYS = (
     "search_decisions",
+    "bagless_wdl_certification_decisions",
+    "bagless_wdl_certification_attempts",
+    "bagless_wdl_certification_completions",
+    "bagless_wdl_certification_changed",
+    "bagless_wdl_certification_elapsed_ms",
     "terminal_rollout_decisions",
     "terminal_rollout_worlds_completed",
     "terminal_rollout_fallbacks",
