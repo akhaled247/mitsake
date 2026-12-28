@@ -186,6 +186,51 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "counter_exposure_fallbacks": int(
             getattr(agent, "cumulative_counter_exposure_fallbacks", 0)
         ),
+        "bingo_access_eligible": int(
+            getattr(agent, "cumulative_bingo_access_eligible", 0)
+        ),
+        "bingo_access_active": int(
+            getattr(agent, "cumulative_bingo_access_active", 0)
+        ),
+        "bingo_access_fallbacks": int(
+            getattr(agent, "cumulative_bingo_access_fallbacks", 0)
+        ),
+        "bingo_access_candidates": int(
+            getattr(agent, "cumulative_bingo_access_candidates", 0)
+        ),
+        "bingo_access_instances": int(
+            getattr(agent, "cumulative_bingo_access_instances", 0)
+        ),
+        "bingo_access_worlds": int(
+            getattr(agent, "cumulative_bingo_access_worlds", 0)
+        ),
+        "bingo_access_draws_per_world": int(
+            getattr(agent, "cumulative_bingo_access_draws_per_world", 0)
+        ),
+        "bingo_access_draw_samples": int(
+            getattr(agent, "cumulative_bingo_access_draw_samples", 0)
+        ),
+        "bingo_access_changed_vs_native": int(
+            getattr(agent, "cumulative_bingo_access_changed_vs_native", 0)
+        ),
+        "bingo_access_selected_not_equity_top": int(
+            getattr(agent, "cumulative_bingo_access_selected_not_equity_top", 0)
+        ),
+        "bingo_access_score_guard_overrides": int(
+            getattr(agent, "cumulative_bingo_access_score_guard_overrides", 0)
+        ),
+        "bingo_access_selected_residual_sum": round(
+            float(
+                getattr(
+                    agent, "cumulative_bingo_access_selected_residual_sum", 0.0
+                )
+            ),
+            6,
+        ),
+        "bingo_access_elapsed_ms": round(
+            float(getattr(agent, "cumulative_bingo_access_elapsed_ms", 0.0)), 3
+        ),
+        "realized_bingos": int(getattr(agent, "cumulative_realized_bingos", 0)),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),

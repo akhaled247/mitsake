@@ -206,6 +206,7 @@ fn init_trie(trie_bytes: &Bound<'_, PyBytes>) -> PyResult<()> {
         .lock()
         .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
     *slot = Some(Arc::new(trie));
+    search::clear_bingo_access_pattern_cache();
     TRIE_GENERATION.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
@@ -4120,6 +4121,56 @@ fn diagnostic_counter_exposure_reply(
 }
 
 #[pyfunction]
+#[pyo3(signature = (board, rack_counts, unseen, opponent_rack_size, candidate_placements, seed, time_budget_ms=None))]
+fn bingo_access_residuals(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    mut unseen: Vec<(String, u32)>,
+    opponent_rack_size: usize,
+    candidate_placements: Vec<Vec<(usize, usize, u8, bool)>>,
+    seed: u64,
+    time_budget_ms: Option<f64>,
+) -> PyResult<(Vec<f64>, bool)> {
+    if time_budget_ms.is_some_and(|budget| !budget.is_finite() || budget < 0.0) {
+        return Err(PyValueError::new_err(
+            "time_budget_ms must be finite and nonnegative",
+        ));
+    }
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    unseen.sort_by(|left, right| left.0.cmp(&right.0));
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    search::bingo_access_residuals(
+        &board_arr,
+        &rack,
+        &unseen,
+        opponent_rack_size,
+        &candidate_placements,
+        seed,
+        time_budget_ms,
+        trie,
+    )
+}
+
+#[pyfunction]
+fn diagnostic_rack_has_legal_bingo_fast(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+) -> PyResult<bool> {
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    with_trie(|trie| {
+        let masks = pack_cross_masks(&board_arr, trie);
+        movegen::rack_has_legal_bingo_fast(&board_arr, &masks, &rack, trie)
+    })
+}
+
+#[pyfunction]
 #[pyo3(signature = (scores, means, lead_floor=None))]
 fn constrained_score_guard_index(
     scores: Vec<i32>,
@@ -4612,6 +4663,8 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
     m.add_function(wrap_pyfunction!(diagnostic_counter_exposure_reply, m)?)?;
+    m.add_function(wrap_pyfunction!(bingo_access_residuals, m)?)?;
+    m.add_function(wrap_pyfunction!(diagnostic_rack_has_legal_bingo_fast, m)?)?;
     m.add_function(wrap_pyfunction!(constrained_score_guard_index, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;

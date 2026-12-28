@@ -52,6 +52,9 @@ from .endgame import (
 
 # NWL23 formal ladder vs static Macondo bots (EX-122): keep equity rank-1 among root candidates.
 NWL23_EQUITY_STATIC_LEAD_FLOOR = 1e9
+BINGO_ACCESS_WORLDS = 4
+BINGO_ACCESS_DRAWS_PER_WORLD = 8
+BINGO_ACCESS_VALUE = 50.0
 from .game import PublicView
 from .moves import (
     Move,
@@ -503,6 +506,7 @@ class SearchAgent:
         early_rack_board_correction_shrink: float = 0.25,
         learned_score_sacrifice_guard: bool = False,
         reply_counter_exposure: bool = False,
+        bingo_access_residual: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1744,6 +1748,40 @@ class SearchAgent:
                 "reply_counter_exposure requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
+        if bingo_access_residual and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or reply_counter_exposure
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "bingo_access_residual requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1807,6 +1845,7 @@ class SearchAgent:
         )
         self.learned_score_sacrifice_guard = bool(learned_score_sacrifice_guard)
         self.reply_counter_exposure = bool(reply_counter_exposure)
+        self.bingo_access_residual = bool(bingo_access_residual)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2044,6 +2083,20 @@ class SearchAgent:
         self.cumulative_counter_exposure_counter_racks = 0
         self.cumulative_counter_exposure_elapsed_ms = 0.0
         self.cumulative_counter_exposure_fallbacks = 0
+        self.cumulative_bingo_access_eligible = 0
+        self.cumulative_bingo_access_active = 0
+        self.cumulative_bingo_access_fallbacks = 0
+        self.cumulative_bingo_access_candidates = 0
+        self.cumulative_bingo_access_instances = 0
+        self.cumulative_bingo_access_worlds = 0
+        self.cumulative_bingo_access_draws_per_world = 0
+        self.cumulative_bingo_access_draw_samples = 0
+        self.cumulative_bingo_access_changed_vs_native = 0
+        self.cumulative_bingo_access_selected_not_equity_top = 0
+        self.cumulative_bingo_access_score_guard_overrides = 0
+        self.cumulative_bingo_access_selected_residual_sum = 0.0
+        self.cumulative_bingo_access_elapsed_ms = 0.0
+        self.cumulative_realized_bingos = 0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2424,6 +2477,32 @@ class SearchAgent:
         self.cumulative_counter_exposure_fallbacks += int(
             stats.counter_exposure_fallback
         )
+        self.cumulative_bingo_access_eligible += int(stats.bingo_access_eligible)
+        self.cumulative_bingo_access_active += int(stats.bingo_access_active)
+        self.cumulative_bingo_access_fallbacks += int(stats.bingo_access_fallback)
+        self.cumulative_bingo_access_candidates += int(stats.bingo_access_candidates)
+        if stats.bingo_access_active:
+            self.cumulative_bingo_access_instances += 1
+            self.cumulative_bingo_access_worlds += int(stats.bingo_access_worlds)
+            self.cumulative_bingo_access_draws_per_world += int(
+                stats.bingo_access_draws_per_world
+            )
+            self.cumulative_bingo_access_draw_samples += int(
+                stats.bingo_access_draw_samples
+            )
+            self.cumulative_bingo_access_changed_vs_native += int(
+                stats.bingo_access_changed_vs_native
+            )
+            self.cumulative_bingo_access_selected_not_equity_top += int(
+                stats.bingo_access_selected_not_equity_top
+            )
+            self.cumulative_bingo_access_score_guard_overrides += int(
+                stats.bingo_access_score_guard_overrides
+            )
+            self.cumulative_bingo_access_selected_residual_sum += float(
+                stats.bingo_access_selected_residual
+            )
+        self.cumulative_bingo_access_elapsed_ms += stats.bingo_access_elapsed_ms
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
@@ -3368,6 +3447,113 @@ class SearchAgent:
         stats.learned_guard_elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return native_move
 
+    def _apply_bingo_access_residual(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .native_bridge import (
+            native_bingo_access_residuals,
+            native_rank_search_candidates,
+        )
+
+        stats.bingo_access_eligible = True
+        t0 = time.perf_counter()
+        decision_started = (
+            self._active_decision_started
+            if self._active_decision_started is not None
+            else started
+        )
+
+        def remaining_budget_ms() -> float:
+            if self.total_decision_deadline_ms is None:
+                return math.inf
+            return (
+                self.total_decision_deadline_ms
+                - (time.perf_counter() - decision_started) * 1000.0
+                - self.search_decision_deadline_reserve_ms
+            )
+
+        def abort() -> Move:
+            stats.bingo_access_fallback = True
+            stats.bingo_access_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+
+        if remaining_budget_ms() < 160.0:
+            return abort()
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        estimates = list(
+            getattr(self, "last_native_rollout_candidate_estimates", []) or []
+        )
+        if not moves or len(moves) != len(estimates):
+            return abort()
+        if any(
+            int(move.score) != int(estimate[0])
+            for move, estimate in zip(moves, estimates)
+        ):
+            return abort()
+        if any(move.kind != "play" for move in moves):
+            return abort()
+        budget = remaining_budget_ms() - 120.0
+        if not math.isfinite(budget) or budget <= 0.0:
+            if not math.isinf(budget):
+                return abort()
+        residuals, completed = native_bingo_access_residuals(
+            view,
+            moves,
+            mix_seed(self._search_seed, self.decision_index, 0xE04),
+            time_budget_ms=None if math.isinf(budget) else budget,
+        )
+        if not completed or len(residuals) != len(moves):
+            return abort()
+        final_values = [
+            float(estimate[1]) + BINGO_ACCESS_VALUE * float(residual)
+            for estimate, residual in zip(estimates, residuals)
+        ]
+        best_index = 0
+        best_value = final_values[0]
+        for index in range(1, len(final_values)):
+            if final_values[index] > best_value:
+                best_index = index
+                best_value = final_values[index]
+        chosen = moves[best_index]
+        guard_overridden = False
+        if (
+            self.reject_score_sacrifice_override
+            and chosen.score < moves[0].score
+        ):
+            chosen = moves[0]
+            guard_overridden = True
+
+        def same_move(left: Move, right: Move) -> bool:
+            return (
+                left.kind == right.kind
+                and left.placements == right.placements
+                and tuple(sorted(left.exchange)) == tuple(sorted(right.exchange))
+            )
+
+        stats.bingo_access_active = True
+        stats.bingo_access_candidates = len(moves)
+        stats.bingo_access_worlds = BINGO_ACCESS_WORLDS
+        stats.bingo_access_draws_per_world = BINGO_ACCESS_DRAWS_PER_WORLD
+        stats.bingo_access_draw_samples = (
+            len(moves)
+            * BINGO_ACCESS_WORLDS
+            * BINGO_ACCESS_DRAWS_PER_WORLD
+        )
+        stats.bingo_access_changed_vs_native = not same_move(chosen, native_move)
+        stats.bingo_access_selected_not_equity_top = not same_move(chosen, moves[0])
+        stats.bingo_access_score_guard_overrides = int(guard_overridden)
+        stats.bingo_access_selected_residual = float(
+            residuals[0] if guard_overridden else residuals[best_index]
+        )
+        stats.bingo_access_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        return chosen
+
     def _choose_exact_small_bag(
         self, view: PublicView, stats: SearchStats, started: float
     ) -> Move | None:
@@ -3571,6 +3757,8 @@ class SearchAgent:
             if game_bank_cap_ms is not None:
                 elapsed_ms = (time.perf_counter() - full_decision_started) * 1000.0
                 self.game_time_bank.debit(elapsed_ms)
+        if move is not None and move.kind == "play" and len(move.placements) == 7:
+            self.cumulative_realized_bingos += 1
         if (
             active_decision_deadline_ms is not None
             and decision_started is not None
@@ -3977,6 +4165,14 @@ class SearchAgent:
                 and int(view.opponent_rack_size) > 0
             ):
                 move = self._apply_learned_score_sacrifice_guard(
+                    view, move, stats, started
+                )
+            if (
+                self.bingo_access_residual
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+            ):
+                move = self._apply_bingo_access_residual(
                     view, move, stats, started
                 )
             anytime_exact_attempted = False

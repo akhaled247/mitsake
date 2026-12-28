@@ -140,6 +140,7 @@ def _search_agent(
     early_rack_board_correction_shrink: float = 0.25,
     learned_score_sacrifice_guard: bool = False,
     reply_counter_exposure: bool = False,
+    bingo_access_residual: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -236,6 +237,7 @@ def _search_agent(
         early_rack_board_correction_shrink=early_rack_board_correction_shrink,
         learned_score_sacrifice_guard=learned_score_sacrifice_guard,
         reply_counter_exposure=reply_counter_exposure,
+        bingo_access_residual=bingo_access_residual,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -349,6 +351,7 @@ def play_search_vs_macondo(
     search_early_rack_board_correction_shrink: float = 0.25,
     search_learned_score_sacrifice_guard: bool = False,
     search_reply_counter_exposure: bool = False,
+    search_bingo_access_residual: bool = False,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -512,6 +515,7 @@ def play_search_vs_macondo(
         early_rack_board_correction_shrink=search_early_rack_board_correction_shrink,
         learned_score_sacrifice_guard=search_learned_score_sacrifice_guard,
         reply_counter_exposure=search_reply_counter_exposure,
+        bingo_access_residual=search_bingo_access_residual,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,

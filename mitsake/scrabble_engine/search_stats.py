@@ -227,6 +227,18 @@ class SearchStats:
     counter_exposure_counter_racks: int = 0
     counter_exposure_elapsed_ms: float = 0.0
     counter_exposure_fallback: bool = False
+    bingo_access_eligible: bool = False
+    bingo_access_active: bool = False
+    bingo_access_fallback: bool = False
+    bingo_access_candidates: int = 0
+    bingo_access_worlds: int = 0
+    bingo_access_draws_per_world: int = 0
+    bingo_access_draw_samples: int = 0
+    bingo_access_changed_vs_native: bool = False
+    bingo_access_selected_not_equity_top: bool = False
+    bingo_access_score_guard_overrides: int = 0
+    bingo_access_selected_residual: float = 0.0
+    bingo_access_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -458,6 +470,18 @@ class SearchStats:
             "counter_exposure_counter_racks": self.counter_exposure_counter_racks,
             "counter_exposure_elapsed_ms": round(self.counter_exposure_elapsed_ms, 3),
             "counter_exposure_fallback": self.counter_exposure_fallback,
+            "bingo_access_eligible": self.bingo_access_eligible,
+            "bingo_access_active": self.bingo_access_active,
+            "bingo_access_fallback": self.bingo_access_fallback,
+            "bingo_access_candidates": self.bingo_access_candidates,
+            "bingo_access_worlds": self.bingo_access_worlds,
+            "bingo_access_draws_per_world": self.bingo_access_draws_per_world,
+            "bingo_access_draw_samples": self.bingo_access_draw_samples,
+            "bingo_access_changed_vs_native": self.bingo_access_changed_vs_native,
+            "bingo_access_selected_not_equity_top": self.bingo_access_selected_not_equity_top,
+            "bingo_access_score_guard_overrides": self.bingo_access_score_guard_overrides,
+            "bingo_access_selected_residual": round(self.bingo_access_selected_residual, 6),
+            "bingo_access_elapsed_ms": round(self.bingo_access_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

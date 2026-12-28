@@ -18,12 +18,14 @@ def parse_args():
     p.add_argument("--chunk-clusters", type=int, default=5)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--deadline-ms", type=int, default=5000)
+    p.add_argument("--reserve-ms", type=float, default=20.0)
     p.add_argument("--worlds", type=int, default=4)
     p.add_argument("--min-bag", type=int, default=20)
     p.add_argument("--same-rack-correction", action="store_true")
     p.add_argument("--shrink", type=float, default=0.25)
     p.add_argument("--learned-guard", action="store_true")
     p.add_argument("--counter-exposure", action="store_true")
+    p.add_argument("--bingo-access", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -50,13 +52,15 @@ def run_task(args, arm, start, count):
         "--search-workers", "4",
         "--search-total-decision-deadline-ms", str(args.deadline_ms),
         "--search-cooperative-movegen-deadline",
-        "--search-decision-deadline-reserve-ms", "20",
+        "--search-decision-deadline-reserve-ms", str(args.reserve_ms),
         "--search-warmup-native",
         "--turn-jsonl-out", str(turns),
         "--include-search-public-views-in-turns",
     ]
     if args.counter_exposure:
         candidate = ["--search-reply-counter-exposure"]
+    elif args.bingo_access:
+        candidate = ["--search-bingo-access-residual"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -141,6 +145,22 @@ def aggregate(args):
             "cand_ce_fallbacks": int(add(cand, "counter_exposure_fallbacks")),
             "ctrl_ce_active": int(add(ctrl, "counter_exposure_active_decisions")),
             "ctrl_ce_root_switches": int(add(ctrl, "counter_exposure_root_switches")),
+            "cand_ba_eligible": int(add(cand, "bingo_access_eligible")),
+            "cand_ba_active": int(add(cand, "bingo_access_active")),
+            "cand_ba_fallbacks": int(add(cand, "bingo_access_fallbacks")),
+            "cand_ba_candidates": int(add(cand, "bingo_access_candidates")),
+            "cand_ba_instances": int(add(cand, "bingo_access_instances")),
+            "cand_ba_worlds": int(add(cand, "bingo_access_worlds")),
+            "cand_ba_draws_per_world": int(add(cand, "bingo_access_draws_per_world")),
+            "cand_ba_draw_samples": int(add(cand, "bingo_access_draw_samples")),
+            "cand_ba_changed_vs_native": int(add(cand, "bingo_access_changed_vs_native")),
+            "cand_ba_not_equity_top": int(add(cand, "bingo_access_selected_not_equity_top")),
+            "cand_ba_guard_overrides": int(add(cand, "bingo_access_score_guard_overrides")),
+            "cand_ba_selected_residual_sum": add(cand, "bingo_access_selected_residual_sum"),
+            "cand_ba_elapsed_ms": add(cand, "bingo_access_elapsed_ms"),
+            "cand_ba_realized_bingos": int(add(cand, "realized_bingos")),
+            "ctrl_ba_realized_bingos": int(add(ctrl, "realized_bingos")),
+            "ctrl_ba_active": int(add(ctrl, "bingo_access_active")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -198,6 +218,32 @@ def aggregate(args):
         "cand_ce_fallbacks_total": sum(r["cand_ce_fallbacks"] for r in rows),
         "ctrl_ce_active_total": sum(r["ctrl_ce_active"] for r in rows),
         "ctrl_ce_root_switches_total": sum(r["ctrl_ce_root_switches"] for r in rows),
+        "cand_ba_eligible_total": sum(r["cand_ba_eligible"] for r in rows),
+        "cand_ba_active_total": sum(r["cand_ba_active"] for r in rows),
+        "cand_ba_fallbacks_total": sum(r["cand_ba_fallbacks"] for r in rows),
+        "cand_ba_candidates_total": sum(r["cand_ba_candidates"] for r in rows),
+        "cand_ba_instances_total": sum(r["cand_ba_instances"] for r in rows),
+        "cand_ba_worlds_total": sum(r["cand_ba_worlds"] for r in rows),
+        "cand_ba_draws_per_world_total": sum(r["cand_ba_draws_per_world"] for r in rows),
+        "cand_ba_draw_samples_total": sum(r["cand_ba_draw_samples"] for r in rows),
+        "cand_ba_changed_vs_native_total": sum(r["cand_ba_changed_vs_native"] for r in rows),
+        "cand_ba_not_equity_top_total": sum(r["cand_ba_not_equity_top"] for r in rows),
+        "cand_ba_guard_overrides_total": sum(r["cand_ba_guard_overrides"] for r in rows),
+        "cand_ba_selected_residual_sum": round(sum(r["cand_ba_selected_residual_sum"] for r in rows), 6),
+        "cand_ba_elapsed_ms_total": round(sum(r["cand_ba_elapsed_ms"] for r in rows), 3),
+        "cand_ba_realized_bingos_total": sum(r["cand_ba_realized_bingos"] for r in rows),
+        "ctrl_ba_realized_bingos_total": sum(r["ctrl_ba_realized_bingos"] for r in rows),
+        "cand_ba_switch_rate_eligible": (
+            sum(r["cand_ba_changed_vs_native"] for r in rows)
+            / sum(r["cand_ba_active"] for r in rows)
+            if sum(r["cand_ba_active"] for r in rows) else None
+        ),
+        "cand_ba_all_turn_coverage": (
+            sum(r["cand_ba_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "bingo_access": bool(args.bingo_access),
         "cand_ce_root_switch_rate_eligible": (
             sum(r["cand_ce_root_switches"] for r in rows)
             / sum(r["cand_ce_root_comparisons"] for r in rows)
@@ -221,6 +267,7 @@ def aggregate(args):
         "ctrl_total_game_wall_s": round(sum(r["ctrl_wall"] for r in rows), 1),
         "cand_total_game_wall_s": round(sum(r["cand_wall"] for r in rows), 1),
         "deadline_ms": args.deadline_ms,
+        "reserve_ms": args.reserve_ms,
         "worlds": args.worlds,
         "min_bag": args.min_bag,
         "chunk_clusters": args.chunk_clusters,

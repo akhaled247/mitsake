@@ -1749,6 +1749,8 @@ struct ScanAcc {
     topk_by_score: bool,
     all: Vec<ScoredPlacement>,
     track_bingo_patterns: bool,
+    stop_on_bingo: bool,
+    bingo_len_7_8_only: bool,
     bingo_patterns: std::collections::BTreeSet<[u8; 27]>,
 }
 
@@ -1821,6 +1823,8 @@ pub fn generate_plays_max_score(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
 
@@ -1901,6 +1905,8 @@ fn generate_plays_max_score_with_context(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     for horizontal in [true, false] {
@@ -2075,6 +2081,8 @@ pub fn generate_plays_max_score_profiled(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     let mut walk_elapsed_ns = 0u64;
@@ -2758,6 +2766,8 @@ fn best_play_scan_acc(rack_counts: &[i32; 27]) -> ScanAcc {
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     }
 }
 
@@ -3796,6 +3806,8 @@ pub fn generate_plays_best_with_context(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
 
@@ -4229,6 +4241,8 @@ fn generate_plays_best_with_context_profiled(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     let walk_started = Instant::now();
@@ -4615,6 +4629,8 @@ fn new_best_scan_acc() -> ScanAcc {
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     }
 }
 
@@ -4851,6 +4867,8 @@ pub fn generate_plays_best_static_equity(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
 
@@ -4931,6 +4949,8 @@ fn generate_plays_best_static_equity_with_context(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     for horizontal in [true, false] {
@@ -5005,6 +5025,8 @@ pub fn generate_plays_softmax_probability(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     for horizontal in [true, false] {
@@ -5085,6 +5107,8 @@ pub fn generate_plays_softmax_sample(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     for horizontal in [true, false] {
@@ -5162,6 +5186,8 @@ pub fn generate_plays_topk_static_equity(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
 
@@ -5238,6 +5264,8 @@ pub fn generate_plays_topk_score(
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = *rack_counts;
     for horizontal in [true, false] {
@@ -5567,6 +5595,8 @@ fn all_plays_acc() -> ScanAcc {
         all: Vec::new(),
         track_bingo_patterns: false,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     }
 }
 
@@ -5593,6 +5623,84 @@ fn movegen_lanes(
 /// Collect played-letter multisets for seven-tile plays without scoring or
 /// retaining every placement. The caller supplies seven blanks so this
 /// enumerates all board-feasible bingo words and expands blank substitutions.
+/// Fast existence check for any legal seven-tile bingo placement with a
+/// specific rack. Stops after the first legal seven-placed play.
+pub fn rack_has_legal_bingo_fast(
+    board: &[u8; CELLS],
+    cross_masks: &[u32],
+    rack_counts: &[i32; 27],
+    trie: &Trie,
+) -> bool {
+    let anchor_set = anchors(board);
+    if anchor_set.is_empty() {
+        return false;
+    }
+    let anchor_set: std::collections::HashSet<(usize, usize)> =
+        anchor_set.into_iter().collect();
+    let mut acc = ScanAcc {
+        running_max: 0,
+        running_count: 0,
+        seen: std::collections::HashSet::new(),
+        best: None,
+        track_best: false,
+        track_all: false,
+        track_compact_all: false,
+        compact_all: Vec::new(),
+        compact_seen: std::collections::HashSet::new(),
+        track_equity: false,
+        track_softmax: false,
+        softmax_compact_dedup: false,
+        softmax_temperature: 1.0,
+        softmax_max: f64::NEG_INFINITY,
+        softmax_sum: 0.0,
+        softmax_observed_value: None,
+        softmax_observed_key: 0,
+        softmax_seen: std::collections::HashSet::new(),
+        softmax_sample_rng: None,
+        softmax_sampled: None,
+        best_equity: 0.0,
+        orig_counts: *rack_counts,
+        topk: Vec::new(),
+        topk_k: 0,
+        topk_by_score: false,
+        all: Vec::new(),
+        track_bingo_patterns: true,
+        stop_on_bingo: true,
+        bingo_len_7_8_only: true,
+        bingo_patterns: std::collections::BTreeSet::new(),
+    };
+    let mut counts = *rack_counts;
+    for horizontal in [true, false] {
+        for fixed in 0..BOARD_SIZE {
+            let anchor_indexes: Vec<usize> = (0..BOARD_SIZE)
+                .filter(|&index| {
+                    let (row, col) = coord(fixed, index, horizontal);
+                    anchor_set.contains(&(row, col))
+                })
+                .collect();
+            if anchor_indexes.is_empty() {
+                continue;
+            }
+            let stopped = scan_line(
+                board,
+                trie,
+                &mut counts,
+                &anchor_set,
+                horizontal,
+                fixed,
+                &anchor_indexes,
+                &mut acc,
+                cross_masks,
+                None,
+            );
+            if stopped || !acc.bingo_patterns.is_empty() {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 pub fn generate_bingo_letter_patterns(
     board: &[u8; CELLS],
     cross_masks: &[u32],
@@ -5632,6 +5740,8 @@ pub fn generate_bingo_letter_patterns(
         all: Vec::new(),
         track_bingo_patterns: true,
         bingo_patterns: std::collections::BTreeSet::new(),
+        stop_on_bingo: false,
+        bingo_len_7_8_only: false,
     };
     let mut counts = [0i32; 27];
     counts[BLANK_RACK_IDX] = 7;
@@ -5799,11 +5909,52 @@ fn scan_line_inner_oriented<
         capture_covers_origin_if_armed(placed, horizontal, fixed, anchors, board_empty);
         if acc.track_bingo_patterns {
             if placed.len() == 7 {
-                let mut pattern = [0u8; 27];
-                for &(_, _, letter, _) in placed {
-                    pattern[letter as usize] += 1;
+                let mut accept = true;
+                if acc.bingo_len_7_8_only {
+                    let mut left = BOARD_SIZE;
+                    let mut right = 0usize;
+                    for &(row, col, _, _) in placed {
+                        let index = if horizontal { col } else { row };
+                        left = left.min(index);
+                        right = right.max(index);
+                    }
+                    while left > 0 {
+                        let previous = left - 1;
+                        let occupied = if horizontal {
+                            board[fixed * BOARD_SIZE + previous] != 0
+                        } else {
+                            board[previous * BOARD_SIZE + fixed] != 0
+                        };
+                        if !occupied {
+                            break;
+                        }
+                        left = previous;
+                    }
+                    while right + 1 < BOARD_SIZE {
+                        let next = right + 1;
+                        let occupied = if horizontal {
+                            board[fixed * BOARD_SIZE + next] != 0
+                        } else {
+                            board[next * BOARD_SIZE + fixed] != 0
+                        };
+                        if !occupied {
+                            break;
+                        }
+                        right = next;
+                    }
+                    let word_len = right - left + 1;
+                    accept = word_len == 7 || word_len == 8;
                 }
-                acc.bingo_patterns.insert(pattern);
+                if accept {
+                    let mut pattern = [0u8; 27];
+                    for &(_, _, letter, _) in placed {
+                        pattern[letter as usize] += 1;
+                    }
+                    acc.bingo_patterns.insert(pattern);
+                    if acc.stop_on_bingo {
+                        stopped.set(true);
+                    }
+                }
             }
             return;
         }

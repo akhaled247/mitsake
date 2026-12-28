@@ -396,8 +396,8 @@ use crate::movegen::{
     generate_plays_best, generate_plays_best_profiled, generate_plays_best_static_equity,
     generate_plays_max_score,
     generate_plays_softmax_sample, generate_plays_topk_score, generate_plays_topk_static_equity,
-    set_parallel_inner_best_movegen, MovegenContextCacheGuard, MovegenDeadlineGuard,
-    WorkerMovegenCacheScope,
+    rack_has_legal_bingo_fast, set_parallel_inner_best_movegen, MovegenContextCacheGuard,
+    MovegenDeadlineGuard, WorkerMovegenCacheScope,
 };
 use crate::py_rng::{
     random_u64, sample_strings_subset, shuffle_strings, standard_gumbels, weighted_index,
@@ -1676,6 +1676,305 @@ const COUNTER_EXPOSURE_COMMON_RACKS: usize = 2;
 const COUNTER_EXPOSURE_COUNTER_RACK_SIZE: usize = 7;
 const COUNTER_EXPOSURE_MIN_BAG: usize = 20;
 const COUNTER_EXPOSURE_WEIGHT: f64 = 1.0;
+
+pub const BINGO_ACCESS_WORLDS: usize = 4;
+pub const BINGO_ACCESS_DRAWS_PER_WORLD: usize = 8;
+
+static SEVEN_LETTER_WORD_PATTERNS: Mutex<Option<HashSet<[u8; 27]>>> = Mutex::new(None);
+
+pub fn clear_bingo_access_pattern_cache() {
+    if let Ok(mut slot) = SEVEN_LETTER_WORD_PATTERNS.lock() {
+        *slot = None;
+    }
+}
+
+fn unseen_letter_counts(unseen: &[(String, u32)]) -> [i32; 27] {
+    let mut counts = [0i32; 27];
+    for (token, count) in unseen {
+        let idx = if token == "?" {
+            26
+        } else if token.len() == 1 && token.as_bytes()[0].is_ascii_uppercase() {
+            (token.as_bytes()[0] - b'A') as usize
+        } else {
+            continue;
+        };
+        counts[idx] += *count as i32;
+    }
+    counts
+}
+
+fn subtract_counts(base: &[i32; 27], remove: &[i32; 27]) -> [i32; 27] {
+    let mut out = [0i32; 27];
+    for i in 0..27 {
+        out[i] = base[i] - remove[i];
+    }
+    out
+}
+
+fn apply_placements_to_board(
+    board: &[u8; CELLS],
+    placements: &[(usize, usize, u8, bool)],
+) -> [u8; CELLS] {
+    let mut out = *board;
+    for &(row, col, letter_idx, is_blank) in placements {
+        let tile = Tile {
+            letter_idx,
+            is_blank,
+            rack_blank: false,
+        };
+        out[row * BOARD_SIZE + col] = tile.to_board_cell();
+    }
+    out
+}
+
+fn hash_counts_pair(seed: u64, a: u64, b: u64) -> u64 {
+    let mut state = seed
+        ^ a.wrapping_mul(0x9e3779b97f4a7c15)
+        ^ b.wrapping_mul(0xbf58476d1ce4e5b9);
+    splitmix64(&mut state)
+}
+
+fn sample_rack_from_counts(
+    pool: &[i32; 27],
+    size: usize,
+    state: &mut u64,
+) -> [i32; 27] {
+    let mut remaining = [0u64; 27];
+    for i in 0..27 {
+        remaining[i] = pool[i].max(0) as u64;
+    }
+    let mut rack = [0i32; 27];
+    for _ in 0..size {
+        let total: u64 = remaining.iter().sum();
+        if total == 0 {
+            break;
+        }
+        let mut draw = splitmix64(state) % total;
+        for i in 0..27 {
+            if draw < remaining[i] {
+                rack[i] += 1;
+                remaining[i] -= 1;
+                break;
+            }
+            draw -= remaining[i];
+        }
+    }
+    rack
+}
+
+fn sample_rack_prefix_tokens(
+    pool: &[i32; 27],
+    max_len: usize,
+    state: &mut u64,
+) -> Vec<usize> {
+    let mut remaining = [0u64; 27];
+    for i in 0..27 {
+        remaining[i] = pool[i].max(0) as u64;
+    }
+    let mut tokens = Vec::with_capacity(max_len);
+    for _ in 0..max_len {
+        let total: u64 = remaining.iter().sum();
+        if total == 0 {
+            break;
+        }
+        let mut draw = splitmix64(state) % total;
+        for i in 0..27 {
+            if draw < remaining[i] {
+                tokens.push(i);
+                remaining[i] -= 1;
+                break;
+            }
+            draw -= remaining[i];
+        }
+    }
+    tokens
+}
+
+fn rack_supports_seven_letter_word(rack: &[i32; 27], patterns: &HashSet<[u8; 27]>) -> bool {
+    let blanks = rack[26].clamp(0, 2) as usize;
+    let mut base = [0u8; 27];
+    for i in 0..26 {
+        base[i] = rack[i].clamp(0, 255) as u8;
+    }
+    match blanks {
+        0 => patterns.contains(&base),
+        1 => {
+            for letter in 0..26 {
+                let mut candidate = base;
+                candidate[letter] += 1;
+                if patterns.contains(&candidate) {
+                    return true;
+                }
+            }
+            false
+        }
+        2 => {
+            for first in 0..26 {
+                let mut candidate = base;
+                candidate[first] += 1;
+                for second in first..26 {
+                    candidate[second] += 1;
+                    if patterns.contains(&candidate) {
+                        return true;
+                    }
+                    candidate[second] -= 1;
+                }
+            }
+            false
+        }
+        _ => false,
+    }
+}
+
+/// Compute per-candidate incremental bingo-access probability beyond a
+/// rack-only prior, using sampled opponent replies and refill draws.
+#[allow(clippy::too_many_arguments)]
+pub fn bingo_access_residuals(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    opponent_rack_size: usize,
+    candidate_placements: &[Vec<(usize, usize, u8, bool)>],
+    seed: u64,
+    time_budget_ms: Option<f64>,
+    trie: &Trie,
+) -> PyResult<(Vec<f64>, bool)> {
+    let started = Instant::now();
+    let budget_expired = |started: &Instant| {
+        time_budget_ms.is_some_and(|budget| distance_ms(*started) >= budget)
+    };
+    let available = unseen_letter_counts(unseen);
+    let total_unseen: i32 = available.iter().sum();
+    if total_unseen < opponent_rack_size as i32 {
+        return Err(PyValueError::new_err(
+            "bingo access residual: unseen smaller than opponent rack",
+        ));
+    }
+    let mut pattern_guard = SEVEN_LETTER_WORD_PATTERNS
+        .lock()
+        .map_err(|_| PyValueError::new_err("bingo access pattern cache poisoned"))?;
+    if pattern_guard.is_none() {
+        let mut set = HashSet::new();
+        for pattern in trie.bingo_rack_patterns() {
+            if pattern[26] == 0 {
+                set.insert(pattern);
+            }
+        }
+        *pattern_guard = Some(set);
+    }
+    let prior_patterns = pattern_guard.as_ref().expect("pattern cache initialized");
+    // Opponent racks are common across candidates for each sampled world.
+    let mut opponent_worlds: Vec<[i32; 27]> = Vec::with_capacity(BINGO_ACCESS_WORLDS);
+    for world in 0..BINGO_ACCESS_WORLDS {
+        let mut rng = hash_counts_pair(seed, world as u64, 0xB16B00B5);
+        opponent_worlds.push(sample_rack_from_counts(
+            &available,
+            opponent_rack_size,
+            &mut rng,
+        ));
+    }
+    // Common refill-draw token sequences per sampled opponent world. The
+    // first `draw_count` tokens are a uniform draw of that size; candidates
+    // with different play lengths share the same underlying draw order.
+    let mut world_draw_tokens: Vec<Vec<Vec<usize>>> =
+        Vec::with_capacity(BINGO_ACCESS_WORLDS);
+    for (world_index, opponent_rack) in opponent_worlds.iter().enumerate() {
+        let residual_pool = subtract_counts(&available, opponent_rack);
+        let mut draws = Vec::with_capacity(BINGO_ACCESS_DRAWS_PER_WORLD);
+        for draw_index in 0..BINGO_ACCESS_DRAWS_PER_WORLD {
+            let mut draw_rng = hash_counts_pair(
+                seed,
+                ((world_index as u64) << 16) | draw_index as u64,
+                0x0D1B0A6E,
+            );
+            draws.push(sample_rack_prefix_tokens(&residual_pool, 7, &mut draw_rng));
+        }
+        world_draw_tokens.push(draws);
+    }
+    let mut residuals = Vec::with_capacity(candidate_placements.len());
+    let mut completed = true;
+    for (candidate_index, placements) in candidate_placements.iter().enumerate() {
+        if budget_expired(&started) {
+            completed = false;
+            break;
+        }
+        let draw_count = placements.len();
+        if draw_count == 0 || draw_count > 7 {
+            residuals.push(0.0);
+            continue;
+        }
+        let mut placed_counts = [0i32; 27];
+        for &(_, _, letter_idx, is_blank) in placements {
+            placed_counts[if is_blank { 26 } else { letter_idx as usize }] += 1;
+        }
+        let leave_counts = subtract_counts(rack_counts, &placed_counts);
+        if leave_counts.iter().any(|&value| value < 0) {
+            residuals.push(0.0);
+            continue;
+        }
+        let board_after = apply_placements_to_board(board, placements);
+        let masks_after = pack_cross_masks(&board_after, trie);
+        if budget_expired(&started) {
+            completed = false;
+            break;
+        }
+        let mut diff_sum = 0.0f64;
+        let mut sample_count = 0usize;
+        for (world_index, opponent_rack) in opponent_worlds.iter().enumerate() {
+            if budget_expired(&started) {
+                completed = false;
+                break;
+            }
+            let reply = generate_plays_best(&board_after, opponent_rack, &masks_after, trie).best;
+            let (board_after_reply, masks_after_reply) = match reply {
+                Some(reply_move) if !reply_move.placements.is_empty() => {
+                    let next = apply_placements_to_board(&board_after, &reply_move.placements);
+                    let masks = pack_cross_masks(&next, trie);
+                    (next, masks)
+                }
+                _ => (board_after, masks_after.clone()),
+            };
+            if budget_expired(&started) {
+                completed = false;
+                break;
+            }
+            for tokens in world_draw_tokens[world_index].iter() {
+                if budget_expired(&started) {
+                    completed = false;
+                    break;
+                }
+                let mut next_rack = leave_counts;
+                for &letter_idx in tokens.iter().take(draw_count) {
+                    next_rack[letter_idx] += 1;
+                }
+                let access = rack_has_legal_bingo_fast(
+                    &board_after_reply,
+                    &masks_after_reply,
+                    &next_rack,
+                    trie,
+                );
+                let prior = rack_supports_seven_letter_word(&next_rack, prior_patterns);
+                diff_sum += f64::from(access as u8) - f64::from(prior as u8);
+                sample_count += 1;
+            }
+            if !completed {
+                break;
+            }
+        }
+        if !completed {
+            break;
+        }
+        residuals.push(diff_sum / sample_count.max(1) as f64);
+    }
+    if residuals.len() != candidate_placements.len() {
+        residuals.resize(candidate_placements.len(), 0.0);
+    }
+    Ok((residuals, completed))
+}
+
+fn distance_ms(started: Instant) -> f64 {
+    started.elapsed().as_secs_f64() * 1000.0
+}
 
 #[derive(Clone, Copy, Default)]
 pub struct CounterExposureStats {

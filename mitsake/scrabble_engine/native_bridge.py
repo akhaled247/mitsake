@@ -236,6 +236,48 @@ def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexico
 
 
 @_native_call
+def native_bingo_access_residuals(
+    view,
+    moves,
+    seed: int,
+    *,
+    time_budget_ms: float | None = None,
+) -> tuple[list[float], bool]:
+    """Per-candidate incremental bingo-access probability (O02/E04 opt-in)."""
+    import scrabble_native
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    placements = [
+        [
+            (
+                int(p.row),
+                int(p.col),
+                LETTERS.index(p.letter.upper()),
+                bool(p.is_blank),
+            )
+            for p in move.placements
+        ]
+        for move in moves
+    ]
+    unseen = [
+        (str(token), int(count))
+        for token, count in sorted(view.unseen.items())
+        if int(count) > 0
+    ]
+    residuals, completed = scrabble_native.bingo_access_residuals(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        int(view.opponent_rack_size),
+        placements,
+        int(seed),
+        time_budget_ms=time_budget_ms,
+    )
+    return list(residuals), bool(completed)
+
+
+@_native_call
 def native_board_has_legal_bingos(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
 ) -> list[bool]:
