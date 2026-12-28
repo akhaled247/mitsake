@@ -89,6 +89,39 @@
     const pctVal = max && max > 0 ? Math.max(0, Math.min(100, 100 * value / max)) : 0;
     return h('div', { class: `bar ${cls}` }, h('i', { style: `width:${pctVal.toFixed(1)}%` }));
   }
+  function allowanceBar(percent, cls, meter, proj) {
+    const p = Math.max(0, Math.min(100, Number(percent) || 0));
+    const bar = h('div', { class: `bar allowance-bar ${cls || ''}` },
+      h('i', { style: `width:${p.toFixed(1)}%` }));
+    const rate = proj && typeof proj.rate_pct_per_hour === 'number' ? proj.rate_pct_per_hour : null;
+    const eta = proj && typeof proj.eta_hours_to_100 === 'number' ? proj.eta_hours_to_100 : null;
+    const resetHours = meter && typeof meter.resets_in_seconds === 'number' ? meter.resets_in_seconds / 3600 : null;
+    let label = 'rate unavailable';
+    let tone = 'neutral';
+    let marker = null;
+    if (rate !== null) {
+      if (eta !== null && Number.isFinite(eta)) {
+        label = `ETA ${eta.toFixed(1)} h`;
+        tone = 'runout';
+        marker = 100;
+      } else if (rate <= 0) {
+        label = 'no runout';
+        tone = 'safe';
+      } else {
+        label = 'resets first';
+        tone = 'reset';
+        if (resetHours !== null) marker = Math.max(0, Math.min(100, p + rate * resetHours));
+      }
+    }
+    const title = proj
+      ? `local snapshot rate ${rate ?? '?'} %/h; ETA to 100%: ${eta !== null ? `${eta} h` : (rate !== null && rate <= 0 ? 'none (rate <= 0)' : 'not reached before reset')}; samples ${proj.samples ?? '?'} over ${proj.sample_window_hours ?? '?'} h`
+      : 'projection unavailable (needs accumulated snapshots)';
+    bar.title = title;
+    if (marker !== null) bar.appendChild(h('span', { class: `bar-marker ${tone}`, style: `left:${marker.toFixed(1)}%`, title }));
+    bar.appendChild(h('span', { class: `bar-indicator ${tone}`, title }, label));
+    return bar;
+  }
+
   function kv(pairs, compact = false) {
     const dl = h('dl', { class: 'kv' + (compact ? ' compact' : '') });
     for (const [k, v] of pairs) {
@@ -591,10 +624,13 @@
     if (al.meters && Object.keys(al.meters).length) {
       for (const [name, m] of Object.entries(al.meters)) {
         const p = m.percent ?? 0;
-        c2.appendChild(h('div', { class: 'progress-top' }, h('span', null, name, m.limited ? ' ' + badge('LIMITED', 'bad') : ''), h('span', { class: 'mono' }, `${p}% · resets ${m.resets_at ? fmtTime(m.resets_at) : '?'} (${m.resets_in_seconds != null ? fmtDuration(m.resets_in_seconds) : '?'})`)));
-        c2.appendChild(progressBar(p, 100, m.limited ? 'bad' : p >= 80 ? 'warn' : ''));
         const proj = al.projection?.[name];
-        c2.appendChild(h('div', { class: 'tiny' }, proj ? `local snapshot rate ${proj.rate_pct_per_hour ?? '?'} %/h, est. ETA to 100% ${proj.eta_hours_to_100 ?? 'unavailable'} h (${proj.samples} samples over ${proj.sample_window_hours} h)` : 'projection unavailable (needs accumulated snapshots)'));
+        c2.appendChild(h('div', { class: 'progress-top' }, h('span', null, name, m.limited ? ' ' + badge('LIMITED', 'bad') : ''), h('span', { class: 'mono' }, `${p}% · resets ${m.resets_at ? fmtTime(m.resets_at) : '?'} (${m.resets_in_seconds != null ? fmtDuration(m.resets_in_seconds) : '?'})`)));
+        c2.appendChild(allowanceBar(p, m.limited ? 'bad' : p >= 80 ? 'warn' : '', m, proj));
+        const eta = proj?.eta_hours_to_100;
+        const rate = proj?.rate_pct_per_hour;
+        const etaText = eta != null ? `ETA to 100% ${Number(eta).toFixed(1)} h` : (rate != null && rate <= 0 ? 'ETA to 100% none (rate <= 0; resets first)' : (proj ? 'ETA to 100% not reached before reset' : 'projection unavailable (needs accumulated snapshots)'));
+        c2.appendChild(h('div', { class: 'tiny' }, proj ? `local snapshot rate ${rate ?? '?'} %/h · ${etaText} (${proj.samples} samples over ${proj.sample_window_hours} h)` : etaText));
       }
       c2.appendChild(h('div', { class: 'tiny' }, al.semantics || ''));
     } else c2.appendChild(h('div', { class: 'muted' }, 'Subscription telemetry unavailable or stale.'));

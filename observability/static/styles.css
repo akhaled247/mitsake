@@ -59,11 +59,19 @@ h3 { font-size: 12px; margin: 14px 0 5px; font-weight: 650; color: var(--muted);
 .kv.compact { grid-template-columns: 135px minmax(0, 1fr); }
 .inline-kv { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
 .progress-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 3px; }
-.bar { height: 8px; border: 1px solid var(--border); background: var(--bg-2); overflow: hidden; }
+.bar { position: relative; height: 8px; border: 1px solid var(--border); background: var(--bg-2); overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--accent); }
 .bar.good > i { background: var(--good); }
 .bar.warn > i { background: var(--warn); }
 .bar.bad > i { background: var(--bad); }
+.allowance-bar { height: 20px; overflow: hidden; }
+.bar-indicator { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); padding: 1px 4px; font-size: 10px; line-height: 1.15; border: 1px solid var(--border); border-radius: 2px; background: var(--panel); color: var(--text); white-space: nowrap; pointer-events: none; }
+.bar-indicator.runout { color: var(--bad); border-color: var(--bad); }
+.bar-indicator.safe { color: var(--good); border-color: var(--good); }
+.bar-indicator.reset { color: var(--warn); border-color: var(--warn); }
+.bar-marker { position: absolute; top: 0; bottom: 0; width: 2px; transform: translateX(-1px); pointer-events: none; }
+.bar-marker.runout { background: var(--bad); }
+.bar-marker.reset { background: var(--warn); }
 .arm { padding: 6px 8px; border: 1px solid var(--border); margin-top: 5px; background: var(--bg-2); }
 .eta { border: 1px dashed var(--border); padding: 6px 8px; font-size: 12px; margin-top: 6px; }
 .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px; margin: 7px 0; }
