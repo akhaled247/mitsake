@@ -28,6 +28,7 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action loop --interval 45 --act --resume-goal
 # user controls:
 & $py docs/research/persistence/supervisor.py --action pause --reason "manual"
+& $py docs/research/persistence/supervisor.py --action finish_current --reason "finish current job then stop"
 & $py docs/research/persistence/supervisor.py --action resume
 & $py docs/research/persistence/supervisor.py --action stop --reason "user stop"
 ```

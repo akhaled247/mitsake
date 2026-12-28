@@ -108,6 +108,15 @@ details[open] summary { color: var(--text); }
 .modal-card { width: min(1000px, 96vw); max-height: 88vh; display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--border); padding: 12px; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .artifact-body { margin: 0; padding: 10px; background: var(--bg-2); border: 1px solid var(--border); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12px; flex: 1; }
+.control-bar { border: 1px solid var(--border); padding: 10px 12px; margin: 0 0 12px; background: var(--bg-2); }
+.control-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.control-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.control-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.control-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.control-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+.control-btn.danger:hover:not(:disabled), .control-btn.danger.active { border-color: var(--bad); color: var(--bad); }
+.control-btn:disabled { opacity: .55; cursor: wait; }
+.control-message { margin-top: 5px; font-size: 11px; color: var(--muted); }
 .footer-note { color: var(--muted); font-size: 11px; margin-top: 24px; text-align: right; }
 .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
 .stale { color: var(--warn); font-size: 11px; }

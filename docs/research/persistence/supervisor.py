@@ -203,7 +203,7 @@ def load_control(state_dir: Path):
     ctrl = load_json(state_dir / CONTROL_FILE, {"status": "active"})
     if not isinstance(ctrl, dict):
         ctrl = {"status": "active"}
-    if ctrl.get("status") not in ("active", "paused", "stopped"):
+    if ctrl.get("status") not in ("active", "paused", "stopped", "finish_current"):
         ctrl["status"] = "active"
     return ctrl
 
@@ -357,6 +357,10 @@ def inspect(ctx, prev_state):
     if is_active:
         updated = ((snap.get("session") or {}).get("time") or {}).get("updated")
         idle_ms = (now - updated) if updated else 0
+        if control.get("status") == "finish_current":
+            snap["state"] = "ACTIVE_RESEARCH"
+            snap["reason"] = "user_control_finish_current: session_running"
+            return snap
         if updated and idle_ms > ctx["stall_timeout"] * 1000:
             snap["state"] = "RECOVERING"
             snap["reason"] = f"busy_no_persisted_activity_{round(idle_ms/1000)}s"
@@ -377,7 +381,13 @@ def inspect(ctx, prev_state):
             snap["reason"] = f"background_job_stale_{snap['job_age_hours']}h_inspect_process"
         else:
             snap["state"] = "WAITING_FOR_COMPUTATION"
-            snap["reason"] = f"running_local_jobs_{len(jobs)}"
+            snap["reason"] = (f"user_control_finish_current: running_local_jobs_{len(jobs)}"
+                              if control.get("status") == "finish_current"
+                              else f"running_local_jobs_{len(jobs)}")
+        return snap
+    if control.get("status") == "finish_current":
+        snap["state"] = "STOPPED"
+        snap["reason"] = "user_control_finish_current_complete: stopped after current job"
         return snap
     if snap["inbox_pending"]:
         snap["state"] = "READY_TO_CONTINUE"
@@ -678,7 +688,7 @@ def main():
     ap.add_argument("--db", default=str(DEFAULT_DB))
     ap.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR))
     ap.add_argument("--checkpoint-file", default=str(DEFAULT_CHECKPOINT))
-    ap.add_argument("--action", choices=["status", "tick", "loop", "pause", "resume", "stop"], default="status")
+    ap.add_argument("--action", choices=["status", "tick", "loop", "pause", "resume", "stop", "finish_current"], default="status")
     ap.add_argument("--reason", default="")
     ap.add_argument("--act", action="store_true", help="execute continuation/goal-resume actions")
     ap.add_argument("--resume-goal", action="store_true", help="allow native paused-goal resume attempt")
@@ -709,8 +719,9 @@ def main():
     state_dir = Path(args.state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.action in ("pause", "resume", "stop"):
-        status = {"pause": "paused", "resume": "active", "stop": "stopped"}[args.action]
+    if args.action in ("pause", "resume", "stop", "finish_current"):
+        status = {"pause": "paused", "resume": "active", "stop": "stopped",
+                  "finish_current": "finish_current"}[args.action]
         apply_control(state_dir, status, args.reason or f"user_{args.action}")
         return 0
     if not args.session:

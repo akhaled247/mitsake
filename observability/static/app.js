@@ -4,7 +4,7 @@
   const S = {
     snapshot: null, connected: false, error: null, lastFetchAt: 0, inFlight: false,
     tab: 'overview', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
-    modalOpen: false, loading: true,
+    modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
   };
   const PALETTE = ['#5aa9ff', '#42d392', '#f2c14e', '#c084fc', '#ff8f6b', '#6bd5e1', '#f472b6', '#a3e635'];
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -215,6 +215,69 @@
     for (const a of alerts) {
       box.appendChild(h('div', { class: `alert ${a.severity === 'bad' ? 'bad' : a.severity === 'warn' ? 'warn' : 'info'}` }, a.message));
     }
+  }
+
+  async function submitControl(action, label) {
+    if (S.controlBusy) return;
+    if (action === 'stop_all' && !window.confirm('Stop everything now? This interrupts the session and cancels running research jobs.')) return;
+    S.controlBusy = true;
+    S.controlMessage = `Applying ${label}...`;
+    render();
+    try {
+      const r = await fetch('/api/control', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      S.controlOverride = j.control || null;
+      const fx = j.effects || {};
+      const notes = [];
+      if (fx.goal_command) notes.push(`goal ${fx.goal_command.action} HTTP ${fx.goal_command.status}`);
+      if (fx.interrupt) notes.push(`interrupt HTTP ${fx.interrupt.status}`);
+      if ((fx.jobs_cancelled || []).length) notes.push(`cancelled jobs ${fx.jobs_cancelled.length}`);
+      if ((fx.inbox_cancelled || []).length) notes.push(`cancelled inbox ${fx.inbox_cancelled.length}`);
+      S.controlMessage = `${label} applied${notes.length ? ' · ' + notes.join(' · ') : ''}`;
+    } catch (e) {
+      S.controlMessage = 'Control failed: ' + String((e && e.message) || e);
+    } finally {
+      S.controlBusy = false;
+      render();
+      setTimeout(() => { refresh(); }, 300);
+    }
+  }
+
+  function renderControlBar() {
+    const serverControl = S.snapshot?.main?.supervisor_health?.control || {};
+    let control = serverControl;
+    if (S.controlOverride) {
+      const so = Date.parse(serverControl.updated_at || 0) || 0;
+      const oo = Date.parse(S.controlOverride.updated_at || 0) || 0;
+      if (oo >= so) control = S.controlOverride;
+    }
+    const current = control.status || 'active';
+    const modes = [
+      ['all_go', 'active', 'All go', 'Let the research loop and supervisor continue automatically'],
+      ['finish_current', 'finish_current', 'Stop after current finishes', 'Wait for the current background process/experiment to finish, then stop without looping'],
+      ['stop_all', 'stopped', 'Stop everything', 'Interrupt the session, cancel running background jobs, pause the goal, and stop the loop'],
+    ];
+    const buttons = h('div', { class: 'control-buttons' });
+    for (const [action, targetStatus, label, title] of modes) {
+      buttons.appendChild(h('button', {
+        class: `control-btn${current === targetStatus ? ' active' : ''}${action === 'stop_all' ? ' danger' : ''}`,
+        title,
+        disabled: S.controlBusy ? 'disabled' : null,
+        onclick: () => submitControl(action, label),
+      }, label));
+    }
+    const card = h('section', { class: 'control-bar', id: 'dev-control' },
+      h('div', { class: 'control-head' },
+        h('strong', null, 'Development process control'),
+        h('span', { class: 'muted small' }, `current: ${current}${control.updated_at ? ' · updated ' + fmtRel(control.updated_at) : ''}`)),
+      buttons,
+      control.reason ? h('div', { class: 'tiny', style: 'margin-top:5px' }, control.reason) : null,
+      S.controlMessage ? h('div', { class: 'control-message' }, S.controlMessage) : null);
+    return card;
   }
 
   function renderProgressArm(arm) {
@@ -853,11 +916,12 @@
     ];
     for (const [id, title, view] of sections) {
       const block = h('section', { class: 'page-block', id: `section-${id}`, dataset: { section: id } },
+        id === 'overview' ? renderControlBar() : null,
         h('h2', { class: 'page-title' }, title),
         view);
       contentNode.appendChild(block);
     }
-    contentNode.appendChild(h('div', { class: 'footer-note' }, 'Read-only localhost observability · no LLM calls · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
+    contentNode.appendChild(h('div', { class: 'footer-note' }, 'Localhost observability · control endpoint localhost-only · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
     if (focusState) {
       const el = document.getElementById(focusState.id);
       if (el && el.focus) {

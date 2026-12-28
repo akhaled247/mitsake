@@ -9,6 +9,7 @@ No inference endpoint is called; no write/control endpoints exist.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import mimetypes
 import os
@@ -31,7 +32,101 @@ from parsers import redact  # noqa: E402
 STATIC = HERE / "static"
 ALLOWED_ARTIFACT_ROOTS = [ROOT / "docs" / "research", ROOT / "ai-vault-scrabble" / "AI_Vault" / "experiments"]
 ALLOWED_STATIC = {"index.html", "app.js", "styles.css"}
+CONTROL_PATH = ROOT / "docs" / "research" / "persistence" / "USER_CONTROL.json"
+VALID_CONTROL_ACTIONS = {
+    "all_go": ("active", "dashboard control: all go"),
+    "finish_current": ("finish_current", "dashboard control: stop after current background job/experiment finishes"),
+    "stop_all": ("stopped", "dashboard control: stop everything"),
+}
 VERSION = "1.0.0"
+
+
+def _utc_iso():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def _atomic_write_json(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _read_json(path, default=None):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def apply_control_action(config, snap, action, control_path=None):
+    """Apply a localhost-only research control action and return effects.
+
+    Actions:
+      all_go         -> USER_CONTROL active; clear a user pause/stop when needed.
+      finish_current -> USER_CONTROL finish_current; wait for the current job,
+                        then stop without resuming another loop.
+      stop_all       -> USER_CONTROL stopped; interrupt session, cancel running
+                        background jobs + pending inbox, pause active goal.
+    """
+    if action not in VALID_CONTROL_ACTIONS:
+        raise ValueError(f"invalid control action: {action}")
+    path = Path(control_path or CONTROL_PATH)
+    status, reason = VALID_CONTROL_ACTIONS[action]
+    previous = _read_json(path, {}) or {}
+    prev_status = previous.get("status") if isinstance(previous, dict) else None
+    main = (snap or {}).get("main") or {}
+    sid = main.get("session_id")
+    if not sid:
+        try:
+            sid = config.main_session_id()[0]
+        except Exception:
+            sid = None
+    goal_status = main.get("goal_status")
+    control = {"status": status, "reason": reason, "updated_at": _utc_iso()}
+    _atomic_write_json(path, control)
+    effects = {"session_id": sid, "goal_command": None, "interrupt": None,
+               "jobs_cancelled": [], "inbox_cancelled": []}
+
+    def api(method, endpoint, body=None, timeout=10):
+        try:
+            return config.api_request(method, endpoint, body, timeout=timeout)
+        except Exception as exc:
+            return None, f"{type(exc).__name__}: {exc}"
+
+    if sid:
+        if action == "all_go":
+            if goal_status == "paused" and prev_status in ("stopped", "finish_current", "paused"):
+                st, resp = api("POST", f"/api/session/{sid}/command", {"name": "goal", "text": "resume"})
+                effects["goal_command"] = {"action": "resume", "status": st, "response": resp if st not in (200, 204, 205) else None}
+        elif action == "finish_current":
+            if goal_status == "active":
+                st, resp = api("POST", f"/api/session/{sid}/command", {"name": "goal", "text": "pause"})
+                effects["goal_command"] = {"action": "pause", "status": st, "response": resp if st not in (200, 204, 205) else None}
+        elif action == "stop_all":
+            st, resp = api("POST", f"/api/session/{sid}/interrupt?resume=false")
+            effects["interrupt"] = {"status": st, "response": resp if st not in (200, 204, 205) else None}
+            st, resp = api("GET", f"/api/experimental/job?sessionID={urllib.parse.quote(sid)}&status=running")
+            jobs = (resp.get("data") if isinstance(resp, dict) and st == 200 else []) or []
+            for job in jobs:
+                jid = job.get("id") if isinstance(job, dict) else None
+                if not jid:
+                    continue
+                cst, cresp = api("POST", f"/api/experimental/job/{urllib.parse.quote(str(jid))}/cancel?quiet=true")
+                effects["jobs_cancelled"].append({"id": jid, "status": cst, "ok": cst in (200, 204, 205)})
+            st, resp = api("GET", f"/api/session/{sid}/inbox")
+            inbox = (resp.get("data") if isinstance(resp, dict) and st == 200 else []) or []
+            for item in inbox:
+                iid = item.get("id") if isinstance(item, dict) else None
+                if not iid:
+                    continue
+                dst, _ = api("DELETE", f"/api/session/{sid}/inbox/{urllib.parse.quote(str(iid))}")
+                effects["inbox_cancelled"].append({"id": iid, "status": dst, "ok": dst in (200, 204, 205)})
+            if goal_status == "active":
+                st, resp = api("POST", f"/api/session/{sid}/command", {"name": "goal", "text": "pause"})
+                effects["goal_command"] = {"action": "pause", "status": st, "response": resp if st not in (200, 204, 205) else None}
+    return {"ok": True, "action": action, "control": control, "effects": effects}
 
 
 class DashboardHTTPServer(ThreadingHTTPServer):
@@ -102,7 +197,33 @@ class Handler(BaseHTTPRequestHandler):
     def _method_not_allowed(self):
         self._json(405, {"error": "read_only_endpoint", "message": "dashboard is read-only"})
 
-    do_POST = do_PUT = do_DELETE = do_PATCH = lambda self: self._method_not_allowed()
+    do_PUT = do_DELETE = do_PATCH = lambda self: self._method_not_allowed()
+
+    def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
+        if parsed.path != "/api/control":
+            return self._method_not_allowed()
+        try:
+            length = int(self.headers.get("Content-Length") or "0")
+        except ValueError:
+            length = -1
+        if length <= 0 or length > 8192:
+            return self._json(400, {"error": "invalid_body_length"})
+        try:
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+        except Exception:
+            return self._json(400, {"error": "invalid_json"})
+        action = body.get("action") if isinstance(body, dict) else None
+        if action not in VALID_CONTROL_ACTIONS:
+            return self._json(400, {"error": "invalid_control_action", "actions": sorted(VALID_CONTROL_ACTIONS)})
+        try:
+            snap, err = self._server_snapshot()
+            if err:
+                return self._json(500, {"error": "snapshot_failed", "message": err})
+            result = apply_control_action(self.server.config, snap, action)
+            return self._json(200, result)
+        except Exception as exc:
+            return self._json(500, {"error": "control_failed", "message": f"{type(exc).__name__}: {exc}"})
 
     def do_HEAD(self):
         self._head_only = True
@@ -151,6 +272,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(404, {"error": "experiment_not_found", "id": exp_id})
         if path == "/api/artifact":
             return self._artifact(parsed.query)
+        if path == "/api/control":
+            return self._json(405, {"error": "method_not_allowed", "allowed": ["POST"]})
         # static files
         rel = path.lstrip("/")
         if rel == "":
@@ -179,7 +302,8 @@ class Handler(BaseHTTPRequestHandler):
             bad = [k for k, v in health.items() if not v.get("healthy")]
             status = "ok" if not bad else "degraded"
             return self._json(200, {
-                "status": status, "version": VERSION, "read_only": True,
+                "status": status, "version": VERSION, "read_only": False,
+                "control_actions": sorted(VALID_CONTROL_ACTIONS),
                 "uptime_seconds": round((now_ms() - self.server.started_ms) / 1000.0, 1),
                 "generated_at": snap.get("generated_at"),
                 "snapshot_age_seconds": round((now_ms() - (snap.get("generated_ms") or now_ms())) / 1000.0, 2),

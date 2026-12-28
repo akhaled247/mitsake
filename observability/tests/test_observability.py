@@ -895,6 +895,81 @@ class SecurityAndHttpTests(unittest.TestCase):
             conn.close()
 
 
+class ControlActionTests(unittest.TestCase):
+    class FakeConfig:
+        def __init__(self, goal_status="paused"):
+            self.calls = []
+            self.goal_status = goal_status
+        def main_session_id(self):
+            return ("ses_ctrl", "test")
+        def api_request(self, method, path, body=None, timeout=10):
+            self.calls.append((method, path, body))
+            if method == "GET" and path.startswith("/api/experimental/job"):
+                return 200, {"data": [{"id": "job1"}]}
+            if method == "GET" and path.endswith("/inbox"):
+                return 200, {"data": [{"id": "msg1"}]}
+            if path.startswith("/api/experimental/job/"):
+                return 204, None
+            if "/inbox/" in path:
+                return 204, None
+            if method == "POST" and "/interrupt" in path:
+                return 200, {"interrupted": True}
+            if method == "POST" and path.endswith("/command"):
+                return 204, None
+            return 404, {"error": "unexpected"}
+
+    def _setup(self, goal_status):
+        d = mk_temp()
+        control = d / "USER_CONTROL.json"
+        cfg = self.FakeConfig(goal_status)
+        snap = {"main": {"session_id": "ses_ctrl", "goal_status": goal_status}}
+        return control, cfg, snap
+
+    def test_all_go_resumes_user_stopped_goal(self):
+        control, cfg, snap = self._setup("paused")
+        control.write_text(json.dumps({"status": "stopped", "reason": "dashboard stop"}), encoding="utf-8")
+        result = dash_server.apply_control_action(cfg, snap, "all_go", control_path=control)
+        self.assertEqual(json.loads(control.read_text())["status"], "active")
+        self.assertTrue(result["ok"])
+        self.assertIn(("POST", "/api/session/ses_ctrl/command", {"name": "goal", "text": "resume"}), cfg.calls)
+
+    def test_finish_current_pauses_active_goal_without_cancel(self):
+        control, cfg, snap = self._setup("active")
+        result = dash_server.apply_control_action(cfg, snap, "finish_current", control_path=control)
+        self.assertEqual(json.loads(control.read_text())["status"], "finish_current")
+        self.assertIn(("POST", "/api/session/ses_ctrl/command", {"name": "goal", "text": "pause"}), cfg.calls)
+        self.assertFalse(any("interrupt" in p or "cancel" in p for _, p, _ in cfg.calls))
+        self.assertEqual(result["effects"]["jobs_cancelled"], [])
+
+    def test_stop_all_interrupts_cancels_and_pauses(self):
+        control, cfg, snap = self._setup("active")
+        result = dash_server.apply_control_action(cfg, snap, "stop_all", control_path=control)
+        self.assertEqual(json.loads(control.read_text())["status"], "stopped")
+        paths = [(m, p) for m, p, _ in cfg.calls]
+        self.assertIn(("POST", "/api/session/ses_ctrl/interrupt?resume=false"), paths)
+        self.assertIn(("GET", "/api/experimental/job?sessionID=ses_ctrl&status=running"), paths)
+        self.assertIn(("POST", "/api/experimental/job/job1/cancel?quiet=true"), paths)
+        self.assertIn(("DELETE", "/api/session/ses_ctrl/inbox/msg1"), paths)
+        self.assertIn(("POST", "/api/session/ses_ctrl/command", {"name": "goal", "text": "pause"}), cfg.calls)
+        self.assertEqual(len(result["effects"]["jobs_cancelled"]), 1)
+        self.assertEqual(len(result["effects"]["inbox_cancelled"]), 1)
+
+    def test_invalid_action_rejected(self):
+        control, cfg, snap = self._setup("paused")
+        with self.assertRaises(ValueError):
+            dash_server.apply_control_action(cfg, snap, "bogus", control_path=control)
+        self.assertFalse(control.exists())
+
+
+class ControlHttpTests(SecurityAndHttpTests):
+    def test_control_endpoint_validation(self):
+        st, _, body = self.req("/api/control", method="POST", data=b'{"action":"bogus"}')
+        self.assertEqual(st, 400)
+        self.assertIn("invalid_control_action", body)
+        st, _, _ = self.req("/api/control", method="GET")
+        self.assertEqual(st, 405)
+
+
 def parsed_iso():
     import datetime as dt
     return dt.datetime.now(tz=dt.timezone.utc).isoformat()

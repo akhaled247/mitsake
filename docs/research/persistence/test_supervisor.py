@@ -178,6 +178,28 @@ def main():
         o = json.loads(r.stdout)
         assert o["state"] == "WAITING_FOR_COMPUTATION" and o["last_action"] == "none", o
 
+        # 4a2. finish_current waits for the running job, then stops with no loop
+        reset()
+        STATE["jobs"] = [{"id": "j1", "title": "M1451", "status": "running"}]
+        con = sqlite3.connect(db)
+        con.execute("insert into job values (?,?,?,?,?,?)", ("j1", "M1451", "ses_mock", "running", int(time.time() * 1000), int(time.time() * 1000)))
+        con.commit(); con.close()
+        fdir = tmp / "state_finish_current"
+        base_f = [x if x != str(state_dir) else str(fdir) for x in base]
+        r = subprocess.run(base_f + ["--action", "finish_current", "--reason", "test-finish"], capture_output=True, text=True, timeout=60)
+        assert r.returncode == 0 and json.loads(r.stdout)["status"] == "finish_current", r.stdout
+        r = subprocess.run(base_f + ["--action", "tick", "--act", "--resume-goal", "--allow-goal-resume"], capture_output=True, text=True, timeout=60)
+        o = json.loads(r.stdout)
+        assert o["state"] == "WAITING_FOR_COMPUTATION" and o["last_action"] == "none", o
+        STATE["jobs"] = []
+        con = sqlite3.connect(db)
+        con.execute("delete from job")
+        con.commit(); con.close()
+        make_db(db, {"id": "gf", "status": "paused", "reason": "Nothing ran for 30 minutes while the goal waited on background work", "rounds": 2, "maxRounds": 50, "stalls": 1, "updatedAt": int(time.time() * 1000)})
+        r = subprocess.run(base_f + ["--action", "tick", "--act", "--resume-goal", "--allow-goal-resume"], capture_output=True, text=True, timeout=60)
+        o = json.loads(r.stdout)
+        assert o["state"] == "STOPPED" and o["last_action"] == "none" and len(STATE["commands"]) == 0 and len(STATE["synthetic"]) == 0, o
+
         # 4b. user-paused goal must NOT auto-resume
         reset()
         make_db(db, {"id": "gu", "status": "paused", "reason": "Paused by the user", "rounds": 3, "maxRounds": 50, "stalls": 0, "updatedAt": int(time.time() * 1000)})

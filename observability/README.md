@@ -1,9 +1,12 @@
 # Mitsake Research Observatory
 
-Read-only, localhost-only live observability dashboard for the 24/7 Mitsake
-development thread. It needs **no inference calls**, no dependency install, no
-database, and no changes to the main agent's prompt or workflow. The main agent
-keeps producing its normal research records; the dashboard consumes them.
+Localhost-only live observability dashboard for the 24/7 Mitsake development
+thread, with a limited localhost control endpoint (`POST /api/control`:
+`all_go`, `finish_current`, `stop_all`) above the Overview heading. Control
+writes `USER_CONTROL.json` and, for stop/finish actions, uses local OpenCode
+control endpoints to pause/interrupt/cancel. It needs **no inference calls**, no
+dependency install, and no database. The main agent keeps producing its normal
+research records; the dashboard consumes them.
 
 **URL:** http://127.0.0.1:8787
 
