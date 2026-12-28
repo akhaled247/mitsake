@@ -217,6 +217,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
     )
     parser.add_argument(
+        "--search-reply-counter-exposure",
+        action="store_true",
+    )
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
@@ -698,6 +702,7 @@ def main(argv: list[str] | None = None) -> int:
     search_learned_score_sacrifice_guard = bool(
         args.search_learned_score_sacrifice_guard
     )
+    search_reply_counter_exposure = bool(args.search_reply_counter_exposure)
     if (
         not 0 <= search_bagless_wdl_certification_min_tiles
         <= search_bagless_wdl_certification_max_tiles <= 14
@@ -953,6 +958,7 @@ def main(argv: list[str] | None = None) -> int:
             search_early_rack_board_same_rack_correction=search_early_rack_board_same_rack_correction,
             search_early_rack_board_correction_shrink=search_early_rack_board_correction_shrink,
             search_learned_score_sacrifice_guard=search_learned_score_sacrifice_guard,
+            search_reply_counter_exposure=search_reply_counter_exposure,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -1067,6 +1073,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_early_rack_board_same_rack_correction"] = search_early_rack_board_same_rack_correction
     report["search_early_rack_board_correction_shrink"] = search_early_rack_board_correction_shrink
     report["search_learned_score_sacrifice_guard"] = search_learned_score_sacrifice_guard
+    report["search_reply_counter_exposure"] = search_reply_counter_exposure
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

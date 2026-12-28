@@ -219,6 +219,14 @@ class SearchStats:
     learned_guard_fallback: bool = False
     learned_guard_probability: float = 0.0
     learned_guard_elapsed_ms: float = 0.0
+    counter_exposure_active: bool = False
+    counter_exposure_reply_trials: int = 0
+    counter_exposure_reply_switches: int = 0
+    counter_exposure_root_comparisons: int = 0
+    counter_exposure_root_switches: int = 0
+    counter_exposure_counter_racks: int = 0
+    counter_exposure_elapsed_ms: float = 0.0
+    counter_exposure_fallback: bool = False
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -442,6 +450,14 @@ class SearchStats:
             "learned_guard_fallback": self.learned_guard_fallback,
             "learned_guard_probability": round(self.learned_guard_probability, 6),
             "learned_guard_elapsed_ms": round(self.learned_guard_elapsed_ms, 3),
+            "counter_exposure_active": self.counter_exposure_active,
+            "counter_exposure_reply_trials": self.counter_exposure_reply_trials,
+            "counter_exposure_reply_switches": self.counter_exposure_reply_switches,
+            "counter_exposure_root_comparisons": self.counter_exposure_root_comparisons,
+            "counter_exposure_root_switches": self.counter_exposure_root_switches,
+            "counter_exposure_counter_racks": self.counter_exposure_counter_racks,
+            "counter_exposure_elapsed_ms": round(self.counter_exposure_elapsed_ms, 3),
+            "counter_exposure_fallback": self.counter_exposure_fallback,
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

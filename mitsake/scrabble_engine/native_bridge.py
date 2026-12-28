@@ -997,7 +997,15 @@ def native_search_choose(
             elapsed_ms,
             agent.search_decision_deadline_reserve_ms,
         )
-    packed, new_rng, completed_trials, candidate_estimates, selected_index, immediate_rackout_override = scrabble_native.search_choose(
+    (
+        packed,
+        new_rng,
+        completed_trials,
+        candidate_estimates,
+        selected_index,
+        immediate_rackout_override,
+        counter_stats,
+    ) = scrabble_native.search_choose(
         board_cells,
         rack_counts,
         cross_masks,
@@ -1023,7 +1031,20 @@ def native_search_choose(
         reply_equity_legacy_utility=bool(
             getattr(agent, "rollout_utility", "legacy") == "max_equity_reply_legacy"
         ),
+        reply_counter_exposure=bool(
+            getattr(agent, "reply_counter_exposure", False)
+        ),
     )
+    (
+        ce_active,
+        ce_reply_trials,
+        ce_reply_switches,
+        ce_root_comparisons,
+        ce_root_switches,
+        ce_counter_racks,
+        ce_elapsed_ms,
+        ce_fallback,
+    ) = counter_stats
     elapsed = time.perf_counter() - started
     agent.last_native_rollout_candidate_estimates = candidate_estimates
     agent.last_native_rollout_selected_index = selected_index
@@ -1037,6 +1058,14 @@ def native_search_choose(
         stats.opponent_reply_generations = completed_trials
         stats.simulations = completed_trials
         stats.immediate_rackout_override = immediate_rackout_override
+        stats.counter_exposure_active = bool(ce_active)
+        stats.counter_exposure_reply_trials = int(ce_reply_trials)
+        stats.counter_exposure_reply_switches = int(ce_reply_switches)
+        stats.counter_exposure_root_comparisons = int(ce_root_comparisons)
+        stats.counter_exposure_root_switches = int(ce_root_switches)
+        stats.counter_exposure_counter_racks = int(ce_counter_racks)
+        stats.counter_exposure_elapsed_ms = float(ce_elapsed_ms)
+        stats.counter_exposure_fallback = bool(ce_fallback)
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
@@ -1045,6 +1074,14 @@ def native_search_choose(
         agent.last_stats.opponent_reply_generations = completed_trials
         agent.last_stats.simulations = completed_trials
         agent.last_stats.immediate_rackout_override = immediate_rackout_override
+        agent.last_stats.counter_exposure_active = bool(ce_active)
+        agent.last_stats.counter_exposure_reply_trials = int(ce_reply_trials)
+        agent.last_stats.counter_exposure_reply_switches = int(ce_reply_switches)
+        agent.last_stats.counter_exposure_root_comparisons = int(ce_root_comparisons)
+        agent.last_stats.counter_exposure_root_switches = int(ce_root_switches)
+        agent.last_stats.counter_exposure_counter_racks = int(ce_counter_racks)
+        agent.last_stats.counter_exposure_elapsed_ms = float(ce_elapsed_ms)
+        agent.last_stats.counter_exposure_fallback = bool(ce_fallback)
     if packed is None:
         return None
     return scored_tuple_to_move(packed)

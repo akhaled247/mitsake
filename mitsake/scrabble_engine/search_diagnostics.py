@@ -161,6 +161,31 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "learned_guard_elapsed_ms": round(
             float(getattr(agent, "cumulative_learned_guard_elapsed_ms", 0.0)), 3
         ),
+        "counter_exposure_active_decisions": int(
+            getattr(agent, "cumulative_counter_exposure_active_decisions", 0)
+        ),
+        "counter_exposure_reply_trials": int(
+            getattr(agent, "cumulative_counter_exposure_reply_trials", 0)
+        ),
+        "counter_exposure_reply_switches": int(
+            getattr(agent, "cumulative_counter_exposure_reply_switches", 0)
+        ),
+        "counter_exposure_root_comparisons": int(
+            getattr(agent, "cumulative_counter_exposure_root_comparisons", 0)
+        ),
+        "counter_exposure_root_switches": int(
+            getattr(agent, "cumulative_counter_exposure_root_switches", 0)
+        ),
+        "counter_exposure_counter_racks": int(
+            getattr(agent, "cumulative_counter_exposure_counter_racks", 0)
+        ),
+        "counter_exposure_elapsed_ms": round(
+            float(getattr(agent, "cumulative_counter_exposure_elapsed_ms", 0.0)),
+            3,
+        ),
+        "counter_exposure_fallbacks": int(
+            getattr(agent, "cumulative_counter_exposure_fallbacks", 0)
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),

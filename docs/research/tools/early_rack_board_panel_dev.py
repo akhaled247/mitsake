@@ -23,6 +23,7 @@ def parse_args():
     p.add_argument("--same-rack-correction", action="store_true")
     p.add_argument("--shrink", type=float, default=0.25)
     p.add_argument("--learned-guard", action="store_true")
+    p.add_argument("--counter-exposure", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -54,7 +55,9 @@ def run_task(args, arm, start, count):
         "--turn-jsonl-out", str(turns),
         "--include-search-public-views-in-turns",
     ]
-    if args.learned_guard:
+    if args.counter_exposure:
+        candidate = ["--search-reply-counter-exposure"]
+    elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
         candidate = [
@@ -128,6 +131,16 @@ def aggregate(args):
             "cand_guard_overrides": int(add(cand, "learned_guard_overrides")),
             "cand_guard_fallbacks": int(add(cand, "learned_guard_fallbacks")),
             "cand_guard_elapsed_ms": add(cand, "learned_guard_elapsed_ms"),
+            "cand_ce_active": int(add(cand, "counter_exposure_active_decisions")),
+            "cand_ce_reply_trials": int(add(cand, "counter_exposure_reply_trials")),
+            "cand_ce_reply_switches": int(add(cand, "counter_exposure_reply_switches")),
+            "cand_ce_root_comparisons": int(add(cand, "counter_exposure_root_comparisons")),
+            "cand_ce_root_switches": int(add(cand, "counter_exposure_root_switches")),
+            "cand_ce_counter_racks": int(add(cand, "counter_exposure_counter_racks")),
+            "cand_ce_elapsed_ms": add(cand, "counter_exposure_elapsed_ms"),
+            "cand_ce_fallbacks": int(add(cand, "counter_exposure_fallbacks")),
+            "ctrl_ce_active": int(add(ctrl, "counter_exposure_active_decisions")),
+            "ctrl_ce_root_switches": int(add(ctrl, "counter_exposure_root_switches")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -175,6 +188,32 @@ def aggregate(args):
         "cand_guard_overrides_total": sum(r["cand_guard_overrides"] for r in rows),
         "cand_guard_fallbacks_total": sum(r["cand_guard_fallbacks"] for r in rows),
         "cand_guard_elapsed_ms_total": round(sum(r["cand_guard_elapsed_ms"] for r in rows), 3),
+        "cand_ce_active_total": sum(r["cand_ce_active"] for r in rows),
+        "cand_ce_reply_trials_total": sum(r["cand_ce_reply_trials"] for r in rows),
+        "cand_ce_reply_switches_total": sum(r["cand_ce_reply_switches"] for r in rows),
+        "cand_ce_root_comparisons_total": sum(r["cand_ce_root_comparisons"] for r in rows),
+        "cand_ce_root_switches_total": sum(r["cand_ce_root_switches"] for r in rows),
+        "cand_ce_counter_racks_total": sum(r["cand_ce_counter_racks"] for r in rows),
+        "cand_ce_elapsed_ms_total": round(sum(r["cand_ce_elapsed_ms"] for r in rows), 3),
+        "cand_ce_fallbacks_total": sum(r["cand_ce_fallbacks"] for r in rows),
+        "ctrl_ce_active_total": sum(r["ctrl_ce_active"] for r in rows),
+        "ctrl_ce_root_switches_total": sum(r["ctrl_ce_root_switches"] for r in rows),
+        "cand_ce_root_switch_rate_eligible": (
+            sum(r["cand_ce_root_switches"] for r in rows)
+            / sum(r["cand_ce_root_comparisons"] for r in rows)
+            if sum(r["cand_ce_root_comparisons"] for r in rows) else None
+        ),
+        "cand_ce_all_turn_coverage": (
+            sum(r["cand_ce_root_switches"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "cand_ce_reply_switch_rate": (
+            sum(r["cand_ce_reply_switches"] for r in rows)
+            / sum(r["cand_ce_reply_trials"] for r in rows)
+            if sum(r["cand_ce_reply_trials"] for r in rows) else None
+        ),
+        "counter_exposure": bool(args.counter_exposure),
         "learned_guard": bool(args.learned_guard),
         "shrink": args.shrink,
         "same_rack_correction": bool(args.same_rack_correction),

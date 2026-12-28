@@ -502,6 +502,7 @@ class SearchAgent:
         early_rack_board_same_rack_correction: bool = False,
         early_rack_board_correction_shrink: float = 0.25,
         learned_score_sacrifice_guard: bool = False,
+        reply_counter_exposure: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1709,6 +1710,40 @@ class SearchAgent:
                 "learned_score_sacrifice_guard requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
+        if reply_counter_exposure and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or search_clock_policy != "flat"
+            or trials < 1
+        ):
+            raise ValueError(
+                "reply_counter_exposure requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1771,6 +1806,7 @@ class SearchAgent:
             early_rack_board_correction_shrink
         )
         self.learned_score_sacrifice_guard = bool(learned_score_sacrifice_guard)
+        self.reply_counter_exposure = bool(reply_counter_exposure)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2000,6 +2036,14 @@ class SearchAgent:
         self.cumulative_learned_guard_overrides = 0
         self.cumulative_learned_guard_fallbacks = 0
         self.cumulative_learned_guard_elapsed_ms = 0.0
+        self.cumulative_counter_exposure_active_decisions = 0
+        self.cumulative_counter_exposure_reply_trials = 0
+        self.cumulative_counter_exposure_reply_switches = 0
+        self.cumulative_counter_exposure_root_comparisons = 0
+        self.cumulative_counter_exposure_root_switches = 0
+        self.cumulative_counter_exposure_counter_racks = 0
+        self.cumulative_counter_exposure_elapsed_ms = 0.0
+        self.cumulative_counter_exposure_fallbacks = 0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2356,6 +2400,30 @@ class SearchAgent:
         self.cumulative_learned_guard_overrides += int(stats.learned_guard_override)
         self.cumulative_learned_guard_fallbacks += int(stats.learned_guard_fallback)
         self.cumulative_learned_guard_elapsed_ms += stats.learned_guard_elapsed_ms
+        self.cumulative_counter_exposure_active_decisions += int(
+            stats.counter_exposure_active
+        )
+        self.cumulative_counter_exposure_reply_trials += int(
+            stats.counter_exposure_reply_trials
+        )
+        self.cumulative_counter_exposure_reply_switches += int(
+            stats.counter_exposure_reply_switches
+        )
+        self.cumulative_counter_exposure_root_comparisons += int(
+            stats.counter_exposure_root_comparisons
+        )
+        self.cumulative_counter_exposure_root_switches += int(
+            stats.counter_exposure_root_switches
+        )
+        self.cumulative_counter_exposure_counter_racks += int(
+            stats.counter_exposure_counter_racks
+        )
+        self.cumulative_counter_exposure_elapsed_ms += (
+            stats.counter_exposure_elapsed_ms
+        )
+        self.cumulative_counter_exposure_fallbacks += int(
+            stats.counter_exposure_fallback
+        )
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets

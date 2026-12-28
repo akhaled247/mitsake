@@ -3970,7 +3970,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, endgame_aware_eval=false, pre_endgame_aware_eval=false, root_score_diff=None, enable_immediate_rackout=false, double_rackout=false, reply_equity=false, reply_equity_legacy_utility=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, endgame_aware_eval=false, pre_endgame_aware_eval=false, root_score_diff=None, enable_immediate_rackout=false, double_rackout=false, reply_equity=false, reply_equity_legacy_utility=false, reply_counter_exposure=false))]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -3996,6 +3996,7 @@ fn search_choose(
     double_rackout: bool,
     reply_equity: bool,
     reply_equity_legacy_utility: bool,
+    reply_counter_exposure: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -4011,6 +4012,7 @@ fn search_choose(
     Vec<(i32, f64)>,
     Option<usize>,
     bool,
+    (u64, u64, u64, u64, u64, u64, f64, bool),
 )> {
     if candidates == 0 {
         return Err(PyValueError::new_err("candidates must be at least 1"));
@@ -4029,7 +4031,15 @@ fn search_choose(
         .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
     let mut unseen = unseen;
     unseen.sort_by(|left, right| left.0.cmp(&right.0));
-    let (play, new_rng, completed_trials, candidate_estimates, selected_index, immediate_rackout_override) = search::search_choose_legacy(
+    let (
+        play,
+        new_rng,
+        completed_trials,
+        candidate_estimates,
+        selected_index,
+        immediate_rackout_override,
+        counter_stats,
+    ) = search::search_choose_legacy(
         py,
         &board_arr,
         &rack,
@@ -4055,6 +4065,7 @@ fn search_choose(
         double_rackout,
         reply_equity,
         reply_equity_legacy_utility,
+        reply_counter_exposure,
     )?;
     Ok((
         play.map(|p| scored_to_tuple(&p)),
@@ -4063,7 +4074,49 @@ fn search_choose(
         candidate_estimates,
         selected_index,
         immediate_rackout_override,
+        (
+            counter_stats.active_decisions,
+            counter_stats.reply_trials,
+            counter_stats.reply_switches,
+            counter_stats.root_comparisons,
+            counter_stats.root_switches,
+            counter_stats.counter_racks_sampled,
+            counter_stats.elapsed_ms,
+            counter_stats.fallback,
+        ),
     ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (board, rack_counts, unseen, root_placements, opponent_rack, seed, rng_state=None))]
+fn diagnostic_counter_exposure_reply(
+    board: &[u8],
+    rack_counts: Vec<i32>,
+    mut unseen: Vec<(String, u32)>,
+    root_placements: Vec<(usize, usize, u8, bool)>,
+    opponent_rack: Vec<String>,
+    seed: u64,
+    rng_state: Option<Bound<'_, PyAny>>,
+) -> PyResult<(Option<(i32, Vec<(usize, usize, u8, bool)>)>, i32, bool, u64)> {
+    let _ = rng_state;
+    let board_arr = parse_board(board)?;
+    let rack = parse_rack(&rack_counts)?;
+    unseen.sort_by(|left, right| left.0.cmp(&right.0));
+    let trie_guard = TRIE
+        .lock()
+        .map_err(|_| PyValueError::new_err("trie lock poisoned"))?;
+    let trie = trie_guard
+        .as_ref()
+        .ok_or_else(|| PyValueError::new_err("call init_trie first"))?;
+    search::diagnostic_counter_exposure_reply(
+        &board_arr,
+        &rack,
+        &unseen,
+        &root_placements,
+        &opponent_rack,
+        seed,
+        trie,
+    )
 }
 
 #[pyfunction]
@@ -4558,6 +4611,7 @@ fn scrabble_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(compare_gaddag_movegen, m)?)?;
     m.add_function(wrap_pyfunction!(heuristic_choose, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose, m)?)?;
+    m.add_function(wrap_pyfunction!(diagnostic_counter_exposure_reply, m)?)?;
     m.add_function(wrap_pyfunction!(constrained_score_guard_index, m)?)?;
     m.add_function(wrap_pyfunction!(search_choose_depth2, m)?)?;
     m.add_function(wrap_pyfunction!(last_depth2_root_movegen_ms, m)?)?;

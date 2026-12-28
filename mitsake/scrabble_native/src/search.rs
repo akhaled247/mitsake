@@ -381,7 +381,7 @@ fn rack_has_legal_bingo(
 
 use crate::bai;
 use crate::board::CELLS;
-use crate::board::{pack_cross_masks, update_cross_masks, BOARD_SIZE};
+use crate::board::{cell_letter, pack_cross_masks, update_cross_masks, BOARD_SIZE};
 use crate::endgame::{
     evaluate_peg1_candidate, evaluate_peg1_candidate_iterative_tt,
     evaluate_peg1_candidates_round_robin,
@@ -1670,6 +1670,376 @@ fn gumbel_final_scores(logits: &[f64], q_ranks: &[f64]) -> Vec<f64> {
         .collect()
 }
 
+/// Fixed opt-in O02 nested opponent reply policy constants (predeclared).
+const COUNTER_EXPOSURE_REPLY_TOPK: usize = 4;
+const COUNTER_EXPOSURE_COMMON_RACKS: usize = 2;
+const COUNTER_EXPOSURE_COUNTER_RACK_SIZE: usize = 7;
+const COUNTER_EXPOSURE_MIN_BAG: usize = 20;
+const COUNTER_EXPOSURE_WEIGHT: f64 = 1.0;
+
+#[derive(Clone, Copy, Default)]
+pub struct CounterExposureStats {
+    pub active_decisions: u64,
+    pub reply_trials: u64,
+    pub reply_switches: u64,
+    pub root_comparisons: u64,
+    pub root_switches: u64,
+    pub counter_racks_sampled: u64,
+    pub elapsed_ms: f64,
+    pub fallback: bool,
+}
+
+struct CounterExposureReplyResult {
+    reply: Option<ScoredPlacement>,
+    reply_score: i32,
+    baseline_reply: Option<ScoredPlacement>,
+    baseline_score: i32,
+    reply_switched: bool,
+    counter_racks_sampled: u64,
+    interrupted: bool,
+}
+
+fn splitmix64(state: &mut u64) -> u64 {
+    *state = state.wrapping_add(0x9e3779b97f4a7c15);
+    let mut value = *state;
+    value = (value ^ (value >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    value = (value ^ (value >> 27)).wrapping_mul(0x94d049bb133111eb);
+    value ^ (value >> 31)
+}
+
+fn counter_exposure_seed(
+    game_seed: u64,
+    board_after: &[u8; CELLS],
+    total_counts: &[i32; 27],
+    reply_counts: &[i32; 27],
+) -> u64 {
+    let mut hash = 0xcbf29ce484222325u64;
+    let mix_bytes = |hash: &mut u64, bytes: &[u8]| {
+        for &byte in bytes {
+            *hash ^= u64::from(byte);
+            *hash = hash.wrapping_mul(0x100000001b3);
+        }
+    };
+    mix_bytes(&mut hash, &game_seed.to_le_bytes());
+    mix_bytes(&mut hash, board_after);
+    for &count in total_counts.iter() {
+        mix_bytes(&mut hash, &count.to_le_bytes());
+    }
+    for &count in reply_counts.iter() {
+        mix_bytes(&mut hash, &count.to_le_bytes());
+    }
+    hash
+}
+
+fn sample_counter_rack_counts(pool_counts: &[i32; 27], seed: u64, draw: u64) -> [i32; 27] {
+    let mut state = seed ^ draw.wrapping_mul(0xd1b54a32d192ed03);
+    let mut remaining: [u64; 27] = [0; 27];
+    for index in 0..27 {
+        remaining[index] = pool_counts[index].max(0) as u64;
+    }
+    let mut rack = [0i32; 27];
+    for _ in 0..COUNTER_EXPOSURE_COUNTER_RACK_SIZE {
+        let total: u64 = remaining.iter().sum();
+        if total == 0 {
+            break;
+        }
+        let mut draw_value = splitmix64(&mut state) % total;
+        for index in 0..27 {
+            if draw_value < remaining[index] {
+                rack[index] += 1;
+                remaining[index] -= 1;
+                break;
+            }
+            draw_value -= remaining[index];
+        }
+    }
+    rack
+}
+
+fn board_tile_counts(board: &[u8; CELLS]) -> [i32; 27] {
+    let mut counts = [0i32; 27];
+    for &cell in board.iter() {
+        if let Some((letter_idx, is_blank)) = cell_letter(cell) {
+            if is_blank {
+                counts[26] += 1;
+            } else {
+                counts[letter_idx as usize] += 1;
+            }
+        }
+    }
+    counts
+}
+
+fn total_inventory_counts(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+) -> [i32; 27] {
+    let mut counts = board_tile_counts(board);
+    for index in 0..27 {
+        counts[index] += rack_counts[index];
+    }
+    for (token, count) in unseen {
+        if let Some(tile) = Tile::from_token(token) {
+            let index = if tile.rack_blank || tile.is_blank {
+                26
+            } else {
+                tile.letter_idx as usize
+            };
+            counts[index] += *count as i32;
+        }
+    }
+    counts
+}
+
+fn counts_to_tokens(counts: &[i32; 27]) -> Vec<String> {
+    let mut tokens = Vec::new();
+    for index in 0..26 {
+        let token = ((b'A' + index as u8) as char).to_string();
+        for _ in 0..counts[index].max(0) {
+            tokens.push(token.clone());
+        }
+    }
+    for _ in 0..counts[26].max(0) {
+        tokens.push("?".to_string());
+    }
+    tokens
+}
+
+fn past_native_deadline(started: Instant, deadline_ms: Option<f64>) -> bool {
+    deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn counter_exposure_reply(
+    board_after: &[u8; CELLS],
+    board_after_counts: &[i32; 27],
+    reply_counts: &[i32; 27],
+    reply_masks: &[u32],
+    trie: &Trie,
+    total_counts: &[i32; 27],
+    game_seed: u64,
+    started: Instant,
+    deadline_ms: Option<f64>,
+) -> PyResult<CounterExposureReplyResult> {
+    if past_native_deadline(started, deadline_ms) {
+        return Ok(CounterExposureReplyResult {
+            reply: None,
+            reply_score: 0,
+            baseline_reply: None,
+            baseline_score: 0,
+            reply_switched: false,
+            counter_racks_sampled: 0,
+            interrupted: true,
+        });
+    }
+    // Common counter racks come only from the opponent's information set:
+    // total inventory - visible board after our move - opponent's own rack.
+    // They use an internal deterministic public-info stream, never the root
+    // opponent-rack RNG and never our private leave/refill partition.
+    let mut pool_counts = [0i32; 27];
+    for index in 0..27 {
+        let remaining = total_counts[index]
+            - board_after_counts[index]
+            - reply_counts[index];
+        if remaining < 0 {
+            return Err(PyValueError::new_err(
+                "counter exposure pool invariant violated",
+            ));
+        }
+        pool_counts[index] = remaining;
+    }
+    let pool_size: i32 = pool_counts.iter().sum();
+    if pool_size < COUNTER_EXPOSURE_COUNTER_RACK_SIZE as i32 {
+        return Err(PyValueError::new_err(
+            "counter exposure pool smaller than counter rack",
+        ));
+    }
+    let nested_seed = counter_exposure_seed(
+        game_seed,
+        board_after,
+        total_counts,
+        reply_counts,
+    );
+    let mut counter_racks: Vec<[i32; 27]> =
+        Vec::with_capacity(COUNTER_EXPOSURE_COMMON_RACKS);
+    let mut counter_racks_sampled = 0u64;
+    for draw in 0..COUNTER_EXPOSURE_COMMON_RACKS as u64 {
+        if past_native_deadline(started, deadline_ms) {
+            return Ok(CounterExposureReplyResult {
+                reply: None,
+                reply_score: 0,
+                baseline_reply: None,
+                baseline_score: 0,
+                reply_switched: false,
+                counter_racks_sampled,
+                interrupted: true,
+            });
+        }
+        counter_racks.push(sample_counter_rack_counts(&pool_counts, nested_seed, draw));
+        counter_racks_sampled += 1;
+    }
+    if past_native_deadline(started, deadline_ms) {
+        return Ok(CounterExposureReplyResult {
+            reply: None,
+            reply_score: 0,
+            baseline_reply: None,
+            baseline_score: 0,
+            reply_switched: false,
+            counter_racks_sampled,
+            interrupted: true,
+        });
+    }
+    let baseline_reply = generate_plays_best(board_after, reply_counts, reply_masks, trie).best;
+    let baseline_score = baseline_reply
+        .as_ref()
+        .map(|reply| reply.score)
+        .unwrap_or(0);
+    if past_native_deadline(started, deadline_ms) {
+        return Ok(CounterExposureReplyResult {
+            reply: None,
+            reply_score: 0,
+            baseline_reply: None,
+            baseline_score: 0,
+            reply_switched: false,
+            counter_racks_sampled,
+            interrupted: true,
+        });
+    }
+    let topk = generate_plays_topk_static_equity(
+        board_after,
+        reply_counts,
+        reply_masks,
+        trie,
+        COUNTER_EXPOSURE_REPLY_TOPK,
+    );
+    if past_native_deadline(started, deadline_ms) {
+        return Ok(CounterExposureReplyResult {
+            reply: None,
+            reply_score: 0,
+            baseline_reply: None,
+            baseline_score: 0,
+            reply_switched: false,
+            counter_racks_sampled,
+            interrupted: true,
+        });
+    }
+    let mut best_reply: Option<ScoredPlacement> = None;
+    let mut best_value = f64::NEG_INFINITY;
+    for (static_equity, reply) in topk {
+        if past_native_deadline(started, deadline_ms) {
+            return Ok(CounterExposureReplyResult {
+                reply: None,
+                reply_score: 0,
+                baseline_reply: None,
+                baseline_score: 0,
+                reply_switched: false,
+                counter_racks_sampled,
+                interrupted: true,
+            });
+        }
+        let mut board_after_reply = *board_after;
+        for &(row, col, letter_idx, is_blank) in &reply.placements {
+            let tile = Tile {
+                letter_idx,
+                is_blank,
+                rack_blank: false,
+            };
+            board_after_reply[row * BOARD_SIZE + col] = tile.to_board_cell();
+        }
+        let reply_masks_after = pack_cross_masks(&board_after_reply, trie);
+        let mut exposure_sum = 0.0f64;
+        for counter_rack in counter_racks.iter() {
+            if past_native_deadline(started, deadline_ms) {
+                return Ok(CounterExposureReplyResult {
+                    reply: None,
+                    reply_score: 0,
+                    baseline_reply: None,
+                    baseline_score: 0,
+                    reply_switched: false,
+                    counter_racks_sampled,
+                    interrupted: true,
+                });
+            }
+            exposure_sum += generate_plays_max_score(
+                &board_after_reply,
+                counter_rack,
+                &reply_masks_after,
+                trie,
+            )
+            .max_score as f64;
+        }
+        let expected_counter_score = exposure_sum / counter_racks.len() as f64;
+        let rerank_value =
+            static_equity - COUNTER_EXPOSURE_WEIGHT * expected_counter_score;
+        if best_reply.is_none() || rerank_value > best_value {
+            best_value = rerank_value;
+            best_reply = Some(reply);
+        }
+    }
+    let reply_switched = match (&best_reply, &baseline_reply) {
+        (Some(chosen), Some(base)) => {
+            chosen.score != base.score || chosen.placements != base.placements
+        }
+        (None, None) => false,
+        _ => true,
+    };
+    let reply_score = best_reply.as_ref().map(|reply| reply.score).unwrap_or(0);
+    Ok(CounterExposureReplyResult {
+        reply: best_reply,
+        reply_score,
+        baseline_reply,
+        baseline_score,
+        reply_switched,
+        counter_racks_sampled,
+        interrupted: false,
+    })
+}
+
+pub fn diagnostic_counter_exposure_reply(
+    board: &[u8; CELLS],
+    rack_counts: &[i32; 27],
+    unseen: &[(String, u32)],
+    root_placements: &[(usize, usize, u8, bool)],
+    opponent_rack_tokens: &[String],
+    seed: u64,
+    trie: &Trie,
+) -> PyResult<(Option<(i32, Vec<(usize, usize, u8, bool)>)>, i32, bool, u64)> {
+    let total_counts = total_inventory_counts(board, rack_counts, unseen);
+    let mut board_after = *board;
+    for &(row, col, letter_idx, is_blank) in root_placements {
+        let tile = Tile {
+            letter_idx,
+            is_blank,
+            rack_blank: false,
+        };
+        board_after[row * BOARD_SIZE + col] = tile.to_board_cell();
+    }
+    let board_after_counts = board_tile_counts(&board_after);
+    let reply_counts = rack_counts_from_tokens(opponent_rack_tokens);
+    let reply_masks = pack_cross_masks(&board_after, trie);
+    let started = Instant::now();
+    let result = counter_exposure_reply(
+        &board_after,
+        &board_after_counts,
+        &reply_counts,
+        &reply_masks,
+        trie,
+        &total_counts,
+        seed,
+        started,
+        None,
+    )?;
+    Ok((
+        result
+            .reply
+            .map(|reply| (reply.score, reply.placements)),
+        result.baseline_score,
+        result.reply_switched,
+        result.counter_racks_sampled,
+    ))
+}
+
 pub fn search_choose_legacy(
     py: Python<'_>,
     board: &[u8; CELLS],
@@ -1696,6 +2066,7 @@ pub fn search_choose_legacy(
     double_rackout: bool,
     reply_equity: bool,
     reply_equity_legacy_utility: bool,
+    reply_counter_exposure: bool,
 ) -> PyResult<(
     Option<ScoredPlacement>,
     Py<PyAny>,
@@ -1703,11 +2074,26 @@ pub fn search_choose_legacy(
     Vec<(i32, f64)>,
     Option<usize>,
     bool,
+    CounterExposureStats,
 )> {
     let started = Instant::now();
+    let mut counter_stats = CounterExposureStats::default();
     if reply_equity_legacy_utility && !reply_equity {
         return Err(PyValueError::new_err(
             "reply_equity_legacy_utility requires reply_equity",
+        ));
+    }
+    if reply_counter_exposure
+        && (reply_equity
+            || reply_equity_legacy_utility
+            || pair_trial_samples
+            || pair_trial_extra_roots > 0
+            || endgame_aware_eval
+            || pre_endgame_aware_eval
+            || candidate_pool != "equity")
+    {
+        return Err(PyValueError::new_err(
+            "reply_counter_exposure requires single-arm depth-1 max_score equity court without late-game overrides",
         ));
     }
     if reply_equity
@@ -1722,7 +2108,7 @@ pub fn search_choose_legacy(
     }
     let all = generate_plays_all(board, rack_counts, cross_masks, trie);
     if all.plays.is_empty() {
-        return Ok((None, rng_state, 0, Vec::new(), None, false));
+        return Ok((None, rng_state, 0, Vec::new(), None, false, counter_stats));
     }
     let unseen_total: usize = unseen.iter().map(|(_, count)| *count as usize).sum();
     let immediate_rackout = immediate_winning_rackout(
@@ -1789,7 +2175,7 @@ pub fn search_choose_legacy(
     }
 
     if let Some(play) = immediate_rackout {
-        return Ok((Some(play), rng_state, 0, Vec::new(), None, true));
+        return Ok((Some(play), rng_state, 0, Vec::new(), None, true, counter_stats));
     }
 
     if skip_sole_feasible_guard
@@ -1809,7 +2195,7 @@ pub fn search_choose_legacy(
             let (_, next_rng) = sample_opponent(py, unseen, opponent_rack_size, rng.bind(py))?;
             rng = next_rng;
         }
-        return Ok((Some(equity_top), rng, 0, Vec::new(), Some(0), false));
+        return Ok((Some(equity_top), rng, 0, Vec::new(), Some(0), false, counter_stats));
     }
 
     let mut best = equity_top.clone();
@@ -1880,7 +2266,7 @@ pub fn search_choose_legacy(
         }
 
         if interrupted || root_rows.len() != ranked.len() {
-            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0), false));
+            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0), false, counter_stats));
         }
 
         let mut order: Vec<usize> = (0..root_rows.len()).collect();
@@ -1908,7 +2294,7 @@ pub fn search_choose_legacy(
             }
         }
         if interrupted {
-            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0), false));
+            return Ok((Some(equity_top), rng, completed_trials, Vec::new(), Some(0), false, counter_stats));
         }
 
         let candidate_estimates: Vec<(i32, f64)> = root_rows
@@ -1951,11 +2337,24 @@ pub fn search_choose_legacy(
             candidate_estimates,
             selected_index,
             false,
+            counter_stats,
         ));
     }
 
+    let counter_exposure_active = reply_counter_exposure
+        && opponent_rack_size > 0
+        && bag_before >= COUNTER_EXPOSURE_MIN_BAG;
+    let total_counts = if counter_exposure_active {
+        total_inventory_counts(board, rack_counts, unseen)
+    } else {
+        [0i32; 27]
+    };
     let mut equity_value = f64::NEG_INFINITY;
     let mut candidate_estimates = Vec::with_capacity(ranked.len());
+    let mut baseline_means: Vec<f64> = Vec::with_capacity(ranked.len());
+    if counter_exposure_active {
+        counter_stats.active_decisions += 1;
+    }
     for (index, play) in ranked.iter().enumerate() {
         if interrupted {
             break;
@@ -1969,6 +2368,11 @@ pub fn search_choose_legacy(
             };
             board_after[row * BOARD_SIZE + col] = tile.to_board_cell();
         }
+        let board_after_counts = if counter_exposure_active {
+            board_tile_counts(&board_after)
+        } else {
+            [0i32; 27]
+        };
         let (leave_letters, leave_blanks) = remaining_letters(rack_counts, &play.placements);
         let leave = crate::evaluate::leave_value(&leave_letters, &leave_blanks);
         let pre_endgame_adj = if pre_endgame_active {
@@ -1988,6 +2392,7 @@ pub fn search_choose_legacy(
         if endgame_active && leave_letters.is_empty() {
             let mean = play.score as f64 + 2.0 * opp_face;
             candidate_estimates.push((play.score, mean));
+            baseline_means.push(mean);
             if index == 0 {
                 equity_value = mean;
             }
@@ -1999,6 +2404,7 @@ pub fn search_choose_legacy(
             continue;
         }
         let mut total = 0.0;
+        let mut baseline_total = 0.0;
         for trial_index in 0..trials {
             if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
                 interrupted = true;
@@ -2013,7 +2419,38 @@ pub fn search_choose_legacy(
                 rack_counts_from_tokens(&sampled)
             };
             let reply_masks = pack_cross_masks(&board_after, trie);
-            let value = if reply_equity {
+            let mut trial_value = 0.0;
+            let mut baseline_trial_value = 0.0;
+            if counter_exposure_active {
+                let nested_started = Instant::now();
+                let result = counter_exposure_reply(
+                    &board_after,
+                    &board_after_counts,
+                    &reply_counts,
+                    &reply_masks,
+                    trie,
+                    &total_counts,
+                    seed,
+                    started,
+                    deadline_ms,
+                )?;
+                counter_stats.elapsed_ms += nested_started.elapsed().as_secs_f64() * 1000.0;
+                counter_stats.reply_trials += 1;
+                counter_stats.counter_racks_sampled += result.counter_racks_sampled;
+                if result.reply_switched {
+                    counter_stats.reply_switches += 1;
+                }
+                if result.interrupted {
+                    counter_stats.fallback = true;
+                    interrupted = true;
+                    break;
+                }
+                let leave_term = endgame_leave.unwrap_or(leave);
+                trial_value = play.score as f64 - result.reply_score as f64
+                    + leave_term + pre_endgame_adj;
+                baseline_trial_value = play.score as f64 - result.baseline_score as f64
+                    + leave_term + pre_endgame_adj;
+            } else if reply_equity {
                 let best_reply = generate_plays_best_static_equity(
                     &board_after,
                     &reply_counts,
@@ -2021,7 +2458,7 @@ pub fn search_choose_legacy(
                     trie,
                 )
                 .best;
-                if reply_equity_legacy_utility {
+                trial_value = if reply_equity_legacy_utility {
                     let reply_score = best_reply
                         .as_ref()
                         .map(|reply| reply.score as f64)
@@ -2033,7 +2470,8 @@ pub fn search_choose_legacy(
                         .map(|reply| equity(&board_after, &reply_counts, &reply))
                         .unwrap_or(0.0);
                     our_equity.unwrap_or(0.0) - reply_equity_value
-                }
+                };
+                baseline_trial_value = trial_value;
             } else {
                 let reply = generate_plays_max_score(
                     &board_after,
@@ -2042,9 +2480,12 @@ pub fn search_choose_legacy(
                     trie,
                 );
                 let leave_term = endgame_leave.unwrap_or(leave);
-                play.score as f64 - reply.max_score as f64 + leave_term + pre_endgame_adj
-            };
-            total += value;
+                trial_value = play.score as f64 - reply.max_score as f64
+                    + leave_term + pre_endgame_adj;
+                baseline_trial_value = trial_value;
+            }
+            total += trial_value;
+            baseline_total += baseline_trial_value;
             completed_trials += 1;
             if deadline_ms.is_some_and(|limit| started.elapsed().as_secs_f64() * 1000.0 >= limit) {
                 interrupted = true;
@@ -2056,6 +2497,7 @@ pub fn search_choose_legacy(
         }
         let mean = total / trials as f64;
         candidate_estimates.push((play.score, mean));
+        baseline_means.push(baseline_total / trials as f64);
         if index == 0 {
             equity_value = mean;
         }
@@ -2064,15 +2506,47 @@ pub fn search_choose_legacy(
             best = play.clone();
         }
     }
+    if interrupted && counter_exposure_active {
+        counter_stats.fallback = true;
+    }
     let chosen = if interrupted {
         // The incumbent is only meaningful after every root received its full
         // configured sample count. Keep the legal static-equity fallback.
-        equity_top
+        equity_top.clone()
     } else if equity_lead_floor.is_some_and(|floor| best_value - equity_value < floor) {
-        equity_top
+        equity_top.clone()
     } else {
         apply_score_sacrifice_guard(&best, &equity_top, reject_sacrifice)
     };
+    if counter_exposure_active && !interrupted && !baseline_means.is_empty() {
+        let mut baseline_best = equity_top.clone();
+        let mut baseline_best_value = f64::NEG_INFINITY;
+        let mut baseline_equity_value = f64::NEG_INFINITY;
+        for (index, (play, value)) in ranked
+            .iter()
+            .zip(baseline_means.iter())
+            .enumerate()
+        {
+            if index == 0 {
+                baseline_equity_value = *value;
+            }
+            if *value > baseline_best_value {
+                baseline_best_value = *value;
+                baseline_best = play.clone();
+            }
+        }
+        let baseline_chosen = if equity_lead_floor
+            .is_some_and(|floor| baseline_best_value - baseline_equity_value < floor)
+        {
+            equity_top
+        } else {
+            apply_score_sacrifice_guard(&baseline_best, &equity_top, reject_sacrifice)
+        };
+        counter_stats.root_comparisons += 1;
+        if chosen.placements != baseline_chosen.placements || chosen.score != baseline_chosen.score {
+            counter_stats.root_switches += 1;
+        }
+    }
     let _ = seed;
     if interrupted {
         candidate_estimates.clear();
@@ -2087,6 +2561,7 @@ pub fn search_choose_legacy(
         candidate_estimates,
         selected_index,
         false,
+        counter_stats,
     ))
 }
 
@@ -8956,7 +9431,7 @@ pub fn search_choose_depth2(
             let top_eq = crate::evaluate::equity(board, rack_counts, &ranked[0]);
             let second_eq = crate::evaluate::equity(board, rack_counts, &ranked[1]);
             if top_eq - second_eq > gap_max {
-                let (play, new_rng, _, _, _, _) = search_choose_legacy(
+                let (play, new_rng, _, _, _, _, _) = search_choose_legacy(
                     py,
                     board,
                     rack_counts,
@@ -8978,6 +9453,7 @@ pub fn search_choose_depth2(
                     false,
                     false,
                     None,
+                    false,
                     false,
                     false,
                     false,
