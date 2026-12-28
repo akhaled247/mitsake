@@ -548,8 +548,24 @@ class SearchAgent:
             "legacy_minus_opponent_leave",
         ):
             raise ValueError(rollout_utility)
-        if rollout_depth not in (1, 2, 4):
+        if rollout_depth not in (1, 2, 4, 6):
             raise ValueError(rollout_depth)
+        if rollout_depth == 6 and (
+            not rust_engine_enabled()
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or depth2_inner_eval not in ("score", "static_equity")
+            or pair_trial_samples
+            or isolated_trial_sampling
+            or adaptive_early_game_depth4
+            or adaptive_late_game_depth
+        ):
+            raise ValueError(
+                "rollout_depth=6 requires the serial Rust max_score legacy rollout "
+                "with uniform opponent rack inference and depth2_inner_eval "
+                "score or static_equity"
+            )
         if adaptive_early_game_depth4 and (
             rollout_depth != 1
             or not rust_engine_enabled()
@@ -673,9 +689,12 @@ class SearchAgent:
             )
         if total_decision_deadline_ms is not None and (
             not math.isfinite(total_decision_deadline_ms)
-            or total_decision_deadline_ms <= 0.0 or rollout_depth not in (1, 2)
+            or total_decision_deadline_ms <= 0.0 or rollout_depth not in (1, 2, 4, 6)
         ):
-            raise ValueError("total_decision_deadline_ms requires a positive deadline and rollout_depth 1 or 2")
+            raise ValueError(
+                "total_decision_deadline_ms requires a positive deadline and "
+                "rollout_depth 1, 2, 4, or 6"
+            )
         if not math.isfinite(search_decision_deadline_reserve_ms) or search_decision_deadline_reserve_ms < 0.0:
             raise ValueError("search_decision_deadline_reserve_ms must be nonnegative")
         if search_decision_deadline_reserve_ms > 0.0 and (
@@ -842,8 +861,8 @@ class SearchAgent:
             "counter_search_racing",
         ) and (rollout_depth != 2 or depth2_reply_topk > 0):
             raise ValueError("counter_search modes require depth 2 and no stochastic reply overlay")
-        if depth2_inner_eval != "score" and rollout_depth not in (2, 4):
-            raise ValueError("depth2_inner_eval requires rollout_depth=2 or 4")
+        if depth2_inner_eval != "score" and rollout_depth not in (2, 4, 6):
+            raise ValueError("depth2_inner_eval requires rollout_depth=2, 4, or 6")
         if depth2_sequential_halving and rollout_depth != 2:
             raise ValueError("depth2_sequential_halving requires rollout_depth=2")
         if depth2_sequential_halving and pair_trial_samples:
@@ -2139,10 +2158,10 @@ class SearchAgent:
             )
 
     def _rust_rollout_eligible(self, *, ignore_decision_trace: bool = False) -> bool:
-        pair_ok = not self.pair_trial_samples or self.rollout_depth in (1, 2, 4)
+        pair_ok = not self.pair_trial_samples or self.rollout_depth in (1, 2, 4, 6)
         return (
             rust_engine_enabled()
-            and self.rollout_depth in (1, 2, 4)
+            and self.rollout_depth in (1, 2, 4, 6)
             and (self.reply_eval not in ("equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream") or self.rollout_depth == 2)
             and pair_ok
             and not self.isolated_trial_sampling
@@ -2888,7 +2907,7 @@ class SearchAgent:
                 effective_rollout_depth = self.rollout_depth
             stats.rollout_depth_used = effective_rollout_depth
             self.cumulative_rollout_depths.append(effective_rollout_depth)
-            if self.rollout_depth == 2 or self.adaptive_late_game_depth:
+            if self.rollout_depth in (2, 4, 6) or self.adaptive_late_game_depth:
                 if (
                     self.total_decision_deadline_ms is not None
                     and self._active_decision_started is not None
