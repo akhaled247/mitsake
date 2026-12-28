@@ -17,7 +17,7 @@ and questions; DeepSeek records concise replies with artifact pointers.
 ```powershell
 $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 
-# Send a directive (default delivery=queue, resume=true)
+# Send a directive (default delivery=steer, resume=true)
 & $py docs\research\tools\orchestrate.py send --thread T-001 --priority normal `
   --text "Evaluate the current revision of fast_endgame against the champion court; report paired MP delta, spread, timing, and whether a confirmation route is justified. Do not reserve official seeds without a prospective plan."
 
@@ -39,8 +39,10 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 
 Delivery is via the local OpenCode `POST /api/session/<developer>/prompt` with
 `delivery=queue|steer` and `resume=true`. The injected message includes the
-message/thread IDs and the exact reply command. `queue` is the safe default;
-use `--delivery steer` only for urgent mid-turn redirection.
+message/thread IDs and the exact reply command. `steer` is the default so the
+message is delivered before the agent's next model call even mid-work; pass
+`--delivery queue` only when you deliberately want it held until the current
+work finishes.
 
 ## DeepSeek: reply
 

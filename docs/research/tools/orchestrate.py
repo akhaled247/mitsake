@@ -125,7 +125,7 @@ def delivery_text(root: Path, msg_id: str, thread: str, sender: str, text: str,
 
 
 def deliver_prompt(service_path: Path, session_id: str, text: str, metadata: dict[str, Any],
-                   delivery: str = "queue", resume: bool = True) -> dict[str, Any]:
+                   delivery: str = "steer", resume: bool = True) -> dict[str, Any]:
     status, resp = api_request(service_path, "POST", f"/api/session/{session_id}/prompt", {
         "text": text,
         "delivery": delivery,
@@ -481,7 +481,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--recipient", default=None)
     p.add_argument("--developer-session", default=None)
     p.add_argument("--priority", choices=["high", "normal", "low"], default="normal")
-    p.add_argument("--delivery", choices=["queue", "steer"], default="queue")
+    p.add_argument("--delivery", choices=["queue", "steer"], default="steer")
     p.add_argument("--no-resume", action="store_true")
     p.add_argument("--no-deliver", action="store_true")
     p.add_argument("--json", action="store_true")
@@ -489,7 +489,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("deliver", help="retry delivery of a stored directive")
     p.add_argument("--message-id", required=True)
     p.add_argument("--developer-session", default=None)
-    p.add_argument("--delivery", choices=["queue", "steer"], default="queue")
+    p.add_argument("--delivery", choices=["queue", "steer"], default="steer")
     p.add_argument("--no-resume", action="store_true")
     p.add_argument("--json", action="store_true")
 

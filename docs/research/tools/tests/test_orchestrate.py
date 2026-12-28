@@ -100,7 +100,7 @@ class OrchestrateTests(unittest.TestCase):
             first = calls[0]
             self.assertEqual(first["method"], "POST")
             self.assertEqual(first["path"], "/api/session/ses_dev_test/prompt")
-            self.assertEqual(first["body"]["delivery"], "queue")
+            self.assertEqual(first["body"]["delivery"], "steer")
             self.assertTrue(first["body"]["resume"])
             self.assertIn(res["message_id"], first["body"]["text"])
             self.assertIn("orchestrate.py reply", first["body"]["text"])
