@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-28T21:27:37+00:00",
+  "updated_at": "2026-12-28T21:32:46+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4724,15 +4724,23 @@
       "kind": "experiment",
       "title": "Recover downside and upside separately from score quantiles",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when similar predicted means but unequal room for a comeback. Fit monotone remaining-margin quantiles conditional on leave and lane count. Integrate across the actual winning threshold with half tie credit.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that crossing quantiles or sparse tails can manufacture reversals.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Reduce ranked distribution loss 3% vs a common shape shifted by mean. Require F for transfer. Retain A103 gate. Fresh disjoint local development vs frozen control, lower held-out CRPS and positive MP delta, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. A101 had noisy static-suffix labels. A collection of competing value heads can all exploit game state without recoverin",
-      "artifacts": [],
+      "summary": "Remaining-margin monotone quantile model (300 randomized games) on 120 fresh calib games: CRPS .52144 vs control .49934 (+.02210 CI [-.01429,+.06030], FAIL lower); vs common-shape .43901 relative -0.209% (FAIL 3%); transfer F -0.845 (FAIL >0). Frozen root band 1230200001-1230200080 yielded 44/80 valid roots so policy stage not evaluated; band not extended. Closed fail.",
+      "artifacts": [
+        "docs/research/discovery/VALUE103_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/VALUE103_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/VALUE103_QUANTILE_2026-12-28.md",
+        "docs/research/discovery/VALUE103_QUANTILE_PREREG_2026-12-28.md",
+        "docs/research/discovery/VALUE103_QUANTILE_WEIGHTS_2026-12-28.json",
+        "docs/research/discovery/VALUE103_TRAINING_EVIDENCE_2026-12-28.json",
+        "docs/research/discovery/tools/value103_quantile.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:04:55+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-28T21:32:46+00:00"
     },
     "VALUE-104": {
       "id": "VALUE-104",
@@ -22348,6 +22356,18 @@
       "node": "G01",
       "action": "update",
       "detail": "status=fail; Protocol P 160-cluster Macondo panel failed: delta MP -.003125 (CI [-.04531,+.03906]) vs gate >=+.02 and CI>0; spread delta +1.659 (PASS >=0); switches 156/2540"
+    },
+    {
+      "at": "2026-12-28T21:28:00+00:00",
+      "node": "VALUE-103",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-28T21:32:46+00:00",
+      "node": "VALUE-103",
+      "action": "update",
+      "detail": "status=fail; Remaining-margin monotone quantile model (300 randomized games) on 120 fresh calib games: CRPS .52144 vs control .49934 (+.02210 CI [-.01429,+.06030], FAIL lowe"
     }
   ]
 }
