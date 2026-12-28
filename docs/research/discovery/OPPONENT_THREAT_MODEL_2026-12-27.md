@@ -63,13 +63,29 @@ failed the paired proxy and clock gate:
 Selection wall mean `14.9 ms`, max `85.3 ms`; 0/128 clock overruns. Better
 candidate-level label ranking still did not translate to paired proxy value.
 
+## Spatial conv-net follow-up
+
+A spatial 4-channel 15×15 board representation (before occupancy, after
+occupancy, placed tiles, premium squares) plus the 45 group-centered scalar
+features was trained on the same 2,520 labels (3,164-parameter conv net). It
+reached validation centered RMSE `2.971` and candidate pairwise accuracy
+`0.5995` (1,206 pairs), essentially the same as the centered scalar model.
+
+Fresh `128`-root midgame action probe (`seed_start=957000000`, four paired proxy
+worlds): guarded `26` changes, **ΔMP `+0.00488`** CI
+`[-0.00684, +0.01660]`, Δspread `-0.104` CI `[-3.020, +2.848]`; unguarded `39`
+changes, ΔMP `-0.00977` CI `[-0.03223, +0.01270]`, Δspread `-2.715` CI
+`[-6.982, +1.225]`. Selection wall mean `17.3 ms`, max `169.7 ms`; zero
+overruns. Both arms fail the paired-proxy gate.
+
 ## Disposition
 
 The threat-regression model has no useful candidate-level validation
-discrimination in the original formulation, and its group-centered follow-up
-still fails the fresh-local paired-proxy gate (all intervals cross zero with
-negative point estimates). Do not run a Macondo panel; close this model route
-without engine/default changes. Keep the artifacts for reproducibility.
+discrimination in the original formulation, and its centered scalar and spatial
+conv-net follow-ups still fail the fresh-local paired-proxy gate (all intervals
+cross zero with zero/negative point estimates). Do not run a Macondo panel;
+close this model route without engine/default changes. Keep the artifacts for
+reproducibility.
 
 ## Artifacts
 
@@ -81,3 +97,8 @@ without engine/default changes. Keep the artifacts for reproducibility.
 - `THREAT_MODEL_CENTERED_ACTION_128_2026-12-27.json`
 - `threat_model/threat_model_centered_mlp32.pt`
 - `docs/research/tools/threat_centered_probe.py`
+- `THREAT_MODEL_SPATIAL_TRAINING_2026-12-27.json`
+- `THREAT_MODEL_SPATIAL_ACTION_128_2026-12-27.json`
+- `threat_model/threat_model_spatial_centered.pt`
+- `docs/research/tools/threat_spatial_train.py`
+- `docs/research/tools/threat_spatial_probe.py`
