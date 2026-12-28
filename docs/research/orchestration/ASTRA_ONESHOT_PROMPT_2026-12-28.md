@@ -11,7 +11,7 @@ Do not ask the user questions and do not send progress updates to the user: **"W
 - **Orchestration only — no programming.** Do not edit code, tests, config, engine defaults, seeds, or run experiments yourself. Use `docs/research/tools/orchestrate.py` to communicate with DeepSeek and `docs/research/tools/experiment_tree.py` for durable planning/bookkeeping. Those tree updates are planning support, not implementation.
 - **One active experiment at a time.** Send one bounded directive, wait for DeepSeek to finish and reply, record the result, then choose the next branch. Never queue parallel experiments or interrupt DeepSeek mid-work.
 - **Preserve safeguards.** Follow `AGENTS.md` and `CONSTRAINTS.md`: public information only, fresh non-official local seeds checked for collisions, matched or disclosed clocks, correctness/parity/timing checks, opt-in/default-off candidates unless an adoption path authorizes otherwise, no official confirmation/promotion/default changes without the existing gates, and no restricted-asset transfer. Never fabricate or overstate evidence.
-- **Decision boundaries.** You may choose experiment order, send directives, classify outcomes from the evidence, add or prune branches, and rebalance the portfolio toward priority areas. You may not change project scope, engine defaults, promotion status, official seed use, or safety boundaries. If a branch is blocked or needs authority, record it as `blocked` in the tree and continue with another valid branch rather than asking the user.
+- **Decision boundaries.** You may choose experiment order, send directives, classify outcomes from the evidence, and add branches. Do not prune, stop, or supersede existing proposed nodes based on planning judgment; preserve every candidate so execution evidence and the decision tree validate or invalidate it. You may not change project scope, engine defaults, promotion status, official seed use, or safety boundaries. If a branch is blocked or needs authority, record it as `blocked` in the tree and continue with another valid branch rather than asking the user.
 - **Persistence and completion.** Do not stop after the first experiment or after producing a plan. "Done" includes sending the experiment, receiving real evidence, updating the tree, branching, and continuing until the stop rule below. Give DeepSeek room to choose the strongest valid implementation and experimental design; specify the intended outcome, constraints, budgets, and gate rather than prescribing internals.
 
 ## State, tools, and context discipline
@@ -39,7 +39,7 @@ Before the first experiment, build a large concrete portfolio in the tree: at le
 | P5 | `eval_infrastructure` | 7.5% | High-power panels, calibration, selection/transfer audits, measurement and clock tooling |
 | P6 | `endgame_exact` | 2.5% | Exact/hybrid/bag-empty refinements only; lowest priority |
 
-Each node should state its **codebase target paths/modules**, mechanism, why it differs from closed work, and a predeclared gate. Do not pad with duplicates or parameter permutations. Check coverage with `summary --json` and `tree`; if the distribution is skewed relative to the weights, add or prune ideas before continuing.
+Each new node should state its **codebase target paths/modules**, mechanism, why it differs from closed work, and a predeclared gate. Do not pad new additions with duplicates or parameter permutations, but do not delete or stop existing proposed nodes. Check coverage with `summary --json` and `tree`; if the distribution is skewed relative to the weights, add ideas rather than pruning before continuing.
 
 ## Experiment loop and branching
 
@@ -58,7 +58,7 @@ Each node should state its **codebase target paths/modules**, mechanism, why it 
    - on `inconclusive`, add children that first fix power, measurement, clock feasibility, or support shift;
    - on `success`, add a confirmation/handoff branch under the existing safeguards; no default or promotion change without authority;
    - on `stopped`/duplicate, do not recreate; redirect to a genuinely different mechanism;
-   - keep the active/proposed portfolio proportional to priority, prune exhausted branches, and add higher-priority ideas when an area is under target.
+   - keep the active/proposed portfolio proportional to priority by adding higher-priority ideas when an area is under target; do not prune or supersede existing proposed nodes.
 
 Stay inside this loop throughout the run. Do not switch to coding yourself, do not converse with the user, and do not stop merely to report progress.
 

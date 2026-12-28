@@ -14,7 +14,7 @@ Use the time for reasoning that DeepSeek’s workhorse loop does not do well:
 
 1. **Diagnose before ideating.** Read the existing tree, recent closeouts, postmortems, and relevant code paths. Form an explicit, testable theory of the remaining strength gap: where losses originate, which mechanisms in search/evaluation/opponent modeling could move full-game outcomes, and why previous attempts failed or were inconclusive.
 2. **Build a causal hypothesis tree, not a flat list.** Organize the portfolio from high-level theories → mechanisms → concrete testable interventions. Each branch should be a genuinely distinct causal lever, not a parameter permutation or renamed variant of a closed route.
-3. **Think like a scientist and an adversary.** For each promising branch, state the hypothesis, the exact target code paths/modules, expected activation and full-game effect, cost/clock risk, fresh-seed test design, predeclared gate, and the main reason it might fail. Identify confounders, leakage risks, redundancy with existing evidence, and evidence that would *disconfirm* the idea. Prune weak or duplicate ideas rather than padding the count.
+3. **Think like a scientist and an adversary.** For each promising branch, state the hypothesis, the exact target code paths/modules, expected activation and full-game effect, cost/clock risk, fresh-seed test design, predeclared gate, and the main reason it might fail. Identify confounders, leakage risks, redundancy with existing evidence, and evidence that would *disconfirm* the idea. Rank or flag weak or duplicate ideas in your notes, but do not delete, stop, prune, or supersede any existing proposed node—the decision tree and execution evidence, not planning triage, must validate or invalidate ideas.
 4. **Find high-ceiling leverage.** Favor mechanisms that could produce meaningful full-game gains—especially early/midgame evaluation and policy, opponent-response modeling, and clock-using search—over tiny endgame-only refinements. Use mathematics/statistics where useful to sharpen predictions, power, and discriminating tests.
 
 ## Scope and constraints
@@ -26,7 +26,7 @@ Use the time for reasoning that DeepSeek’s workhorse loop does not do well:
 
 ## Portfolio requirements
 
-- Review existing nodes first; preserve historical closed evidence. Do not recreate failed/stopped routes unless a genuinely distinct causal mechanism or explicit repair is justified as a child branch.
+- Review existing nodes first; preserve all historical closed evidence and all existing proposed nodes. Do not prune/supersede existing proposals; do not recreate failed/stopped routes unless a genuinely distinct causal mechanism or explicit repair is justified as a child branch.
 - Ensure the portfolio contains **at least 200 distinct proposed experiments** across the priority areas, counting valid existing proposed nodes where they are genuinely distinct and adding missing ones. Prefer meaningful causal diversity over filler; if you cannot reach the target without duplicates, record the shortfall rather than padding.
 - Allocate ideas in direct proportion to priority:
 

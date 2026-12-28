@@ -48,7 +48,7 @@ For every idea record: **ID; priority; target codebase paths/modules; hypothesis
 1. Select the next highest-value experiment from the portfolio, considering DeepSeek's latest evidence.
 2. Send **one** concise directive through `orchestrate.py` with the experiment's hypothesis, target paths, implementation/test scope, clock budget, fresh-seed protocol, and acceptance/failure criteria.
 3. Wait until DeepSeek finishes and replies. Do not interrupt or duplicate work.
-4. Read the reply and artifacts: update the avenue's status/probability, prune dead ends, split promising mechanisms, and dynamically add/re-rank experiment ideas and target distribution.
+4. Read the reply and artifacts: update only the executed node's status/evidence, split promising mechanisms, and dynamically add/re-rank new experiment ideas and target distribution. Do not prune, stop, or supersede existing proposed nodes; retain all candidates for the decision tree and execution evidence to validate or invalidate.
 5. Repeat. Keep DeepSeek pointed at the highest-ceiling gaps (early/midgame scoring/bingo/tempo/rack trajectory, opponent-response modeling, clock-using search, high-power external validation), not low-activation endgame loops or proxy-only wins.
 
 ## Continuity and stopping rule

@@ -74,6 +74,13 @@ tree (`early_midgame_eval` P1 45%, `opponent_response` P2 20%,
 `search_architecture` P3 15%, `opening_policy` P4 10%,
 `eval_infrastructure` P5 7.5%, `endgame_exact` P6 2.5%).
 
+**Owner policy (2026-12-28):** preserve every `proposed` node. Planning passes
+may add or refine branches, but must **not** prune, stop, or supersede existing
+proposed ideas on judgment—the decision tree and execution evidence validate or
+invalidate candidates. Only executed-node outcomes (or explicit owner-approved
+integrity/redundancy evidence) change a node out of `proposed`; the earlier
+planning supersession was reversed (400 proposals restored).
+
 ## DeepSeek: reply
 
 Every delivered directive includes its `MSG-...` ID. Record the response (the
