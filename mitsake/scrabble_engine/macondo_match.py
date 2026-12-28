@@ -132,6 +132,7 @@ def _search_agent(
     bagless_wdl_certification_max_tiles: int = 10,
     bagless_wdl_certification_margin_limit: int = 30,
     bagless_wdl_certification_candidate_budget_ms: float = 3000.0,
+    exact_small_bag_enumeration_max: int = 0,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -220,6 +221,7 @@ def _search_agent(
         bagless_wdl_certification_max_tiles=bagless_wdl_certification_max_tiles,
         bagless_wdl_certification_margin_limit=bagless_wdl_certification_margin_limit,
         bagless_wdl_certification_candidate_budget_ms=bagless_wdl_certification_candidate_budget_ms,
+        exact_small_bag_enumeration_max=exact_small_bag_enumeration_max,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -325,6 +327,7 @@ def play_search_vs_macondo(
     search_bagless_wdl_certification_max_tiles: int = 10,
     search_bagless_wdl_certification_margin_limit: int = 30,
     search_bagless_wdl_certification_candidate_budget_ms: float = 3000.0,
+    search_exact_small_bag_enumeration_max: int = 0,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -480,6 +483,7 @@ def play_search_vs_macondo(
         bagless_wdl_certification_max_tiles=search_bagless_wdl_certification_max_tiles,
         bagless_wdl_certification_margin_limit=search_bagless_wdl_certification_margin_limit,
         bagless_wdl_certification_candidate_budget_ms=search_bagless_wdl_certification_candidate_budget_ms,
+        exact_small_bag_enumeration_max=search_exact_small_bag_enumeration_max,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,

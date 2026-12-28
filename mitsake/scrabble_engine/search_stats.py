@@ -192,6 +192,12 @@ class SearchStats:
     bagless_wdl_certification_control_category: int | None = None
     bagless_wdl_certification_selected_category: int | None = None
     bagless_wdl_certification_elapsed_ms: float = 0.0
+    exact_small_bag_active: bool = False
+    exact_small_bag_worlds: int = 0
+    exact_small_bag_candidates: int = 0
+    exact_small_bag_score_guard_overrides: int = 0
+    exact_small_bag_selected_not_equity_top: bool = False
+    exact_small_bag_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -388,6 +394,12 @@ class SearchStats:
             "bagless_wdl_certification_control_category": self.bagless_wdl_certification_control_category,
             "bagless_wdl_certification_selected_category": self.bagless_wdl_certification_selected_category,
             "bagless_wdl_certification_elapsed_ms": round(self.bagless_wdl_certification_elapsed_ms, 3),
+            "exact_small_bag_active": self.exact_small_bag_active,
+            "exact_small_bag_worlds": self.exact_small_bag_worlds,
+            "exact_small_bag_candidates": self.exact_small_bag_candidates,
+            "exact_small_bag_score_guard_overrides": self.exact_small_bag_score_guard_overrides,
+            "exact_small_bag_selected_not_equity_top": self.exact_small_bag_selected_not_equity_top,
+            "exact_small_bag_elapsed_ms": round(self.exact_small_bag_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

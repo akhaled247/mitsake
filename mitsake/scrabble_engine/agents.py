@@ -495,6 +495,7 @@ class SearchAgent:
         bagless_wdl_certification_max_tiles: int = 10,
         bagless_wdl_certification_margin_limit: int = 30,
         bagless_wdl_certification_candidate_budget_ms: float = 3000.0,
+        exact_small_bag_enumeration_max: int = 0,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1532,6 +1533,43 @@ class SearchAgent:
                 "bagless_wdl_certification cannot be combined with terminal_rollout_eval"
             )
         if (
+            isinstance(exact_small_bag_enumeration_max, bool)
+            or not isinstance(exact_small_bag_enumeration_max, int)
+            or not 0 <= int(exact_small_bag_enumeration_max) <= 6
+        ):
+            raise ValueError(
+                "exact_small_bag_enumeration_max must be an integer in 0..6"
+            )
+        if exact_small_bag_enumeration_max > 0 and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "exact_small_bag_enumeration_max requires the default champion "
+                "depth-1 equity/max_score/legacy court with uniform opponent rack"
+            )
+        if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
             or terminal_rollout_worlds < 1
@@ -1577,6 +1615,9 @@ class SearchAgent:
         )
         self.bagless_wdl_certification_candidate_budget_ms = float(
             bagless_wdl_certification_candidate_budget_ms
+        )
+        self.exact_small_bag_enumeration_max = int(
+            exact_small_bag_enumeration_max
         )
         self.candidates = candidates
         self.trials = trials
@@ -1781,6 +1822,12 @@ class SearchAgent:
         self.cumulative_bagless_wdl_certification_completions = 0
         self.cumulative_bagless_wdl_certification_changed = 0
         self.cumulative_bagless_wdl_certification_elapsed_ms = 0.0
+        self.cumulative_exact_small_bag_decisions = 0
+        self.cumulative_exact_small_bag_worlds = 0
+        self.cumulative_exact_small_bag_candidates = 0
+        self.cumulative_exact_small_bag_score_guard_overrides = 0
+        self.cumulative_exact_small_bag_selected_not_equity_top = 0
+        self.cumulative_exact_small_bag_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2066,6 +2113,22 @@ class SearchAgent:
         )
         self.cumulative_bagless_wdl_certification_elapsed_ms += (
             stats.bagless_wdl_certification_elapsed_ms
+        )
+        self.cumulative_exact_small_bag_decisions += int(
+            stats.exact_small_bag_active
+        )
+        self.cumulative_exact_small_bag_worlds += int(stats.exact_small_bag_worlds)
+        self.cumulative_exact_small_bag_candidates += int(
+            stats.exact_small_bag_candidates
+        )
+        self.cumulative_exact_small_bag_score_guard_overrides += int(
+            stats.exact_small_bag_score_guard_overrides
+        )
+        self.cumulative_exact_small_bag_selected_not_equity_top += int(
+            stats.exact_small_bag_selected_not_equity_top
+        )
+        self.cumulative_exact_small_bag_elapsed_ms += (
+            stats.exact_small_bag_elapsed_ms
         )
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
@@ -2548,6 +2611,154 @@ class SearchAgent:
         ) * 1000.0
         return selected
 
+    def _choose_exact_small_bag(
+        self, view: PublicView, stats: SearchStats, started: float
+    ) -> Move | None:
+        from .native_bridge import (
+            native_max_play_score_batch,
+            native_rank_search_candidates,
+        )
+
+        t0 = time.perf_counter()
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        if not moves:
+            return None
+        bag_count = int(view.bag_count)
+        opponent_rack_size = int(view.opponent_rack_size)
+        counts = {
+            str(token): int(count)
+            for token, count in view.unseen.items()
+            if int(count) > 0
+        }
+        items = sorted(counts.items())
+        worlds: list[tuple[tuple[Tile, ...], int]] = []
+
+        def enumerate_worlds(index: int, remaining: int, chosen: dict[str, int]) -> None:
+            if remaining == 0:
+                weight = 1
+                for token, take in chosen.items():
+                    weight *= math.comb(counts[token], take)
+                racks: list[Tile] = []
+                for token, count in items:
+                    left = count - chosen.get(token, 0)
+                    if left > 0:
+                        tile = Tile("?", True) if token == "?" else Tile(token, False)
+                        racks.extend([tile] * left)
+                if len(racks) != opponent_rack_size:
+                    raise ValueError(
+                        "exact small-bag enumeration produced inconsistent rack size"
+                    )
+                worlds.append((tuple(racks), weight))
+                return
+            if index >= len(items):
+                return
+            token, available = items[index]
+            remaining_capacity = sum(count for _, count in items[index + 1 :])
+            max_take = min(available, remaining)
+            for take in range(max_take + 1):
+                if remaining - take > remaining_capacity:
+                    continue
+                if take:
+                    chosen[token] = take
+                enumerate_worlds(index + 1, remaining - take, chosen)
+                if take:
+                    del chosen[token]
+
+        enumerate_worlds(0, bag_count, {})
+        if not worlds:
+            return None
+        decision_started = (
+            self._active_decision_started
+            if self._active_decision_started is not None
+            else started
+        )
+
+        def remaining_budget_ms() -> float:
+            if self.total_decision_deadline_ms is None:
+                return math.inf
+            return (
+                self.total_decision_deadline_ms
+                - (time.perf_counter() - decision_started) * 1000.0
+                - self.search_decision_deadline_reserve_ms
+            )
+
+        if remaining_budget_ms() < 40.0:
+            return None
+        total_weight = sum(weight for _, weight in worlds)
+        candidate_values: list[tuple[Move, float]] = []
+        worst_chunk_ms = 0.0
+        eval_started = time.perf_counter()
+        for move_index, move in enumerate(moves):
+            board_after = view.board.copy()
+            for placement in move.placements:
+                board_after.place(
+                    placement.row,
+                    placement.col,
+                    Tile(placement.letter, bool(placement.is_blank)),
+                )
+            weighted_reply = 0.0
+            for offset in range(0, len(worlds), 48):
+                margin = max(40.0, worst_chunk_ms * 1.5 + 25.0)
+                if remaining_budget_ms() < margin:
+                    return None
+                chunk = worlds[offset : offset + 48]
+                chunk_started = time.perf_counter()
+                summaries = native_max_play_score_batch(
+                    board_after, [rack for rack, _ in chunk], view.lexicon
+                )
+                worst_chunk_ms = max(
+                    worst_chunk_ms, (time.perf_counter() - chunk_started) * 1000.0
+                )
+                for (_, weight), summary in zip(chunk, summaries):
+                    weighted_reply += weight * int(summary.max_score)
+            expected_reply = weighted_reply / total_weight
+            leave = leave_value(
+                remaining_letters(view.rack, move.placements),
+                lexicon_name=view.lexicon.name,
+            )
+            candidate_values.append(
+                (move, float(move.score) - expected_reply + float(leave))
+            )
+            if move_index + 1 < len(moves):
+                per_candidate_ms = (
+                    (time.perf_counter() - eval_started)
+                    * 1000.0
+                    / (move_index + 1)
+                )
+                if remaining_budget_ms() < (
+                    per_candidate_ms * (len(moves) - move_index - 1) * 1.2 + 50.0
+                ):
+                    return None
+        best_move, best_value = candidate_values[0]
+        for move, value in candidate_values[1:]:
+            if value > best_value:
+                best_move, best_value = move, value
+        guard_overridden = False
+        if (
+            self.reject_score_sacrifice_override
+            and best_move.score < moves[0].score
+        ):
+            best_move = moves[0]
+            guard_overridden = True
+        stats.exact_small_bag_active = True
+        stats.exact_small_bag_worlds = len(worlds)
+        stats.exact_small_bag_candidates = len(moves)
+        stats.exact_small_bag_score_guard_overrides = int(guard_overridden)
+        stats.exact_small_bag_selected_not_equity_top = bool(
+            best_move.placements != moves[0].placements
+            or best_move.kind != moves[0].kind
+        )
+        stats.exact_small_bag_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        stats.rollout_depth_used = 1
+        stats.simulations = len(moves) * len(worlds)
+        return best_move
+
     def choose(self, view: PublicView) -> Move:
         full_decision_started = time.perf_counter()
         self.last_m695_stats = {}
@@ -2834,6 +3045,20 @@ class SearchAgent:
             self.decision_index += 1
             _remember_placement_key(self, move)
             return move
+        if (
+            self.exact_small_bag_enumeration_max > 0
+            and 1 <= int(view.bag_count) <= self.exact_small_bag_enumeration_max
+            and int(view.opponent_rack_size) > 0
+        ):
+            exact_move = self._choose_exact_small_bag(view, stats, started)
+            if exact_move is not None:
+                stats.wall_seconds = time.perf_counter() - started
+                stats.rollout_elapsed_ms = stats.wall_seconds * 1000.0
+                self._accumulate_decision_stats(stats)
+                self.last_stats = stats
+                self.decision_index += 1
+                _remember_placement_key(self, exact_move)
+                return exact_move
         if self.depth2_inner_eval != "score" and not self._rust_rollout_eligible():
             raise ValueError(
                 "depth2_inner_eval=static_equity requires the rust depth-2 court "

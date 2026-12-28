@@ -57,6 +57,24 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             ),
             3,
         ),
+        "exact_small_bag_decisions": int(
+            getattr(agent, "cumulative_exact_small_bag_decisions", 0)
+        ),
+        "exact_small_bag_worlds": int(
+            getattr(agent, "cumulative_exact_small_bag_worlds", 0)
+        ),
+        "exact_small_bag_candidates": int(
+            getattr(agent, "cumulative_exact_small_bag_candidates", 0)
+        ),
+        "exact_small_bag_score_guard_overrides": int(
+            getattr(agent, "cumulative_exact_small_bag_score_guard_overrides", 0)
+        ),
+        "exact_small_bag_selected_not_equity_top": int(
+            getattr(agent, "cumulative_exact_small_bag_selected_not_equity_top", 0)
+        ),
+        "exact_small_bag_elapsed_ms": round(
+            float(getattr(agent, "cumulative_exact_small_bag_elapsed_ms", 0.0)), 3
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
@@ -480,6 +498,12 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     bagless_wdl_certification_completions = 0
     bagless_wdl_certification_changed = 0
     bagless_wdl_certification_elapsed_ms = 0.0
+    exact_small_bag_decisions = 0
+    exact_small_bag_worlds = 0
+    exact_small_bag_candidates = 0
+    exact_small_bag_score_guard_overrides = 0
+    exact_small_bag_selected_not_equity_top = 0
+    exact_small_bag_elapsed_ms = 0.0
     games_with = 0
     effective_caps: list[float] = []
     for row in games:
@@ -746,6 +770,18 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         bagless_wdl_certification_elapsed_ms += float(
             row.get("bagless_wdl_certification_elapsed_ms", 0.0)
         )
+        exact_small_bag_decisions += int(row.get("exact_small_bag_decisions", 0))
+        exact_small_bag_worlds += int(row.get("exact_small_bag_worlds", 0))
+        exact_small_bag_candidates += int(row.get("exact_small_bag_candidates", 0))
+        exact_small_bag_score_guard_overrides += int(
+            row.get("exact_small_bag_score_guard_overrides", 0)
+        )
+        exact_small_bag_selected_not_equity_top += int(
+            row.get("exact_small_bag_selected_not_equity_top", 0)
+        )
+        exact_small_bag_elapsed_ms += float(
+            row.get("exact_small_bag_elapsed_ms", 0.0)
+        )
         for reason, count in row.get("posterior_fallback_reasons", {}).items():
             key = str(reason)
             posterior_fallback_reasons[key] = posterior_fallback_reasons.get(key, 0) + int(count)
@@ -1008,4 +1044,10 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "bagless_wdl_certification_elapsed_ms_total": round(
             bagless_wdl_certification_elapsed_ms, 3
         ),
+        "exact_small_bag_decisions_total": exact_small_bag_decisions,
+        "exact_small_bag_worlds_total": exact_small_bag_worlds,
+        "exact_small_bag_candidates_total": exact_small_bag_candidates,
+        "exact_small_bag_score_guard_overrides_total": exact_small_bag_score_guard_overrides,
+        "exact_small_bag_selected_not_equity_top_total": exact_small_bag_selected_not_equity_top,
+        "exact_small_bag_elapsed_ms_total": round(exact_small_bag_elapsed_ms, 3),
     }
