@@ -19,9 +19,14 @@ $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 & $py docs\research\tools\orchestrate.py wait --thread ASTRA-<slug> --timeout 3600
 & $py docs\research\tools\orchestrate.py events --role orchestrator --after-seq 0 --limit 20 --json
 & $py docs\research\tools\orchestrate.py pending --role orchestrator
+& $py docs\research\tools\experiment_tree.py summary --json
+& $py docs\research\tools\experiment_tree.py frontier --json
+& $py docs\research\tools\experiment_tree.py tree
 ```
 
 The durable audit log is `docs/research/orchestration/messages.jsonl`. Replies from DeepSeek name their message ID and artifact paths. Keep directives specific and verifiable; put scientific intent and acceptance criteria in the message itself.
+
+The branching portfolio lives in `docs/research/orchestration/experiment_tree.json` (bookkeeping only, not programming). Before sending a new experiment, record it with `experiment_tree.py add --parent <ROOT-or-node> --id <ID> ...`; when you send it mark it `running`, and when DeepSeek replies record `success`, `fail`, `inconclusive`, `stopped`, or `excluded` with a concise summary and artifact pointers. Branch from results: **fail** → up to 2–4 distinct children targeting the failure cause (no near-duplicate permutations); **inconclusive** → 1–2 children fixing power, clock, or measurement; **success** → confirmation/promotion branch; **stopped** → do not duplicate. Use `frontier` and `summary` to keep idea coverage proportional to the priority weights.
 
 ## Experiment portfolio
 

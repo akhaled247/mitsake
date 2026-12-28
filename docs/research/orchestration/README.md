@@ -44,6 +44,34 @@ message is delivered before the agent's next model call even mid-work; pass
 `--delivery queue` only when you deliberately want it held until the current
 work finishes.
 
+## Experiment tree (branching portfolio)
+
+`docs/research/orchestration/experiment_tree.json` is a durable planning skeleton
+for branching experiments by priority area. The CLI is bookkeeping only: it
+never edits engine code, runs experiments, or changes defaults.
+
+```powershell
+$py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
+
+& $py docs\research\tools\experiment_tree.py validate --json
+& $py docs\research\tools\experiment_tree.py summary --json
+& $py docs\research\tools\experiment_tree.py frontier --json
+& $py docs\research\tools\experiment_tree.py tree
+
+# Add a proposed child branch under an existing parent (ROOT or experiment id)
+& $py docs\research\tools\experiment_tree.py add --parent E04 --id E05 `
+  --area early_midgame_eval --title "..." --hypothesis "..." --branch-reason "..." --gate "..."
+# Record a decision/result and attach artifacts
+& $py docs\research\tools\experiment_tree.py update --id E05 --status fail `
+  --summary "..." --artifact docs/research/discovery/...
+```
+
+Statuses: `proposed`, `running`, `success`, `fail`, `inconclusive`, `stopped`,
+`blocked`, `excluded`. Priority areas and target idea weights are fixed in the
+tree (`early_midgame_eval` P1 45%, `opponent_response` P2 20%,
+`search_architecture` P3 15%, `opening_policy` P4 10%,
+`eval_infrastructure` P5 7.5%, `endgame_exact` P6 2.5%).
+
 ## DeepSeek: reply
 
 Every delivered directive includes its `MSG-...` ID. Record the response (the

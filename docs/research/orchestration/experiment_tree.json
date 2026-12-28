@@ -1,0 +1,359 @@
+{
+  "schema": "mitsake-experiment-tree/v1",
+  "root": "ROOT",
+  "created_at": "2026-12-28T13:23:31+00:00",
+  "updated_at": "2026-12-28T10:58:55+00:00",
+  "priority_targets": [
+    {
+      "id": "P1",
+      "area": "early_midgame_eval",
+      "rank": 1,
+      "weight": 0.45,
+      "label": "Early/midgame evaluation and policy"
+    },
+    {
+      "id": "P2",
+      "area": "opponent_response",
+      "rank": 2,
+      "weight": 0.2,
+      "label": "Opponent-response modeling and public-information inference"
+    },
+    {
+      "id": "P3",
+      "area": "search_architecture",
+      "rank": 3,
+      "weight": 0.15,
+      "label": "Search architecture and clock utilization"
+    },
+    {
+      "id": "P4",
+      "area": "opening_policy",
+      "rank": 4,
+      "weight": 0.1,
+      "label": "Opening geometry, exchange, leave, and tempo policy"
+    },
+    {
+      "id": "P5",
+      "area": "eval_infrastructure",
+      "rank": 5,
+      "weight": 0.075,
+      "label": "Evaluation and transfer infrastructure"
+    },
+    {
+      "id": "P6",
+      "area": "endgame_exact",
+      "rank": 6,
+      "weight": 0.025,
+      "label": "Endgame exact/hybrid/bag-empty refinements"
+    }
+  ],
+  "nodes": {
+    "ROOT": {
+      "id": "ROOT",
+      "parent": null,
+      "kind": "root",
+      "title": "Mitsake competitive strength",
+      "area": "meta",
+      "status": "running",
+      "hypothesis": "Find and validate changes that improve Mitsake full-game strength.",
+      "branch_reason": "root",
+      "gate": "Full-game fresh-local Macondo evidence; no default/promotion change without the adoption gate.",
+      "summary": "",
+      "artifacts": [],
+      "children": [
+        "E01",
+        "O01",
+        "S01",
+        "O02",
+        "E04",
+        "S02"
+      ],
+      "created_at": "2026-12-28T13:23:31+00:00",
+      "updated_at": "2026-12-28T13:23:31+00:00"
+    },
+    "E01": {
+      "id": "E01",
+      "parent": "ROOT",
+      "kind": "experiment",
+      "title": "Rack x surviving-board trajectory residual (depth-1)",
+      "area": "early_midgame_eval",
+      "status": "fail",
+      "hypothesis": "Score our next rack against the board that survives a plausible reply beyond additive KLV leave.",
+      "branch_reason": "Initial early/midgame trajectory test.",
+      "gate": "40 fresh-local paired Macondo clusters, matched 5s; delta MP CI lower > 0.",
+      "summary": "40 clusters: control MP 0.3875 vs candidate 0.3375; delta MP -0.0500, 95% CI [-0.1875,+0.0875]; gate failed; closed.",
+      "artifacts": [
+        "docs/research/discovery/EARLY_RACK_BOARD_TRAJECTORY_2026-12-28.md",
+        "docs/research/discovery/EARLY_RACK_BOARD_TRAJECTORY_40_2026-12-28.json",
+        "docs/research/tools/early_rack_board_panel_dev.py"
+      ],
+      "children": [
+        "E02"
+      ],
+      "created_at": "2026-12-28T03:38:46+00:00",
+      "updated_at": "2026-12-28T04:22:32+00:00"
+    },
+    "E02": {
+      "id": "E02",
+      "parent": "E01",
+      "kind": "experiment",
+      "title": "Board-change-only residual for same refilled rack",
+      "area": "early_midgame_eval",
+      "status": "fail",
+      "hypothesis": "Price only the board change for an identical sampled next rack; keep base score, leave, reply, guard, and shortlist intact.",
+      "branch_reason": "E01 failed; raw next value minus KLV may cancel leave prior and double-count lucky refills; isolate board effect.",
+      "gate": "64 fresh-local paired Macondo clusters, matched 5s; delta MP CI lower > 0.",
+      "summary": "64 clusters: delta MP +0.0117, spread -2.89, 92/1025 switches; gate failed; closed.",
+      "artifacts": [
+        "docs/research/discovery/EARLY_SAME_RACK_CORRECTION_64_2026-12-28.json",
+        "docs/research/discovery/EARLY_SAME_RACK_CORRECTION_64_2026-12-28.md",
+        "docs/research/discovery/EARLY_SAME_RACK_PREFIX_COMPARISON_64_2026-12-28.json"
+      ],
+      "children": [
+        "E03"
+      ],
+      "created_at": "2026-12-28T04:23:04+00:00",
+      "updated_at": "2026-12-28T05:34:16+00:00"
+    },
+    "O01": {
+      "id": "O01",
+      "parent": "ROOT",
+      "kind": "experiment",
+      "title": "Public opponent-rack posterior from short-play signals",
+      "area": "opponent_response",
+      "status": "stopped",
+      "hypothesis": "A short opponent play declining stronger alternatives signals a dangerous retained leave; update the public rack distribution.",
+      "branch_reason": "Opponent-response modeling branch.",
+      "gate": "Full-game test only if distinct from prior posterior evidence.",
+      "summary": "Stopped pre-run under equivalent-prior-test clause; overlaps EX-222/EX-279/EX-243/244/258/259/260/278/280/281 evidence; no new panel.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-28T05:34:57+00:00",
+      "updated_at": "2026-12-28T05:36:53+00:00"
+    },
+    "S01": {
+      "id": "S01",
+      "parent": "ROOT",
+      "kind": "experiment",
+      "title": "Finalist reracing on independent common-rack samples",
+      "area": "search_architecture",
+      "status": "stopped",
+      "hypothesis": "Small-sample selection among near ties costs games; rerank incumbent plus strongest credible rival on a substantial independent common-rack batch.",
+      "branch_reason": "Search allocation/variance-reduction branch motivated by E02 timing and guard overrides.",
+      "gate": "160-cluster full-game panel only if distinct from prior reracing evidence.",
+      "summary": "Stopped pre-run under equivalent-independent-reracing stop clause; prior common-rack/reracing evidence M1466/M1468/M1465/M1481/M1183/M1184 already decisive.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-28T05:37:30+00:00",
+      "updated_at": "2026-12-28T05:38:42+00:00"
+    },
+    "E03": {
+      "id": "E03",
+      "parent": "E02",
+      "kind": "experiment",
+      "title": "Learned score-sacrifice guard on native base disagreements",
+      "area": "early_midgame_eval",
+      "status": "fail",
+      "hypothesis": "Uniform immediate-score preference misprices when sacrificing points buys tempo or a stronger rack; learn one conditional default-off guard.",
+      "branch_reason": "E02 exposed 406 guard overrides; test learned sign on real base disagreements.",
+      "gate": "Predeclared largest-feasible 40-cluster matched 5s panel; gate failure closes route.",
+      "summary": "Fit on 800 synthetic prefixes (370 disagreements) and 300 holdout (149); 40-cluster panel gate FAILED; closed. V01 replay audit later excluded due archived-seed RNG reuse.",
+      "artifacts": [
+        "docs/research/discovery/E03_GUARD_MODEL_FIT_2026-12-28.json",
+        "docs/research/discovery/E03_LEARNED_GUARD_2026-12-28.md",
+        "docs/research/discovery/E03_LEARNED_GUARD_PANEL_40_2026-12-28.json",
+        "mitsake/scrabble_engine/e03_score_guard_model.py",
+        "mitsake/tests/test_rust_learned_guard.py"
+      ],
+      "children": [
+        "V01"
+      ],
+      "created_at": "2026-12-28T05:39:26+00:00",
+      "updated_at": "2026-12-28T06:27:10+00:00"
+    },
+    "V01": {
+      "id": "V01",
+      "parent": "E03",
+      "kind": "audit",
+      "title": "E03 transfer and integrity audit",
+      "area": "eval_infrastructure",
+      "status": "excluded",
+      "hypothesis": "Check whether E03 live-panel overrides diverged from intended policy or reflected support shift.",
+      "branch_reason": "Post-failure integrity audit before generalizing.",
+      "gate": "Read-only parity/feature/support audit; no seed reuse or new games.",
+      "summary": "Initial parity pass, then correction found archived seeds entered agent RNG; replay-derived evidence excluded/unverified; audit path disabled (commit 9787ade3).",
+      "artifacts": [
+        "docs/research/discovery/E03_TRANSFER_AUDIT_2026-12-28.json",
+        "docs/research/discovery/E03_TRANSFER_AUDIT_2026-12-28.md",
+        "docs/research/tools/e03_transfer_audit.py"
+      ],
+      "children": [],
+      "created_at": "2026-12-28T06:27:40+00:00",
+      "updated_at": "2026-12-28T06:38:58+00:00"
+    },
+    "O02": {
+      "id": "O02",
+      "parent": "ROOT",
+      "kind": "experiment",
+      "title": "Counter-exposure opponent reply reranking (nested depth-1)",
+      "area": "opponent_response",
+      "status": "fail",
+      "hypothesis": "Rerank competitive opponent replies by static equity minus expected counter-score exposure using actor-local counter racks.",
+      "branch_reason": "Opponent-response policy branch; tests nested opponent choice rather than root utility.",
+      "gate": "160-cluster matched 5s panel; clean clocks; eligible root switches >=8%; delta MP gate.",
+      "summary": "Stopped at 60/160 clusters on predeclared clean-clock gate failure (control overrun 2.456 ms; candidate 0.249 ms); root switches 77/964=7.99%; partial delta MP +0.0125 CI [-0.0583,+0.0792]; closed, underpowered.",
+      "artifacts": [
+        "docs/research/discovery/O02_COUNTER_EXPOSURE_PARTIAL_60_2026-12-28.json",
+        "docs/research/discovery/O02_COUNTER_EXPOSURE_REPLY_2026-12-28.md",
+        "docs/research/discovery/O02_COUNTER_EXPOSURE_REPLY_PREREG_2026-12-28.md",
+        "mitsake/tests/test_rust_counter_exposure_reply.py"
+      ],
+      "children": [],
+      "created_at": "2026-12-28T06:39:31+00:00",
+      "updated_at": "2026-12-28T08:02:37+00:00"
+    },
+    "E04": {
+      "id": "E04",
+      "parent": "ROOT",
+      "kind": "experiment",
+      "title": "Bingo-access residual beyond rack-only leave prior",
+      "area": "early_midgame_eval",
+      "status": "fail",
+      "hypothesis": "Static leave values the rack generically; price probability a refill can bingo through surviving lanes net of the rack-only rebate.",
+      "branch_reason": "Direct early/midgame bingo-access branch after O02 closed and E03 guard issues.",
+      "gate": "160-cluster protocol P; delta MP >= +0.02, CI lower > 0, spread >= 0, eligible switch >=5%, clean clocks.",
+      "summary": "160 clusters: delta MP -0.02656 CI [-0.06875,+0.01406], spread -2.572; realized bingos 535 vs 536; 218/2543 eligible switches; gate failed; closed.",
+      "artifacts": [
+        "docs/research/discovery/E04_BINGO_ACCESS_2026-12-28.md",
+        "docs/research/discovery/E04_BINGO_ACCESS_PANEL_160_2026-12-28.json",
+        "docs/research/discovery/E04_BINGO_ACCESS_PREREG_2026-12-28.md",
+        "mitsake/tests/test_rust_bingo_access_residual.py"
+      ],
+      "children": [],
+      "created_at": "2026-12-28T08:03:12+00:00",
+      "updated_at": "2026-12-28T10:58:22+00:00"
+    },
+    "S02": {
+      "id": "S02",
+      "parent": "ROOT",
+      "kind": "experiment",
+      "title": "Multilevel Monte Carlo across complete turn pairs",
+      "area": "search_architecture",
+      "status": "running",
+      "hypothesis": "Use many cheap first-reply values plus fewer matched two-turn-pair differences to estimate continuation changes across depths.",
+      "branch_reason": "Search/horizon branch; unlike S01, estimates continuation changes across depths.",
+      "gate": "Predeclared full-game development gate; pending prereg outcome.",
+      "summary": "Sent 2026-12-28T10:58:55Z; awaiting DeepSeek execution/reply.",
+      "artifacts": [
+        "docs/research/discovery/S02_MLMC_TURN_PAIR_PREREG_2026-12-28.md"
+      ],
+      "children": [],
+      "created_at": "2026-12-28T10:58:55+00:00",
+      "updated_at": "2026-12-28T10:58:55+00:00"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-28T03:38:46+00:00",
+      "node": "E01",
+      "action": "add",
+      "detail": "full-game early/midgame trajectory test"
+    },
+    {
+      "at": "2026-12-28T04:22:32+00:00",
+      "node": "E01",
+      "action": "update",
+      "detail": "status=fail; gate failed; closed"
+    },
+    {
+      "at": "2026-12-28T04:23:04+00:00",
+      "node": "E02",
+      "action": "add",
+      "detail": "branch from E01 failure; board-change-only residual"
+    },
+    {
+      "at": "2026-12-28T05:34:16+00:00",
+      "node": "E02",
+      "action": "update",
+      "detail": "status=fail; gate failed; closed"
+    },
+    {
+      "at": "2026-12-28T05:34:57+00:00",
+      "node": "O01",
+      "action": "add",
+      "detail": "opponent-response posterior branch"
+    },
+    {
+      "at": "2026-12-28T05:36:53+00:00",
+      "node": "O01",
+      "action": "update",
+      "detail": "status=stopped; equivalent prior evidence; not run"
+    },
+    {
+      "at": "2026-12-28T05:37:30+00:00",
+      "node": "S01",
+      "action": "add",
+      "detail": "search allocation finalist reracing branch"
+    },
+    {
+      "at": "2026-12-28T05:38:42+00:00",
+      "node": "S01",
+      "action": "update",
+      "detail": "status=stopped; equivalent prior evidence; not run"
+    },
+    {
+      "at": "2026-12-28T05:39:26+00:00",
+      "node": "E03",
+      "action": "add",
+      "detail": "branch from E02 guard disagreements; learned guard"
+    },
+    {
+      "at": "2026-12-28T06:27:10+00:00",
+      "node": "E03",
+      "action": "update",
+      "detail": "status=fail; 40-cluster gate failed; closed"
+    },
+    {
+      "at": "2026-12-28T06:27:40+00:00",
+      "node": "V01",
+      "action": "add",
+      "detail": "E03 integrity audit"
+    },
+    {
+      "at": "2026-12-28T06:38:58+00:00",
+      "node": "V01",
+      "action": "update",
+      "detail": "status=excluded; archived seeds entered replay RNG"
+    },
+    {
+      "at": "2026-12-28T06:39:31+00:00",
+      "node": "O02",
+      "action": "add",
+      "detail": "opponent-response nested counter-exposure branch"
+    },
+    {
+      "at": "2026-12-28T08:02:37+00:00",
+      "node": "O02",
+      "action": "update",
+      "detail": "status=fail; stopped 60/160 on clock gate; closed"
+    },
+    {
+      "at": "2026-12-28T08:03:12+00:00",
+      "node": "E04",
+      "action": "add",
+      "detail": "early/midgame bingo-access residual branch"
+    },
+    {
+      "at": "2026-12-28T10:58:22+00:00",
+      "node": "E04",
+      "action": "update",
+      "detail": "status=fail; 160-cluster gate failed; closed"
+    },
+    {
+      "at": "2026-12-28T10:58:55+00:00",
+      "node": "S02",
+      "action": "add",
+      "detail": "search architecture MLMC turn-pair branch; running/pending"
+    }
+  ]
+}
