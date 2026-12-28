@@ -252,6 +252,15 @@ class SearchStats:
     mlmc_level1_ms: float = 0.0
     mlmc_level2_ms: float = 0.0
     mlmc_elapsed_ms: float = 0.0
+    a101_eligible: bool = False
+    a101_active: bool = False
+    a101_fallback: bool = False
+    a101_candidates: int = 0
+    a101_changed_vs_native: bool = False
+    a101_selected_not_equity_top: bool = False
+    a101_score_guard_overrides: int = 0
+    a101_selected_model_score: float = 0.0
+    a101_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -508,6 +517,15 @@ class SearchStats:
             "mlmc_level1_ms": round(self.mlmc_level1_ms, 3),
             "mlmc_level2_ms": round(self.mlmc_level2_ms, 3),
             "mlmc_elapsed_ms": round(self.mlmc_elapsed_ms, 3),
+            "a101_eligible": self.a101_eligible,
+            "a101_active": self.a101_active,
+            "a101_fallback": self.a101_fallback,
+            "a101_candidates": self.a101_candidates,
+            "a101_changed_vs_native": self.a101_changed_vs_native,
+            "a101_selected_not_equity_top": self.a101_selected_not_equity_top,
+            "a101_score_guard_overrides": self.a101_score_guard_overrides,
+            "a101_selected_model_score": round(self.a101_selected_model_score, 6),
+            "a101_elapsed_ms": round(self.a101_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

@@ -510,6 +510,7 @@ class SearchAgent:
         reply_counter_exposure: bool = False,
         bingo_access_residual: bool = False,
         mlmc_turn_pair: bool = False,
+        a101_paired_advantage: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1820,6 +1821,42 @@ class SearchAgent:
                 "mlmc_turn_pair requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
+        if a101_paired_advantage and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or reply_counter_exposure
+            or bingo_access_residual
+            or mlmc_turn_pair
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "a101_paired_advantage requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1885,6 +1922,7 @@ class SearchAgent:
         self.reply_counter_exposure = bool(reply_counter_exposure)
         self.bingo_access_residual = bool(bingo_access_residual)
         self.mlmc_turn_pair = bool(mlmc_turn_pair)
+        self.a101_paired_advantage = bool(a101_paired_advantage)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -2150,6 +2188,15 @@ class SearchAgent:
         self.cumulative_mlmc_level1_ms = 0.0
         self.cumulative_mlmc_level2_ms = 0.0
         self.cumulative_mlmc_elapsed_ms = 0.0
+        self.cumulative_a101_eligible = 0
+        self.cumulative_a101_active = 0
+        self.cumulative_a101_fallbacks = 0
+        self.cumulative_a101_candidates = 0
+        self.cumulative_a101_changed_vs_native = 0
+        self.cumulative_a101_selected_not_equity_top = 0
+        self.cumulative_a101_score_guard_overrides = 0
+        self.cumulative_a101_selected_model_score_sum = 0.0
+        self.cumulative_a101_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2579,6 +2626,24 @@ class SearchAgent:
         self.cumulative_mlmc_level1_ms += stats.mlmc_level1_ms
         self.cumulative_mlmc_level2_ms += stats.mlmc_level2_ms
         self.cumulative_mlmc_elapsed_ms += stats.mlmc_elapsed_ms
+        self.cumulative_a101_eligible += int(stats.a101_eligible)
+        self.cumulative_a101_active += int(stats.a101_active)
+        self.cumulative_a101_fallbacks += int(stats.a101_fallback)
+        self.cumulative_a101_candidates += int(stats.a101_candidates)
+        if stats.a101_active:
+            self.cumulative_a101_changed_vs_native += int(
+                stats.a101_changed_vs_native
+            )
+            self.cumulative_a101_selected_not_equity_top += int(
+                stats.a101_selected_not_equity_top
+            )
+            self.cumulative_a101_score_guard_overrides += int(
+                stats.a101_score_guard_overrides
+            )
+            self.cumulative_a101_selected_model_score_sum += float(
+                stats.a101_selected_model_score
+            )
+        self.cumulative_a101_elapsed_ms += stats.a101_elapsed_ms
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
@@ -3731,6 +3796,62 @@ class SearchAgent:
         stats.mlmc_elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return chosen
 
+    def _apply_a101_paired_advantage(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .a101_paired_advantage_model import score_features, move_features
+        from .native_bridge import native_rank_search_candidates
+
+        stats.a101_eligible = True
+        t0 = time.perf_counter()
+
+        def abort() -> Move:
+            stats.a101_fallback = True
+            stats.a101_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+
+        try:
+            moves = list(
+                native_rank_search_candidates(
+                    view,
+                    candidates=self.candidates,
+                    candidate_pool=self.candidate_pool,
+                )
+            )
+            if not moves or any(move.kind != "play" for move in moves):
+                return abort()
+            scores = [score_features(move_features(view, move)) for move in moves]
+            best_index = max(range(len(moves)), key=lambda i: (scores[i], -i))
+            chosen = moves[best_index]
+            guard_overridden = False
+            if (
+                self.reject_score_sacrifice_override
+                and chosen.score < moves[0].score
+            ):
+                chosen = moves[0]
+                guard_overridden = True
+
+            def same_move(left: Move, right: Move) -> bool:
+                return (
+                    left.kind == right.kind
+                    and left.placements == right.placements
+                    and tuple(sorted(left.exchange))
+                    == tuple(sorted(right.exchange))
+                )
+
+            stats.a101_active = True
+            stats.a101_candidates = len(moves)
+            stats.a101_changed_vs_native = not same_move(chosen, native_move)
+            stats.a101_selected_not_equity_top = not same_move(chosen, moves[0])
+            stats.a101_score_guard_overrides = int(guard_overridden)
+            stats.a101_selected_model_score = float(
+                scores[0] if guard_overridden else scores[best_index]
+            )
+            stats.a101_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return chosen
+        except Exception:
+            return abort()
+
     def _choose_exact_small_bag(
         self, view: PublicView, stats: SearchStats, started: float
     ) -> Move | None:
@@ -4359,6 +4480,15 @@ class SearchAgent:
                 and move is not None
             ):
                 move = self._apply_mlmc_turn_pair(
+                    view, move, stats, started
+                )
+            if (
+                self.a101_paired_advantage
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+                and move is not None
+            ):
+                move = self._apply_a101_paired_advantage(
                     view, move, stats, started
                 )
             anytime_exact_attempted = False

@@ -1,0 +1,61 @@
+{
+  "schema": "mitsake-a101-paired-continuation-model/v1",
+  "frozen": true,
+  "feature_names": [
+    "score",
+    "leave_value",
+    "placements",
+    "bingo",
+    "exposure",
+    "blank_kept",
+    "s_kept",
+    "vowels",
+    "leave_points",
+    "duplicates",
+    "main_word_len",
+    "words_count"
+  ],
+  "weights": [
+    21.541096683986808,
+    15.642554671772801,
+    5.82375539527736,
+    13.166840433561335,
+    22.155425399245008,
+    15.24004008956108,
+    26.234280804497004,
+    -1.842477605574808,
+    -5.3282201232393716,
+    -1.8991244082667131,
+    13.900777866844201,
+    -10.896891836214026
+  ],
+  "ridge_alpha": 10.0,
+  "seed_bands": {
+    "train_root_start": 8810100001,
+    "train_roots": 80,
+    "train_deal_start": 8810200001,
+    "train_deals_per_root": 2,
+    "train_pair_rng_start": 8810300001,
+    "train_agent_seed_start": 8810400001,
+    "holdout_root_start": 8810500001,
+    "holdout_roots": 60,
+    "holdout_deal_start": 8810600001,
+    "holdout_deals_per_root": 4,
+    "holdout_agent_seed_start": 8810700001,
+    "bootstrap_seed": 8810800001
+  },
+  "training": {
+    "roots": 80,
+    "pairs": 320,
+    "continuations": 808,
+    "pair_y_mean": 3.296875,
+    "pair_y_std": 74.39531149641691,
+    "train_rmse": 71.78499792777147,
+    "train_sign_accuracy": 0.603125,
+    "actual_game_seed_min": 8810100001,
+    "actual_game_seed_max": 8810100083,
+    "actual_deal_seed_min": 8810200001,
+    "actual_deal_seed_max": 8810200160,
+    "mean_native_decision_ms": 77.08549127564766
+  }
+}

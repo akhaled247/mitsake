@@ -263,6 +263,26 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "mlmc_elapsed_ms": round(
             float(getattr(agent, "cumulative_mlmc_elapsed_ms", 0.0)), 3
         ),
+        "a101_eligible": int(getattr(agent, "cumulative_a101_eligible", 0)),
+        "a101_active": int(getattr(agent, "cumulative_a101_active", 0)),
+        "a101_fallbacks": int(getattr(agent, "cumulative_a101_fallbacks", 0)),
+        "a101_candidates": int(getattr(agent, "cumulative_a101_candidates", 0)),
+        "a101_changed_vs_native": int(
+            getattr(agent, "cumulative_a101_changed_vs_native", 0)
+        ),
+        "a101_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a101_selected_not_equity_top", 0)
+        ),
+        "a101_score_guard_overrides": int(
+            getattr(agent, "cumulative_a101_score_guard_overrides", 0)
+        ),
+        "a101_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a101_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a101_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a101_elapsed_ms", 0.0)), 3
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
