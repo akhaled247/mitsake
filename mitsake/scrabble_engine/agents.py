@@ -499,6 +499,8 @@ class SearchAgent:
         early_rack_board_trajectory_residual: bool = False,
         early_rack_board_min_bag: int = 20,
         early_rack_board_worlds: int = 4,
+        early_rack_board_same_rack_correction: bool = False,
+        early_rack_board_correction_shrink: float = 0.25,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1637,6 +1639,44 @@ class SearchAgent:
                 "depth-1 equity/max_score/legacy court with uniform opponent rack"
             )
         if (
+            not math.isfinite(float(early_rack_board_correction_shrink))
+            or not 0.0 <= float(early_rack_board_correction_shrink) <= 1.0
+        ):
+            raise ValueError(
+                "early_rack_board_correction_shrink must be finite in 0..1"
+            )
+        if early_rack_board_same_rack_correction and (
+            early_rack_board_trajectory_residual
+            or not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "early_rack_board_same_rack_correction requires the champion "
+                "depth-1 equity/max_score/legacy court with uniform opponent rack"
+            )
+        if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
             or terminal_rollout_worlds < 1
@@ -1691,6 +1731,12 @@ class SearchAgent:
         )
         self.early_rack_board_min_bag = int(early_rack_board_min_bag)
         self.early_rack_board_worlds = int(early_rack_board_worlds)
+        self.early_rack_board_same_rack_correction = bool(
+            early_rack_board_same_rack_correction
+        )
+        self.early_rack_board_correction_shrink = float(
+            early_rack_board_correction_shrink
+        )
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -1907,6 +1953,15 @@ class SearchAgent:
         self.cumulative_early_rack_board_trajectory_score_guard_overrides = 0
         self.cumulative_early_rack_board_trajectory_selected_not_equity_top = 0
         self.cumulative_early_rack_board_trajectory_elapsed_ms = 0.0
+        self.cumulative_early_same_rack_correction_eligible = 0
+        self.cumulative_early_same_rack_correction_active = 0
+        self.cumulative_early_same_rack_correction_aborted = 0
+        self.cumulative_early_same_rack_correction_worlds = 0
+        self.cumulative_early_same_rack_correction_candidates = 0
+        self.cumulative_early_same_rack_correction_score_guard_overrides = 0
+        self.cumulative_early_same_rack_correction_changed_vs_base = 0
+        self.cumulative_early_same_rack_correction_selected_not_equity_top = 0
+        self.cumulative_early_same_rack_correction_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2229,6 +2284,33 @@ class SearchAgent:
         )
         self.cumulative_early_rack_board_trajectory_elapsed_ms += (
             stats.early_rack_board_trajectory_elapsed_ms
+        )
+        self.cumulative_early_same_rack_correction_eligible += int(
+            stats.early_same_rack_correction_eligible
+        )
+        self.cumulative_early_same_rack_correction_active += int(
+            stats.early_same_rack_correction_active
+        )
+        self.cumulative_early_same_rack_correction_aborted += int(
+            stats.early_same_rack_correction_aborted
+        )
+        self.cumulative_early_same_rack_correction_worlds += int(
+            stats.early_same_rack_correction_worlds
+        )
+        self.cumulative_early_same_rack_correction_candidates += int(
+            stats.early_same_rack_correction_candidates
+        )
+        self.cumulative_early_same_rack_correction_score_guard_overrides += int(
+            stats.early_same_rack_correction_score_guard_overrides
+        )
+        self.cumulative_early_same_rack_correction_changed_vs_base += int(
+            stats.early_same_rack_correction_changed_vs_base
+        )
+        self.cumulative_early_same_rack_correction_selected_not_equity_top += int(
+            stats.early_same_rack_correction_selected_not_equity_top
+        )
+        self.cumulative_early_same_rack_correction_elapsed_ms += (
+            stats.early_same_rack_correction_elapsed_ms
         )
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
@@ -2887,6 +2969,196 @@ class SearchAgent:
         stats.rollout_depth_used = 1
         return best_move
 
+    def _apply_early_rack_board_same_rack_correction(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .native_bridge import (
+            native_best_play,
+            native_best_play_static_equity,
+            native_rank_search_candidates,
+        )
+
+        stats.early_same_rack_correction_eligible = True
+        t0 = time.perf_counter()
+        decision_started = (
+            self._active_decision_started
+            if self._active_decision_started is not None
+            else started
+        )
+
+        def remaining_budget_ms() -> float:
+            if self.total_decision_deadline_ms is None:
+                return math.inf
+            return (
+                self.total_decision_deadline_ms
+                - (time.perf_counter() - decision_started) * 1000.0
+                - self.search_decision_deadline_reserve_ms
+            )
+
+        def abort() -> Move:
+            stats.early_same_rack_correction_aborted = True
+            stats.early_same_rack_correction_elapsed_ms = (
+                time.perf_counter() - t0
+            ) * 1000.0
+            return native_move
+
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        estimates = list(
+            getattr(self, "last_native_rollout_candidate_estimates", []) or []
+        )
+        if not moves or len(moves) != len(estimates):
+            return abort()
+        if any(
+            int(move.score) != int(estimate[0])
+            for move, estimate in zip(moves, estimates)
+        ):
+            return abort()
+        if self.early_rack_board_correction_shrink == 0.0:
+            return native_move
+        base_values = [float(estimate[1]) for estimate in estimates]
+        unseen_counts = {
+            str(token): int(count)
+            for token, count in view.unseen.items()
+            if int(count) > 0
+        }
+        rng = random.Random(
+            mix_seed(self._search_seed, self.decision_index, 0xE02)
+        )
+        worlds: list[tuple[tuple[Tile, ...], tuple[str, ...]]] = []
+        for _ in range(self.early_rack_board_worlds):
+            opponent_tiles = sample_opponent_rack(
+                unseen_counts, int(view.opponent_rack_size), rng
+            )
+            residual_counts = dict(unseen_counts)
+            for tile in opponent_tiles:
+                token = "?" if tile.is_blank else tile.letter
+                residual_counts[token] = residual_counts.get(token, 0) - 1
+            residual_tokens: list[str] = []
+            for token, count in sorted(residual_counts.items()):
+                if count > 0:
+                    residual_tokens.extend([token] * count)
+            rng.shuffle(residual_tokens)
+            worlds.append((tuple(opponent_tiles), tuple(residual_tokens)))
+        correction_sums = [0.0] * len(moves)
+        for opponent_tiles, residual_tokens in worlds:
+            if remaining_budget_ms() < 80.0:
+                return abort()
+            raw_by_candidate: list[float] = []
+            for move in moves:
+                if remaining_budget_ms() < 80.0:
+                    return abort()
+                if move.kind != "play":
+                    return abort()
+                board_after = view.board.copy()
+                for placement in move.placements:
+                    board_after.place(
+                        placement.row,
+                        placement.col,
+                        Tile(placement.letter, bool(placement.is_blank)),
+                    )
+                kept_tokens = remaining_letters(view.rack, move.placements)
+                draw_count = min(len(move.placements), len(residual_tokens))
+                refilled_tokens = kept_tokens + list(
+                    residual_tokens[:draw_count]
+                )
+                our_tiles = [
+                    Tile("?", True) if token == "?" else Tile(token, False)
+                    for token in refilled_tokens
+                ]
+                reply = native_best_play(
+                    board_after, list(opponent_tiles), view.lexicon
+                ).best
+                if reply is not None and reply.kind == "play":
+                    board_after_reply = board_after.copy()
+                    for placement in reply.placements:
+                        board_after_reply.place(
+                            placement.row,
+                            placement.col,
+                            Tile(placement.letter, bool(placement.is_blank)),
+                        )
+                else:
+                    board_after_reply = board_after
+                after_move = native_best_play_static_equity(
+                    board_after_reply, our_tiles, view.lexicon
+                ).best
+                if after_move is not None and after_move.kind == "play":
+                    after_equity = int(after_move.score) + leave_value(
+                        remaining_letters(our_tiles, after_move.placements),
+                        lexicon_name=view.lexicon.name,
+                    )
+                else:
+                    after_equity = leave_value(
+                        refilled_tokens, lexicon_name=view.lexicon.name
+                    )
+                base_move = native_best_play_static_equity(
+                    view.board, our_tiles, view.lexicon
+                ).best
+                if base_move is not None and base_move.kind == "play":
+                    base_equity = int(base_move.score) + leave_value(
+                        remaining_letters(our_tiles, base_move.placements),
+                        lexicon_name=view.lexicon.name,
+                    )
+                else:
+                    base_equity = leave_value(
+                        refilled_tokens, lexicon_name=view.lexicon.name
+                    )
+                raw_by_candidate.append(after_equity - base_equity)
+            world_mean = math.fsum(raw_by_candidate) / len(raw_by_candidate)
+            for index, raw_value in enumerate(raw_by_candidate):
+                correction_sums[index] += raw_value - world_mean
+        corrections = [
+            value / len(worlds) for value in correction_sums
+        ]
+        final_values = [
+            base_value
+            + self.early_rack_board_correction_shrink * correction
+            for base_value, correction in zip(base_values, corrections)
+        ]
+        best_index = 0
+        best_value = final_values[0]
+        for index in range(1, len(final_values)):
+            if final_values[index] > best_value:
+                best_index = index
+                best_value = final_values[index]
+        chosen = moves[best_index]
+        guard_overridden = False
+        if (
+            self.reject_score_sacrifice_override
+            and chosen.score < moves[0].score
+        ):
+            chosen = moves[0]
+            guard_overridden = True
+
+        def same_move(left: Move, right: Move) -> bool:
+            return (
+                left.kind == right.kind
+                and left.placements == right.placements
+                and tuple(sorted(left.exchange)) == tuple(sorted(right.exchange))
+            )
+
+        stats.early_same_rack_correction_active = True
+        stats.early_same_rack_correction_worlds = len(worlds)
+        stats.early_same_rack_correction_candidates = len(moves)
+        stats.early_same_rack_correction_score_guard_overrides = int(
+            guard_overridden
+        )
+        stats.early_same_rack_correction_changed_vs_base = not same_move(
+            chosen, native_move
+        )
+        stats.early_same_rack_correction_selected_not_equity_top = not same_move(
+            chosen, moves[0]
+        )
+        stats.early_same_rack_correction_elapsed_ms = (
+            time.perf_counter() - t0
+        ) * 1000.0
+        return chosen
+
     def _choose_exact_small_bag(
         self, view: PublicView, stats: SearchStats, started: float
     ) -> Move | None:
@@ -3479,6 +3751,15 @@ class SearchAgent:
                 <= self.bagless_wdl_certification_margin_limit
             ):
                 move = self._apply_bagless_wdl_certification(
+                    view, move, stats, started
+                )
+            if (
+                self.early_rack_board_same_rack_correction
+                and self.early_rack_board_correction_shrink > 0.0
+                and int(view.bag_count) >= self.early_rack_board_min_bag
+                and int(view.opponent_rack_size) > 0
+            ):
+                move = self._apply_early_rack_board_same_rack_correction(
                     view, move, stats, started
                 )
             anytime_exact_attempted = False

@@ -205,6 +205,15 @@ class SearchStats:
     early_rack_board_trajectory_score_guard_overrides: int = 0
     early_rack_board_trajectory_selected_not_equity_top: bool = False
     early_rack_board_trajectory_elapsed_ms: float = 0.0
+    early_same_rack_correction_eligible: bool = False
+    early_same_rack_correction_active: bool = False
+    early_same_rack_correction_aborted: bool = False
+    early_same_rack_correction_worlds: int = 0
+    early_same_rack_correction_candidates: int = 0
+    early_same_rack_correction_score_guard_overrides: int = 0
+    early_same_rack_correction_changed_vs_base: bool = False
+    early_same_rack_correction_selected_not_equity_top: bool = False
+    early_same_rack_correction_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -414,6 +423,15 @@ class SearchStats:
             "early_rack_board_trajectory_score_guard_overrides": self.early_rack_board_trajectory_score_guard_overrides,
             "early_rack_board_trajectory_selected_not_equity_top": self.early_rack_board_trajectory_selected_not_equity_top,
             "early_rack_board_trajectory_elapsed_ms": round(self.early_rack_board_trajectory_elapsed_ms, 3),
+            "early_same_rack_correction_eligible": self.early_same_rack_correction_eligible,
+            "early_same_rack_correction_active": self.early_same_rack_correction_active,
+            "early_same_rack_correction_aborted": self.early_same_rack_correction_aborted,
+            "early_same_rack_correction_worlds": self.early_same_rack_correction_worlds,
+            "early_same_rack_correction_candidates": self.early_same_rack_correction_candidates,
+            "early_same_rack_correction_score_guard_overrides": self.early_same_rack_correction_score_guard_overrides,
+            "early_same_rack_correction_changed_vs_base": self.early_same_rack_correction_changed_vs_base,
+            "early_same_rack_correction_selected_not_equity_top": self.early_same_rack_correction_selected_not_equity_top,
+            "early_same_rack_correction_elapsed_ms": round(self.early_same_rack_correction_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

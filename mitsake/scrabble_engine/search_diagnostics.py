@@ -109,6 +109,46 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             ),
             3,
         ),
+        "early_same_rack_correction_eligible": int(
+            getattr(agent, "cumulative_early_same_rack_correction_eligible", 0)
+        ),
+        "early_same_rack_correction_active": int(
+            getattr(agent, "cumulative_early_same_rack_correction_active", 0)
+        ),
+        "early_same_rack_correction_aborted": int(
+            getattr(agent, "cumulative_early_same_rack_correction_aborted", 0)
+        ),
+        "early_same_rack_correction_worlds": int(
+            getattr(agent, "cumulative_early_same_rack_correction_worlds", 0)
+        ),
+        "early_same_rack_correction_candidates": int(
+            getattr(agent, "cumulative_early_same_rack_correction_candidates", 0)
+        ),
+        "early_same_rack_correction_score_guard_overrides": int(
+            getattr(
+                agent,
+                "cumulative_early_same_rack_correction_score_guard_overrides",
+                0,
+            )
+        ),
+        "early_same_rack_correction_changed_vs_base": int(
+            getattr(agent, "cumulative_early_same_rack_correction_changed_vs_base", 0)
+        ),
+        "early_same_rack_correction_selected_not_equity_top": int(
+            getattr(
+                agent,
+                "cumulative_early_same_rack_correction_selected_not_equity_top",
+                0,
+            )
+        ),
+        "early_same_rack_correction_elapsed_ms": round(
+            float(
+                getattr(
+                    agent, "cumulative_early_same_rack_correction_elapsed_ms", 0.0
+                )
+            ),
+            3,
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),

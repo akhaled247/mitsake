@@ -204,6 +204,15 @@ def main(argv: list[str] | None = None) -> int:
         default=4,
     )
     parser.add_argument(
+        "--search-early-rack-board-same-rack-correction",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-early-rack-board-correction-shrink",
+        type=float,
+        default=0.25,
+    )
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
@@ -676,6 +685,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     search_early_rack_board_min_bag = int(args.search_early_rack_board_min_bag)
     search_early_rack_board_worlds = int(args.search_early_rack_board_worlds)
+    search_early_rack_board_same_rack_correction = bool(
+        args.search_early_rack_board_same_rack_correction
+    )
+    search_early_rack_board_correction_shrink = float(
+        args.search_early_rack_board_correction_shrink
+    )
     if (
         not 0 <= search_bagless_wdl_certification_min_tiles
         <= search_bagless_wdl_certification_max_tiles <= 14
@@ -691,6 +706,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--search-early-rack-board-min-bag must be in 0..100")
     if not 1 <= search_early_rack_board_worlds <= 16:
         parser.error("--search-early-rack-board-worlds must be in 1..16")
+    if not 0.0 <= search_early_rack_board_correction_shrink <= 1.0:
+        parser.error("--search-early-rack-board-correction-shrink must be in 0..1")
     if not 0 <= search_terminal_rollout_bagless_min_tiles <= search_terminal_rollout_bagless_max_tiles <= 14:
         parser.error("--search-terminal-rollout-bagless tile range must satisfy 0 <= min <= max <= 14")
     if not 1 <= search_terminal_rollout_bagless_candidates <= 64:
@@ -926,6 +943,8 @@ def main(argv: list[str] | None = None) -> int:
             search_early_rack_board_trajectory_residual=search_early_rack_board_trajectory_residual,
             search_early_rack_board_min_bag=search_early_rack_board_min_bag,
             search_early_rack_board_worlds=search_early_rack_board_worlds,
+            search_early_rack_board_same_rack_correction=search_early_rack_board_same_rack_correction,
+            search_early_rack_board_correction_shrink=search_early_rack_board_correction_shrink,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -1037,6 +1056,8 @@ def main(argv: list[str] | None = None) -> int:
     report["search_early_rack_board_trajectory_residual"] = search_early_rack_board_trajectory_residual
     report["search_early_rack_board_min_bag"] = search_early_rack_board_min_bag
     report["search_early_rack_board_worlds"] = search_early_rack_board_worlds
+    report["search_early_rack_board_same_rack_correction"] = search_early_rack_board_same_rack_correction
+    report["search_early_rack_board_correction_shrink"] = search_early_rack_board_correction_shrink
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

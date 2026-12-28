@@ -20,6 +20,8 @@ def parse_args():
     p.add_argument("--deadline-ms", type=int, default=5000)
     p.add_argument("--worlds", type=int, default=4)
     p.add_argument("--min-bag", type=int, default=20)
+    p.add_argument("--same-rack-correction", action="store_true")
+    p.add_argument("--shrink", type=float, default=0.25)
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -51,11 +53,19 @@ def run_task(args, arm, start, count):
         "--turn-jsonl-out", str(turns),
         "--include-search-public-views-in-turns",
     ]
-    candidate = [
-        "--search-early-rack-board-trajectory-residual",
-        "--search-early-rack-board-min-bag", str(args.min_bag),
-        "--search-early-rack-board-worlds", str(args.worlds),
-    ]
+    if args.same_rack_correction:
+        candidate = [
+            "--search-early-rack-board-same-rack-correction",
+            "--search-early-rack-board-correction-shrink", str(args.shrink),
+            "--search-early-rack-board-min-bag", str(args.min_bag),
+            "--search-early-rack-board-worlds", str(args.worlds),
+        ]
+    else:
+        candidate = [
+            "--search-early-rack-board-trajectory-residual",
+            "--search-early-rack-board-min-bag", str(args.min_bag),
+            "--search-early-rack-board-worlds", str(args.worlds),
+        ]
     cmd = [str(PY), str(SCRIPT), "--base-seed", str(start), "--games", str(2 * count),
            "--experiment-id", f"EXPL_EARLY_RACK_BOARD_{arm}", "--json-out", str(panel),
            "--progress-jsonl-out", str(progress), "--overwrite", *common,
@@ -102,6 +112,15 @@ def aggregate(args):
             "cand_traj_guard": int(add(cand, "early_rack_board_trajectory_score_guard_overrides")),
             "cand_traj_not_top": int(add(cand, "early_rack_board_trajectory_selected_not_equity_top")),
             "cand_traj_elapsed_ms": add(cand, "early_rack_board_trajectory_elapsed_ms"),
+            "cand_corr_eligible": int(add(cand, "early_same_rack_correction_eligible")),
+            "cand_corr_active": int(add(cand, "early_same_rack_correction_active")),
+            "cand_corr_aborted": int(add(cand, "early_same_rack_correction_aborted")),
+            "cand_corr_worlds": int(add(cand, "early_same_rack_correction_worlds")),
+            "cand_corr_candidates": int(add(cand, "early_same_rack_correction_candidates")),
+            "cand_corr_guard": int(add(cand, "early_same_rack_correction_score_guard_overrides")),
+            "cand_corr_changed_vs_base": int(add(cand, "early_same_rack_correction_changed_vs_base")),
+            "cand_corr_not_top": int(add(cand, "early_same_rack_correction_selected_not_equity_top")),
+            "cand_corr_elapsed_ms": add(cand, "early_same_rack_correction_elapsed_ms"),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -136,6 +155,17 @@ def aggregate(args):
         "cand_traj_guard_overrides_total": sum(r["cand_traj_guard"] for r in rows),
         "cand_traj_selected_not_equity_top_total": sum(r["cand_traj_not_top"] for r in rows),
         "cand_traj_elapsed_ms_total": round(sum(r["cand_traj_elapsed_ms"] for r in rows), 3),
+        "cand_corr_eligible_total": sum(r["cand_corr_eligible"] for r in rows),
+        "cand_corr_active_total": sum(r["cand_corr_active"] for r in rows),
+        "cand_corr_aborted_total": sum(r["cand_corr_aborted"] for r in rows),
+        "cand_corr_worlds_total": sum(r["cand_corr_worlds"] for r in rows),
+        "cand_corr_candidates_total": sum(r["cand_corr_candidates"] for r in rows),
+        "cand_corr_guard_overrides_total": sum(r["cand_corr_guard"] for r in rows),
+        "cand_corr_changed_vs_base_total": sum(r["cand_corr_changed_vs_base"] for r in rows),
+        "cand_corr_selected_not_equity_top_total": sum(r["cand_corr_not_top"] for r in rows),
+        "cand_corr_elapsed_ms_total": round(sum(r["cand_corr_elapsed_ms"] for r in rows), 3),
+        "shrink": args.shrink,
+        "same_rack_correction": bool(args.same_rack_correction),
         "max_overrun_ms": max(r["overrun_max"] for r in rows),
         "ctrl_total_game_wall_s": round(sum(r["ctrl_wall"] for r in rows), 1),
         "cand_total_game_wall_s": round(sum(r["cand_wall"] for r in rows), 1),
