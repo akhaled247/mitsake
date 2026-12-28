@@ -49,8 +49,22 @@ gave ΔMP `+0.01953` `[0.0, +0.04688]` and Δspread `+2.984` `[+0.664, +5.367]`,
 weaker than both the champion and the full-response planning; preserved as
 `BAG0_MINIMAX_LEAF_PROBE_128_2026-12-27.json`. Selection wall max `157.9 ms`.
 
+## Follow-up replication and closure
+
+A predeclared 60-cluster fresh-local Macondo replication
+(`seeds 951000001–951000060`, six sub-600 s batches) did **not** meet the
+advancement criterion: pooled ΔMP **-0.0125** CI `[-0.0708, +0.0458]`,
+Δspread **+0.175** CI `[-8.367, +8.583]`, with 128 active decisions and zero
+deadline overruns. The earlier 20-cluster +0.075 MP point estimate did not
+replicate; close this mechanism for external advancement and keep the opt-in
+code off by default. Evidence:
+`ADVERSARIAL_RESPONSE_PLANNING_REPLICATION_60_2026-12-27.{json,md}`.
+
 ## Artifacts
 
+- `ADVERSARIAL_RESPONSE_PLANNING_REPLICATION_PREREG_2026-12-27.md`
+- `ADVERSARIAL_RESPONSE_PLANNING_REPLICATION_60_2026-12-27.json`
+- `ADVERSARIAL_RESPONSE_PLANNING_REPLICATION_60_2026-12-27.md`
 - `ADVERSARIAL_RESPONSE_PLANNING_ENGINE_BAG0_128_2026-12-27.json`
 - `ADVERSARIAL_RESPONSE_PLANNING_SCRIPTED_BAG0_128_2026-12-27.json`
 - `BAG0_MINIMAX_LEAF_PROBE_128_2026-12-27.json`
