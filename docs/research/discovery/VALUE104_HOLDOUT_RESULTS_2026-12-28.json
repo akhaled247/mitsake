@@ -1,0 +1,44 @@
+{
+  "schema": "mitsake-value104-holdout-results/v1",
+  "experiment": "VALUE-104",
+  "status": "failed",
+  "gates": {
+    "three_turn_rmse_reduction_3pct_static": false,
+    "three_turn_rmse_reduction_3pct_native": false,
+    "transfer_f_positive": false,
+    "td_mse_lt_margin_control": false,
+    "td_mse_ci_upper_lt_0": false
+  },
+  "prediction": {
+    "per_policy": {
+      "static": {
+        "rows": 1950,
+        "rmse_candidate": 63.461347879090745,
+        "rmse_one_step_control": 64.06225885443861,
+        "relative_reduction": 0.009380109070353687,
+        "td_mse_candidate": 9777.276750873594,
+        "td_mse_margin_control": 6045.225128205128
+      },
+      "native": {
+        "rows": 2004,
+        "rmse_candidate": 59.303025003054195,
+        "rmse_one_step_control": 57.98806849346888,
+        "relative_reduction": -0.022676328833636124,
+        "td_mse_candidate": 9881.436291839926,
+        "td_mse_margin_control": 4907.812375249501
+      }
+    },
+    "td_mse_candidate": 9900.253870774859,
+    "td_mse_margin_control": 5496.353652066833,
+    "td_mse_candidate_minus_margin": 4403.900218708027,
+    "td_mse_candidate_minus_margin_ci95": [
+      3135.6700548281465,
+      5761.881426550375
+    ],
+    "transfer_f": -42.213939094290104,
+    "rows_total": 3954
+  },
+  "policy_evaluated": false,
+  "policy_reason": "prediction gates failed; frozen root stage not run",
+  "elapsed_seconds": 31.89
+}
