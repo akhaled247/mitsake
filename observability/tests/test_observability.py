@@ -583,10 +583,12 @@ class FoundationObservabilityTests(unittest.TestCase):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("renderFoundation", "foundationTone", "Foundation health unavailable",
                       "no composite score", "verified", "failed", "unknown", "stale", "not_applicable",
-                      "renderOverview", "renderEfficiency", "renderSystem", "renderHistory"):
+                      "renderOverview", "renderEfficiency", "renderSystem"):
             self.assertIn(token, app)
         self.assertIn("Context & allowance", app)
-        self.assertIn("System & provenance", app)
+        self.assertIn("Git synchronization", app)
+        self.assertNotIn("Data sources & provenance", app)
+        self.assertNotIn("Collector health & freshness", app)
 
 
 class GitSyncObservabilityTests(unittest.TestCase):

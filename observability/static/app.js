@@ -736,47 +736,7 @@
   }
 
   function renderSystem() {
-    const snap = S.snapshot;
-    const root = document.createDocumentFragment();
-    const grid = h('div', { class: 'grid two' });
-    const c1 = h('section', { class: 'card' });
-    c1.appendChild(h('h2', null, 'Collector health & freshness'));
-    const table = h('table');
-    table.appendChild(h('thead', null, h('tr', null, ['Collector', 'Status', 'Last success', 'Age', 'Last duration', 'Interval', 'Error'].map(x => h('th', null, x)))));
-    const tb = h('tbody');
-    for (const [name, hc] of Object.entries(snap.collectors || {})) {
-      tb.appendChild(h('tr', null,
-        h('td', null, collectorBadge(name), name),
-        h('td', null, badge(hc.healthy ? 'healthy' : (hc.error ? 'error' : 'stale'), hc.healthy ? 'good' : 'bad')),
-        h('td', null, hc.last_success ? `${fmtRel(hc.last_success)} (${fmtTime(hc.last_success)})` : 'never'),
-        h('td', { class: 'mono' }, hc.age_seconds != null ? `${hc.age_seconds}s` : '—'),
-        h('td', { class: 'mono' }, hc.last_duration_ms != null ? `${hc.last_duration_ms}ms` : '—'),
-        h('td', { class: 'mono' }, hc.interval_seconds != null ? `${hc.interval_seconds}s` : '—'),
-        h('td', { class: 'tiny' }, hc.error || '')));
-    }
-    table.appendChild(tb);
-    c1.appendChild(h('div', { class: 'table-wrap' }, table));
-    c1.appendChild(h('div', { class: 'section-label' }, 'Supervisor / recovery history'));
-    c1.appendChild(kv([
-      ['Supervisor state', snap.main?.operational_state],
-      ['State reason', snap.main?.state_reason],
-      ['Counters', JSON.stringify(snap.main?.supervisor_health?.counters || {})],
-      ['Last recovery', JSON.stringify(snap.main?.last_recovery_event || null)],
-      ['Recovery history', JSON.stringify((snap.current_checkpoint ? null : null) || 'see supervisor state file / System provenance')],
-      ['Service/backend', `uptime ${fmtDuration(snap.service?.uptime_seconds)} · host ${snap.service?.host} · port ${snap.service?.port} · read-only=${snap.service?.read_only}`],
-      ['Refresh intervals', JSON.stringify(snap.service?.refresh_intervals || {})],
-    ], true));
-    const c2 = h('section', { class: 'card' });
-    c2.appendChild(h('h2', null, 'Data sources & provenance'));
-    c2.appendChild(kv(Object.entries(snap.provenance?.sources || {}), true));
-    c2.appendChild(h('div', { class: 'section-label' }, 'Derived metric definitions'));
-    c2.appendChild(h('div', { class: 'tiny prose' }, Object.entries(snap.provenance?.derived_values || {}).map(([k, v]) => `${k}: ${v}`).join('\n')));
-    c2.appendChild(h('div', { class: 'section-label' }, 'Known gaps / unavailable information'));
-    c2.appendChild(h('div', { class: 'tiny prose' }, (snap.known_gaps || []).join('\n')));
-    grid.append(c1, c2);
-    root.appendChild(grid);
-    root.appendChild(renderGitSync());
-    return root;
+    return renderGitSync();
   }
 
   function gitSyncTone(g) {
@@ -853,8 +813,7 @@
     const sections = [
       ['overview', 'Overview', renderOverview()],
       ['efficiency', 'Context & allowance', renderEfficiency()],
-      ['system', 'System & provenance', renderSystem()],
-      ['history', 'Experiment history', renderHistory()],
+      ['system', 'Git synchronization', renderSystem()],
       ['foundation', 'Foundation health', renderFoundation()],
     ];
     for (const [id, title, view] of sections) {
