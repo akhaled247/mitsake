@@ -22,6 +22,7 @@ def parse_args():
     p.add_argument("--min-bag", type=int, default=20)
     p.add_argument("--same-rack-correction", action="store_true")
     p.add_argument("--shrink", type=float, default=0.25)
+    p.add_argument("--learned-guard", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -53,7 +54,9 @@ def run_task(args, arm, start, count):
         "--turn-jsonl-out", str(turns),
         "--include-search-public-views-in-turns",
     ]
-    if args.same_rack_correction:
+    if args.learned_guard:
+        candidate = ["--search-learned-score-sacrifice-guard"]
+    elif args.same_rack_correction:
         candidate = [
             "--search-early-rack-board-same-rack-correction",
             "--search-early-rack-board-correction-shrink", str(args.shrink),
@@ -121,6 +124,10 @@ def aggregate(args):
             "cand_corr_changed_vs_base": int(add(cand, "early_same_rack_correction_changed_vs_base")),
             "cand_corr_not_top": int(add(cand, "early_same_rack_correction_selected_not_equity_top")),
             "cand_corr_elapsed_ms": add(cand, "early_same_rack_correction_elapsed_ms"),
+            "cand_guard_disagreements": int(add(cand, "learned_guard_disagreements")),
+            "cand_guard_overrides": int(add(cand, "learned_guard_overrides")),
+            "cand_guard_fallbacks": int(add(cand, "learned_guard_fallbacks")),
+            "cand_guard_elapsed_ms": add(cand, "learned_guard_elapsed_ms"),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -164,6 +171,11 @@ def aggregate(args):
         "cand_corr_changed_vs_base_total": sum(r["cand_corr_changed_vs_base"] for r in rows),
         "cand_corr_selected_not_equity_top_total": sum(r["cand_corr_not_top"] for r in rows),
         "cand_corr_elapsed_ms_total": round(sum(r["cand_corr_elapsed_ms"] for r in rows), 3),
+        "cand_guard_disagreements_total": sum(r["cand_guard_disagreements"] for r in rows),
+        "cand_guard_overrides_total": sum(r["cand_guard_overrides"] for r in rows),
+        "cand_guard_fallbacks_total": sum(r["cand_guard_fallbacks"] for r in rows),
+        "cand_guard_elapsed_ms_total": round(sum(r["cand_guard_elapsed_ms"] for r in rows), 3),
+        "learned_guard": bool(args.learned_guard),
         "shrink": args.shrink,
         "same_rack_correction": bool(args.same_rack_correction),
         "max_overrun_ms": max(r["overrun_max"] for r in rows),

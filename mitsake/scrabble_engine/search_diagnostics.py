@@ -149,6 +149,18 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             ),
             3,
         ),
+        "learned_guard_disagreements": int(
+            getattr(agent, "cumulative_learned_guard_disagreements", 0)
+        ),
+        "learned_guard_overrides": int(
+            getattr(agent, "cumulative_learned_guard_overrides", 0)
+        ),
+        "learned_guard_fallbacks": int(
+            getattr(agent, "cumulative_learned_guard_fallbacks", 0)
+        ),
+        "learned_guard_elapsed_ms": round(
+            float(getattr(agent, "cumulative_learned_guard_elapsed_ms", 0.0)), 3
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),

@@ -214,6 +214,11 @@ class SearchStats:
     early_same_rack_correction_changed_vs_base: bool = False
     early_same_rack_correction_selected_not_equity_top: bool = False
     early_same_rack_correction_elapsed_ms: float = 0.0
+    learned_guard_disagreement: bool = False
+    learned_guard_override: bool = False
+    learned_guard_fallback: bool = False
+    learned_guard_probability: float = 0.0
+    learned_guard_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -432,6 +437,11 @@ class SearchStats:
             "early_same_rack_correction_changed_vs_base": self.early_same_rack_correction_changed_vs_base,
             "early_same_rack_correction_selected_not_equity_top": self.early_same_rack_correction_selected_not_equity_top,
             "early_same_rack_correction_elapsed_ms": round(self.early_same_rack_correction_elapsed_ms, 3),
+            "learned_guard_disagreement": self.learned_guard_disagreement,
+            "learned_guard_override": self.learned_guard_override,
+            "learned_guard_fallback": self.learned_guard_fallback,
+            "learned_guard_probability": round(self.learned_guard_probability, 6),
+            "learned_guard_elapsed_ms": round(self.learned_guard_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

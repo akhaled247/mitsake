@@ -501,6 +501,7 @@ class SearchAgent:
         early_rack_board_worlds: int = 4,
         early_rack_board_same_rack_correction: bool = False,
         early_rack_board_correction_shrink: float = 0.25,
+        learned_score_sacrifice_guard: bool = False,
     ) -> None:
         if candidates < 1:
             raise ValueError("candidates must be at least 1")
@@ -1676,6 +1677,38 @@ class SearchAgent:
                 "early_rack_board_same_rack_correction requires the champion "
                 "depth-1 equity/max_score/legacy court with uniform opponent rack"
             )
+        if learned_score_sacrifice_guard and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "learned_score_sacrifice_guard requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
         if (
             isinstance(terminal_rollout_worlds, bool)
             or not isinstance(terminal_rollout_worlds, int)
@@ -1737,6 +1770,7 @@ class SearchAgent:
         self.early_rack_board_correction_shrink = float(
             early_rack_board_correction_shrink
         )
+        self.learned_score_sacrifice_guard = bool(learned_score_sacrifice_guard)
         self.candidates = candidates
         self.trials = trials
         self.exact_endgame = exact_endgame
@@ -1962,6 +1996,10 @@ class SearchAgent:
         self.cumulative_early_same_rack_correction_changed_vs_base = 0
         self.cumulative_early_same_rack_correction_selected_not_equity_top = 0
         self.cumulative_early_same_rack_correction_elapsed_ms = 0.0
+        self.cumulative_learned_guard_disagreements = 0
+        self.cumulative_learned_guard_overrides = 0
+        self.cumulative_learned_guard_fallbacks = 0
+        self.cumulative_learned_guard_elapsed_ms = 0.0
         self.cumulative_mccfr_iterations = 0
         self.cumulative_mccfr_response_visits = 0
         self.cumulative_mccfr_information_sets = 0
@@ -2312,6 +2350,12 @@ class SearchAgent:
         self.cumulative_early_same_rack_correction_elapsed_ms += (
             stats.early_same_rack_correction_elapsed_ms
         )
+        self.cumulative_learned_guard_disagreements += int(
+            stats.learned_guard_disagreement
+        )
+        self.cumulative_learned_guard_overrides += int(stats.learned_guard_override)
+        self.cumulative_learned_guard_fallbacks += int(stats.learned_guard_fallback)
+        self.cumulative_learned_guard_elapsed_ms += stats.learned_guard_elapsed_ms
         self.cumulative_mccfr_iterations += stats.mccfr_iterations
         self.cumulative_mccfr_response_visits += stats.mccfr_response_visits
         self.cumulative_mccfr_information_sets += stats.mccfr_information_sets
@@ -3159,6 +3203,103 @@ class SearchAgent:
         ) * 1000.0
         return chosen
 
+    def _apply_learned_score_sacrifice_guard(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .e03_score_guard_model import FEATURE_NAMES, predict_positive
+        from .native_bridge import native_rank_search_candidates
+
+        t0 = time.perf_counter()
+        moves = list(
+            native_rank_search_candidates(
+                view,
+                candidates=self.candidates,
+                candidate_pool=self.candidate_pool,
+            )
+        )
+        estimates = list(
+            getattr(self, "last_native_rollout_candidate_estimates", []) or []
+        )
+        if not moves or len(moves) != len(estimates) or any(
+            int(move.score) != int(estimate[0])
+            for move, estimate in zip(moves, estimates)
+        ):
+            stats.learned_guard_fallback = True
+            stats.learned_guard_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+        best_index = 0
+        best_value = -1e18
+        for index, (_, mean_value) in enumerate(estimates):
+            if float(mean_value) > best_value:
+                best_value = float(mean_value)
+                best_index = index
+        if best_index == 0:
+            stats.learned_guard_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+        challenger = moves[best_index]
+        equity_top = moves[0]
+        if int(challenger.score) >= int(equity_top.score):
+            stats.learned_guard_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+        stats.learned_guard_disagreement = True
+        try:
+            def leave_details(move: Move):
+                tokens = remaining_letters(view.rack, move.placements)
+                value = leave_value(tokens, lexicon_name=view.lexicon.name)
+                vowels = sum(1 for token in tokens if token in "AEIOU?")
+                return tokens, value, vowels
+
+            tokens_c, leave_c, vowels_c = leave_details(challenger)
+            tokens_t, leave_t, vowels_t = leave_details(equity_top)
+            bag = int(view.bag_count)
+            margin = int(view.scores[view.player] - view.scores[1 - view.player])
+            values = [
+                float(equity_top.score - challenger.score),
+                float(leave_c - leave_t),
+                float(best_value - float(estimates[0][1])),
+                float(
+                    len(challenger.placements) - len(equity_top.placements)
+                ),
+                1.0
+                if (
+                    challenger.score >= 50
+                    or len(challenger.placements) == 7
+                )
+                else 0.0,
+                bag / 75.0,
+                margin / 100.0,
+                float(view.opponent_rack_size) / 7.0,
+                float(
+                    exposure_penalty(view.board, challenger.placements)
+                    - exposure_penalty(view.board, equity_top.placements)
+                ),
+                float(len(tokens_c) - len(tokens_t)),
+                (
+                    float(vowels_c) / len(tokens_c)
+                    if tokens_c
+                    else 0.5
+                )
+                - (
+                    float(vowels_t) / len(tokens_t)
+                    if tokens_t
+                    else 0.5
+                ),
+                1.0 if "?" in tokens_c else 0.0,
+            ]
+            assert len(values) == len(FEATURE_NAMES)
+            probability, override = predict_positive(values)
+            stats.learned_guard_probability = float(probability)
+            if override:
+                stats.learned_guard_override = True
+                stats.learned_guard_elapsed_ms = (
+                    time.perf_counter() - t0
+                ) * 1000.0
+                return challenger
+        except Exception:
+            stats.learned_guard_fallback = True
+        stats.learned_guard_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        return native_move
+
     def _choose_exact_small_bag(
         self, view: PublicView, stats: SearchStats, started: float
     ) -> Move | None:
@@ -3760,6 +3901,14 @@ class SearchAgent:
                 and int(view.opponent_rack_size) > 0
             ):
                 move = self._apply_early_rack_board_same_rack_correction(
+                    view, move, stats, started
+                )
+            if (
+                self.learned_score_sacrifice_guard
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+            ):
+                move = self._apply_learned_score_sacrifice_guard(
                     view, move, stats, started
                 )
             anytime_exact_attempted = False
