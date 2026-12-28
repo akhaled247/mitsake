@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-28T21:41:05+00:00",
+  "updated_at": "2026-12-28T21:44:27+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4796,15 +4796,23 @@
       "kind": "experiment",
       "title": "Separate points earned from points conceded",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when opening a line raises both players' ceilings. Fit separate next-two-turn gross point heads and difference them once. Match immediate score and leave against a single net head with equal parameter budget.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that accuracy on open boards can mask the wrong sign on contested lanes.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Reduce both gross MAEs 2% and net ranking regret. Require F for transfer. Retain A106 gate. Fresh disjoint local development vs frozen control, both score errors lower and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. A101 had noisy static-suffix labels. A collection of competing value heads can all exploit game state without recoverin",
-      "artifacts": [],
+      "summary": "Separate next-two-turn gross ridge heads (300 randomized games) vs single net head on 120 fresh static games (2002 states): own gross MAE 17.162 vs base 26.541 (reduction 35.3%, PASS); opp gross MAE 25.756 vs base 26.013 (reduction .987%, FAIL >=2%); net MAE 28.875 vs control 28.923 (PASS); F 1.0023 (PASS). Prediction gates failed; policy stage not run; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/VALUE106_GROSS_2026-12-28.md",
+        "docs/research/discovery/VALUE106_GROSS_PREREG_2026-12-28.md",
+        "docs/research/discovery/VALUE106_GROSS_WEIGHTS_2026-12-28.json",
+        "docs/research/discovery/VALUE106_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/VALUE106_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/VALUE106_TRAINING_EVIDENCE_2026-12-28.json",
+        "docs/research/discovery/tools/value106_gross.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:04:56+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-28T21:44:27+00:00"
     },
     "VALUE-107": {
       "id": "VALUE-107",
@@ -22408,6 +22416,18 @@
       "node": "VALUE-105",
       "action": "update",
       "detail": "status=fail; Pair-supply centered interaction ridge (300 randomized games) on 120 fresh calib games: MAE 57.870 vs marginal+supply control 57.869 (+.001 CI [-.0015,+.0036], "
+    },
+    {
+      "at": "2026-12-28T21:41:14+00:00",
+      "node": "VALUE-106",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-28T21:44:27+00:00",
+      "node": "VALUE-106",
+      "action": "update",
+      "detail": "status=fail; Separate next-two-turn gross ridge heads (300 randomized games) vs single net head on 120 fresh static games (2002 states): own gross MAE 17.162 vs base 26.541 "
     }
   ]
 }

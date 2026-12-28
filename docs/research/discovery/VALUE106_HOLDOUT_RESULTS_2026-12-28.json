@@ -1,0 +1,28 @@
+{
+  "schema": "mitsake-value106-holdout-results/v1",
+  "experiment": "VALUE-106",
+  "status": "failed_prediction",
+  "gates": {
+    "own_gross_mae_reduction_2pct": true,
+    "opp_gross_mae_reduction_2pct": false,
+    "net_mae_lt_control": true,
+    "transfer_f_gt_1": true
+  },
+  "prediction": {
+    "rows": 2002,
+    "games": 120,
+    "own_mae_candidate": 17.162466194567525,
+    "own_mae_base": 26.540516163187903,
+    "own_reduction": 0.35334843945604477,
+    "opp_mae_candidate": 25.756261228500126,
+    "opp_mae_base": 26.01292538825084,
+    "opp_reduction": 0.009866793369831423,
+    "net_mae_candidate": 28.8753659663631,
+    "net_mae_control": 28.9229805765002,
+    "net_mae_delta": -0.047614610137102886,
+    "transfer_f": 1.0022689568415004
+  },
+  "policy_evaluated": false,
+  "policy_reason": "prediction gates failed; frozen root stage not run",
+  "elapsed_seconds": 24.4
+}
