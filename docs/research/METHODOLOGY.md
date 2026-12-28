@@ -85,8 +85,10 @@ claim. Before expensive implementation, estimate where recoverable value lies
 (traces, oracle/counterfactual bounds, decision-loss diagnostics) and separate
 theoretical from realistically attainable gains. Expensive exploration may
 exceed production time if cost, recoverability, and a possible optimization or
-conditional-activation path are recorded. Confirmation and promotion must meet
-their production timing/compliance requirements.
+conditional-activation path are recorded; there is no fixed 2,000 ms per-move
+cap on development/search, and historical 2,000 ms panels are historical
+evidence rather than a universal ceiling. Confirmation and promotion still
+require matched/disclosed fair clocks and resource budgets.
 
 ## Evidence and automation
 

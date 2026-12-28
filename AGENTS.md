@@ -88,6 +88,9 @@ four-stage contract:
   probes are welcome. Keep lightweight provenance; formal preregistration,
   power/significance requirements, minimum sample sizes, production clock
   compliance, and immediate champion superiority are **not** prerequisites.
+  There is no fixed 2,000 ms per-move development cap; deeper/longer search is
+  allowed, with cost recorded. Historical 2,000 ms panels are historical
+  evidence, not a current ceiling.
 - **Mechanism development** — iterative implementation, interactions, ablations,
   mathematical analysis, cost/feasibility work, and optimization. Development
   evidence never becomes independent confirmation.

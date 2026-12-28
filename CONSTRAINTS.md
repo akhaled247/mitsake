@@ -14,8 +14,11 @@ boundaries remain enforced.
   expensive recoverable-value work, and explicitly isolated privileged
   diagnostics are allowed. Formal preregistration, power/significance gates,
   minimum samples, production timing, and immediate champion superiority are not
-  prerequisites. They may not claim strength/adoption, consume official seed
-  blocks, or change defaults.
+  prerequisites. **No fixed 2,000 ms per-move cap limits development/search**;
+  larger/deeper time budgets are allowed for exploration and mechanism work when
+  cost/resource use is recorded. Historical 2,000 ms panels remain historical
+  evidence, not a universal ceiling. They may not claim strength/adoption,
+  consume official seed blocks, or change defaults.
 - **Confirmation:** prospective criteria, frozen candidate/config, valid
   controls, matched rules/lexicon/hardware/workers/time, fresh independent
   official seeds, audits, uncertainty, raw artifacts, and no post-result

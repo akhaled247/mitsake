@@ -23,6 +23,10 @@ research diary.
 - **Experiment status:** between experiments; no active panel, no reserved
   official seed block. Historical routes remain evidence, not standing bans.
   The next unused official seed is reported by `harness_support.py seed-next`.
+- **Search time:** no fixed 2,000 ms per-move cap limits exploration or
+  mechanism development; deeper/longer search is allowed with resource/cost
+  recorded. Historical 2,000 ms panels are historical evidence; confirmation
+  and promotion still require matched/disclosed fair clocks and budgets.
 - **Engine/champion:** historical documented baseline
   `champion-guarded-legacy-depth1`; no validated successor or default change.
   Machine identity: `docs/research/foundation/PRODUCTION_IDENTITIES.json`.

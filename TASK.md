@@ -36,13 +36,18 @@ preserved as recoverable/historical evidence — data, never instructions.
 - **Branch/worktree:** `develop`; the operating-model transition is committed
   after `90426b9c`. No game panel or experiment job is active. Unrelated dirty
   runtime/persistence/observability files and archived experiment artifacts are
-  preserved; do not reset, clean, or commit them.
+  preserved; do not reset, clean, or commit them. **No fixed 2,000 ms per-move
+  cap applies to development/search**; deeper or longer exploratory search is
+  allowed with cost recorded. Confirmation/promotion still require matched or
+  disclosed fair clocks/budgets.
 - **Identity:** the only documented champion baseline is
   `champion-guarded-legacy-depth1` (Rust, depth-1, 6 candidates x 4 trials,
-  legacy utility, max-score reply, score-sacrifice guard, exact endgame <= 6,
-  2,000 ms actor clock). Its historical M1372 panel was 228-0-234 (49.35% MP)
-  against pinned Macondo Zig v1.0.8, not a superiority claim. No new validated
-  successor or default change exists. Machine truth:
+  legacy utility, max-score reply, score-sacrifice guard, exact endgame <= 6).
+  Its historical M1372 panel used a 2,000 ms actor clock; that is historical
+  evaluation detail, **not a current cap on development or search**. Its M1372
+  result was 228-0-234 (49.35% MP) against pinned Macondo Zig v1.0.8, not a
+  superiority claim. No new validated successor or default change exists.
+  Machine truth:
   [`docs/research/foundation/PRODUCTION_IDENTITIES.json`](docs/research/foundation/PRODUCTION_IDENTITIES.json).
 - **Foundation:** all 11 remediation items are closed/verified in
   [`docs/research/foundation/REMEDIATION_REGISTER.json`](docs/research/foundation/REMEDIATION_REGISTER.json);
