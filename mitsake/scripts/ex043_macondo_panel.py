@@ -284,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         choices=(
             "legacy", "equity_minus_reply_score", "root_playout_spread",
-            "legacy_minus_opponent_leave",
+            "legacy_minus_opponent_leave", "max_equity_reply_legacy",
         ),
         help="SearchAgent rollout_utility override (default champion legacy)",
     )

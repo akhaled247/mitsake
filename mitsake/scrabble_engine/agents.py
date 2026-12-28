@@ -546,9 +546,31 @@ class SearchAgent:
             raise ValueError(candidate_pool)
         if rollout_utility not in (
             "legacy", "equity_minus_reply_score", "root_playout_spread",
-            "legacy_minus_opponent_leave",
+            "legacy_minus_opponent_leave", "max_equity_reply_legacy",
         ):
             raise ValueError(rollout_utility)
+        if rollout_utility == "max_equity_reply_legacy" and (
+            not rust_engine_enabled()
+            or reply_eval != "max_equity"
+            or rollout_depth != 1
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or search_clock_policy != "flat"
+            or exact_small_bag_enumeration_max > 0
+        ):
+            raise ValueError(
+                "max_equity_reply_legacy requires the Rust depth-1 "
+                "max_equity reply court with legacy utility and no "
+                "late-game simulation overrides"
+            )
         if rollout_depth not in (1, 2, 4, 6):
             raise ValueError(rollout_depth)
         if rollout_depth == 6 and (
@@ -2230,7 +2252,13 @@ class SearchAgent:
             and not self.isolated_trial_sampling
             and not self.equity_reply_flip
             and self.reply_eval in ("max_score", "max_equity", "equity_softmax_all", "equity_softmax_stream", "equity_softmax_phase_stream", "equity_softmax_hasty_stream", "equity_softmax_simming_stream")
-            and self.rollout_utility == "legacy"
+            and (
+                self.rollout_utility == "legacy"
+                or (
+                    self.rollout_utility == "max_equity_reply_legacy"
+                    and self.reply_eval == "max_equity"
+                )
+            )
             and (
                 self.reply_eval != "max_equity"
                 or (
@@ -3925,6 +3953,8 @@ def _utility_formula(reply_eval: str, rollout_utility: str) -> str:
         return "root_playout_spread or score - reply_score + leave"
     if rollout_utility == "legacy_minus_opponent_leave":
         return "score - reply_score + our_leave - opponent_leave"
+    if rollout_utility == "max_equity_reply_legacy":
+        return "score - max_equity_reply_score + leave"
     return "score - reply_score + leave"
 
 

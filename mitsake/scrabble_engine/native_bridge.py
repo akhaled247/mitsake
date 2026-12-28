@@ -1020,6 +1020,9 @@ def native_search_choose(
         enable_immediate_rackout=bool(getattr(agent, "immediate_rackout_override", False)),
         double_rackout=view.endgame_mode == "wespa_double",
         reply_equity=bool(getattr(agent, "reply_eval", "max_score") == "max_equity"),
+        reply_equity_legacy_utility=bool(
+            getattr(agent, "rollout_utility", "legacy") == "max_equity_reply_legacy"
+        ),
     )
     elapsed = time.perf_counter() - started
     agent.last_native_rollout_candidate_estimates = candidate_estimates

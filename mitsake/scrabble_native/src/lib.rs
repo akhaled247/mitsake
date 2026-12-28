@@ -3970,7 +3970,7 @@ fn evaluate_bounded_peg_endgame_root_candidates_protected_broad_screen(
 }
 
 #[pyfunction]
-#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, endgame_aware_eval=false, pre_endgame_aware_eval=false, root_score_diff=None, enable_immediate_rackout=false, double_rackout=false, reply_equity=false))]
+#[pyo3(signature = (board, rack_counts, cross_masks, unseen, opponent_rack_size, seed, candidates, trials, reject_score_sacrifice, rng_state, candidate_pool="equity", deadline_ms=None, pair_trial_samples=false, pair_trial_extra_roots=0, equity_lead_floor=None, skip_sole_feasible_guard=false, endgame_aware_eval=false, pre_endgame_aware_eval=false, root_score_diff=None, enable_immediate_rackout=false, double_rackout=false, reply_equity=false, reply_equity_legacy_utility=false))]
 fn search_choose(
     py: Python<'_>,
     board: &[u8],
@@ -3995,6 +3995,7 @@ fn search_choose(
     enable_immediate_rackout: bool,
     double_rackout: bool,
     reply_equity: bool,
+    reply_equity_legacy_utility: bool,
 ) -> PyResult<(
     Option<(
         i32,
@@ -4053,6 +4054,7 @@ fn search_choose(
         enable_immediate_rackout,
         double_rackout,
         reply_equity,
+        reply_equity_legacy_utility,
     )?;
     Ok((
         play.map(|p| scored_to_tuple(&p)),

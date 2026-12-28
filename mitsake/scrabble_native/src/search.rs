@@ -1695,6 +1695,7 @@ pub fn search_choose_legacy(
     enable_immediate_rackout: bool,
     double_rackout: bool,
     reply_equity: bool,
+    reply_equity_legacy_utility: bool,
 ) -> PyResult<(
     Option<ScoredPlacement>,
     Py<PyAny>,
@@ -1704,6 +1705,11 @@ pub fn search_choose_legacy(
     bool,
 )> {
     let started = Instant::now();
+    if reply_equity_legacy_utility && !reply_equity {
+        return Err(PyValueError::new_err(
+            "reply_equity_legacy_utility requires reply_equity",
+        ));
+    }
     if reply_equity
         && (pair_trial_samples
             || pair_trial_extra_roots > 0
@@ -2008,16 +2014,26 @@ pub fn search_choose_legacy(
             };
             let reply_masks = pack_cross_masks(&board_after, trie);
             let value = if reply_equity {
-                let reply_equity_value = generate_plays_best_static_equity(
+                let best_reply = generate_plays_best_static_equity(
                     &board_after,
                     &reply_counts,
                     &reply_masks,
                     trie,
                 )
-                .best
-                .map(|reply| equity(&board_after, &reply_counts, &reply))
-                .unwrap_or(0.0);
-                our_equity.unwrap_or(0.0) - reply_equity_value
+                .best;
+                if reply_equity_legacy_utility {
+                    let reply_score = best_reply
+                        .as_ref()
+                        .map(|reply| reply.score as f64)
+                        .unwrap_or(0.0);
+                    let leave_term = endgame_leave.unwrap_or(leave);
+                    play.score as f64 - reply_score + leave_term + pre_endgame_adj
+                } else {
+                    let reply_equity_value = best_reply
+                        .map(|reply| equity(&board_after, &reply_counts, &reply))
+                        .unwrap_or(0.0);
+                    our_equity.unwrap_or(0.0) - reply_equity_value
+                }
             } else {
                 let reply = generate_plays_max_score(
                     &board_after,
@@ -8962,6 +8978,7 @@ pub fn search_choose_depth2(
                     false,
                     false,
                     None,
+                    false,
                     false,
                     false,
                     false,

@@ -18,6 +18,7 @@ def parse_args():
     p.add_argument("--chunk-clusters", type=int, default=5)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--deadline-ms", type=int, default=2000)
+    p.add_argument("--rollout-utility", type=str, default=None)
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\reply_equity_panel_10"))
     return p.parse_args()
 
@@ -47,6 +48,8 @@ def run_task(args, arm, start, count):
         "--search-warmup-native",
     ]
     candidate = ["--search-reply-eval", "max_equity"]
+    if args.rollout_utility:
+        candidate += ["--search-rollout-utility", str(args.rollout_utility)]
     cmd = [str(PY), str(SCRIPT), "--base-seed", str(start), "--games", str(2 * count),
            "--experiment-id", f"EXPL_REPLY_EQUITY_{arm}", "--json-out", str(panel),
            "--progress-jsonl-out", str(progress), "--overwrite", *common,

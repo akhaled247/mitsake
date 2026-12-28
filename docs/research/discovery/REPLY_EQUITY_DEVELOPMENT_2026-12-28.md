@@ -38,6 +38,21 @@ completed under 600 s per arm task and had **0.0 ms max deadline overrun**.
 | Pooled all 50 | above | 50 | 0.390 | 0.445 | **+0.055** `[-0.05,+0.165]` | +4.82 `[-16.13,+25.73]` | — |
 | Replication + expansion | `988…`, `989…` | 40 | 0.3875 | 0.400 | **+0.0125** `[-0.1125,+0.1375]` | +2.0375 `[-21.7625,+25.275]` | — |
 
+## Follow-up: max-equity reply with legacy utility (no opponent-leave charge)
+
+Because EX-206/207/208 identified charging opponent post-draw/retained leave as
+harmful, a second opt-in variant keeps the max-equity opponent reply policy but
+scores `move.score - reply.score + our_leave` (`rollout_utility="max_equity_reply_legacy"`).
+
+Fresh local seeds `990000001–990000010` and `991000001–991000010` (20 clusters,
+4 sub-600 s batches, matched 2,000 ms decision/SIU clocks, max overrun 0.0 ms):
+
+- Control MP `0.4500`, candidate `0.4250`; **ΔMP `-0.0250`**, CI `[-0.1250,+0.0750]`.
+- ΔSpread `+6.05`, CI `[-13.575,+26.30]`.
+- Pooled evidence therefore remains non-positive; this variant is also closed
+  for external advancement and stays opt-in/default off.
+- Artifact: `REPLY_EQUITY_LEGACY_UTILITY_20_2026-12-28.json`.
+
 ## Disposition
 
 The initial 10-cluster panel showed a clear positive development interval

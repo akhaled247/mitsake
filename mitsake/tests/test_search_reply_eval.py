@@ -90,3 +90,27 @@ def test_rust_max_equity_reply_uses_native_path(monkeypatch):
     assert first.last_stats is not None
     assert first.last_stats.native_search_call_ms > 0.0
     assert first.last_stats.decision_deadline_overrun_ms == 0.0
+
+
+def test_rust_max_equity_reply_legacy_utility_native_path(monkeypatch):
+    monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
+    game = Game.new(WORDS, seed=11)
+    view = game.public_view()
+    kwargs = dict(
+        seed=3,
+        candidates=3,
+        trials=2,
+        exact_endgame=False,
+        reply_eval="max_equity",
+        rollout_utility="max_equity_reply_legacy",
+        total_decision_deadline_ms=2000.0,
+        search_decision_deadline_reserve_ms=20.0,
+        search_cooperative_movegen_deadline=True,
+    )
+    first = SearchAgent(**kwargs)
+    move = first.choose(view)
+    second = SearchAgent(**kwargs)
+    assert move.placement_key() == second.choose(view).placement_key()
+    assert first.last_stats is not None
+    assert first.last_stats.native_search_call_ms > 0.0
+    assert first.last_stats.decision_deadline_overrun_ms == 0.0
