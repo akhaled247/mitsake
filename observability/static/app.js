@@ -399,48 +399,7 @@
   }
 
   function renderOverview() {
-    const snap = S.snapshot;
     const root = document.createDocumentFragment();
-    const active = snap.current_experiments || [];
-    if (!active.length) {
-      const card = h('section', { class: 'card' });
-      if (snap.between_experiments === false) {
-        card.appendChild(h('div', { class: 'pill-row' }, badge('EXPERIMENTS UNAVAILABLE', 'warn'), badge('active state unknown', 'neutral')));
-        card.appendChild(h('h2', { class: 'card-title' }, 'Active experiment telemetry unavailable'));
-        card.appendChild(h('div', { class: 'muted prose' }, 'The experiment/job collector has no current data or its latest refresh failed. This view is not evidence that no benchmark is running; see collector alerts and System & provenance.'));
-        if (snap.current_checkpoint?.next_action || snap.current_checkpoint?.objective) {
-          card.appendChild(quote(snap.current_checkpoint.next_action || snap.current_checkpoint.objective));
-        }
-      } else {
-        card.appendChild(h('div', { class: 'pill-row' }, badge('BETWEEN EXPERIMENTS', 'warn'), badge('no active benchmark job detected', 'neutral')));
-        card.appendChild(h('h2', { class: 'card-title' }, 'Main agent is between benchmark runs'));
-        card.appendChild(h('div', { class: 'muted prose' }, 'No OpenCode-managed job with a running progress workload was detected. The main agent may be reasoning, implementing, analyzing results, or waiting. Current checkpoint context:'));
-        card.appendChild(quote(snap.current_checkpoint?.next_action || snap.current_checkpoint?.objective || 'Checkpoint not available'));
-      }
-      root.appendChild(card);
-    } else {
-      for (const exp of active) root.appendChild(renderCurrentExperiment(exp));
-    }
-    const grid = h('div', { class: 'grid two' });
-    grid.appendChild(renderLatestCompleted(snap.latest_completed));
-    const side = h('div');
-    if (snap.latest_validated_improvements?.length) {
-      const vc = h('section', { class: 'card' });
-      vc.appendChild(h('h2', null, 'Latest statistically validated improvements'));
-      vc.appendChild(h('div', { class: 'prose small' }, snap.latest_validated_improvements.map(v => `${v.id}: ${v.outcome}`).join('\n')));
-      side.appendChild(vc);
-    } else {
-      const vc = h('section', { class: 'card' });
-      vc.appendChild(h('h2', null, 'Cumulative validated baseline'));
-      vc.appendChild(h('div', { class: 'tiny' }, 'No newly accepted/validated improvement record detected; showing the recorded baseline champion context.'));
-      vc.appendChild(quote(snap.baseline_champion || 'Baseline champion excerpt unavailable'));
-      side.appendChild(vc);
-    }
-    side.appendChild(h('div', { class: 'card' }, h('h2', null, 'Current checkpoint / next action'),
-      quote(snap.current_checkpoint?.next_action || 'No next action extracted'),
-      snap.current_checkpoint?.objective ? h('div', { class: 'tiny' }, 'Objective excerpt: ' + snap.current_checkpoint.objective) : null));
-    grid.appendChild(side);
-    root.appendChild(grid);
     root.appendChild(renderAgentStatus());
     root.appendChild(renderProcesses());
     return root;

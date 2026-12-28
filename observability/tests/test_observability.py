@@ -910,7 +910,7 @@ class ProductionHardcodingTests(unittest.TestCase):
 
     def test_frontend_robustness_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
-        for token in ("EXPERIMENTS UNAVAILABLE", "S.inFlight", "AbortController", "openDetails",
+        for token in ("S.inFlight", "AbortController", "openDetails",
                       "setSelectionRange", "detailsBox", "branch_changed_since_sync"):
             self.assertIn(token, app)
         self.assertNotIn("exp.links.filter(x => x.path).slice(0, 5)", app)
