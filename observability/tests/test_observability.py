@@ -576,14 +576,17 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertIn("FOUND-INFO-01", failed_alert["message"])
         self.assertIn("foundation", snap["provenance"]["sources"])
 
-    def test_foundation_ui_tab_and_status_labels(self):
+    def test_foundation_ui_single_page_and_status_labels(self):
         index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-tab="foundation"', index)
+        self.assertIn('id="content"', index)
+        self.assertNotIn('class="tabs"', index)
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("renderFoundation", "foundationTone", "Foundation health unavailable",
-                      "no composite score", "verified", "failed", "unknown", "stale", "not_applicable"):
+                      "no composite score", "verified", "failed", "unknown", "stale", "not_applicable",
+                      "renderOverview", "renderEfficiency", "renderSystem", "renderHistory"):
             self.assertIn(token, app)
-        self.assertIn("S.tab === 'foundation'", app)
+        self.assertIn("Context & allowance", app)
+        self.assertIn("System & provenance", app)
 
 
 class GitSyncObservabilityTests(unittest.TestCase):

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,15 @@
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">♜</span>
-        <div>
-          <h1>Mitsake Research Observatory</h1>
-          <div id="session-line" class="muted small">Loading session…</div>
-        </div>
-      </div>
+      <h1>Mitsake Research Observatory</h1>
+      <div id="session-line" class="session-line muted"></div>
       <div class="top-meta">
-        <div id="state-pill" class="badge neutral">LOADING</div>
-        <div id="goal-pill" class="badge neutral">goal …</div>
-        <div id="supervisor-pill" class="badge neutral">supervisor …</div>
-        <div class="small muted" id="updated-line">—</div>
+        <span id="state-pill" class="badge neutral">LOADING</span>
+        <span id="goal-pill" class="badge neutral">goal -</span>
+        <span id="supervisor-pill" class="badge neutral">supervisor -</span>
+        <span id="updated-line" class="muted small">-</span>
       </div>
     </header>
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-tab="overview">Overview</button>
-      <button class="tab" data-tab="history">Experiment history</button>
-      <button class="tab" data-tab="efficiency">Context &amp; allowance</button>
-      <button class="tab" data-tab="foundation">Foundation health</button>
-      <button class="tab" data-tab="system">System &amp; provenance</button>
-    </nav>
     <div id="alerts" class="alerts"></div>
     <main id="content"></main>
   </div>

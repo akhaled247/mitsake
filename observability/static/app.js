@@ -170,16 +170,16 @@
     const sh = m.supervisor_health || {};
     sup.className = `badge ${sh.healthy ? 'good' : 'bad'}`;
     sup.textContent = `supervisor ${sh.healthy ? 'healthy' : 'stale'}${sh.state_file_age_seconds != null ? ` (${sh.state_file_age_seconds}s)` : ''}`;
-    $('#updated-line').textContent = `updated ${new Date(snap.generated_ms || Date.now()).toLocaleTimeString()} · data ${fmtRel(snap.generated_at)}`;
+    const stamp = new Date(snap.generated_ms || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    $('#updated-line').textContent = `updated ${stamp} · data ${fmtRel(snap.generated_at)}`;
   }
 
   function renderAlerts() {
     const box = clear($('#alerts'));
-    if (S.error) box.appendChild(h('div', { class: 'alert bad' }, 'Dashboard API connection error: ' + S.error + ' — showing last known snapshot if available.'));
+    if (S.error) box.appendChild(h('div', { class: 'alert bad' }, 'Dashboard API connection error: ' + S.error + ' - showing last known snapshot if available.'));
     if (!S.snapshot) return;
     const alerts = S.snapshot.alerts || [];
     for (const a of alerts) {
-      if (a.severity === 'info' && S.tab !== 'overview') continue;
       box.appendChild(h('div', { class: `alert ${a.severity === 'bad' ? 'bad' : a.severity === 'warn' ? 'warn' : 'info'}` }, a.message));
     }
   }
@@ -891,13 +891,19 @@
       contentNode.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
       return;
     }
-    let view;
-    if (S.tab === 'history') view = renderHistory();
-    else if (S.tab === 'efficiency') view = renderEfficiency();
-    else if (S.tab === 'foundation') view = renderFoundation();
-    else if (S.tab === 'system') view = renderSystem();
-    else view = renderOverview();
-    contentNode.appendChild(view);
+    const sections = [
+      ['overview', 'Overview', renderOverview()],
+      ['efficiency', 'Context & allowance', renderEfficiency()],
+      ['system', 'System & provenance', renderSystem()],
+      ['history', 'Experiment history', renderHistory()],
+      ['foundation', 'Foundation health', renderFoundation()],
+    ];
+    for (const [id, title, view] of sections) {
+      const block = h('section', { class: 'page-block', id: `section-${id}`, dataset: { section: id } },
+        h('h2', { class: 'page-title' }, title),
+        view);
+      contentNode.appendChild(block);
+    }
     contentNode.appendChild(h('div', { class: 'footer-note' }, 'Read-only localhost observability · no LLM calls · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
     if (focusState) {
       const el = document.getElementById(focusState.id);
@@ -949,14 +955,6 @@
       if (start > 0) el.textContent = fmtDuration((now - start) / 1000);
     });
   }
-
-  document.getElementById('tabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('button.tab');
-    if (!btn) return;
-    S.tab = btn.dataset.tab;
-    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
-    render();
-  });
 
   refresh();
   setInterval(refresh, 3000);
