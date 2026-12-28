@@ -1,0 +1,36 @@
+{
+  "schema": "mitsake-value107-results/v1",
+  "experiment": "VALUE-107",
+  "status": "failed_prediction",
+  "gates": {
+    "pair_accuracy_gain_ge_5pp": false,
+    "coverage_ge_30pct": true,
+    "transfer_f_gt_1": true,
+    "candidate_accuracy_gt_half": true
+  },
+  "train_roots": 20,
+  "test_roots": 20,
+  "test_pair_coverage": 0.73,
+  "agree_pairs": 219,
+  "candidate_accuracy": 0.5662100456621004,
+  "control_accuracy": 0.5616438356164384,
+  "accuracy_gain": 0.004566210045662045,
+  "transfer_f": 1.0187419768543617,
+  "candidate_weights": [
+    0.21799064138475663,
+    0.18739265604549396,
+    0.07649496334815552,
+    0.5214133950600757,
+    0.03266300252232504
+  ],
+  "control_weights": [
+    0.23312975407047243,
+    0.18400877534547067,
+    0.12280244681250606,
+    0.33806589674190357,
+    -0.027465158507186515
+  ],
+  "policy_evaluated": false,
+  "policy_reason": "local ranking screen only; A107 policy gate requires separate passed ranking stage",
+  "elapsed_seconds": 55.37
+}
