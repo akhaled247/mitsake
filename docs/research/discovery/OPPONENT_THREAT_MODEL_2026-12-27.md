@@ -47,12 +47,29 @@ Selection wall mean `17.9 ms`, max `170.9 ms`; **0/128 over 2,000 ms**. A
 preliminary 48-root probe had a positive guarded point estimate (`+0.0234 MP`,
 CI crossing zero) but did not replicate on the fresh 128-root cohort.
 
+## Group-centered follow-up
+
+Retraining on group-centered labels and features (removing state-level scale
+dominance) raised held-out within-group pairwise ranking accuracy to `0.597`
+(linear) / `0.591` (MLP-32), versus `0.505` previously. However, a fresh
+128-root action probe (`seed_start=956000000`, same midgame protocol) still
+failed the paired proxy and clock gate:
+
+| Arm | Changes / 128 | ΔMP | 95% CI | Δspread | 95% CI |
+|---|---:|---:|---|---:|---|
+| Guarded | 22 | -0.00781 | `[-0.02246, +0.00488]` | -1.346 | `[-4.064, +1.209]` |
+| Unguarded | 37 | -0.01563 | `[-0.03906, +0.00684]` | -1.525 | `[-5.102, +2.031]` |
+
+Selection wall mean `14.9 ms`, max `85.3 ms`; 0/128 clock overruns. Better
+candidate-level label ranking still did not translate to paired proxy value.
+
 ## Disposition
 
-The threat-regression model has no candidate-level validation discrimination
-and fails the fresh-local paired-proxy gate (zero/negative point estimates,
-all intervals crossing zero). Do not run a Macondo panel; close this model
-route without engine/default changes. Keep the artifacts for reproducibility.
+The threat-regression model has no useful candidate-level validation
+discrimination in the original formulation, and its group-centered follow-up
+still fails the fresh-local paired-proxy gate (all intervals cross zero with
+negative point estimates). Do not run a Macondo panel; close this model route
+without engine/default changes. Keep the artifacts for reproducibility.
 
 ## Artifacts
 
@@ -61,3 +78,6 @@ route without engine/default changes. Keep the artifacts for reproducibility.
 - `threat_model/threat_model_mlp32.pt`, `threat_model/threat_model_linear.pt`
 - `docs/research/tools/threat_model_train.py`
 - `docs/research/tools/threat_action_probe.py`
+- `THREAT_MODEL_CENTERED_ACTION_128_2026-12-27.json`
+- `threat_model/threat_model_centered_mlp32.pt`
+- `docs/research/tools/threat_centered_probe.py`
