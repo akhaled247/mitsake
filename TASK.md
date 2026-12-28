@@ -33,7 +33,16 @@ work items for this session until all options are exhausted.
    `experiment_tree.py update --id <ID> --status <success|fail|inconclusive|stopped|blocked|excluded> --summary "..."`
    and attach artifact paths. Keep exactly one node active (`running`) at a
    time.
-4. Immediately claim and execute the next node. Continue until `next` returns
+4. **Commit every completed node/batch checkpoint.** After recording a node's
+   status/evidence (and any code/tests for it), run `experiment_tree.py validate --json`.
+   Stage only that cycle's explicit paths—`docs/research/orchestration/experiment_tree.json`
+   plus the node's `docs/research/discovery/<ID>*` artifacts, tools, tests, and
+   directly related source/model files—and commit with a Conventional Commit
+   (e.g. `research(search): record A102 match-equity screen`; use `feat(search): ...`
+   when adding reusable code). Never `git add -A`; preserve unrelated dirty
+   persistence/M1472/runtime/logs and never amend/reset/force-push. Push the
+   commit (or ensure the git sync schedules it promptly) so GitHub stays current.
+5. Immediately claim and execute the next node. Continue until `next` returns
    `exhausted`; then update the checkpoint/handoff with the exhausted tree state
    and stop instead of starting independent exploration. Preserve all existing
    evidence and unrelated work.
