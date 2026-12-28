@@ -1,4 +1,11 @@
-"""Read-only audit of E03 recorded Macondo panel (no new games)."""
+"""EXCLUDED/DISABLED E03 audit script — archived-seed replay is prohibited.
+
+V01 integrity closeout: the original version instantiated
+SearchAgent(seed=recorded archived panel seed) and called choose(), re-invoking
+archived RNG streams. Replay-derived evidence is excluded. This script now
+refuses to run. A future stored-log-only audit must never pass archived seeds
+into an agent/search RNG.
+"""
 from __future__ import annotations
 import json, math, sys, time
 from collections import defaultdict, Counter
@@ -114,6 +121,10 @@ def read_chunk(arm, base_seed):
 
 
 def replay_candidate(seed, recs, chunk_base):
+    raise RuntimeError(
+        "DISABLED: archived panel seeds must not enter SearchAgent RNG; "
+        "replay-derived evidence is excluded under V01 integrity closeout"
+    )
     search_recs = [
         r for r in recs
         if r.get("event_type") == "completed_decision"
@@ -609,4 +620,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(
+        "DISABLED: this replay script passed archived panel seeds into "
+        "SearchAgent RNG. Replay-derived evidence is excluded; do not rerun. "
+        "Use stored panel/log artifacts only."
+    )

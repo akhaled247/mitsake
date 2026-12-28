@@ -14,7 +14,8 @@
     "override_target_mismatches": 0,
     "per_game_guard_count_mismatches": [],
     "recorded_decision_coverage": 968,
-    "recorded_scores_not_matching_replay": 28
+    "recorded_scores_not_matching_replay": 28,
+    "EXCLUDED": "archived_seed_replay_derived_evidence"
   },
   "panel_reconciliation": {
     "terminal_turn_vs_panel_spread_mismatches": [],
@@ -1298,7 +1299,27 @@
         "replay_score_gap": null,
         "replay_match": null
       }
-    ]
+    ],
+    "EXCLUDED": "replay_* fields excluded; stored turn/log fields admissible",
+    "admissible_stored_log_counts": {
+      "n_games": 80,
+      "n_unchanged_games": 28,
+      "unchanged_games_with_override": 0,
+      "unchanged_games_with_nonoverride_disagreement": 26,
+      "n_divergent_games": 52,
+      "divergences_search_actor": 50,
+      "divergences_search_actor_bag_ge_20": 50,
+      "divergences_search_actor_candidate_score_below_control": 50,
+      "search_divergence_first_move_score_delta_sum": -380,
+      "search_divergence_first_move_score_delta_median": -6,
+      "search_divergence_first_move_score_delta_min": -26,
+      "search_divergence_first_move_score_delta_max": -1,
+      "divergences_macondo_actor": 2,
+      "spread_delta_search_divergence_games": -2590,
+      "spread_delta_macondo_divergence_games": 52,
+      "spread_delta_unchanged_games": 0,
+      "spread_delta_total": -2538
+    }
   },
   "live_support": {
     "feature_audit": [
@@ -1621,7 +1642,8 @@
       },
       "mean_prob_override": 0.5326541224214876,
       "mean_prob_kept": 0.1588695972670653
-    }
+    },
+    "EXCLUDED": "archived_seed_replay_derived_evidence"
   },
   "model_consistency": {
     "fit_json_threshold": 0.5,
@@ -1678,5 +1700,66 @@
       "mean_diff_kept": -5.138434205204248,
       "override_precision": 0.6538461538461539
     }
+  },
+  "audit_status": "partially_excluded_archived_seed_replay",
+  "admissibility_correction": {
+    "status": "partially_excluded_archived_seed_replay",
+    "reason": "V01 closeout: offline replay instantiates SearchAgent with archived panel game seed recorded in turn JSONL and calls choose(), so archived seeds entered agent RNG rather than serving only as a log join key; violates no-retired-RNG-reuse constraint. No new games were generated, but replay-derived evidence is excluded/unverified.",
+    "source_call": "replay_candidate: agent = SearchAgent(**{**KW, 'seed': seed}); agent.choose(view) (docs/research/tools/e03_transfer_audit.py; original executed copy C:/Users/abdul/AppData/Local/Temp/opencode/audit_e03.py)",
+    "seed_source": "recorded candidate/control turn JSONL field seed (panel seeds 998000001-998000040)",
+    "excluded_replay_derived_paths": [
+      "replay",
+      "live_support",
+      "first_divergence.records[*].replay_override",
+      "first_divergence.records[*].replay_disagreement",
+      "first_divergence.records[*].replay_prob",
+      "first_divergence.records[*].replay_score_gap",
+      "first_divergence.records[*].replay_match",
+      "first_divergence.divergences_replay_override",
+      "first_divergence.divergences_replay_disagreement",
+      "first_divergence.divergences_replay_match",
+      "first_divergence.divergences_candidate_conceded_score (replay check; stored move deltas independently admissible from turns)",
+      "model_consistency (except static feature/coefficient match with fit JSON is a file-only check and admissible)"
+    ],
+    "admissibility_note": "Raw excluded values are preserved in this JSON for provenance but must not be cited as verified attribution or parity evidence."
+  },
+  "admissible_stored_panel_summary": {
+    "pairs": 40,
+    "control_mp": 0.4,
+    "candidate_mp": 0.3125,
+    "delta_mp": -0.0875,
+    "delta_mp_ci95": [
+      -0.1875,
+      0.0125
+    ],
+    "delta_mp_cluster_sd": 0.3179965327983858,
+    "delta_mp_se": 0.050279666583966834,
+    "control_spread_mean": 6.55,
+    "candidate_spread_mean": -25.175,
+    "control_spread_total_80": 524,
+    "candidate_spread_total_80": -2014,
+    "delta_spread_mean": -31.725,
+    "delta_spread_total_80": -2538,
+    "control_w_d_l": [
+      32,
+      0,
+      48
+    ],
+    "candidate_w_d_l": [
+      25,
+      0,
+      55
+    ],
+    "guard_disagreements": 245,
+    "guard_overrides": 79,
+    "guard_fallbacks": 0,
+    "candidate_decisions": 968,
+    "control_decisions": 947,
+    "max_overrun_ms": 0.0,
+    "fit_artifact_threshold": 0.5,
+    "fit_artifact_holdout_override_rate": 0.03355704697986577,
+    "fit_artifact_holdout_precision": 0.8,
+    "deployed_prereg_threshold": 0.35,
+    "threshold_0_35_holdout_status": "selection_evidence_only_threshold_chosen_using_holdout_labels"
   }
 }
