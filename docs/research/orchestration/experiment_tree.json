@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:02:51+00:00",
+  "updated_at": "2026-12-29T03:05:25+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5091,15 +5091,20 @@
       "kind": "experiment",
       "title": "Identify a letter that every competitive move retains",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when all plays within five of best retain a common tile. Propagate the intersection of retained multisets across two moves and price the cost of breaking the lock now. Compare with single-tile frequency.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that desirable anchors such as S can be deliberately retained.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Cut two-turn forced retention 10% for nonblank locks. Require F for transfer. Retain A119 gate. Fresh disjoint local development vs frozen control, lower forced retention and positive spread, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Competitive-intersection lock pricing (equity -3*E[forced-retained next2 turns]) on 60 fresh lock roots (1311795002-1311795796): transfer F 4.577 PASS (MSE 0.242 vs single-tile-frequency 1.108); eval forced retention candidate 0.9146 vs static control 0.9104 (reduction -0.46% FAIL >=10%); spread -10.330 vs control -11.522/native -12.555 point up but candidate-native CI [-2.160,+6.826] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY119_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/RECOVERY119_LOCK_2026-12-28.md",
+        "docs/research/discovery/RECOVERY119_LOCK_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/recovery119_lock.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:03+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:05:25+00:00"
     },
     "RECOVERY-120": {
       "id": "RECOVERY-120",
@@ -27352,6 +27357,18 @@
       "node": "RECOVERY-118",
       "action": "update",
       "detail": "status=fail; Short-exit survival pricing (equity -3*E[no-exit turns]) on 60 fresh roots (1346984006-1346984665): transfer F 1.687 PASS by MSE; eval forced sub-15 candidate 0"
+    },
+    {
+      "at": "2026-12-29T03:03:03+00:00",
+      "node": "RECOVERY-119",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:05:25+00:00",
+      "node": "RECOVERY-119",
+      "action": "update",
+      "detail": "status=fail; Competitive-intersection lock pricing (equity -3*E[forced-retained next2 turns]) on 60 fresh lock roots (1311795002-1311795796): transfer F 4.577 PASS (MSE 0.24"
     }
   ]
 }
