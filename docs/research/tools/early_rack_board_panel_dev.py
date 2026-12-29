@@ -32,6 +32,7 @@ def parse_args():
     p.add_argument("--a102-direct-match-equity", action="store_true")
     p.add_argument("--a104-td-afterstate", action="store_true")
     p.add_argument("--a105-sparse-pairs", action="store_true")
+    p.add_argument("--a106-future-points", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -79,6 +80,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-a104-td-afterstate"]
     elif args.a105_sparse_pairs:
         candidate = ["--search-a105-sparse-pairs"]
+    elif args.a106_future_points:
+        candidate = ["--search-a106-future-points"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -257,6 +260,17 @@ def aggregate(args):
             "cand_a105_elapsed_ms": add(cand, "a105_elapsed_ms"),
             "ctrl_a105_active": int(add(ctrl, "a105_active")),
             "ctrl_a105_changed_vs_native": int(add(ctrl, "a105_changed_vs_native")),
+            "cand_a106_eligible": int(add(cand, "a106_eligible")),
+            "cand_a106_active": int(add(cand, "a106_active")),
+            "cand_a106_fallbacks": int(add(cand, "a106_fallbacks")),
+            "cand_a106_candidates": int(add(cand, "a106_candidates")),
+            "cand_a106_changed_vs_native": int(add(cand, "a106_changed_vs_native")),
+            "cand_a106_selected_not_equity_top": int(add(cand, "a106_selected_not_equity_top")),
+            "cand_a106_score_guard_overrides": int(add(cand, "a106_score_guard_overrides")),
+            "cand_a106_selected_model_score_sum": add(cand, "a106_selected_model_score_sum"),
+            "cand_a106_elapsed_ms": add(cand, "a106_elapsed_ms"),
+            "ctrl_a106_active": int(add(ctrl, "a106_active")),
+            "ctrl_a106_changed_vs_native": int(add(ctrl, "a106_changed_vs_native")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -462,6 +476,28 @@ def aggregate(args):
             if sum(r["cand_decisions"] for r in rows) else None
         ),
         "a105_sparse_pairs": bool(args.a105_sparse_pairs),
+        "cand_a106_eligible_total": sum(r["cand_a106_eligible"] for r in rows),
+        "cand_a106_active_total": sum(r["cand_a106_active"] for r in rows),
+        "cand_a106_fallbacks_total": sum(r["cand_a106_fallbacks"] for r in rows),
+        "cand_a106_candidates_total": sum(r["cand_a106_candidates"] for r in rows),
+        "cand_a106_changed_vs_native_total": sum(r["cand_a106_changed_vs_native"] for r in rows),
+        "cand_a106_selected_not_equity_top_total": sum(r["cand_a106_selected_not_equity_top"] for r in rows),
+        "cand_a106_score_guard_overrides_total": sum(r["cand_a106_score_guard_overrides"] for r in rows),
+        "cand_a106_selected_model_score_sum": round(sum(r["cand_a106_selected_model_score_sum"] for r in rows), 6),
+        "cand_a106_elapsed_ms_total": round(sum(r["cand_a106_elapsed_ms"] for r in rows), 3),
+        "ctrl_a106_active_total": sum(r["ctrl_a106_active"] for r in rows),
+        "ctrl_a106_changed_vs_native_total": sum(r["ctrl_a106_changed_vs_native"] for r in rows),
+        "cand_a106_switch_rate_eligible": (
+            sum(r["cand_a106_changed_vs_native"] for r in rows)
+            / sum(r["cand_a106_active"] for r in rows)
+            if sum(r["cand_a106_active"] for r in rows) else None
+        ),
+        "cand_a106_all_turn_coverage": (
+            sum(r["cand_a106_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "a106_future_points": bool(args.a106_future_points),
         "cand_mlmc_switch_rate_eligible": (
             sum(r["cand_mlmc_changed_vs_native"] for r in rows)
             / sum(r["cand_mlmc_active"] for r in rows)

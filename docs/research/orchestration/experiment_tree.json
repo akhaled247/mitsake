@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T15:12:38+00:00",
+  "updated_at": "2026-12-29T17:45:52+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -620,14 +620,17 @@
       "kind": "experiment",
       "title": "Future points decomposition",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Fit own and rival future gross scoring rates separately to avoid cancellation of high-scoring boards.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, both score errors lower and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29: prior small-screen result is diagnostic only; must run a full-fledged paired Macondo full-game experiment with adequate prospective power. Prior screen: Separated own/rival future gross ridge on 400 fresh games/6,567 states: holdout own MAE 34.44 vs 38.26 (-3.82 CI [-4.47,-3.16]) and rival 36.16 vs 37.30 (-1.14 CI [-1.48,-0.79]), both PASS. Policy 80 roots: candidate spread -19.43 vs native -17.89 (-1.54 CI [-4.87,+1.71]) and margin selector -22.43; spread gate failed. No integration/clocks/panel; closed.",
+      "summary": "Full Protocol P panel (160 fresh clusters 1449000001-1449000160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.38906 vs control 0.40313 (delta -0.01406 FAIL >=0); paired spread -11.478 CI [-22.984,-0.309] FAIL mean>0/CI lower>0; activation 731/2495=29.3% PASS, fallbacks 2, all 160 clusters valid, max overrun 0ms, arms differ only in A106 flag. Observed paired SDs MP 0.412/spread 73.9 (MDE 0.091MP/16.3pts). Full-experiment gates failed; candidate stays default-off; closed fail without retuning.",
       "artifacts": [
         "docs/research/discovery/A106_DECOMP_2026-12-28.md",
         "docs/research/discovery/A106_DECOMP_PREREG_2026-12-28.md",
+        "docs/research/discovery/A106_FULL_PANEL_2026-12-29.md",
+        "docs/research/discovery/A106_FULL_PANEL_PREREG_2026-12-29.md",
+        "docs/research/discovery/A106_FULL_PANEL_RESULTS_2026-12-29.json",
         "docs/research/discovery/A106_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A106_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A106_TRAINING_EVIDENCE_2026-12-28.json",
@@ -637,7 +640,7 @@
         "VALUE-106"
       ],
       "created_at": "2026-12-28T13:31:35+00:00",
-      "updated_at": "2026-12-29T05:01:39+00:00"
+      "updated_at": "2026-12-29T17:45:52+00:00"
     },
     "A107": {
       "id": "A107",
@@ -30914,6 +30917,18 @@
       "node": "A105",
       "action": "update",
       "detail": "status=fail; Full Protocol P panel (160 fresh clusters 1443000001-1443000160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.39844 vs control 0.37"
+    },
+    {
+      "at": "2026-12-29T15:12:53+00:00",
+      "node": "A106",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T17:45:52+00:00",
+      "node": "A106",
+      "action": "update",
+      "detail": "status=fail; Full Protocol P panel (160 fresh clusters 1449000001-1449000160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.38906 vs control 0.40"
     }
   ]
 }
