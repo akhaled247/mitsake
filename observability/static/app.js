@@ -6,7 +6,7 @@
     tab: 'overview', view: 'home', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
     tree: null, treeAt: 0, treeLoading: false, treeError: null, treeSelected: null,
-    treeMode: 'graph', treeSearch: '', treeTransform: { k: 1, tx: 0, ty: 0 },
+    treeMode: 'tree', treeExpanded: new Set(['ROOT']), treeSearch: '', treeTransform: { k: 1, tx: 0, ty: 0 },
   };
   const TREE_STATUS_COLORS = {
     proposed: '#6ea8ff', running: '#e6b450', success: '#4fd18b', fail: '#ff6b6b',
@@ -978,6 +978,8 @@
   }
 
   function selectTreeNode(id) {
+    const nodes = S.tree?.nodes || {};
+    for (const cid of treeDependencyChain(nodes, id)) S.treeExpanded.add(cid);
     S.treeSelected = id;
     render();
   }
@@ -1067,6 +1069,54 @@
     return h('div', { class: 'tree-list-layout' }, listMain, renderTreeNodeDetail(nodes, S.treeSelected));
   }
 
+  function renderTreeOutline(tree) {
+    const nodes = tree.nodes || {};
+    const root = tree.root || 'ROOT';
+    const chainSet = new Set(S.treeSelected ? treeDependencyChain(nodes, S.treeSelected) : []);
+    const wrap = h('div', { class: 'tree-outline', id: 'tree-outline-scroll', role: 'tree' });
+    function addNode(id, depth, container) {
+      const n = nodes[id];
+      if (!n) return;
+      const kids = (n.children || []).filter(c => nodes[c]);
+      const hasKids = kids.length > 0;
+      const open = S.treeExpanded.has(id);
+      const color = n.kind === 'root' ? '#9aa4b2' : (TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown);
+      const row = h('div', {
+        class: 'tree-row' + (S.treeSelected === id ? ' selected' : '') + (chainSet.has(id) ? ' on-chain' : ''),
+        style: `padding-left:${8 + depth * 16}px`,
+        role: 'treeitem',
+        'aria-level': String(depth + 1),
+        onclick: (e) => { if (e.target.closest('button.tree-toggle')) return; selectTreeNode(id); },
+      },
+        hasKids ? h('button', {
+          class: 'tree-toggle',
+          title: open ? 'Collapse branch' : 'Expand branch',
+          onclick: (e) => {
+            e.stopPropagation();
+            if (open) S.treeExpanded.delete(id); else S.treeExpanded.add(id);
+            const y = document.getElementById('tree-outline-scroll')?.scrollTop || 0;
+            render();
+            const el = document.getElementById('tree-outline-scroll');
+            if (el) el.scrollTop = y;
+          },
+        }, open ? '?' : '?') : h('span', { class: 'tree-toggle-spacer' }, '?'),
+        h('span', { class: 'legend-dot tree-row-dot', style: `background:${color}` }),
+        h('span', { class: 'mono tree-row-id' }, id),
+        h('span', { class: 'tree-row-status' }, n.status, n.tier != null ? ` ? T${n.tier}` : ''),
+        h('span', { class: 'tree-row-area' }, n.area || ''),
+        h('span', { class: 'tree-row-title' }, n.title || ''),
+        h('span', { class: 'tree-row-updated tiny' }, n.updated_at ? fmtRel(n.updated_at) : ''));
+      container.appendChild(row);
+      if (hasKids && open) {
+        const childWrap = h('div', { class: 'tree-children' });
+        for (const cid of kids) addNode(cid, depth + 1, childWrap);
+        container.appendChild(childWrap);
+      }
+    }
+    addNode(root, 0, wrap);
+    return wrap;
+  }
+
   function renderTreeView() {
     const root = h('div', { class: 'tree-view' });
     const head = h('div', { class: 'tree-toolbar' },
@@ -1096,115 +1146,22 @@
         `${status} (${counts[status]})`));
     }
     const viewToggle = h('div', { class: 'tree-controls' },
-      h('button', { class: 'btn' + (S.treeMode === 'graph' ? ' active' : ''), onclick: () => { S.treeMode = 'graph'; render(); } }, 'Graph'),
+      h('button', { class: 'btn' + (S.treeMode !== 'list' ? ' active' : ''), onclick: () => { S.treeMode = 'tree'; render(); } }, 'Tree'),
       h('button', { class: 'btn' + (S.treeMode === 'list' ? ' active' : ''), onclick: () => { S.treeMode = 'list'; render(); } }, 'List'));
     head.appendChild(viewToggle);
+    if (S.treeMode !== 'list') {
+      const allWithChildren = Object.values(S.tree.nodes || {}).filter(n => (n.children || []).length).map(n => n.id);
+      head.appendChild(h('div', { class: 'tree-controls' },
+        h('button', { class: 'btn', onclick: () => { S.treeExpanded = new Set(allWithChildren); render(); } }, 'Expand all'),
+        h('button', { class: 'btn', onclick: () => { S.treeExpanded = new Set([S.tree.root || 'ROOT']); render(); } }, 'Collapse all')));
+    }
     head.appendChild(legend);
-    const controls = h('div', { class: 'tree-controls' },
-      h('button', { class: 'btn', onclick: () => { S.treeTransform.k = Math.min(12, S.treeTransform.k * 1.25); updateTreeTransform(); } }, 'Zoom +'),
-      h('button', { class: 'btn', onclick: () => { S.treeTransform.k = Math.max(0.25, S.treeTransform.k / 1.25); updateTreeTransform(); } }, 'Zoom -'),
-      h('button', { class: 'btn', onclick: () => { S.treeTransform = { k: 1, tx: 0, ty: 0 }; updateTreeTransform(); } }, 'Reset'));
-    if (S.treeMode !== 'list') head.appendChild(controls);
     root.appendChild(head);
     if (S.treeMode === 'list') {
       root.appendChild(renderTreeList(S.tree));
       return root;
     }
-    const layout = layoutRadialTree(S.tree);
-    const nodes = layout.nodes;
-    const selected = S.treeSelected && nodes[S.treeSelected] ? nodes[S.treeSelected] : null;
-    const chain = selected ? treeDependencyChain(nodes, S.treeSelected) : [];
-    const chainSet = new Set(chain);
-    const chainEdges = new Set();
-    for (let i = 1; i < chain.length; i++) chainEdges.add(`${nodes[chain[i]].parent}>${chain[i]}`);
-    const childSet = new Set(selected ? (selected.children || []).filter(c => nodes[c]) : []);
-    const svg = svgEl('svg', { class: 'tree-svg', viewBox: '-1150 -1150 2300 2300', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Full experiment dependency tree' });
-    const defs = svgEl('defs');
-    function addArrow(id, color) {
-      const marker = svgEl('marker', { id, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '4.5', markerHeight: '4.5', orient: 'auto-start-reverse' });
-      marker.appendChild(svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: color }));
-      defs.appendChild(marker);
-    }
-    addArrow('tree-arrow', '#4b5563');
-    addArrow('tree-arrow-path', '#6ea8ff');
-    addArrow('tree-arrow-child', '#4fd18b');
-    svg.appendChild(defs);
-    const g = svgEl('g', {});
-    svg.appendChild(g);
-    for (const [id, n] of Object.entries(nodes)) {
-      const p = layout.pos.get(id);
-      if (!p || !n.parent || !layout.pos.has(n.parent)) continue;
-      const pp = layout.pos.get(n.parent);
-      const pnode = nodes[n.parent];
-      const rChild = treeNodeRadius(n, p.depth);
-      const dx = p.x - pp.x; const dy = p.y - pp.y; const len = Math.hypot(dx, dy) || 1;
-      const x2 = p.x - dx / len * (rChild + 1.5);
-      const y2 = p.y - dy / len * (rChild + 1.5);
-      const isPath = chainEdges.has(`${n.parent}>${id}`);
-      const isChild = selected && n.parent === selected.id;
-      const color = isPath ? '#6ea8ff' : (isChild ? '#4fd18b' : '#2b3340');
-      const marker = isPath ? 'url(#tree-arrow-path)' : (isChild ? 'url(#tree-arrow-child)' : 'url(#tree-arrow)');
-      g.appendChild(svgEl('line', {
-        x1: pp.x.toFixed(2), y1: pp.y.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2),
-        stroke: color, 'stroke-width': isPath || isChild ? '1.7' : '0.8', 'marker-end': marker,
-      }));
-    }
-    for (const [id, n] of Object.entries(nodes)) {
-      const p = layout.pos.get(id);
-      if (!p) continue;
-      const color = n.kind === 'root' ? '#9aa4b2' : (TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown);
-      const r = treeNodeRadius(n, p.depth);
-      let stroke = '#0f1115';
-      let sw = 0.6;
-      if (chainSet.has(id)) { stroke = '#6ea8ff'; sw = 1.4; }
-      if (childSet.has(id)) { stroke = '#4fd18b'; sw = 1.4; }
-      if (S.treeSelected === id) { stroke = '#ffffff'; sw = 1.8; }
-      const circle = svgEl('circle', {
-        cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: r,
-        fill: color, stroke, 'stroke-width': sw,
-        class: 'tree-node' + (id === layout.root ? ' root' : ''),
-      });
-      const title = svgEl('title');
-      title.textContent = `${id} [${n.status}${n.tier != null ? ' ? tier ' + n.tier : ''}]${n.parent ? ' parent=' + n.parent : ''} ? ${n.title || ''}${n.summary ? '\n' + String(n.summary).slice(0, 300) : ''}`;
-      circle.appendChild(title);
-      circle.addEventListener('click', (e) => { e.stopPropagation(); selectTreeNode(id); });
-      g.appendChild(circle);
-    }
-    let drag = null;
-    svg.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const rect = svg.getBoundingClientRect();
-      const cx = ((e.clientX - rect.left) / rect.width) * 2300 - 1150;
-      const cy = ((e.clientY - rect.top) / rect.height) * 2300 - 1150;
-      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-      const k0 = S.treeTransform.k;
-      const k1 = Math.max(0.25, Math.min(12, k0 * factor));
-      const wx = (cx - S.treeTransform.tx) / k0;
-      const wy = (cy - S.treeTransform.ty) / k0;
-      S.treeTransform.k = k1;
-      S.treeTransform.tx = cx - wx * k1;
-      S.treeTransform.ty = cy - wy * k1;
-      updateTreeTransform();
-    }, { passive: false });
-    svg.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      drag = { x: e.clientX, y: e.clientY, tx: S.treeTransform.tx, ty: S.treeTransform.ty };
-      svg.setPointerCapture(e.pointerId);
-      svg.classList.add('dragging');
-    });
-    svg.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      const rect = svg.getBoundingClientRect();
-      const scale = 2300 / Math.max(1, rect.width);
-      S.treeTransform.tx = drag.tx + (e.clientX - drag.x) * scale;
-      S.treeTransform.ty = drag.ty + (e.clientY - drag.y) * scale;
-      updateTreeTransform();
-    });
-    const endDrag = (e) => { if (drag) { drag = null; svg.classList.remove('dragging'); try { svg.releasePointerCapture(e.pointerId); } catch (_) {} } };
-    svg.addEventListener('pointerup', endDrag);
-    svg.addEventListener('pointercancel', endDrag);
-    const canvas = h('div', { class: 'tree-canvas' }, svg);
-    root.appendChild(h('div', { class: 'tree-layout' }, canvas, renderTreeNodeDetail(nodes, S.treeSelected)));
+    root.appendChild(h('div', { class: 'tree-layout' }, renderTreeOutline(S.tree), renderTreeNodeDetail(S.tree.nodes, S.treeSelected)));
     return root;
   }
 
