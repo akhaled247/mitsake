@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T21:35:09+00:00",
+  "updated_at": "2026-12-29T21:40:27+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1342,24 +1342,28 @@
       "kind": "experiment",
       "title": "Anchor cut vertices",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/board.rs + scrabble_native/src/evaluate.rs — Price squares whose occupation disconnects whole regions of playable space.",
       "branch_reason": "E02 isolated a one-reply board change. Model persistent geometric constraints on both players without a same-rack residual.",
       "gate": "Fresh disjoint local development vs frozen control, lower future mobility prediction error and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Cut-vertex proxy ridge on 300 fresh games. Calib 120 games mobility MAE 973.36 vs control 974.68 (PASS). 60 roots/16 eval worlds: candidate spread -29.614 vs native -23.544 (-6.070 CI [-10.826,-1.334]) and static -22.943; all spread gates failed. MP .3802/.3964/.4031. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1538000001-1538000237), activation 100%, switches 86/120=71.7%, select 457ms mean/max 2059ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -5.433 CI [-8.678,-2.290], vs control -5.445 CI [-9.213,-1.812], delta MP -0.03125 CI [-0.05156,-0.01120], next2 delta -5.910 CI [-7.801,-4.129], Q25 delta -6.484 — every endpoint significantly worse, multiple predeclared prune triggers fire. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A131_CUT_2026-12-28.md",
         "docs/research/discovery/A131_CUT_PREREG_2026-12-28.md",
         "docs/research/discovery/A131_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A131_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A131_TIER01_2026-12-29.md",
+        "docs/research/discovery/A131_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A131_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A131_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a131_cut.py"
+        "docs/research/discovery/tools/a131_cut.py",
+        "docs/research/discovery/tools/a131_tier01.py"
       ],
       "children": [
         "SPACE-131"
       ],
       "created_at": "2026-12-28T13:32:38+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T21:40:27+00:00"
     },
     "A132": {
       "id": "A132",
@@ -31312,6 +31316,18 @@
       "node": "A130",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 census PASS: 22/1000 blocked opportunities (2.2%, trigger >=20) on fresh seeds 1535000001"
+    },
+    {
+      "at": "2026-12-29T21:35:24+00:00",
+      "node": "A131",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T21:40:27+00:00",
+      "node": "A131",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1538000001-1538000237), activation 100%, switches 86/120=71.7%"
     }
   ]
 }
