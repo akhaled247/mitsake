@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T20:16:00+00:00",
+  "updated_at": "2026-12-29T20:18:27+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -676,24 +676,28 @@
       "kind": "experiment",
       "title": "Doubly robust leave value",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Combine randomized action propensities with continuation regressions to correct selective play of good leaves.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, lower holdout policy value bias and positive paired spread, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: DR on 400 randomized roots (propensities 1/6..1/2): holdout 80 roots absolute policy-value bias 50.825 vs Q control 49.009 (+1.816 CI [+0.312,+3.307], worse). Eval spread candidate -15.756 vs native -15.534 (delta -0.222 CI [-4.379,+3.863]) and control -15.125; all bias/spread gates failed. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1461000001-1461000259), activation 100%, switches vs native 53/120=44.2%, select 99.5ms mean. Tier1 (16 eval worlds/root): delta spread cand-native +2.581 CI [-0.578,+5.689] (meets +2.0 MEME point leg), but bias delta cand-Q +2.692 CI [+1.110,+4.299] — DR significantly worse calibrated, the predeclared harm trigger. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A108_DR_2026-12-28.md",
         "docs/research/discovery/A108_DR_PREREG_2026-12-28.md",
         "docs/research/discovery/A108_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A108_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A108_TIER01_2026-12-29.md",
+        "docs/research/discovery/A108_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A108_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A108_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a108_dr.py"
+        "docs/research/discovery/tools/a108_dr.py",
+        "docs/research/discovery/tools/a108_tier01.py"
       ],
       "children": [
         "VALUE-108"
       ],
       "created_at": "2026-12-28T13:31:36+00:00",
-      "updated_at": "2026-12-29T05:01:39+00:00"
+      "updated_at": "2026-12-29T20:18:27+00:00"
     },
     "A109": {
       "id": "A109",
@@ -30944,6 +30948,18 @@
       "node": "A107",
       "action": "update",
       "detail": "status=fail; Full Protocol P panel (160 fresh clusters 1455000001-1455000160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.36719 vs control 0.44"
+    },
+    {
+      "at": "2026-12-29T20:16:16+00:00",
+      "node": "A108",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T20:18:27+00:00",
+      "node": "A108",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1461000001-1461000259), activation 100%, switches vs native 53"
     }
   ]
 }
