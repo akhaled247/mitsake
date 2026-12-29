@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:27:30+00:00",
+  "updated_at": "2026-12-29T03:28:53+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5328,15 +5328,20 @@
       "kind": "experiment",
       "title": "Account for premature scoreless settlement",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when blocked boards with an existing zero streak and tiles still in bag. Propagate the ruleset zero counter through pass, exchange and scoring actions. Price actual settlement instead of assuming another productive turn.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that most zero streaks reset immediately.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce termination Brier 5% and match every deterministic settlement fixture. Require F for transfer. Retain A130 gate. Fresh disjoint local development vs frozen control, better termination calibration and positive blocked-state MP, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Scoreless-settlement counter transfer infeasible: 0 qualifying snapshots in 120 static games (streak>=1, bag>=8, max<20 never occur under static-equity play), fixtures 0; Brier/F undefined (0.0) fail frozen gates, policy stage not run. Closed fail without integration.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO130_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO130_SETTLE_2026-12-28.md",
+        "docs/research/discovery/TEMPO130_SETTLE_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo130_settle.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:09+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:28:53+00:00"
     },
     "SPACE-G01": {
       "id": "SPACE-G01",
@@ -29680,6 +29685,18 @@
       "node": "TEMPO-129",
       "action": "update",
       "detail": "status=fail; Exchange-cutoff option pricing (equity -6*E[trapped next3]) on 60 fresh bag8-14 straddle roots (1314439004-1314439365): transfer F 1.168 PASS by MSE; trapped ca"
+    },
+    {
+      "at": "2026-12-29T03:27:44+00:00",
+      "node": "TEMPO-130",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:28:53+00:00",
+      "node": "TEMPO-130",
+      "action": "update",
+      "detail": "status=fail; Scoreless-settlement counter transfer infeasible: 0 qualifying snapshots in 120 static games (streak>=1, bag>=8, max<20 never occur under static-equity play), f"
     }
   ]
 }
