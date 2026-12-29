@@ -5,6 +5,8 @@
     snapshot: null, connected: false, error: null, lastFetchAt: 0, inFlight: false,
     tab: 'overview', view: 'home', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
+    modalText: '', modalFind: '', modalFindIdx: -1, modalWrap: true,
+    trends: { context: [], allowance: [] },
     tree: null, treeAt: 0, treeLoading: false, treeError: null, treeSelected: null,
     treeMode: 'tree', treeExpanded: new Set(['ROOT']), treeSearch: '', treeStatusFilter: '', treeAreaFilter: '',
     treeSortKey: 'updated_at', treeSortDir: -1, treeListLimit: 200, treeTransform: { k: 1, tx: 0, ty: 0 },
@@ -161,28 +163,84 @@
     return any ? row : null;
   }
 
+  function modalMarks() { return Array.from($('#modal-body').querySelectorAll('mark.artifact-hit')); }
+
+  function refreshModalFindUI() {
+    const marks = modalMarks();
+    for (const m of marks) m.classList.remove('current');
+    const countEl = $('#modal-find-count');
+    if (!S.modalFind.trim()) { countEl.textContent = ''; return; }
+    if (S.modalFindIdx >= marks.length) S.modalFindIdx = marks.length ? 0 : -1;
+    if (S.modalFindIdx >= 0 && marks[S.modalFindIdx]) marks[S.modalFindIdx].classList.add('current');
+    countEl.textContent = marks.length ? `${S.modalFindIdx + 1} of ${marks.length} matches` : '0 matches';
+  }
+
+  function renderModalBody() {
+    const body = $('#modal-body');
+    clear(body);
+    const q = S.modalFind.trim();
+    if (!q) {
+      body.appendChild(document.createTextNode(S.modalText));
+    } else {
+      for (const part of highlightedText(S.modalText, q, 'artifact-hit')) {
+        body.appendChild(part instanceof Node ? part : document.createTextNode(String(part)));
+      }
+    }
+    refreshModalFindUI();
+  }
+
+  function stepModalFind(dir) {
+    const marks = modalMarks();
+    if (!marks.length) return;
+    S.modalFindIdx = (((S.modalFindIdx + dir) % marks.length) + marks.length) % marks.length;
+    refreshModalFindUI();
+    if (marks[S.modalFindIdx]) marks[S.modalFindIdx].scrollIntoView({ block: 'nearest' });
+  }
+
   async function openArtifact(path) {
     if (!path) return;
     const modal = $('#modal');
     $('#modal-title').textContent = 'Evidence';
     $('#modal-path').textContent = path;
-    $('#modal-body').textContent = 'Loading…';
+    S.modalFind = ''; S.modalFindIdx = -1;
+    const findInput = $('#modal-find');
+    if (findInput) findInput.value = '';
+    S.modalText = 'Loading…';
+    renderModalBody();
     modal.classList.remove('hidden');
     S.modalOpen = true;
     try {
       const r = await fetch('/api/artifact?path=' + encodeURIComponent(path), { cache: 'no-store' });
       const j = await r.json();
-      if (!r.ok) { $('#modal-body').textContent = `Unavailable: ${j.error || r.status} ${j.message || ''}`; return; }
+      if (!r.ok) { S.modalText = `Unavailable: ${j.error || r.status} ${j.message || ''}`; renderModalBody(); return; }
       const head = `${j.path} (${fmtBytes(j.size_bytes)}${j.truncated ? ', truncated to 64KB' : ''})\n${'-'.repeat(70)}\n`;
-      $('#modal-body').textContent = head + j.content;
+      S.modalText = head + j.content;
+      renderModalBody();
     } catch (e) {
-      $('#modal-body').textContent = 'Failed to load artifact: ' + e;
+      S.modalText = 'Failed to load artifact: ' + e;
+      renderModalBody();
     }
   }
   function closeModal() { $('#modal').classList.add('hidden'); S.modalOpen = false; }
   $('#modal-close').onclick = closeModal;
   $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.modalOpen) closeModal(); });
+  const modalFindEl = $('#modal-find');
+  if (modalFindEl) modalFindEl.addEventListener('input', (e) => {
+    S.modalFind = e.target.value; S.modalFindIdx = -1; renderModalBody();
+    if (modalMarks().length) stepModalFind(1);
+  });
+  const modalPrevEl = $('#modal-find-prev');
+  if (modalPrevEl) modalPrevEl.onclick = () => stepModalFind(-1);
+  const modalNextEl = $('#modal-find-next');
+  if (modalNextEl) modalNextEl.onclick = () => stepModalFind(1);
+  const modalWrapEl = $('#modal-wrap');
+  if (modalWrapEl) modalWrapEl.onclick = (e) => {
+    S.modalWrap = !S.modalWrap;
+    $('#modal-body').classList.toggle('nowrap', !S.modalWrap);
+    e.currentTarget.setAttribute('aria-pressed', String(S.modalWrap));
+    e.currentTarget.classList.toggle('active', S.modalWrap);
+  };
 
   function collectorBadge(name) {
     const hc = (S.snapshot?.collectors || {})[name];
@@ -225,10 +283,40 @@
     }
   }
 
-  function kpiItem(label, value, attention = false) {
+  function kpiItem(label, value, attention = false, extra = null) {
     return h('div', { class: 'kpi' + (attention ? ' attention' : '') },
       h('span', { class: 'kpi-label' }, label),
-      h('span', { class: 'kpi-value' }, (attention ? 'ATTENTION: ' : '') + value));
+      h('span', { class: 'kpi-value' }, (attention ? 'ATTENTION: ' : '') + value),
+      extra);
+  }
+
+  function sparkline(values, label) {
+    if (!values || values.length < 2) return h('span', { class: 'tiny muted' }, 'trend pending');
+    const w = 96, hh = 28, pad = 3;
+    let min = Math.min(...values), max = Math.max(...values);
+    if (max - min < 1e-9) { min -= 0.5; max += 0.5; }
+    else { const p = (max - min) * 0.15; min -= p; max += p; }
+    const pts = values.map((v, i) => `${(pad + i * (w - 2 * pad) / (values.length - 1)).toFixed(1)},${(hh - pad - (v - min) / (max - min) * (hh - 2 * pad)).toFixed(1)}`).join(' ');
+    const svg = svgEl('svg', { viewBox: `0 0 ${w} ${hh}`, width: w, height: hh, class: 'sparkline', role: 'img', 'aria-label': label });
+    svg.appendChild(svgEl('polyline', { points: pts, fill: 'none', stroke: '#6ea8ff', 'stroke-width': '1.5' }));
+    return svg;
+  }
+
+  function kpiSpark(values, label) {
+    return h('span', { class: 'kpi-spark' }, sparkline(values, label), h('span', { class: 'tiny muted' }, 'since load'));
+  }
+
+  function recordTrends(snap) {
+    const ctxPct = snap?.efficiency?.context?.utilization_pct;
+    if (typeof ctxPct === 'number' && Number.isFinite(ctxPct)) {
+      S.trends.context.push(ctxPct);
+      if (S.trends.context.length > 120) S.trends.context.shift();
+    }
+    const rolling = snap?.efficiency?.allowance?.meters?.rolling?.percent;
+    if (typeof rolling === 'number' && Number.isFinite(rolling)) {
+      S.trends.allowance.push(rolling);
+      if (S.trends.allowance.length > 120) S.trends.allowance.shift();
+    }
   }
 
   function renderStatusStrip() {
@@ -250,9 +338,11 @@
     return h('section', { class: 'status-strip', 'aria-label': 'At a glance' },
       kpiItem('Agent', state, ['BLOCKED_REQUIRING_USER', 'STOPPED'].includes(state)),
       kpiItem('Supervisor', sup.healthy ? 'healthy' : 'stale/unavailable', !sup.healthy),
-      kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90),
+      kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90,
+        kpiSpark(S.trends.context, `Context utilization percent since page load (latest ${ctx.utilization_pct ?? '?'}%)`)),
       kpiItem('Allowance', topMeter ? `${topMeter[0]} ${topMeter[1].percent ?? '?'}% · resets ${topMeter[1].resets_at ? fmtRel(topMeter[1].resets_at) : '?'}` : 'unavailable',
-        anyLimited || (topMeter && (Number(topMeter[1].percent) || 0) >= 90)),
+        anyLimited || (topMeter && (Number(topMeter[1].percent) || 0) >= 90),
+        kpiSpark(S.trends.allowance, 'Rolling allowance percent since page load')),
       kpiItem('Git sync', g.available ? (g.effective_status || g.status || 'unknown') : 'unavailable', gitAttention),
       kpiItem('Collectors', totalCollectors ? `${totalCollectors - unhealthy.length}/${totalCollectors} healthy${unhealthy.length ? ' — unhealthy: ' + unhealthy.join(', ') : ''}` : 'no data', unhealthy.length > 0));
   }
@@ -760,9 +850,10 @@
       tb.appendChild(h('tr', null, h('td', null, r.roleLabel), h('td', { class: 'mono' }, r.id), h('td', null, r.title || '—'), h('td', { class: 'mono' }, fmtNum(r.input)), h('td', { class: 'mono' }, fmtNum(r.cache_read)), h('td', { class: 'mono' }, fmtNum(r.cache_write)), h('td', { class: 'mono' }, fmtNum(r.output)), h('td', { class: 'mono' }, fmtNum(r.reasoning)), h('td', { class: 'mono' }, pct(r.cache_hit_pct)), h('td', null, fmtRel(r.time_updated))));
     }
     table.appendChild(tb);
-    c3.appendChild(h('div', { class: 'table-wrap' }, table));
-    if (!tok.harness_session) c3.appendChild(h('div', { class: 'tiny' }, `Harness session attribution: ${tok.harness_session_id_source || 'not configured (other sessions shown individually)'}`));
-    c3.appendChild(h('div', { class: 'tiny' }, 'Token fields are cumulative local session counters; cache hit = cacheRead / (uncached input + cacheRead + cacheWrite). Cost is not used as allowance proxy.'));
+    const tokenDetails = [h('div', { class: 'table-wrap' }, table)];
+    if (!tok.harness_session) tokenDetails.push(h('div', { class: 'tiny' }, `Harness session attribution: ${tok.harness_session_id_source || 'not configured (other sessions shown individually)'}`));
+    tokenDetails.push(h('div', { class: 'tiny' }, 'Token fields are cumulative local session counters; cache hit = cacheRead / (uncached input + cacheRead + cacheWrite). Cost is not used as allowance proxy.'));
+    c3.appendChild(detailsBox('efficiency-tokens', 'Session token table', ...tokenDetails));
     root.appendChild(c3);
     return root;
   }
@@ -1096,7 +1187,7 @@
     return detail;
   }
 
-  function highlightedText(text, query) {
+  function highlightedText(text, query, cls = 'search-hit') {
     const str = String(text ?? '');
     const needle = String(query || '').trim().toLowerCase();
     if (!needle) return str;
@@ -1107,7 +1198,7 @@
       const idx = lower.indexOf(needle, i);
       if (idx < 0) { if (i < str.length) parts.push(document.createTextNode(str.slice(i))); break; }
       if (idx > i) parts.push(document.createTextNode(str.slice(i, idx)));
-      parts.push(h('mark', { class: 'search-hit' }, str.slice(idx, idx + needle.length)));
+      parts.push(h('mark', { class: cls }, str.slice(idx, idx + needle.length)));
       i = idx + needle.length;
     }
     return parts;
@@ -1397,7 +1488,10 @@
     clear(contentNode);
     if (!S.snapshot) {
       contentNode.appendChild(renderStatusStrip());
-      contentNode.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
+      contentNode.appendChild(h('div', { class: 'card' },
+        h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…'),
+        h('div', { class: 'skeleton-lines', 'aria-hidden': 'true' },
+          h('div', { class: 'skeleton-line' }), h('div', { class: 'skeleton-line' }), h('div', { class: 'skeleton-line short' }))));
       restoreScrollPositions(contentNode, savedScroll);
       return;
     }
@@ -1459,6 +1553,7 @@
       S.snapshot = nextSnap; S.connected = true; S.error = null; S.lastFetchAt = Date.now(); S.loading = false;
       if (S.view === 'tree' && (!S.tree || Date.now() - S.treeAt > 30000)) void fetchTree();
       render();
+      recordTrends(nextSnap);
     } catch (e) {
       S.snapshot = prev; S.connected = false;
       S.error = 'render error: ' + String((e && e.message) || e);

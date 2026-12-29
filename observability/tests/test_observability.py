@@ -591,6 +591,25 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertNotIn("Collector health & freshness", app)
 
 
+class TrendsAndPolishTests(unittest.TestCase):
+    def test_sparkline_modal_find_wrap_and_a11y_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
+        index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
+        for token in ("sparkline", "kpiSpark", "recordTrends", "trends: { context: []",
+                      "since load", "trend pending", "renderModalBody", "modalMarks",
+                      "stepModalFind", "artifact-hit", "modalWrap", "skeleton-line",
+                      "efficiency-tokens"):
+            self.assertIn(token, app)
+        for token in ('id="modal-find"', 'id="modal-find-prev"', 'id="modal-wrap"',
+                      'aria-pressed="true"', 'aria-live="polite"'):
+            self.assertIn(token, index)
+        for token in (".sparkline", ".modal-tools", "mark.artifact-hit.current",
+                      ".artifact-body.nowrap", ".skeleton-line", "@keyframes skeleton-pulse",
+                      ":focus-visible", "prefers-reduced-motion", "#aeb8c6"):
+            self.assertIn(token, css)
+
+
 class TreeListUsabilityTests(unittest.TestCase):
     def test_tabs_facets_sort_highlight_keyboard_and_paging_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
