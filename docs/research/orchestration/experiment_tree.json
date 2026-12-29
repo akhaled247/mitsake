@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:17:44+00:00",
+  "updated_at": "2026-12-29T03:18:57+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5244,15 +5244,20 @@
       "kind": "experiment",
       "title": "Shorten the runway of a trailing rival",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when ahead by 15-50 at bag 12-35. Estimate how many ordinary scores the rival still needs after plausible replies and value removing a turn that crosses this threshold. Compare at fixed volatility.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that a single bingo can erase an apparently safe margin.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce lead-loss Brier 3%. Require F for transfer. Retain A126 gate. Fresh disjoint local development vs frozen control, lower lead-state Brier error and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Lead-state pace survival transfer failed: mechanistic lead-loss Brier 0.11384 vs margin/bag logistic 0.11045 (reduction -3.07% FAIL >=3%) and F 0.970 FAIL on 33 snapshots; policy stage not run per prereg. Closed fail without integration.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO126_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO126_LEAD_2026-12-28.md",
+        "docs/research/discovery/TEMPO126_LEAD_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo126_lead.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:07+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:18:57+00:00"
     },
     "TEMPO-127": {
       "id": "TEMPO-127",
@@ -29612,6 +29617,18 @@
       "node": "TEMPO-125",
       "action": "update",
       "detail": "status=fail; Low-bag refill-denial pricing (equity - E[opp next2] -2*own shortfall) on 60 fresh bag7-14 roots (1349741002-1349741093): transfer F 2.310 PASS (MSE 477.67 vs p"
+    },
+    {
+      "at": "2026-12-29T03:17:57+00:00",
+      "node": "TEMPO-126",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:18:57+00:00",
+      "node": "TEMPO-126",
+      "action": "update",
+      "detail": "status=fail; Lead-state pace survival transfer failed: mechanistic lead-loss Brier 0.11384 vs margin/bag logistic 0.11045 (reduction -3.07% FAIL >=3%) and F 0.970 FAIL on 33"
     }
   ]
 }
