@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T02:46:53+00:00",
+  "updated_at": "2026-12-29T02:59:48+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5049,15 +5049,20 @@
       "kind": "experiment",
       "title": "Measure whether a second blank blocks turnover",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when both blanks on hand and one can be cashed. Estimate the incremental value of holding both vs separate one-blank effects under limited legal slots. Compare with additive wildcard pricing.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that double blanks are rare and may be complementary on tight boards.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Increase three-turn net by two points on dual-blank roots. Require F for transfer. Retain A117 gate. Fresh disjoint local development vs frozen control, dual-blank continuation value up and overall spread nonnegative, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Second-blank congestion pricing (additive blank surplus minus 3*dual-blocked turns) on 60 fresh dual-blank roots (1387617143-1387625270, first qualifying turn cohort): transfer F 5.254 PASS (MSE 507.90 vs additive 2668.49); three-turn net candidate 69.570 vs static control 69.508 (gain +0.061 FAIL >=+2.0) and vs additive 69.756; blocked turns 0.201 vs 0.321 improved; spread +30.205 vs control +30.422 FAIL nonnegative; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY117_DUALBLANK_2026-12-28.md",
+        "docs/research/discovery/RECOVERY117_DUALBLANK_PREREG_2026-12-28.md",
+        "docs/research/discovery/RECOVERY117_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/recovery117_dualblank.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:02+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T02:59:48+00:00"
     },
     "RECOVERY-118": {
       "id": "RECOVERY-118",
@@ -27318,6 +27323,18 @@
       "node": "RECOVERY-116",
       "action": "update",
       "detail": "status=fail; Held-blank timing pricing (equity -10*kept_blanks + E[blank surplus over root+3 own turns]) on 60 fresh blank-held roots (1377236337-1377241161): transfer F 5.0"
+    },
+    {
+      "at": "2026-12-29T02:47:07+00:00",
+      "node": "RECOVERY-117",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T02:59:48+00:00",
+      "node": "RECOVERY-117",
+      "action": "update",
+      "detail": "status=fail; Second-blank congestion pricing (additive blank surplus minus 3*dual-blocked turns) on 60 fresh dual-blank roots (1387617143-1387625270, first qualifying turn c"
     }
   ]
 }
