@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:50:47+00:00",
+  "updated_at": "2026-12-29T03:53:58+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5517,15 +5517,20 @@
       "kind": "experiment",
       "title": "Anticipate a forced short-play phase",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, g01_geometry_alternative), mitsake/scrabble_native/src/movegen.rs, mitsake/scrabble_native/src/evaluate.rs (equity). Trigger when new legal frontier per tile has fallen on the recent public path. Predict time to two consecutive plays spending <=2 tiles using accessible runs consumed per placement. Compare to occupied-cell fraction.",
       "branch_reason": "E02 repriced the same refill after one board change. Separate durable legal routes from immediate exposure, especially where a KLV hit suppresses the static exposure term. Main failure risk is that voluntary fishing can mimic saturation.",
       "gate": "Inherit ROOT. H at bag >=20. Hold score and physical expenditure fixed where feasible, otherwise block by score, leave and turnover. Compare maps before and after two replies against a simple count of anchors. Validate with legal moves. Cut transition timing MAE 10%. Require F for transfer. Retain A138 gate. Fresh disjoint local development vs frozen control, lower saturation timing error and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. Counts of squares or lanes can rise for both players. Establish incremental return conditional on ownership and legal ",
-      "artifacts": [],
+      "summary": "Short-play phase timing pricing (equity +3*E[T to two consecutive <=2-tile plays], threshold recalibrated 0.5->1.25 pre-policy) on 60 fresh frontier-decay roots (1321250001-1321250082): transfer MAE reduction 71.72% PASS and F 3.534 PASS (0.178 vs occupied-fraction 0.630); eval T candidate 3.859 vs control 3.863; spread +1.374 vs control +1.630 FAIL >control and candidate-native CI [-2.328,+6.297] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/SPACE138_FRONTIER_2026-12-28.md",
+        "docs/research/discovery/SPACE138_FRONTIER_PREREG_2026-12-28.md",
+        "docs/research/discovery/SPACE138_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/space138_frontier.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:15+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:53:58+00:00"
     },
     "SPACE-139": {
       "id": "SPACE-139",
@@ -29833,6 +29838,18 @@
       "node": "SPACE-137",
       "action": "update",
       "detail": "status=fail; Parallel-cross pricing (equity + E[net parallel-cross points over 4 plies]) on 60 fresh parallel roots (1323610004-1323610127): transfer F 2.119 PASS (MSE 200.4"
+    },
+    {
+      "at": "2026-12-29T03:51:00+00:00",
+      "node": "SPACE-138",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:53:58+00:00",
+      "node": "SPACE-138",
+      "action": "update",
+      "detail": "status=fail; Short-play phase timing pricing (equity +3*E[T to two consecutive <=2-tile plays], threshold recalibrated 0.5->1.25 pre-policy) on 60 fresh frontier-decay roots"
     }
   ]
 }
