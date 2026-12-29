@@ -127,7 +127,7 @@ details[open] summary { color: var(--text); }
 .legend-item { display: inline-flex; align-items: center; gap: 4px; }
 .legend-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--border); display: inline-block; }
 .tree-controls { display: flex; gap: 5px; }
-.tree-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: start; }
+.tree-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 10px; align-items: start; }
 @media (max-width: 900px) { .tree-layout { grid-template-columns: 1fr; } }
 .tree-canvas { border: 1px solid var(--border); background: var(--bg-2); min-width: 0; height: min(78vh, 860px); overflow: hidden; }
 .tree-svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
@@ -157,7 +157,15 @@ details[open] summary { color: var(--text); }
 .child-links { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 6px; }
 .btn.active { border-color: var(--accent); color: var(--accent); font-weight: 650; }
 .tree-list-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.tree-list-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: start; }
+.tree-list-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 10px; align-items: start; }
+.facet-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; }
+.facet-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; min-width: 52px; }
+.facet-chip { font-size: 11px; }
+mark.search-hit { background: rgba(110,168,255,.35); color: var(--text); padding: 0 1px; border-radius: 2px; }
+.sort-btn { background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.sort-btn:hover { color: var(--accent); }
+.tree-list-more { padding: 8px; text-align: center; }
+.tree-row:focus-visible, .tree-list-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (max-width: 900px) { .tree-list-layout { grid-template-columns: 1fr; } }
 .tree-list-main { min-width: 0; }
 .tree-list-table { max-height: min(78vh, 860px); overflow: auto; border: 1px solid var(--border); background: var(--bg-2); }

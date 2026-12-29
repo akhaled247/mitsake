@@ -6,7 +6,8 @@
     tab: 'overview', view: 'home', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
     tree: null, treeAt: 0, treeLoading: false, treeError: null, treeSelected: null,
-    treeMode: 'tree', treeExpanded: new Set(['ROOT']), treeSearch: '', treeTransform: { k: 1, tx: 0, ty: 0 },
+    treeMode: 'tree', treeExpanded: new Set(['ROOT']), treeSearch: '', treeStatusFilter: '', treeAreaFilter: '',
+    treeSortKey: 'updated_at', treeSortDir: -1, treeListLimit: 200, treeTransform: { k: 1, tx: 0, ty: 0 },
   };
   const TREE_STATUS_COLORS = {
     proposed: '#6ea8ff', running: '#e6b450', success: '#4fd18b', fail: '#ff6b6b',
@@ -1095,40 +1096,137 @@
     return detail;
   }
 
+  function highlightedText(text, query) {
+    const str = String(text ?? '');
+    const needle = String(query || '').trim().toLowerCase();
+    if (!needle) return str;
+    const lower = str.toLowerCase();
+    const parts = [];
+    let i = 0;
+    for (;;) {
+      const idx = lower.indexOf(needle, i);
+      if (idx < 0) { if (i < str.length) parts.push(document.createTextNode(str.slice(i))); break; }
+      if (idx > i) parts.push(document.createTextNode(str.slice(i, idx)));
+      parts.push(h('mark', { class: 'search-hit' }, str.slice(idx, idx + needle.length)));
+      i = idx + needle.length;
+    }
+    return parts;
+  }
+
+  function resetTreeListScroll() {
+    const el = document.getElementById('tree-list-scroll');
+    if (el) el.scrollTop = 0;
+  }
+
   function renderTreeList(tree) {
     const nodes = tree.nodes || {};
-    const q = (S.treeSearch || '').trim().toLowerCase();
-    const rows = Object.values(nodes).filter(n => {
+    const allNodes = Object.values(nodes);
+    const qRaw = (S.treeSearch || '').trim();
+    const q = qRaw.toLowerCase();
+    const statusFilter = S.treeStatusFilter || '';
+    const areaFilter = S.treeAreaFilter || '';
+    const statusCounts = new Map();
+    const areaCounts = new Map();
+    for (const n of allNodes) {
+      const label = treeStatusLabel(n);
+      statusCounts.set(label, (statusCounts.get(label) || 0) + 1);
+      const area = n.area || '—';
+      areaCounts.set(area, (areaCounts.get(area) || 0) + 1);
+    }
+    const statusOrder = ['proposed', 'running', 'success', 'fail @ T0', 'blocked (fail @ T0)', 'fail @ T1', 'fail @ T2', 'fail', 'inconclusive', 'stopped (pre-run)', 'blocked', 'excluded'];
+    const statusEntries = [...statusCounts.entries()].sort((a, b) => {
+      const ia = statusOrder.indexOf(a[0]), ib = statusOrder.indexOf(b[0]);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a[0].localeCompare(b[0]);
+    });
+    const areaEntries = [...areaCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    function facetRow(label, entries, activeValue, onPick) {
+      return h('div', { class: 'facet-row' },
+        h('span', { class: 'facet-label' }, label),
+        entries.map(([value, count]) => h('button', {
+          class: 'btn facet-chip' + (value === activeValue ? ' active' : ''),
+          'aria-pressed': String(value === activeValue),
+          onclick: () => onPick(value === activeValue ? '' : value),
+        }, `${value} (${count})`)));
+    }
+    const rows = allNodes.filter(n => {
+      if (statusFilter && treeStatusLabel(n) !== statusFilter) return false;
+      if (areaFilter && (n.area || '—') !== areaFilter) return false;
       if (!q) return true;
-      return [n.id, n.title, n.status, n.area, n.parent, n.tier, n.summary].join(' ').toLowerCase().includes(q);
+      return [n.id, n.title, n.status, treeStatusLabel(n), n.area, n.parent, n.tier, n.summary].join(' ').toLowerCase().includes(q);
     }).sort((a, b) => {
-      const ta = a.updated_at || '';
-      const tb = b.updated_at || '';
-      if (ta !== tb) return tb.localeCompare(ta);
+      const key = S.treeSortKey || 'updated_at';
+      const dir = S.treeSortDir || -1;
+      const val = (n) => key === 'updated_at' ? (n.updated_at || '') : key === 'status' ? treeStatusLabel(n) : String(n[key] || '');
+      const c = String(val(a)).localeCompare(String(val(b)));
+      if (c !== 0) return c * dir;
       return String(a.id).localeCompare(String(b.id));
     });
+    const sortDefault = (S.treeSortKey || 'updated_at') === 'updated_at' && (S.treeSortDir || -1) < 0;
     const toolbar = h('div', { class: 'tree-list-toolbar' },
-      h('input', { id: 'tree-list-search', type: 'search', placeholder: 'Search id, title, status, area, parent, summary...', value: S.treeSearch, oninput: (e) => { S.treeSearch = e.target.value; render(); } }),
-      h('span', { class: 'tiny' }, `${rows.length} of ${Object.keys(nodes).length} nodes ? most recently updated first`));
+      h('input', { id: 'tree-list-search', type: 'search', placeholder: 'Search id, title, status, area, parent, summary...', value: S.treeSearch, oninput: (e) => { S.treeSearch = e.target.value; S.treeListLimit = 200; render(); resetTreeListScroll(); } }),
+      h('span', { class: 'tiny' }, `${rows.length} of ${allNodes.length} nodes · ${sortDefault ? 'most recently updated first' : `sorted by ${(S.treeSortKey || 'updated_at')} ${(S.treeSortDir || -1) > 0 ? 'ascending' : 'descending'}`}`),
+      (qRaw || statusFilter || areaFilter) ? h('button', { class: 'btn', onclick: () => { S.treeSearch = ''; S.treeStatusFilter = ''; S.treeAreaFilter = ''; S.treeListLimit = 200; render(); resetTreeListScroll(); } }, 'Clear filters') : null);
+    const facets = h('div', null,
+      facetRow('Status', statusEntries, statusFilter, (v) => { S.treeStatusFilter = v; S.treeListLimit = 200; render(); resetTreeListScroll(); }),
+      facetRow('Area', areaEntries, areaFilter, (v) => { S.treeAreaFilter = v; S.treeListLimit = 200; render(); resetTreeListScroll(); }));
+    const sortableCols = [['updated_at', 'Updated'], ['id', 'ID'], ['status', 'Status'], ['area', 'Area'], ['parent', 'Parent']];
+    const thead = h('thead', null, h('tr', null,
+      sortableCols.map(([key, label]) => {
+        const active = (S.treeSortKey || 'updated_at') === key;
+        return h('th', active ? { 'aria-sort': (S.treeSortDir || -1) > 0 ? 'ascending' : 'descending' } : null,
+          h('button', {
+            class: 'sort-btn',
+            onclick: () => {
+              if (active) S.treeSortDir = -((S.treeSortDir || -1));
+              else { S.treeSortKey = key; S.treeSortDir = key === 'updated_at' ? -1 : 1; }
+              S.treeListLimit = 200; render(); resetTreeListScroll();
+            },
+          }, label + (active ? ((S.treeSortDir || -1) > 0 ? ' ▲' : ' ▼') : '')));
+      }),
+      h('th', null, 'Title'), h('th', null, 'Summary')));
     const table = h('table');
-    table.appendChild(h('thead', null, h('tr', null,
-      ['Updated', 'ID', 'Status', 'Area', 'Parent', 'Title', 'Summary'].map(c => h('th', null, c)))));
+    table.appendChild(thead);
     const tb = h('tbody');
-    for (const n of rows) {
+    const visible = rows.slice(0, S.treeListLimit || 200);
+    for (const n of visible) {
       const color = TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown;
-      const row = h('tr', { class: 'expandable' + (S.treeSelected === n.id ? ' selected' : ''), onclick: () => selectTreeNode(n.id) },
-        h('td', { class: 'tiny' }, n.updated_at ? `${fmtTime(n.updated_at)} ? ${fmtRel(n.updated_at)}` : '?'),
-        h('td', { class: 'mono' }, n.id),
+      const row = h('tr', {
+        class: 'expandable' + (S.treeSelected === n.id ? ' selected' : ''), tabindex: '0',
+        onclick: () => selectTreeNode(n.id),
+        onkeydown: (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTreeNode(n.id); }
+          else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+            e.preventDefault();
+            const sibs = Array.from(e.currentTarget.parentNode.querySelectorAll('tr[tabindex="0"]'));
+            const idx = sibs.indexOf(e.currentTarget);
+            const next = e.key === 'ArrowDown' ? sibs[idx + 1] : e.key === 'ArrowUp' ? sibs[idx - 1] : e.key === 'Home' ? sibs[0] : sibs[sibs.length - 1];
+            if (next) next.focus();
+          }
+        },
+      },
+        h('td', { class: 'tiny' }, n.updated_at ? `${fmtTime(n.updated_at)} · ${fmtRel(n.updated_at)}` : '—'),
+        h('td', { class: 'mono' }, highlightedText(n.id, qRaw)),
         h('td', null, h('span', { class: 'legend-dot', style: `background:${color};display:inline-block;margin-right:4px` }), treeStatusLabel(n)),
-        h('td', { class: 'tiny' }, n.area || '?'),
-        h('td', { class: 'mono' }, n.parent || '?'),
-        h('td', null, n.title || ''),
-        h('td', { class: 'tiny' }, String(n.summary || '').slice(0, 160)));
+        h('td', { class: 'tiny' }, highlightedText(n.area || '—', qRaw)),
+        h('td', { class: 'mono' }, highlightedText(n.parent || '—', qRaw)),
+        h('td', null, highlightedText(n.title || '', qRaw)),
+        h('td', { class: 'tiny' }, highlightedText(String(n.summary || '').slice(0, 160), qRaw)));
       tb.appendChild(row);
     }
+    if (!visible.length) tb.appendChild(h('tr', null, h('td', { colspan: 7 }, 'No matching nodes. Try clearing search or facet filters.')));
     table.appendChild(tb);
-    const listMain = h('div', { class: 'tree-list-main' }, toolbar, h('div', { id: 'tree-list-scroll', class: 'table-wrap tree-list-table' }, table));
+    const listMain = h('div', { class: 'tree-list-main' }, toolbar, facets, h('div', { id: 'tree-list-scroll', class: 'table-wrap tree-list-table' }, table));
+    if (rows.length > visible.length) {
+      listMain.appendChild(h('div', { class: 'tree-list-more' },
+        h('button', { class: 'btn', onclick: () => { S.treeListLimit = (S.treeListLimit || 200) + 200; render(); } }, `Show more (${rows.length - visible.length} remaining)`)));
+    }
     return h('div', { class: 'tree-list-layout' }, listMain, renderTreeNodeDetail(nodes, S.treeSelected));
+  }
+
+  function focusTreeRowById(id) {
+    const el = Array.from(document.querySelectorAll('.tree-row')).find(r => r.dataset.treeId === id);
+    if (el) el.focus({ preventScroll: true });
+    return el;
   }
 
   function renderTreeOutline(tree) {
@@ -1148,7 +1246,27 @@
         style: `padding-left:${8 + depth * 16}px`,
         role: 'treeitem',
         'aria-level': String(depth + 1),
+        'aria-expanded': hasKids ? String(open) : undefined,
+        'aria-selected': String(S.treeSelected === id),
+        tabindex: '0',
+        dataset: { treeId: id },
         onclick: (e) => { if (e.target.closest('button.tree-toggle')) return; selectTreeNode(id); },
+        onkeydown: (e) => {
+          if (e.target.closest && e.target.closest('button.tree-toggle') && e.key !== 'Tab') return;
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTreeNode(id); focusTreeRowById(id); }
+          else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const rowsAll = Array.from(document.querySelectorAll('#tree-outline-scroll .tree-row'));
+            const idx = rowsAll.indexOf(e.currentTarget);
+            const next = e.key === 'ArrowDown' ? rowsAll[idx + 1] : rowsAll[idx - 1];
+            if (next) next.focus();
+          } else if (e.key === 'ArrowRight') {
+            if (hasKids && !open) { e.preventDefault(); S.treeExpanded.add(id); render(); focusTreeRowById(id); }
+          } else if (e.key === 'ArrowLeft') {
+            if (hasKids && open) { e.preventDefault(); S.treeExpanded.delete(id); render(); focusTreeRowById(id); }
+            else if (n.parent) { e.preventDefault(); focusTreeRowById(n.parent); }
+          }
+        },
       },
         hasKids ? h('button', {
           class: 'tree-toggle',
@@ -1157,6 +1275,9 @@
             e.stopPropagation();
             if (open) S.treeExpanded.delete(id); else S.treeExpanded.add(id);
             render();
+            const rowEl = focusTreeRowById(id);
+            const t = rowEl && rowEl.querySelector('button.tree-toggle');
+            if (t) t.focus({ preventScroll: true });
           },
         }, open ? '?' : '?') : h('span', { class: 'tree-toggle-spacer' }, '?'),
         h('span', { class: 'legend-dot tree-row-dot', style: `background:${color}` }),
@@ -1354,15 +1475,32 @@
   }
 
   const tabsEl = document.getElementById('tabs');
-  if (tabsEl) tabsEl.addEventListener('click', (e) => {
-    const btn = e.target.closest('button.tab');
-    if (!btn) return;
-    S.view = btn.dataset.view || 'home';
-    document.querySelectorAll('#tabs button.tab').forEach(b => b.classList.toggle('active', b === btn));
-    if (S.view === 'tree' && (!S.tree || Date.now() - S.treeAt > 30000)) void fetchTree();
-    render();
-    window.scrollTo(0, 0);
-  });
+  if (tabsEl) {
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button.tab');
+      if (!btn) return;
+      S.view = btn.dataset.view || 'home';
+      document.querySelectorAll('#tabs button.tab').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (S.view === 'tree' && (!S.tree || Date.now() - S.treeAt > 30000)) void fetchTree();
+      render();
+      window.scrollTo(0, 0);
+    });
+    tabsEl.addEventListener('keydown', (e) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+      const btns = Array.from(document.querySelectorAll('#tabs button.tab'));
+      const cur = btns.indexOf(document.activeElement);
+      if (cur < 0) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? btns.length - 1 : (cur + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+      btns[next].focus();
+      btns[next].click();
+    });
+  }
   refresh();
   setInterval(refresh, 3000);
   setInterval(tickLive, 1000);

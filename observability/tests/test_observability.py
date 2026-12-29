@@ -591,6 +591,28 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertNotIn("Collector health & freshness", app)
 
 
+class TreeListUsabilityTests(unittest.TestCase):
+    def test_tabs_facets_sort_highlight_keyboard_and_paging_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
+        index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
+        for token in ("renderStatusStrip", "role=\"tablist\"", "role=\"tab\"",
+                      "aria-selected", "tabIndex = on ? 0 : -1", "ArrowRight"):
+            self.assertIn(token, index + app)
+        for token in ("treeStatusFilter", "treeAreaFilter", "treeSortKey", "treeListLimit",
+                      "facet-chip", "facetRow", "aria-pressed", "highlightedText", "search-hit",
+                      "resetTreeListScroll", "Show more", "aria-sort", "sort-btn",
+                      "treeId: id", "focusTreeRowById", "aria-expanded", "ArrowDown", "ArrowLeft"):
+            self.assertIn(token, app)
+        # Default remains most-recent-first.
+        self.assertIn("most recently updated first", app)
+        self.assertIn("treeSortKey: 'updated_at', treeSortDir: -1", app)
+        for token in (".facet-row", "mark.search-hit", ".sort-btn", ".tree-list-more",
+                      ".tree-row:focus-visible", "340px"):
+            self.assertIn(token, css)
+        self.assertNotIn("290px", css)
+
+
 class HomeHierarchyTests(unittest.TestCase):
     def test_status_strip_and_sticky_section_nav_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")

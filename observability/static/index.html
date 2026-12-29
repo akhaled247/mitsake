@@ -23,9 +23,9 @@
         <span id="updated-line" class="muted small">-</span>
       </div>
     </header>
-    <nav class="tabs" id="tabs" aria-label="Dashboard views">
-      <button class="tab active" data-view="home">Home</button>
-      <button class="tab" data-view="tree">Experiment tree</button>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard views">
+      <button class="tab active" data-view="home" role="tab" aria-selected="true" tabindex="0">Home</button>
+      <button class="tab" data-view="tree" role="tab" aria-selected="false" tabindex="-1">Experiment tree</button>
     </nav>
     <div id="alerts" class="alerts"></div>
     <main id="content"></main>
