@@ -306,6 +306,15 @@ class SearchStats:
     a107_score_guard_overrides: int = 0
     a107_selected_model_score: float = 0.0
     a107_elapsed_ms: float = 0.0
+    a133_eligible: bool = False
+    a133_active: bool = False
+    a133_fallback: bool = False
+    a133_candidates: int = 0
+    a133_changed_vs_native: bool = False
+    a133_selected_not_equity_top: bool = False
+    a133_score_guard_overrides: int = 0
+    a133_selected_model_score: float = 0.0
+    a133_elapsed_ms: float = 0.0
     g01_eligible: bool = False
     g01_active: bool = False
     g01_fallback: bool = False
@@ -639,6 +648,15 @@ class SearchStats:
             "a107_score_guard_overrides": self.a107_score_guard_overrides,
             "a107_selected_model_score": round(self.a107_selected_model_score, 6),
             "a107_elapsed_ms": round(self.a107_elapsed_ms, 3),
+            "a133_eligible": self.a133_eligible,
+            "a133_active": self.a133_active,
+            "a133_fallback": self.a133_fallback,
+            "a133_candidates": self.a133_candidates,
+            "a133_changed_vs_native": self.a133_changed_vs_native,
+            "a133_selected_not_equity_top": self.a133_selected_not_equity_top,
+            "a133_score_guard_overrides": self.a133_score_guard_overrides,
+            "a133_selected_model_score": round(self.a133_selected_model_score, 6),
+            "a133_elapsed_ms": round(self.a133_elapsed_ms, 3),
             "g01_eligible": self.g01_eligible,
             "g01_active": self.g01_active,
             "g01_fallback": self.g01_fallback,
