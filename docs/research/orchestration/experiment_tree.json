@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T20:41:19+00:00",
+  "updated_at": "2026-12-29T20:47:41+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -908,24 +908,28 @@
       "kind": "experiment",
       "title": "Blank conversion timing",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py + scrabble_native/src/evaluate.rs — Compare converting a blank now with optimal future exercise under changing expected score opportunities.",
       "branch_reason": "E04 priced immediate bingo access. Model repeated rack transitions and their scoring costs independently of board survival.",
       "gate": "Fresh disjoint local development vs frozen control, higher cumulative conversion surplus and nonnegative MP, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Blank-holding ridge on 300 fresh games/4,680 rows (MAE .401). 60 roots/16 eval worlds: candidate spread -19.001 vs native -19.963 (+.961 CI [-2.069,+4.235]) and static control -18.699 (-.302 CI [-1.431,+.590]); blank-free turns 1.699 vs 1.702; spread/CI and conversion gates failed. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1485000001-1485000267), activation 100%, switches 50/120=41.7%, select 405ms mean/max 1763ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +0.809 CI [-2.470,+4.096] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control -0.299 CI [-1.269,+0.608], delta MP -0.00599, blank-free delta +0.01198 CI [-0.00313,+0.04010] (mechanism endpoint passes on points). Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A116_BLANK_2026-12-28.md",
         "docs/research/discovery/A116_BLANK_PREREG_2026-12-28.md",
         "docs/research/discovery/A116_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A116_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A116_TIER01_2026-12-29.md",
+        "docs/research/discovery/A116_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A116_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A116_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a116_blank.py"
+        "docs/research/discovery/tools/a116_blank.py",
+        "docs/research/discovery/tools/a116_tier01.py"
       ],
       "children": [
         "RECOVERY-116"
       ],
       "created_at": "2026-12-28T13:31:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T20:47:41+00:00"
     },
     "A117": {
       "id": "A117",
@@ -31072,6 +31076,18 @@
       "node": "A115",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1482000004-1482000272), activation 100%, switches 62/120=51.7%"
+    },
+    {
+      "at": "2026-12-29T20:41:32+00:00",
+      "node": "A116",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T20:47:41+00:00",
+      "node": "A116",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1485000001-1485000267), activation 100%, switches 50/120=41.7%"
     }
   ]
 }
