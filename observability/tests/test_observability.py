@@ -591,6 +591,18 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertNotIn("Collector health & freshness", app)
 
 
+class ResponsiveTests(unittest.TestCase):
+    def test_narrow_viewport_css_tokens(self):
+        css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
+        for token in ("@media (max-width: 900px)", "@media (max-width: 600px)",
+                      "@media (max-width: 700px)", "grid-template-columns: repeat(2, minmax(0, 1fr))",
+                      "grid-template-columns: 1fr; }", "max-height: 70vh",
+                      "input[type=\"search\"] { min-width: 0; }"):
+            self.assertIn(token, css)
+        near_900 = css[css.index("@media (max-width: 900px)"):]
+        self.assertIn(".tree-detail { position: static; max-height: none; }", near_900)
+
+
 class TrendsAndPolishTests(unittest.TestCase):
     def test_sparkline_modal_find_wrap_and_a11y_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")

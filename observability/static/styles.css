@@ -207,3 +207,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   #app { padding: 12px 10px 30px; }
   .kv, .kv.compact { grid-template-columns: 110px minmax(0, 1fr); }
 }
+/* Responsive pass: 390px wide and 200% zoom (narrow effective viewport). */
+@media (max-width: 900px) {
+  .tree-detail { position: static; max-height: none; }
+}
+@media (max-width: 600px) {
+  input[type="search"] { min-width: 0; }
+  .tree-outline, .tree-list-table { max-height: 70vh; }
+  .control-buttons, .tabs { flex-wrap: wrap; }
+  .modal-card { width: 96vw; padding: 10px; }
+}
