@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:37:25+00:00",
+  "updated_at": "2026-12-29T03:39:29+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5412,15 +5412,20 @@
       "kind": "experiment",
       "title": "Forecast outward growth to a premium edge",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, g01_geometry_alternative), mitsake/scrabble_native/src/movegen.rs, mitsake/scrabble_native/src/evaluate.rs (equity). Trigger when nearest occupied band is one legal extension from the edge. Track two-step legal expansion toward the outer row and charge the seat expected to grant first profitable use. Compare with edge distance alone.",
       "branch_reason": "E02 repriced the same refill after one board change. Separate durable legal routes from immediate exposure, especially where a KLV hit suppresses the static exposure term. Main failure risk is that edge proximity can correlate with board age rather than reachable scores.",
       "gate": "Inherit ROOT. H at bag >=20. Hold score and physical expenditure fixed where feasible, otherwise block by score, leave and turnover. Compare maps before and after two replies against a simple count of anchors. Validate with legal moves. Reduce outer-row point MAE 5%. Require F for transfer. Retain A133 gate. Fresh disjoint local development vs frozen control, better outer-row score forecasts and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. Counts of squares or lanes can rise for both players. Establish incremental return conditional on ownership and legal ",
-      "artifacts": [],
+      "summary": "Two-step edge expansion pricing (equity + E[actor next outer - opp reply outer]) on 60 fresh edge-distance<=3 roots (1322335003-1322335212): transfer MAE reduction 15.15% PASS and F 1.189 PASS (20.767 vs edge-distance 24.475); net outer candidate +1.570 vs control +1.545; spread -12.990 vs control -12.941 FAIL >control and candidate-native CI [-5.017,+7.049] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/SPACE133_EDGE_2026-12-28.md",
+        "docs/research/discovery/SPACE133_EDGE_PREREG_2026-12-28.md",
+        "docs/research/discovery/SPACE133_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/space133_edge.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:12+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:39:29+00:00"
     },
     "SPACE-134": {
       "id": "SPACE-134",
@@ -29748,6 +29753,18 @@
       "node": "SPACE-132",
       "action": "update",
       "detail": "status=fail; Surviving-route packing pricing (equity +10*E[packed routes after worst single block]) on 60 fresh lane roots (1324565003-1324565202): transfer F 1155.19 PASS ("
+    },
+    {
+      "at": "2026-12-29T03:37:38+00:00",
+      "node": "SPACE-133",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:39:29+00:00",
+      "node": "SPACE-133",
+      "action": "update",
+      "detail": "status=fail; Two-step edge expansion pricing (equity + E[actor next outer - opp reply outer]) on 60 fresh edge-distance<=3 roots (1322335003-1322335212): transfer MAE reduct"
     }
   ]
 }
