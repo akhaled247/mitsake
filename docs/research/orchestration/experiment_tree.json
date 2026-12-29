@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T20:34:17+00:00",
+  "updated_at": "2026-12-29T20:41:19+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -879,24 +879,28 @@
       "kind": "experiment",
       "title": "Synergy expiry",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py + scrabble_native/src/evaluate.rs — Discount complementary fragments when public supply of their missing partners is nearly exhausted.",
       "branch_reason": "E04 priced immediate bingo access. Model repeated rack transitions and their scoring costs independently of board survival.",
       "gate": "Fresh disjoint local development vs frozen control, held-out continuation regret down and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Synergy-expiry ridge on 300 fresh games/4,884 states. 80 roots/16 eval worlds: candidate regret 19.483 vs static control 18.813 and native 18.990 (not lower); spread -22.273 vs native -21.780 (-.493 CI [-4.384,+3.364]); gates failed. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1482000004-1482000272), activation 100%, switches 62/120=51.7%, select 466ms mean/max 2710ms, 0 slow roots. Tier1 (16 eval worlds/root, all-six regret): overall regret delta +1.266 CI [-1.857,+4.481] (worse on points, not significant), delta spread cand-native -0.090 CI [-3.515,+3.297] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta MP -0.00365; rare-regret delta -2.085 descriptive only. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way. (First run on inherited A110 seed bands discarded pre-outcome; corrected rerun on preregistered fresh bands.)",
       "artifacts": [
         "docs/research/discovery/A115_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A115_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A115_SYNERGY_2026-12-28.md",
         "docs/research/discovery/A115_SYNERGY_PREREG_2026-12-28.md",
+        "docs/research/discovery/A115_TIER01_2026-12-29.md",
+        "docs/research/discovery/A115_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A115_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A115_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a115_synergy.py"
+        "docs/research/discovery/tools/a115_synergy.py",
+        "docs/research/discovery/tools/a115_tier01.py"
       ],
       "children": [
         "RECOVERY-115"
       ],
       "created_at": "2026-12-28T13:31:37+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T20:41:19+00:00"
     },
     "A116": {
       "id": "A116",
@@ -31056,6 +31060,18 @@
       "node": "A114",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1479000001-1479000260), activation 100%, switches 51/120=42.5%"
+    },
+    {
+      "at": "2026-12-29T20:34:32+00:00",
+      "node": "A115",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T20:41:19+00:00",
+      "node": "A115",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1482000004-1482000272), activation 100%, switches 62/120=51.7%"
     }
   ]
 }
