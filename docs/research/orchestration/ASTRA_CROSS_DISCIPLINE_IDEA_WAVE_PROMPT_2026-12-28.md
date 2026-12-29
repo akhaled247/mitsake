@@ -63,6 +63,16 @@ Generate from broad, disparate fields; for each idea name the source analogy and
 
 - Morphology: stems, prefixes/suffixes, inflection/plural/verb paradigms, hooks, compounding; phonotactics/letter n-grams, vowel/consonant templates, transition probabilities; lexicon strata/frequency/Zipf/rarity; anagram/rack-to-word probability; word-ladder/overlap graphs; movement/extension trees; crossword/lane fill patterns; syntactic/semantic categories and human word familiarity. Translate to features, candidate ordering, constraint filters, or hypothesis prior distributions—not merely metaphors.
 
+### Additional high-value lenses not to overlook
+
+- **Mathematical optimization/decision science:** linear/integer/convex/nonconvex optimization, constraint programming, SAT/SMT, branch-and-cut, min-cost flow/matching, optimal control/MPC, stochastic/robust optimization, value of information/computation, metareasoning, decision theory.
+- **Probability/statistics:** extreme-value theory/rare events/large deviations, stochastic processes/Markov chains, survival analysis, sequential/always-valid inference, causal inference/do-calculus, econometrics, nonparametrics, high-dimensional statistics, multiple-comparison control, meta-analysis.
+- **Information/ML/formal methods:** rate-distortion/coding/MDL, online learning/regret, active/offline/model-based RL, self-play/Dreamer/MuZero, transformers/GNNs/embeddings, conformal prediction, compression, formal verification, program synthesis/superoptimization.
+- **Graph/geometry/operations research:** spectral graph theory, min-cut/flow/matching, computational geometry/Voronoi/spatial indexing, scheduling/queueing/routing, facility location.
+- **Physics/biology/ecology:** statistical mechanics/spin glasses/energy landscapes, renormalization/multiscale analysis, dynamical systems/chaos, optimal foraging/patch selection, coevolution/evolutionary arms races, population dynamics.
+- **Further humanities/linguistics/game-AI specifics:** historical linguistics, dialectology/sociolinguistics, lexicography, psycholinguistics, pragmatics/conversation analysis, semantics/embeddings, cognitive anthropology, game studies/history, philosophy/epistemology; Stockfish evaluation terms/LMR/aspiration, KataGo ownership/score lead, Pluribus/Libratus/DeepStack, Suphx, TD-Gammon, SO-ISMCTS/determinized UCT, RAVE/progressive widening, DFPN/proof-number search, PVS/null-move pruning.
+- **Experiment/evaluation science:** quasi-experiments/difference-in-differences, response-surface/Bayesian hyperparameter optimization, sequential/adaptive designs, multiple-comparison control, leak/selection audits, meta-analysis.
+
 ### HASS, cognitive science, economics, and methods
 
 - Behavioral economics: loss aversion, prospect theory, risk/tempo tradeoffs, sunk-cost/endowment and probability weighting; cognitive science: chunking, pattern recognition, expertise, working memory, response time/difficulty; human-play heuristics (bingo hunting, blocking, leave preference, defense); game theory/behavioral game theory, level-k/Stackelberg/mechanism design; history/case studies of play styles.
