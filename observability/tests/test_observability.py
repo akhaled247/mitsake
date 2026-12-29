@@ -591,6 +591,20 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertNotIn("Collector health & freshness", app)
 
 
+class ScrollPreservationTests(unittest.TestCase):
+    def test_render_preserves_window_and_tree_pane_scroll_on_refresh(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        for token in ("captureScrollPositions", "restoreScrollPositions",
+                      "PRESERVED_SCROLL_SELECTORS", "#tree-outline-scroll",
+                      "#tree-list-scroll", ".tree-detail", "window.scrollTo",
+                      "window.scrollY", "tree-list-scroll"):
+            self.assertIn(token, app)
+        # Scroll must be captured before #content is cleared and restored after rebuild.
+        self.assertLess(app.index("const savedScroll = captureScrollPositions(contentNode);"),
+                        app.index("clear(contentNode);"))
+        self.assertIn("restoreScrollPositions(contentNode, savedScroll)", app)
+
+
 class GitSyncObservabilityTests(unittest.TestCase):
     def test_collector_reads_state_missing_and_overdue(self):
         d = mk_temp()

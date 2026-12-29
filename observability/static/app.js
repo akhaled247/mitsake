@@ -1081,7 +1081,7 @@
       tb.appendChild(row);
     }
     table.appendChild(tb);
-    const listMain = h('div', { class: 'tree-list-main' }, toolbar, h('div', { class: 'table-wrap tree-list-table' }, table));
+    const listMain = h('div', { class: 'tree-list-main' }, toolbar, h('div', { id: 'tree-list-scroll', class: 'table-wrap tree-list-table' }, table));
     return h('div', { class: 'tree-list-layout' }, listMain, renderTreeNodeDetail(nodes, S.treeSelected));
   }
 
@@ -1110,10 +1110,7 @@
           onclick: (e) => {
             e.stopPropagation();
             if (open) S.treeExpanded.delete(id); else S.treeExpanded.add(id);
-            const y = document.getElementById('tree-outline-scroll')?.scrollTop || 0;
             render();
-            const el = document.getElementById('tree-outline-scroll');
-            if (el) el.scrollTop = y;
           },
         }, open ? '?' : '?') : h('span', { class: 'tree-toggle-spacer' }, '?'),
         h('span', { class: 'legend-dot tree-row-dot', style: `background:${color}` }),
@@ -1194,10 +1191,31 @@
     g.setAttribute('transform', `translate(${t.tx.toFixed(2)} ${t.ty.toFixed(2)}) scale(${t.k.toFixed(4)})`);
   }
 
+  const PRESERVED_SCROLL_SELECTORS = ['#tree-outline-scroll', '#tree-list-scroll', '.tree-detail'];
+
+  function captureScrollPositions(contentNode) {
+    const saved = { x: window.scrollX || 0, y: window.scrollY || 0, panes: {} };
+    for (const sel of PRESERVED_SCROLL_SELECTORS) {
+      const el = contentNode.querySelector(sel);
+      if (el) saved.panes[sel] = { top: el.scrollTop || 0, left: el.scrollLeft || 0 };
+    }
+    return saved;
+  }
+
+  function restoreScrollPositions(contentNode, saved) {
+    if (!saved) return;
+    for (const [sel, pos] of Object.entries(saved.panes || {})) {
+      const el = contentNode.querySelector(sel);
+      if (el) { el.scrollTop = pos.top; el.scrollLeft = pos.left; }
+    }
+    window.scrollTo(saved.x || 0, saved.y || 0);
+  }
+
   function render() {
+    const contentNode = $('#content');
+    const savedScroll = captureScrollPositions(contentNode);
     renderHeader();
     renderAlerts();
-    const contentNode = clear($('#content'));
     const active = document.activeElement;
     let focusState = null;
     if (active && active.id && contentNode.contains(active)) {
@@ -1209,8 +1227,10 @@
         }
       } catch (_) {}
     }
+    clear(contentNode);
     if (!S.snapshot) {
       contentNode.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
+      restoreScrollPositions(contentNode, savedScroll);
       return;
     }
     if (S.view === 'tree') {
@@ -1240,6 +1260,7 @@
         }
       }
     }
+    restoreScrollPositions(contentNode, savedScroll);
   }
 
   async function refresh() {
@@ -1291,6 +1312,7 @@
     document.querySelectorAll('#tabs button.tab').forEach(b => b.classList.toggle('active', b === btn));
     if (S.view === 'tree' && (!S.tree || Date.now() - S.treeAt > 30000)) void fetchTree();
     render();
+    window.scrollTo(0, 0);
   });
   refresh();
   setInterval(refresh, 3000);

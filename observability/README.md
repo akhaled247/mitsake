@@ -64,8 +64,9 @@ research records; the dashboard consumes them.
   layout, polls `/api/snapshot` every 3 s with in-flight guard, timeout and
   render-error rollback (incremental polling chosen over SSE to avoid
   persistent connections while localhost polling is ~57 ms snapshot avg and
-  no LLM cost); refresh preserves active search focus/selection and expanded
-  details; all evidence links up to a bounded count; unavailable experiment
+  no LLM cost); refresh preserves active search focus/selection, expanded
+  details, and window/experiment-tree pane scroll positions; all evidence
+  links up to a bounded count; unavailable experiment
   telemetry is labeled distinctly from between-experiments state. Tabs:
   Overview (current experiment, latest completed, processes, agent state),
   Experiment history (search/filter, CI chart by compatible config group,
