@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:05:25+00:00",
+  "updated_at": "2026-12-29T03:08:31+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5112,15 +5112,20 @@
       "kind": "experiment",
       "title": "Preserve a stem that can pivot after a bad draw",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when alternative equal-size keeps have several productive completions. Partition legal continuations by disjoint completion requirements. Price best surviving family when the most likely class misses, versus raw completion count.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that apparently distinct families can depend on one contested board square.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Raise lower-quartile two-turn points by two. Require F for transfer. Retain A120 gate. Fresh disjoint local development vs frozen control, higher lower-quartile next-two-turn points and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Stem-pivot Q1 pricing (equity + 25th-percentile next2 points over 12 worlds) on 60 fresh equal-size-keep roots (1318743007-1318743548): transfer F 1.777 PASS (MSE 1381.24 vs raw-count 2455.12); eval lower-quartile next2 candidate 71.406 vs static control 69.984 (gain +1.422 FAIL >=+2.0); spread -16.520 vs control -18.363/native -18.944 point up but candidate-native CI [-2.287,+7.162] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY120_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/RECOVERY120_PIVOT_2026-12-28.md",
+        "docs/research/discovery/RECOVERY120_PIVOT_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/recovery120_pivot.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:04+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:08:31+00:00"
     },
     "TEMPO-121": {
       "id": "TEMPO-121",
@@ -27369,6 +27374,18 @@
       "node": "RECOVERY-119",
       "action": "update",
       "detail": "status=fail; Competitive-intersection lock pricing (equity -3*E[forced-retained next2 turns]) on 60 fresh lock roots (1311795002-1311795796): transfer F 4.577 PASS (MSE 0.24"
+    },
+    {
+      "at": "2026-12-29T03:05:38+00:00",
+      "node": "RECOVERY-120",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:08:31+00:00",
+      "node": "RECOVERY-120",
+      "action": "update",
+      "detail": "status=fail; Stem-pivot Q1 pricing (equity + 25th-percentile next2 points over 12 worlds) on 60 fresh equal-size-keep roots (1318743007-1318743548): transfer F 1.777 PASS (M"
     }
   ]
 }
