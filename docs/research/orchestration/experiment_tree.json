@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:24:58+00:00",
+  "updated_at": "2026-12-29T03:27:30+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5307,15 +5307,20 @@
       "kind": "experiment",
       "title": "Preserve one more legal exchange window",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when a play and plausible reply straddle the seven-tile cutoff. Price the option to exchange on our next turn only when legal and superior to play, versus identical trajectories without that option.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that the option may never be exercised under the actual policy.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Cut post-cutoff trapped sub-15 racks 10%. Require F for transfer. Retain A129 gate. Fresh disjoint local development vs frozen control, fewer trapped poor racks after cutoff and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Exchange-cutoff option pricing (equity -6*E[trapped next3]) on 60 fresh bag8-14 straddle roots (1314439004-1314439365): transfer F 1.168 PASS by MSE; trapped candidate 0.3323 vs control 0.3396 (reduction 2.15% FAIL >=10%); spread -13.306 vs control -13.579 PASS but vs native -11.961 FAIL with CI [-3.675,+1.030] FAIL, MP 0.4490 vs native 0.4641 FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO129_CUTOFF_2026-12-28.md",
+        "docs/research/discovery/TEMPO129_CUTOFF_PREREG_2026-12-28.md",
+        "docs/research/discovery/TEMPO129_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/tempo129_cutoff.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:09+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:27:30+00:00"
     },
     "TEMPO-130": {
       "id": "TEMPO-130",
@@ -29663,6 +29668,18 @@
       "node": "TEMPO-128",
       "action": "update",
       "detail": "status=fail; Depleted-pool marginal-draw pricing (equity + E[draws3-6 leave increments]) on 60 fresh depleted roots (1378409009-1378409394, share>=0.10): transfer F 1.341 PA"
+    },
+    {
+      "at": "2026-12-29T03:25:11+00:00",
+      "node": "TEMPO-129",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:27:30+00:00",
+      "node": "TEMPO-129",
+      "action": "update",
+      "detail": "status=fail; Exchange-cutoff option pricing (equity -6*E[trapped next3]) on 60 fresh bag8-14 straddle roots (1314439004-1314439365): transfer F 1.168 PASS by MSE; trapped ca"
     }
   ]
 }
