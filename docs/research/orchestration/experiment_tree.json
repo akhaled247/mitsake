@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:10:50+00:00",
+  "updated_at": "2026-12-29T03:11:57+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2509,7 +2509,8 @@
         "docs/research/discovery/tools/a183_accounting.py"
       ],
       "children": [
-        "PRICE-183"
+        "PRICE-183",
+        "FACEVALUE"
       ],
       "created_at": "2026-12-28T13:33:39+00:00",
       "updated_at": "2026-12-28T18:50:58+00:00"
@@ -5155,17 +5156,22 @@
       "kind": "experiment",
       "title": "Buy one more scoring turn",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when bag 10-30 where both seats can change the turn count. Estimate distribution of own minus rival scoring turns through settlement, including passes. Compare to equal last-draw ownership with different expected turn parity.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that many extra turns are low-value cleanup.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce turn-gap MAE 5% and improve net points before settlement. Require F for transfer. Retain A122 gate. Fresh disjoint local development vs frozen control, better turn-count differential prediction and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Scoring-turn pace pricing transfer failed: mechanistic MAE 0.5253 vs mean-consumption 0.4083 (reduction -28.64% FAIL >=5%) on 120 snapshots despite MSE F 1.296 PASS; policy stage not run per prereg. Closed fail without integration.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO122_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO122_TURNGAP_2026-12-28.md",
+        "docs/research/discovery/TEMPO122_TURNGAP_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo122_turngap.py"
+      ],
       "children": [
         "RUNWAY"
       ],
       "created_at": "2026-12-28T14:05:05+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:11:57+00:00"
     },
     "TEMPO-123": {
       "id": "TEMPO-123",
@@ -16480,6 +16486,180 @@
       "children": [],
       "created_at": "2026-12-29T03:10:20+00:00",
       "updated_at": "2026-12-29T03:10:20+00:00"
+    },
+    "FACEVALUE": {
+      "id": "FACEVALUE",
+      "parent": "A183",
+      "kind": "experiment",
+      "title": "Does retaining more face identify a mistake after fixing leave size?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_native/src/evaluate.rs (leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Decompose nonbonus points plus residual face into starting face plus nonbonus points minus face spent. At fixed starting rack compare prediction of two-turn net by score, length and KLV versus adding residual retained face interacted with public scoring opportunities.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv and group_metrics.csv. Leave face +0.56 [0.34,0.78], length +0.26, spent face -0.014 (uncertain), nonbonus plus leave +0.87. M1476 already keeps 4.47 vs 3.47. A182 improved length bias but lost 0.853 spread. Archival correlation is noncausal. Assign legal alternatives within each new bag 31+ acting rack, matching score, board edits and leave length where varying composition. Pair public worlds with identical initial unseen pool and report support. Never pay the raw proxy.",
+      "gate": "Require identity exact for every legal placement including blanks and >=3% lower held-out paired net MSE beyond KLV. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect alternative compositions on 20-40% of midgame turns. Recovering a recurring half-point error might add 0.005-0.015 MP/game. Use up to four legal alternatives and eight selection worlds within 300 ms incremental. On sparse support or timeout keep native. Reject if starting rack richness or simply playing fewer tiles explains the association.",
+      "artifacts": [],
+      "children": [
+        "FACEVALUE-RENT",
+        "FACEVALUE-WEIGHT",
+        "FACEVALUE-REPAIR",
+        "BALANCE"
+      ],
+      "created_at": "2026-12-29T03:11:08+00:00",
+      "updated_at": "2026-12-29T03:11:08+00:00"
+    },
+    "FACEVALUE-RENT": {
+      "id": "FACEVALUE-RENT",
+      "parent": "FACEVALUE",
+      "kind": "experiment",
+      "title": "Is excess return on a spent tile being mistaken for a strong leave?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_native/src/evaluate.rs (leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Separate immediate points above spent face into reused board letters, new-tile premium increment and cross-word reuse with exact accounting. Contrast their respective interactions with future rival loss at fixed residual face and total score.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv and group_metrics.csv. Leave face +0.56 [0.34,0.78], length +0.26, spent face -0.014 (uncertain), nonbonus plus leave +0.87. M1476 already keeps 4.47 vs 3.47. A182 improved length bias but lost 0.853 spread. Archival correlation is noncausal. Assign legal alternatives within each new bag 31+ acting rack, matching score, board edits and leave length where varying composition. Pair public worlds with identical initial unseen pool and report support. Never pay the raw proxy.",
+      "gate": "Require components reconstruct nonbonus score exactly and reduce next-pair net difference MSE >=2% over undivided surplus. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect alternative compositions on 20-40% of midgame turns. Recovering a recurring half-point error might add 0.005-0.015 MP/game. Use up to four legal alternatives and eight selection worlds within 300 ms incremental. On sparse support or timeout keep native. Reject if all three components only explain earned points already in the score.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:11:08+00:00",
+      "updated_at": "2026-12-29T03:11:08+00:00"
+    },
+    "FACEVALUE-WEIGHT": {
+      "id": "FACEVALUE-WEIGHT",
+      "parent": "FACEVALUE",
+      "kind": "experiment",
+      "title": "Can a retained high face cash out without sacrificing turnover?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_native/src/evaluate.rs (leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). At equal retained face and length compare one concentrated heavy tile with diffuse medium tiles. Estimate the joint probability of spending at least half that original face and at least three tiles next turn. Bound ambiguous redraw attribution with both legal copy assignments.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv and group_metrics.csv. Leave face +0.56 [0.34,0.78], length +0.26, spent face -0.014 (uncertain), nonbonus plus leave +0.87. M1476 already keeps 4.47 vs 3.47. A182 improved length bias but lost 0.853 spread. Archival correlation is noncausal. Assign legal alternatives within each new bag 31+ acting rack, matching score, board edits and leave length where varying composition. Pair public worlds with identical initial unseen pool and report support. Never pay the raw proxy.",
+      "gate": "Require >=3% lower held-out event Brier loss over KLV and higher two-turn net in both attribution bounds. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect alternative compositions on 20-40% of midgame turns. Recovering a recurring half-point error might add 0.005-0.015 MP/game. Use up to four legal alternatives and eight selection worlds within 300 ms incremental. On sparse support or timeout keep native. Reject if concentration predicts persistence but no net cost, or redraw identity determines the result.",
+      "artifacts": [],
+      "children": [
+        "FACEVALUE-CASH"
+      ],
+      "created_at": "2026-12-29T03:11:09+00:00",
+      "updated_at": "2026-12-29T03:11:09+00:00"
+    },
+    "FACEVALUE-CASH": {
+      "id": "FACEVALUE-CASH",
+      "parent": "FACEVALUE-WEIGHT",
+      "kind": "experiment",
+      "title": "Correct the price of a heavy keep only when cheap cash-out survives",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_native/src/evaluate.rs (leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). For a finalist with concentrated face replace its forecast error component by expected net conditional on simultaneous turnover and cash-out after reply. Subtract the conditional baseline at the same KLV. Compare to a concentration-only correction.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv and group_metrics.csv. Leave face +0.56 [0.34,0.78], length +0.26, spent face -0.014 (uncertain), nonbonus plus leave +0.87. M1476 already keeps 4.47 vs 3.47. A182 improved length bias but lost 0.853 spread. Archival correlation is noncausal. Assign legal alternatives within each new bag 31+ acting rack, matching score, board edits and leave length where varying composition. Pair public worlds with identical initial unseen pool and report support. Never pay the raw proxy.",
+      "gate": "Require >=0.75 point two-turn net gain on eligible pairs and no higher incidence of three-turn face carry. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect alternative compositions on 20-40% of midgame turns. Recovering a recurring half-point error might add 0.005-0.015 MP/game. Use up to four legal alternatives and eight selection worlds within 300 ms incremental. On sparse support or timeout keep native. Reject if a single rare premium explains cash-out or the intervention undervalues a productive heavy tile.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:11:10+00:00",
+      "updated_at": "2026-12-29T03:11:10+00:00"
+    },
+    "FACEVALUE-REPAIR": {
+      "id": "FACEVALUE-REPAIR",
+      "parent": "FACEVALUE",
+      "kind": "experiment",
+      "title": "Is face retention a consequence of a low-cost short play?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_native/src/evaluate.rs (leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Cross long and short alternatives with high and low nonbonus surplus on roots supporting all four combinations. Match starting rack and charge the longer play its actual opportunity gain. Test the length by surplus interaction against additive length and surplus.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv and group_metrics.csv. Leave face +0.56 [0.34,0.78], length +0.26, spent face -0.014 (uncertain), nonbonus plus leave +0.87. M1476 already keeps 4.47 vs 3.47. A182 improved length bias but lost 0.853 spread. Archival correlation is noncausal. Assign legal alternatives within each new bag 31+ acting rack, matching score, board edits and leave length where varying composition. Pair public worlds with identical initial unseen pool and report support. Never pay the raw proxy.",
+      "gate": "Require >=1 point absolute interaction on net through next own turn with replicated train sign and >=5% natural common support. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect alternative compositions on 20-40% of midgame turns. Recovering a recurring half-point error might add 0.005-0.015 MP/game. Use up to four legal alternatives and eight selection worlds within 300 ms incremental. On sparse support or timeout keep native. Reject if the apparent interaction is a seven-tile reset, different leave quality or an almost empty design cell.",
+      "artifacts": [],
+      "children": [
+        "FACEVALUE-FRONTIER"
+      ],
+      "created_at": "2026-12-29T03:11:11+00:00",
+      "updated_at": "2026-12-29T03:11:11+00:00"
+    },
+    "FACEVALUE-FRONTIER": {
+      "id": "FACEVALUE-FRONTIER",
+      "parent": "FACEVALUE-REPAIR",
+      "kind": "experiment",
+      "title": "Choose a shorter play only on a verified surplus plateau",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_native/src/evaluate.rs (leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). On nonbingo finalists with equal predicted net before length effects, use only the learned short-play by surplus interaction to select full-price short plays instead of generic length bias. Compare with A182-style intercept and no correction.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv and group_metrics.csv. Leave face +0.56 [0.34,0.78], length +0.26, spent face -0.014 (uncertain), nonbonus plus leave +0.87. M1476 already keeps 4.47 vs 3.47. A182 improved length bias but lost 0.853 spread. Archival correlation is noncausal. Assign legal alternatives within each new bag 31+ acting rack, matching score, board edits and leave length where varying composition. Pair public worlds with identical initial unseen pool and report support. Never pay the raw proxy.",
+      "gate": "Require >=0.5 point gain after charging own points sacrificed and rival response, with higher subsequent own scoring. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect alternative compositions on 20-40% of midgame turns. Recovering a recurring half-point error might add 0.005-0.015 MP/game. Use up to four legal alternatives and eight selection worlds within 300 ms incremental. On sparse support or timeout keep native. Reject if the plateau vanishes in independent worlds or durable board damage consumes the immediate saving.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:11:11+00:00",
+      "updated_at": "2026-12-29T03:11:11+00:00"
+    },
+    "BALANCE": {
+      "id": "BALANCE",
+      "parent": "FACEVALUE",
+      "kind": "experiment",
+      "title": "Does the balance gap survive removal of structural empty leaves?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Partition the recorded balanced flag into empty, nonempty natural and blank-bearing. Compare its incremental prediction of next-own-turn score residual with a nonempty length-specific model at equal table leave, reporting resets separately.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Balanced leave -1.91 pp [-3.58,-0.34], modern -0.57 pp with interval spanning zero. Empty leaves count balanced, blanks count as neither class. RECOVERY-118 found abundant short exits and zero switches. Archival correlation is noncausal. Randomize nonempty equal-size keeps from identical acting racks on fresh nonopening boards. Block KLV, score and exposed contacts. Compare post-refill quality on matched public draws and score predictions on unseen games.",
+      "gate": "Require >=2% lower paired score MSE and stable direction on nonempty keeps in two disjoint bag bands. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect unbalanced keeps on 10-25% of nonempty turns. Value likely below 0.01 MP unless imbalance causes repeated expensive repairs. Charge 200 ms for up to three finalists and bounded refill calculations. Restore native for incomplete partitions. Reject if the flag simply identifies bingos or its hard vowel thresholds only encode leave size.",
+      "artifacts": [],
+      "children": [
+        "BALANCE-ASYM",
+        "BALANCE-WILD"
+      ],
+      "created_at": "2026-12-29T03:11:12+00:00",
+      "updated_at": "2026-12-29T03:11:12+00:00"
+    },
+    "BALANCE-ASYM": {
+      "id": "BALANCE-ASYM",
+      "parent": "BALANCE",
+      "kind": "experiment",
+      "title": "Are apparently bad keeps inexpensive to rebalance from the unseen pool?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). For each legal keep integrate the probability of returning to two through four natural vowels on a seven-tile rack, using finite draws. Estimate different penalties for excess and shortage against a single balanced flag with the same KLV.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Balanced leave -1.91 pp [-3.58,-0.34], modern -0.57 pp with interval spanning zero. Empty leaves count balanced, blanks count as neither class. RECOVERY-118 found abundant short exits and zero switches. Archival correlation is noncausal. Randomize nonempty equal-size keeps from identical acting racks on fresh nonopening boards. Block KLV, score and exposed contacts. Compare post-refill quality on matched public draws and score predictions on unseen games.",
+      "gate": "Require >=3% lower held-out next-turn net contrast MSE and distinct signed excess vs shortage penalties conditional on refill count. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect unbalanced keeps on 10-25% of nonempty turns. Value likely below 0.01 MP unless imbalance causes repeated expensive repairs. Charge 200 ms for up to three finalists and bounded refill calculations. Restore native for incomplete partitions. Reject if the target band is arbitrary or one side has no support after matching.",
+      "artifacts": [],
+      "children": [
+        "BALANCE-FEE"
+      ],
+      "created_at": "2026-12-29T03:11:12+00:00",
+      "updated_at": "2026-12-29T03:11:12+00:00"
+    },
+    "BALANCE-WILD": {
+      "id": "BALANCE-WILD",
+      "parent": "BALANCE",
+      "kind": "experiment",
+      "title": "Test whether blank neutrality hides a real composition constraint",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). For equal blank count and length, compare neutral vowel count with feasibility of using the blank to supply the missing class in a competitive legal move. Count only uses within five of best legal equity in the simulated acting view.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Balanced leave -1.91 pp [-3.58,-0.34], modern -0.57 pp with interval spanning zero. Empty leaves count balanced, blanks count as neither class. RECOVERY-118 found abundant short exits and zero switches. Archival correlation is noncausal. Randomize nonempty equal-size keeps from identical acting racks on fresh nonopening boards. Block KLV, score and exposed contacts. Compare post-refill quality on matched public draws and score predictions on unseen games.",
+      "gate": "Require >=3% lower Brier loss for a 30+ return and positive public score effect over neutral and freely flexible blank encodings. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect unbalanced keeps on 10-25% of nonempty turns. Value likely below 0.01 MP unless imbalance causes repeated expensive repairs. Charge 200 ms for up to three finalists and bounded refill calculations. Restore native for incomplete partitions. Reject if the wildcard is already needed to satisfy an orthogonal constraint or static leave captures its flexibility.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:11:13+00:00",
+      "updated_at": "2026-12-29T03:11:13+00:00"
+    },
+    "BALANCE-FEE": {
+      "id": "BALANCE-FEE",
+      "parent": "BALANCE-ASYM",
+      "kind": "experiment",
+      "title": "Price the score forgone to repair a lopsided refill",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). On a projected imbalanced rack compare best unrestricted next play with best play leaving a refillable composition, pricing the observed repair gap only when two-turn continuations favor repair. Contrast probability of imbalance alone.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Balanced leave -1.91 pp [-3.58,-0.34], modern -0.57 pp with interval spanning zero. Empty leaves count balanced, blanks count as neither class. RECOVERY-118 found abundant short exits and zero switches. Archival correlation is noncausal. Randomize nonempty equal-size keeps from identical acting racks on fresh nonopening boards. Block KLV, score and exposed contacts. Compare post-refill quality on matched public draws and score predictions on unseen games.",
+      "gate": "Require >=0.75 point higher two-turn net and lower realized repair cost without reducing bingo contribution. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect unbalanced keeps on 10-25% of nonempty turns. Value likely below 0.01 MP unless imbalance causes repeated expensive repairs. Charge 200 ms for up to three finalists and bounded refill calculations. Restore native for incomplete partitions. Reject if repair is optional and rational play simply accepts imbalance, or the high-scoring subset drives the difference.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:11:14+00:00",
+      "updated_at": "2026-12-29T03:11:14+00:00"
     }
   },
   "history": [
@@ -28134,6 +28314,78 @@
       "node": "TEMPO-121",
       "action": "update",
       "detail": "status=fail; Pace-simulation last-refill pricing (equity +20*p_lastfull) on 60 fresh bag20-24 roots (1348446007-1348446122): transfer Brier mech 0.2944 vs mean-consumption 0"
+    },
+    {
+      "at": "2026-12-29T03:11:03+00:00",
+      "node": "TEMPO-122",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:11:08+00:00",
+      "node": "FACEVALUE",
+      "action": "add",
+      "detail": "experiment under A183 (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:08+00:00",
+      "node": "FACEVALUE-RENT",
+      "action": "add",
+      "detail": "experiment under FACEVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:09+00:00",
+      "node": "FACEVALUE-WEIGHT",
+      "action": "add",
+      "detail": "experiment under FACEVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:10+00:00",
+      "node": "FACEVALUE-CASH",
+      "action": "add",
+      "detail": "experiment under FACEVALUE-WEIGHT (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:11+00:00",
+      "node": "FACEVALUE-REPAIR",
+      "action": "add",
+      "detail": "experiment under FACEVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:11+00:00",
+      "node": "FACEVALUE-FRONTIER",
+      "action": "add",
+      "detail": "experiment under FACEVALUE-REPAIR (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:12+00:00",
+      "node": "BALANCE",
+      "action": "add",
+      "detail": "experiment under FACEVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:12+00:00",
+      "node": "BALANCE-ASYM",
+      "action": "add",
+      "detail": "experiment under BALANCE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:13+00:00",
+      "node": "BALANCE-WILD",
+      "action": "add",
+      "detail": "experiment under BALANCE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:14+00:00",
+      "node": "BALANCE-FEE",
+      "action": "add",
+      "detail": "experiment under BALANCE-ASYM (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:11:57+00:00",
+      "node": "TEMPO-122",
+      "action": "update",
+      "detail": "status=fail; Scoring-turn pace pricing transfer failed: mechanistic MAE 0.5253 vs mean-consumption 0.4083 (reduction -28.64% FAIL >=5%) on 120 snapshots despite MSE F 1.296 "
     }
   ]
 }
