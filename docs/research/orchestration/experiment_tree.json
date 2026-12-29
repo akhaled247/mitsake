@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T02:28:29+00:00",
+  "updated_at": "2026-12-29T02:32:37+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4986,15 +4986,20 @@
       "kind": "experiment",
       "title": "Discount expensive tiles with long disposal times",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when a choice can spend or keep an eight-plus point tile. Fit tile-specific exit hazards with competing profitable and forced exits. Price carrying cost per blocked rack slot vs face value alone.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that a patient keep may earn more than the occupancy cost.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Reduce stranded face-point turns 10% without losing sale proceeds. Require F for transfer. Retain A114 gate. Fresh disjoint local development vs frozen control, lower points stranded over next three turns and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Expensive-tile carrying-cost pricing (equity - 0.30*E[stranded face-turns over 3 own turns]) on 60 fresh roots (1379834062-1379835582): transfer F 7.654 PASS (MSE 30.57 vs static 233.96); stranded candidate 8.021 vs static control 12.621 (reduction 36.45% PASS) and sale proceeds 12.283 vs 12.021 PASS, but static-penalty stranded 5.477 FAIL candidate<=penalty; spread +1.086 vs control +1.881 and native +1.818 (FAIL), candidate-native CI [-4.726,+3.171] FAIL, MP 0.4969 vs control 0.5005 FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY114_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/RECOVERY114_STRANDED_2026-12-28.md",
+        "docs/research/discovery/RECOVERY114_STRANDED_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/recovery114_stranded.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:01+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T02:32:37+00:00"
     },
     "RECOVERY-115": {
       "id": "RECOVERY-115",
@@ -27267,6 +27272,18 @@
       "node": "RECOVERY-113",
       "action": "update",
       "detail": "status=fail; Sustained vowel-shortage pricing (lambda=5.0 from measured forced-dump loss 4.686) on 60 fresh consonant-heavy roots (1313670081-1313672791, exactly one initial"
+    },
+    {
+      "at": "2026-12-29T02:28:41+00:00",
+      "node": "RECOVERY-114",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T02:32:37+00:00",
+      "node": "RECOVERY-114",
+      "action": "update",
+      "detail": "status=fail; Expensive-tile carrying-cost pricing (equity - 0.30*E[stranded face-turns over 3 own turns]) on 60 fresh roots (1379834062-1379835582): transfer F 7.654 PASS (M"
     }
   ]
 }
