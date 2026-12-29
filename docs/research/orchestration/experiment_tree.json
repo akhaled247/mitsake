@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T04:39:55+00:00",
+  "updated_at": "2026-12-29T04:45:23+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5664,15 +5664,20 @@
       "kind": "experiment",
       "title": "Stop fishing when a stem loses value",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (bingo_access_residuals, search_choose_legacy), mitsake/scrabble_native/src/movegen.rs. Trigger when a six-tile stem survived a missed draw. Use a finite two-decision stopping policy with legal disposal scores and replacement supply. Compare to always refish and always break on the same misses.",
       "branch_reason": "E04 added 50 times access minus rack prior and barely changed conversions. Replace that bonus with a measured payoff channel over legal play, counting seven placed tiles regardless of word length. Main failure risk is that retrospective choice of when to stop rewards hindsight.",
       "gate": "Inherit ROOT. H at bag >=20, common legal reply and refill samples without replacement. Compare against binary access at matched rack potential, replace overlapping leave credit. Count misses, alternatives and concessions. Gain two net points over both fixed policies including failed attempts. Require F for transfer. Retain A145 gate. Fresh disjoint local development vs frozen control, higher net fishing return and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. E04 changed decisions without increasing bingos. A rare conversion subtype cannot establish the net value of preservin",
-      "artifacts": [],
+      "summary": "Two-decision stopping pricing on 60 fresh one-tile-fish roots (1345225002-1345225343): transfer F 1.005 PASS narrow (MSE 2004.21 vs always-break 2014.04, 111 snapshots after validity widening); net return stopping +14.898 vs same-action refish +8.907 (gain +5.991 PASS) but vs break +15.306 (gain -0.408 FAIL >=2); spread +2.254 vs control +4.469/native +5.492 FAIL with CI [-7.760,+2.018] FAIL, MP 0.4995 vs native 0.5193 FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/CONVERT145_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/CONVERT145_STOP_2026-12-28.md",
+        "docs/research/discovery/CONVERT145_STOP_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/convert145_stop.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:19+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T04:45:23+00:00"
     },
     "CONVERT-146": {
       "id": "CONVERT-146",
@@ -29952,6 +29957,18 @@
       "node": "CONVERT-144",
       "action": "update",
       "detail": "status=fail; First-bingo race pricing (equity +20*(P_actor_first-P_rival_first) over 4 plies) on 60 fresh bingo-available roots (1318971005-1318972198): transfer log-loss re"
+    },
+    {
+      "at": "2026-12-29T04:40:09+00:00",
+      "node": "CONVERT-145",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T04:45:23+00:00",
+      "node": "CONVERT-145",
+      "action": "update",
+      "detail": "status=fail; Two-decision stopping pricing on 60 fresh one-tile-fish roots (1345225002-1345225343): transfer F 1.005 PASS narrow (MSE 2004.21 vs always-break 2014.04, 111 sn"
     }
   ]
 }
