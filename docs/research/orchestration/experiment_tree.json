@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T21:19:19+00:00",
+  "updated_at": "2026-12-29T21:22:09+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1224,24 +1224,28 @@
       "kind": "experiment",
       "title": "Runway to second setup",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/agents.py — Value low-score investments only when enough high-mobility turns remain to realize two linked plays.",
       "branch_reason": "E01 held a shallow horizon. Model the remaining number and ownership of productive turns explicitly.",
       "gate": "Fresh disjoint local development vs frozen control, higher realized setup return and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Runway ridge on 300 fresh games (MAE 29.33). 60 roots/16 eval worlds: setup return 120.315 vs control 120.866 (FAIL); spread candidate -14.570 vs static -13.968 and native -14.710 (+.141 CI [-4.104,+4.355], CI fail); MP .4219/.4276/.4198. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1525000002-1525000238), activation 100%, switches 48/120=40.0%, select 441ms mean/max 1768ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -0.585 CI [-3.562,+2.282] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control -1.702 CI [-3.990,+0.289], delta MP +0.00104, setup-return delta -1.104 CI [-2.446,+0.106], Q25 delta +0.125. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A127_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A127_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A127_RUNWAY_2026-12-28.md",
         "docs/research/discovery/A127_RUNWAY_PREREG_2026-12-28.md",
+        "docs/research/discovery/A127_TIER01_2026-12-29.md",
+        "docs/research/discovery/A127_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A127_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A127_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a127_runway.py"
+        "docs/research/discovery/tools/a127_runway.py",
+        "docs/research/discovery/tools/a127_tier01.py"
       ],
       "children": [
         "TEMPO-127"
       ],
       "created_at": "2026-12-28T13:31:41+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T21:22:09+00:00"
     },
     "A128": {
       "id": "A128",
@@ -31248,6 +31252,18 @@
       "node": "A126",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1522000001-1522000273), activation 100%, switches 59/120=49.2%"
+    },
+    {
+      "at": "2026-12-29T21:19:34+00:00",
+      "node": "A127",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T21:22:09+00:00",
+      "node": "A127",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1525000002-1525000238), activation 100%, switches 48/120=40.0%"
     }
   ]
 }
