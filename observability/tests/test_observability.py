@@ -591,6 +591,18 @@ class FoundationObservabilityTests(unittest.TestCase):
         self.assertNotIn("Collector health & freshness", app)
 
 
+class HomeHierarchyTests(unittest.TestCase):
+    def test_status_strip_and_sticky_section_nav_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
+        for token in ("renderStatusStrip", "renderSectionNav", "kpiItem", "ATTENTION: ",
+                      "section-overview", "section-efficiency", "section-system",
+                      "At a glance", "Home sections"):
+            self.assertIn(token, app)
+        for token in (".status-strip", ".kpi.attention", ".section-nav", "position: sticky"):
+            self.assertIn(token, css)
+
+
 class ScrollPreservationTests(unittest.TestCase):
     def test_render_preserves_window_and_tree_pane_scroll_on_refresh(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")

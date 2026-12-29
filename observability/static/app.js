@@ -224,6 +224,44 @@
     }
   }
 
+  function kpiItem(label, value, attention = false) {
+    return h('div', { class: 'kpi' + (attention ? ' attention' : '') },
+      h('span', { class: 'kpi-label' }, label),
+      h('span', { class: 'kpi-value' }, (attention ? 'ATTENTION: ' : '') + value));
+  }
+
+  function renderStatusStrip() {
+    const snap = S.snapshot;
+    if (!snap) return h('div', { class: 'status-strip' }, h('span', { class: 'muted small' }, 'Loading status…'));
+    const m = snap.main || {};
+    const sup = m.supervisor_health || {};
+    const ctx = snap.efficiency?.context || {};
+    const meters = snap.efficiency?.allowance?.meters || {};
+    const meterEntries = Object.entries(meters);
+    const topMeter = meterEntries.length ? meterEntries.reduce((a, b) => ((Number(b[1].percent) || 0) > (Number(a[1].percent) || 0) ? b : a)) : null;
+    const anyLimited = meterEntries.some(([, v]) => v.limited);
+    const g = snap.git_sync || {};
+    const gitAttention = !g.available || g.halted || g.overdue || ['blocked', 'error'].includes(g.effective_status || g.status);
+    const collectors = snap.collectors || {};
+    const unhealthy = Object.entries(collectors).filter(([, v]) => !v.healthy).map(([k]) => k);
+    const totalCollectors = Object.keys(collectors).length;
+    const state = m.operational_state || 'UNKNOWN';
+    return h('section', { class: 'status-strip', 'aria-label': 'At a glance' },
+      kpiItem('Agent', state, ['BLOCKED_REQUIRING_USER', 'STOPPED'].includes(state)),
+      kpiItem('Supervisor', sup.healthy ? 'healthy' : 'stale/unavailable', !sup.healthy),
+      kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90),
+      kpiItem('Allowance', topMeter ? `${topMeter[0]} ${topMeter[1].percent ?? '?'}% · resets ${topMeter[1].resets_at ? fmtRel(topMeter[1].resets_at) : '?'}` : 'unavailable',
+        anyLimited || (topMeter && (Number(topMeter[1].percent) || 0) >= 90)),
+      kpiItem('Git sync', g.available ? (g.effective_status || g.status || 'unknown') : 'unavailable', gitAttention),
+      kpiItem('Collectors', totalCollectors ? `${totalCollectors - unhealthy.length}/${totalCollectors} healthy${unhealthy.length ? ' — unhealthy: ' + unhealthy.join(', ') : ''}` : 'no data', unhealthy.length > 0));
+  }
+
+  function renderSectionNav() {
+    const links = [['section-overview', 'Overview'], ['section-efficiency', 'Context & allowance'], ['section-system', 'Git synchronization']];
+    return h('nav', { class: 'section-nav', 'aria-label': 'Home sections' },
+      links.map(([id, label]) => h('a', { class: 'section-link', href: '#' + id }, label)));
+  }
+
   async function submitControl(action, label) {
     if (S.controlBusy) return;
     if (action === 'stop_all' && !window.confirm('Stop everything now? This interrupts the session and cancels running research jobs.')) return;
@@ -1237,6 +1275,7 @@
     }
     clear(contentNode);
     if (!S.snapshot) {
+      contentNode.appendChild(renderStatusStrip());
       contentNode.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
       restoreScrollPositions(contentNode, savedScroll);
       return;
@@ -1245,6 +1284,8 @@
       contentNode.appendChild(renderTreeView());
       updateTreeTransform();
     } else {
+      contentNode.appendChild(renderStatusStrip());
+      contentNode.appendChild(renderSectionNav());
       const sections = [
         ['overview', 'Overview', renderOverview()],
         ['efficiency', 'Context & allowance', renderEfficiency()],
