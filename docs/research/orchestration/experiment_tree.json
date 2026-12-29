@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:59:37+00:00",
+  "updated_at": "2026-12-29T04:27:16+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5580,15 +5580,20 @@
       "kind": "experiment",
       "title": "Value a bingo relative to the play it replaces",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "success",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (bingo_access_residuals, search_choose_legacy), mitsake/scrabble_native/src/movegen.rs. Trigger when a future rack can bingo or make a strong ordinary play. Forecast surplus of best seven-tile action over best ordinary action including score, foregone leave and rival reply. Contrast fixed bonus at equal access.",
       "branch_reason": "E04 added 50 times access minus rack prior and barely changed conversions. Replace that bonus with a measured payoff channel over legal play, counting seven placed tiles regardless of word length. Main failure risk is that a premium ordinary play can dominate nominal access.",
       "gate": "Inherit ROOT. H at bag >=20, common legal reply and refill samples without replacement. Compare against binary access at matched rack potential, replace overlapping leave credit. Count misses, alternatives and concessions. Cut incremental score MAE 5%. Require F for transfer. Retain A141 gate. Fresh disjoint local development vs frozen control, lower held-out incremental-value error and positive spread, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. E04 changed decisions without increasing bingos. A rare conversion subtype cannot establish the net value of preservin",
-      "artifacts": [],
+      "summary": "Bingo-surplus pricing (equity + E[next-turn D]) on 60 fresh kept-span roots (1325110005-1325110532): transfer MAE reduction 21.58% PASS and F 1.315 PASS (15.161 vs fixed-bonus 19.332); spread candidate -28.636 vs control -29.489 and native -35.465, candidate-native CI [+1.941,+12.098] PASS; all 60 complete. Local gates passed; engine integration deferred (Python selector ~100s/root needs native implementation); no default change.",
+      "artifacts": [
+        "docs/research/discovery/CONVERT141_BINGO_2026-12-28.md",
+        "docs/research/discovery/CONVERT141_BINGO_PREREG_2026-12-28.md",
+        "docs/research/discovery/CONVERT141_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/convert141_bingo.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:16+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T04:27:16+00:00"
     },
     "CONVERT-142": {
       "id": "CONVERT-142",
@@ -29884,6 +29889,18 @@
       "node": "SPACE-140",
       "action": "update",
       "detail": "status=fail; Productive-hook renewal pricing (equity +0.5*E[net renewal over two rounds]) on 60 fresh scarce-hook roots (1322643001-1322643381): transfer MAE reduction 22.84"
+    },
+    {
+      "at": "2026-12-29T03:59:50+00:00",
+      "node": "CONVERT-141",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T04:27:16+00:00",
+      "node": "CONVERT-141",
+      "action": "update",
+      "detail": "status=success; Bingo-surplus pricing (equity + E[next-turn D]) on 60 fresh kept-span roots (1325110005-1325110532): transfer MAE reduction 21.58% PASS and F 1.315 PASS (15.161"
     }
   ]
 }
