@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T02:04:08+00:00",
+  "updated_at": "2026-12-29T02:10:21+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4905,15 +4905,20 @@
       "kind": "experiment",
       "title": "Price time until a rack can score normally again",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when legal maximum <=20 and multiple feasible leaves. Estimate restricted mean time to a legal 25-point play under each disposal and subtract foregone points until recovery. Contrast one-turn best-score forecasts.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that blocked boards can depress all racks equally.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Cut consecutive sub-20 turns 10%. Require F for transfer. Retain A111 gate. Fresh disjoint local development vs frozen control, fewer consecutive low scores and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Recovery-priced leave on 60 fresh weak-rack roots (1325326005-1325327258, bag>=20, max<=20), 12 selection/16 eval worlds: consecutive sub-20 candidate 1.0906 vs static control 1.1510 (reduction 5.25%, FAIL >=10%); transfer F 1.055 PASS; sub20 count 1.334 vs 1.396 PASS; spread candidate -34.410 vs control -35.255 and native -34.428 but candidate-native paired CI [-4.361,+4.378] lower>0 FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY111_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/RECOVERY111_PRICE_2026-12-28.md",
+        "docs/research/discovery/RECOVERY111_PRICE_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/recovery111_price.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:04:58+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T02:10:21+00:00"
     },
     "RECOVERY-112": {
       "id": "RECOVERY-112",
@@ -27174,6 +27179,18 @@
       "node": "VALUE-108",
       "action": "update",
       "detail": "status=fail; Selective rank-weighted randomized block (240 rows, ESS fraction .751 PASS) vs separate 240-row uniform block; four-fold cross-fitted ridge + logged 1/p residua"
+    },
+    {
+      "at": "2026-12-29T02:04:22+00:00",
+      "node": "RECOVERY-111",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T02:10:21+00:00",
+      "node": "RECOVERY-111",
+      "action": "update",
+      "detail": "status=fail; Recovery-priced leave on 60 fresh weak-rack roots (1325326005-1325327258, bag>=20, max<=20), 12 selection/16 eval worlds: consecutive sub-20 candidate 1.0906 vs"
     }
   ]
 }
