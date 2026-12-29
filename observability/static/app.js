@@ -968,10 +968,17 @@
   function treeStatusLabel(n) {
     const status = n.status || 'unknown';
     const summary = n.summary || '';
+    // Blocked because the Tier 0 feasibility census itself failed its frozen
+    // trigger (e.g. decision token blocked_tier0_*_infeasible) — not a
+    // parent-gate block, so register the Tier 0 failure alongside blocked.
+    if (status === 'blocked' && /blocked_tier0|tier_?0_[a-z_]*infeasible/i.test(summary)) {
+      return 'blocked (fail @ T0)';
+    }
     if (status === 'fail') {
       if (n.tier != null) return `fail @ T${n.tier}`;
       if (/tier\s*1/i.test(summary)) return 'fail @ T1';
       if (/tier\s*2/i.test(summary)) return 'fail @ T2';
+      if (/tier\s*0/i.test(summary)) return 'fail @ T0';
     }
     if (status === 'stopped') {
       if (n.tier != null) return `fail @ T${n.tier}`;
@@ -1010,8 +1017,9 @@
     }
     const n = selected;
     detail.appendChild(h('h2', null, n.title || n.id));
+    const statusLabel = treeStatusLabel(n);
     detail.appendChild(h('div', { class: 'pill-row' },
-      badge(treeStatusLabel(n), n.status === 'success' ? 'good' : (n.status === 'fail' ? 'bad' : (n.status === 'running' ? 'warn' : 'neutral'))),
+      badge(statusLabel, n.status === 'success' ? 'good' : ((n.status === 'fail' || statusLabel.includes('fail @')) ? 'bad' : (n.status === 'running' ? 'warn' : 'neutral'))),
       n.kind === 'root' ? badge('root', 'neutral') : badge(n.area || 'area', 'neutral'),
       (n.tier != null && n.status !== 'fail' && n.status !== 'stopped') ? badge('tier ' + n.tier, 'neutral') : null));
     detail.appendChild(kv([
@@ -1156,7 +1164,7 @@
       counts.set(label, cur);
     }
     const legend = h('div', { class: 'tree-legend' });
-    const statusOrder = ['proposed', 'running', 'success', 'fail @ T1', 'fail @ T2', 'fail', 'inconclusive', 'stopped (pre-run)', 'blocked', 'excluded'];
+    const statusOrder = ['proposed', 'running', 'success', 'fail @ T0', 'blocked (fail @ T0)', 'fail @ T1', 'fail @ T2', 'fail', 'inconclusive', 'stopped (pre-run)', 'blocked', 'excluded'];
     const allLabels = [...new Set([...statusOrder, ...counts.keys()])].filter(l => counts.has(l));
     for (const label of allLabels) {
       const entry = counts.get(label);

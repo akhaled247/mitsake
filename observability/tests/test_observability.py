@@ -605,6 +605,64 @@ class ScrollPreservationTests(unittest.TestCase):
         self.assertIn("restoreScrollPositions(contentNode, savedScroll)", app)
 
 
+class TreeStatusLabelTests(unittest.TestCase):
+    def test_blocked_tier0_failure_registers_fail_at_t0(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        status_order_line = next(line for line in app.splitlines() if "const statusOrder" in line)
+        self.assertIn("'fail @ T0'", status_order_line)
+        self.assertIn("'blocked (fail @ T0)'", status_order_line)
+        # Behavioral check: execute the extracted treeStatusLabel under Node.
+        start = app.index("function treeStatusLabel(n) {")
+        brace = app.index("{", start)
+        depth = 0
+        end = None
+        for i in range(brace, len(app)):
+            if app[i] == "{":
+                depth += 1
+            elif app[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        self.assertIsNotNone(end)
+        cases = [
+            # A117 pattern: Tier 0 census ran and missed its frozen trigger.
+            ({"status": "blocked", "tier": None,
+              "summary": "Tier 0 only (tiered protocol; no Tier 1). Fresh 1000-game census: "
+                         "5/1000 vs >=20 trigger. Decision blocked_tier0_opportunity_infeasible "
+                         "per frozen trigger; branch stopped."},
+             "blocked (fail @ T0)"),
+            # Other blocked nodes must stay plain blocked.
+            ({"status": "blocked", "tier": None,
+              "summary": "Full-panel feasibility blocked; transfer F undefined (0/0), not a fail."},
+             "blocked"),
+            ({"status": "blocked", "tier": None,
+              "summary": "Blocked by parent gate: persistence gate failed at census. No execution."},
+             "blocked"),
+            # Pre-run stops stay stopped (pre-run).
+            ({"status": "stopped", "tier": None, "summary": "Stopped pre-run; no new panel."},
+             "stopped (pre-run)"),
+            # Tiered fails, including a numeric Tier 0.
+            ({"status": "fail", "tier": 0, "summary": ""}, "fail @ T0"),
+            ({"status": "fail", "tier": 2, "summary": ""}, "fail @ T2"),
+            ({"status": "fail", "tier": None, "summary": "prune_tier1 screen failed"}, "fail @ T1"),
+            ({"status": "running", "tier": None, "summary": ""}, "running"),
+        ]
+        harness = (app[start:end] + "\nconst cases = " + json.dumps(cases) + ";\n"
+                   "for (const [input, expected] of cases) {\n"
+                   "  const got = treeStatusLabel(input);\n"
+                   "  if (got !== expected) { console.error(JSON.stringify({input, expected, got})); process.exit(1); }\n"
+                   "}\nconsole.log('ok');\n")
+        script = mk_temp() / "tree_status_label_harness.js"
+        script.write_text(harness, encoding="utf-8")
+        try:
+            proc = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=15)
+        except FileNotFoundError:
+            self.skipTest("node not available for JS behavioral test")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("ok", proc.stdout)
+
+
 class GitSyncObservabilityTests(unittest.TestCase):
     def test_collector_reads_state_missing_and_overdue(self):
         d = mk_temp()
