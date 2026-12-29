@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T04:31:58+00:00",
+  "updated_at": "2026-12-29T04:36:31+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5622,15 +5622,20 @@
       "kind": "experiment",
       "title": "Estimate the fragility of redundant bingo placements",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (bingo_access_residuals, search_choose_legacy), mitsake/scrabble_native/src/movegen.rs. Trigger when many seven-tile plays cross a common cell. Compute probability all bingo footprints fail after one legal reply. Contrast a count-based independence estimate on equal-count racks.",
       "branch_reason": "E04 added 50 times access minus rack prior and barely changed conversions. Replace that bonus with a measured payoff channel over legal play, counting seven placed tiles regardless of word length. Main failure risk is that a nominal blocker may itself open a better bingo line.",
       "gate": "Inherit ROOT. H at bag >=20, common legal reply and refill samples without replacement. Compare against binary access at matched rack potential, replace overlapping leave credit. Count misses, alternatives and concessions. Cut conversion Brier 5%. Require F for transfer. Retain A143 gate. Fresh disjoint local development vs frozen control, better realized conversion calibration and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. E04 changed decisions without increasing bingos. A rare conversion subtype cannot establish the net value of preservin",
-      "artifacts": [],
+      "summary": "Bingo-footprint fragility pricing (equity +20*P[convert within next2 own turns]) on 60 fresh fragile roots (1300201009-1300201210): transfer Brier reduction 18.61% PASS and F 1.229 PASS (0.1912 vs independence 0.2349); conversion candidate 0.3969 vs control 0.3948 PASS; spread +50.295 vs control +50.073 PASS but vs native +51.625 FAIL with CI [-6.182,+3.484] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/CONVERT143_FRAGILE_2026-12-28.md",
+        "docs/research/discovery/CONVERT143_FRAGILE_PREREG_2026-12-28.md",
+        "docs/research/discovery/CONVERT143_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/convert143_fragile.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:17+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T04:36:31+00:00"
     },
     "CONVERT-144": {
       "id": "CONVERT-144",
@@ -29918,6 +29923,18 @@
       "node": "CONVERT-142",
       "action": "update",
       "detail": "status=fail; Long-bingo yield pricing (equity + E[net long points over 4 plies], universe incl. all long plays) on 60 fresh long-play roots (1321459017-1321459978): transfer"
+    },
+    {
+      "at": "2026-12-29T04:32:12+00:00",
+      "node": "CONVERT-143",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T04:36:31+00:00",
+      "node": "CONVERT-143",
+      "action": "update",
+      "detail": "status=fail; Bingo-footprint fragility pricing (equity +20*P[convert within next2 own turns]) on 60 fresh fragile roots (1300201009-1300201210): transfer Brier reduction 18."
     }
   ]
 }
