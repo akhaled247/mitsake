@@ -241,6 +241,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
     )
     parser.add_argument(
+        "--search-a104-td-afterstate",
+        action="store_true",
+    )
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
@@ -728,6 +732,7 @@ def main(argv: list[str] | None = None) -> int:
     search_g01_same_score_geometry = bool(args.search_g01_same_score_geometry)
     search_a101_paired_advantage = bool(args.search_a101_paired_advantage)
     search_a102_direct_match_equity = bool(args.search_a102_direct_match_equity)
+    search_a104_td_afterstate = bool(args.search_a104_td_afterstate)
     if (
         not 0 <= search_bagless_wdl_certification_min_tiles
         <= search_bagless_wdl_certification_max_tiles <= 14
@@ -989,6 +994,7 @@ def main(argv: list[str] | None = None) -> int:
             search_g01_same_score_geometry=search_g01_same_score_geometry,
             search_a101_paired_advantage=search_a101_paired_advantage,
             search_a102_direct_match_equity=search_a102_direct_match_equity,
+            search_a104_td_afterstate=search_a104_td_afterstate,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -1109,6 +1115,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_g01_same_score_geometry"] = search_g01_same_score_geometry
     report["search_a101_paired_advantage"] = search_a101_paired_advantage
     report["search_a102_direct_match_equity"] = search_a102_direct_match_equity
+    report["search_a104_td_afterstate"] = search_a104_td_afterstate
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

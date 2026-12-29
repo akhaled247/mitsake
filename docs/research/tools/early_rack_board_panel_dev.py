@@ -30,6 +30,7 @@ def parse_args():
     p.add_argument("--g01-geometry", action="store_true")
     p.add_argument("--a101-paired-advantage", action="store_true")
     p.add_argument("--a102-direct-match-equity", action="store_true")
+    p.add_argument("--a104-td-afterstate", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -73,6 +74,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-a101-paired-advantage"]
     elif args.a102_direct_match_equity:
         candidate = ["--search-a102-direct-match-equity"]
+    elif args.a104_td_afterstate:
+        candidate = ["--search-a104-td-afterstate"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -229,6 +232,17 @@ def aggregate(args):
             "cand_a102_elapsed_ms": add(cand, "a102_elapsed_ms"),
             "ctrl_a102_active": int(add(ctrl, "a102_active")),
             "ctrl_a102_changed_vs_native": int(add(ctrl, "a102_changed_vs_native")),
+            "cand_a104_eligible": int(add(cand, "a104_eligible")),
+            "cand_a104_active": int(add(cand, "a104_active")),
+            "cand_a104_fallbacks": int(add(cand, "a104_fallbacks")),
+            "cand_a104_candidates": int(add(cand, "a104_candidates")),
+            "cand_a104_changed_vs_native": int(add(cand, "a104_changed_vs_native")),
+            "cand_a104_selected_not_equity_top": int(add(cand, "a104_selected_not_equity_top")),
+            "cand_a104_score_guard_overrides": int(add(cand, "a104_score_guard_overrides")),
+            "cand_a104_selected_model_score_sum": add(cand, "a104_selected_model_score_sum"),
+            "cand_a104_elapsed_ms": add(cand, "a104_elapsed_ms"),
+            "ctrl_a104_active": int(add(ctrl, "a104_active")),
+            "ctrl_a104_changed_vs_native": int(add(ctrl, "a104_changed_vs_native")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -390,6 +404,28 @@ def aggregate(args):
             if sum(r["cand_decisions"] for r in rows) else None
         ),
         "a102_direct_match_equity": bool(args.a102_direct_match_equity),
+        "cand_a104_eligible_total": sum(r["cand_a104_eligible"] for r in rows),
+        "cand_a104_active_total": sum(r["cand_a104_active"] for r in rows),
+        "cand_a104_fallbacks_total": sum(r["cand_a104_fallbacks"] for r in rows),
+        "cand_a104_candidates_total": sum(r["cand_a104_candidates"] for r in rows),
+        "cand_a104_changed_vs_native_total": sum(r["cand_a104_changed_vs_native"] for r in rows),
+        "cand_a104_selected_not_equity_top_total": sum(r["cand_a104_selected_not_equity_top"] for r in rows),
+        "cand_a104_score_guard_overrides_total": sum(r["cand_a104_score_guard_overrides"] for r in rows),
+        "cand_a104_selected_model_score_sum": round(sum(r["cand_a104_selected_model_score_sum"] for r in rows), 6),
+        "cand_a104_elapsed_ms_total": round(sum(r["cand_a104_elapsed_ms"] for r in rows), 3),
+        "ctrl_a104_active_total": sum(r["ctrl_a104_active"] for r in rows),
+        "ctrl_a104_changed_vs_native_total": sum(r["ctrl_a104_changed_vs_native"] for r in rows),
+        "cand_a104_switch_rate_eligible": (
+            sum(r["cand_a104_changed_vs_native"] for r in rows)
+            / sum(r["cand_a104_active"] for r in rows)
+            if sum(r["cand_a104_active"] for r in rows) else None
+        ),
+        "cand_a104_all_turn_coverage": (
+            sum(r["cand_a104_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "a104_td_afterstate": bool(args.a104_td_afterstate),
         "cand_mlmc_switch_rate_eligible": (
             sum(r["cand_mlmc_changed_vs_native"] for r in rows)
             / sum(r["cand_mlmc_active"] for r in rows)

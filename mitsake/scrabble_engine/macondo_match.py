@@ -145,6 +145,7 @@ def _search_agent(
     g01_same_score_geometry: bool = False,
     a101_paired_advantage: bool = False,
     a102_direct_match_equity: bool = False,
+    a104_td_afterstate: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -246,6 +247,7 @@ def _search_agent(
         g01_same_score_geometry=g01_same_score_geometry,
         a101_paired_advantage=a101_paired_advantage,
         a102_direct_match_equity=a102_direct_match_equity,
+        a104_td_afterstate=a104_td_afterstate,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -364,6 +366,7 @@ def play_search_vs_macondo(
     search_g01_same_score_geometry: bool = False,
     search_a101_paired_advantage: bool = False,
     search_a102_direct_match_equity: bool = False,
+    search_a104_td_afterstate: bool = False,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -532,6 +535,7 @@ def play_search_vs_macondo(
         g01_same_score_geometry=search_g01_same_score_geometry,
         a101_paired_advantage=search_a101_paired_advantage,
         a102_direct_match_equity=search_a102_direct_match_equity,
+        a104_td_afterstate=search_a104_td_afterstate,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,
