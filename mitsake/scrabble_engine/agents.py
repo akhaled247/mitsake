@@ -516,6 +516,7 @@ class SearchAgent:
         a104_td_afterstate: bool = False,
         a105_sparse_pairs: bool = False,
         a106_future_points: bool = False,
+        a107_policy_distill: bool = False,
         g01_same_score_geometry: bool = False,
         a103_quantile_forecast: bool = False,
     ) -> None:
@@ -2026,6 +2027,49 @@ class SearchAgent:
                 "a106_future_points requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
+        if a107_policy_distill and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or reply_counter_exposure
+            or bingo_access_residual
+            or mlmc_turn_pair
+            or a101_paired_advantage
+            or a102_direct_match_equity
+            or a104_td_afterstate
+            or a105_sparse_pairs
+            or a106_future_points
+            or g01_same_score_geometry
+            or a103_quantile_forecast
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "a107_policy_distill requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
         if g01_same_score_geometry and (
             not rust_engine_enabled()
             or rollout_depth != 1
@@ -2172,6 +2216,7 @@ class SearchAgent:
         self.a104_td_afterstate = bool(a104_td_afterstate)
         self.a105_sparse_pairs = bool(a105_sparse_pairs)
         self.a106_future_points = bool(a106_future_points)
+        self.a107_policy_distill = bool(a107_policy_distill)
         self.g01_same_score_geometry = bool(g01_same_score_geometry)
         self.a103_quantile_forecast = bool(a103_quantile_forecast)
         self.candidates = candidates
@@ -2484,6 +2529,15 @@ class SearchAgent:
         self.cumulative_a106_score_guard_overrides = 0
         self.cumulative_a106_selected_model_score_sum = 0.0
         self.cumulative_a106_elapsed_ms = 0.0
+        self.cumulative_a107_eligible = 0
+        self.cumulative_a107_active = 0
+        self.cumulative_a107_fallbacks = 0
+        self.cumulative_a107_candidates = 0
+        self.cumulative_a107_changed_vs_native = 0
+        self.cumulative_a107_selected_not_equity_top = 0
+        self.cumulative_a107_score_guard_overrides = 0
+        self.cumulative_a107_selected_model_score_sum = 0.0
+        self.cumulative_a107_elapsed_ms = 0.0
         self.cumulative_g01_eligible = 0
         self.cumulative_g01_active = 0
         self.cumulative_g01_fallbacks = 0
@@ -3019,6 +3073,24 @@ class SearchAgent:
                 stats.a106_selected_model_score
             )
         self.cumulative_a106_elapsed_ms += stats.a106_elapsed_ms
+        self.cumulative_a107_eligible += int(stats.a107_eligible)
+        self.cumulative_a107_active += int(stats.a107_active)
+        self.cumulative_a107_fallbacks += int(stats.a107_fallback)
+        self.cumulative_a107_candidates += int(stats.a107_candidates)
+        if stats.a107_active:
+            self.cumulative_a107_changed_vs_native += int(
+                stats.a107_changed_vs_native
+            )
+            self.cumulative_a107_selected_not_equity_top += int(
+                stats.a107_selected_not_equity_top
+            )
+            self.cumulative_a107_score_guard_overrides += int(
+                stats.a107_score_guard_overrides
+            )
+            self.cumulative_a107_selected_model_score_sum += float(
+                stats.a107_selected_model_score
+            )
+        self.cumulative_a107_elapsed_ms += stats.a107_elapsed_ms
         self.cumulative_g01_eligible += int(stats.g01_eligible)
         self.cumulative_g01_active += int(stats.g01_active)
         self.cumulative_g01_fallbacks += int(stats.g01_fallback)
@@ -4738,6 +4810,60 @@ class SearchAgent:
         except Exception:
             return abort()
 
+    def _apply_a107_policy_distill(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        from .a107_distill_model import distill_score, load_candidate_weights
+        from .native_bridge import native_rank_search_candidates
+
+        stats.a107_eligible = True
+        t0 = time.perf_counter()
+
+        def abort() -> Move:
+            stats.a107_fallback = True
+            stats.a107_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+
+        try:
+            weights = load_candidate_weights()
+            support = [
+                m
+                for m in native_rank_search_candidates(
+                    view,
+                    candidates=self.candidates,
+                    candidate_pool=self.candidate_pool,
+                )
+                if m.kind == "play"
+            ]
+            if not support:
+                return abort()
+            floor = int(support[0].score)
+            eligible = [i for i, m in enumerate(support) if int(m.score) >= floor]
+            if not eligible:
+                return abort()
+            scores = {i: distill_score(weights, view, support[i]) for i in eligible}
+            best_index = max(eligible, key=lambda i: (scores[i], -i))
+            chosen = support[best_index]
+
+            def same_move(left: Move, right: Move) -> bool:
+                return (
+                    left.kind == right.kind
+                    and left.placements == right.placements
+                    and tuple(sorted(left.exchange))
+                    == tuple(sorted(right.exchange))
+                )
+
+            stats.a107_active = True
+            stats.a107_candidates = len(support)
+            stats.a107_changed_vs_native = not same_move(chosen, native_move)
+            stats.a107_selected_not_equity_top = not same_move(chosen, support[0])
+            stats.a107_score_guard_overrides = 0
+            stats.a107_selected_model_score = float(scores[best_index])
+            stats.a107_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return chosen
+        except Exception:
+            return abort()
+
     def _apply_a103_quantile_forecast(
         self, view: PublicView, native_move: Move, stats: SearchStats, started: float
     ) -> Move:
@@ -5619,6 +5745,15 @@ class SearchAgent:
                 and move is not None
             ):
                 move = self._apply_a106_future_points(
+                    view, move, stats, started
+                )
+            if (
+                self.a107_policy_distill
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+                and move is not None
+            ):
+                move = self._apply_a107_policy_distill(
                     view, move, stats, started
                 )
             if (

@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T18:00:00+00:00",
+  "updated_at": "2026-12-29T20:16:00+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -648,14 +648,17 @@
       "kind": "experiment",
       "title": "Policy disagreement distillation",
       "area": "early_midgame_eval",
-      "status": "running",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Distill stable action rankings from independent expensive continuation policies with conflicting labels abstained.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, held-out pair accuracy up and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Distilled agreement labels on 60 train roots/148 agreed pairs (92 abstained). Holdout 60 roots/150 agreed pairs: pair accuracy 0.5067 vs static-equity control 0.5733 (delta -0.0439 CI [-0.1228,+0.0351]); eval MP candidate 0.4635 vs native 0.4552 (+0.0083 CI [-0.0104,+0.0292]) and control 0.4625; accuracy and MP CI gates failed. No integration/clocks/panel; closed.",
+      "summary": "Full Protocol P panel (160 fresh clusters 1455000001-1455000160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.36719 vs control 0.44688 (delta -0.07969 CI [-0.14219,-0.01719] FAIL >0); paired spread -22.072 CI [-33.603,-10.522] FAIL >=0 (both CIs entirely below zero: significant harm); activation 809/2581=31.3% PASS, fallbacks 1, all 160 clusters valid, max overrun 0ms, arms differ only in A107 flag. Observed paired SDs MP 0.406/spread 74.1 (MDE 0.090MP/16.4pts). Full-experiment gates failed; candidate stays default-off; closed fail without retuning.",
       "artifacts": [
         "docs/research/discovery/A107_DISTILL_2026-12-28.md",
         "docs/research/discovery/A107_DISTILL_PREREG_2026-12-28.md",
+        "docs/research/discovery/A107_FULL_PANEL_2026-12-29.md",
+        "docs/research/discovery/A107_FULL_PANEL_PREREG_2026-12-29.md",
+        "docs/research/discovery/A107_FULL_PANEL_RESULTS_2026-12-29.json",
         "docs/research/discovery/A107_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A107_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A107_TRAINING_EVIDENCE_2026-12-28.json",
@@ -665,7 +668,7 @@
         "VALUE-107"
       ],
       "created_at": "2026-12-28T13:31:36+00:00",
-      "updated_at": "2026-12-29T17:46:06+00:00"
+      "updated_at": "2026-12-29T20:16:00+00:00"
     },
     "A108": {
       "id": "A108",
@@ -30935,6 +30938,12 @@
       "node": "A107",
       "action": "update",
       "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T20:16:00+00:00",
+      "node": "A107",
+      "action": "update",
+      "detail": "status=fail; Full Protocol P panel (160 fresh clusters 1455000001-1455000160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.36719 vs control 0.44"
     }
   ]
 }

@@ -148,6 +148,7 @@ def _search_agent(
     a104_td_afterstate: bool = False,
     a105_sparse_pairs: bool = False,
     a106_future_points: bool = False,
+    a107_policy_distill: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -252,6 +253,7 @@ def _search_agent(
         a104_td_afterstate=a104_td_afterstate,
         a105_sparse_pairs=a105_sparse_pairs,
         a106_future_points=a106_future_points,
+        a107_policy_distill=a107_policy_distill,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -373,6 +375,7 @@ def play_search_vs_macondo(
     search_a104_td_afterstate: bool = False,
     search_a105_sparse_pairs: bool = False,
     search_a106_future_points: bool = False,
+    search_a107_policy_distill: bool = False,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -544,6 +547,7 @@ def play_search_vs_macondo(
         a104_td_afterstate=search_a104_td_afterstate,
         a105_sparse_pairs=search_a105_sparse_pairs,
         a106_future_points=search_a106_future_points,
+        a107_policy_distill=search_a107_policy_distill,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,
