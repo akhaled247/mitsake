@@ -29,6 +29,20 @@ work items for this session until all options are exhausted.
    safeguard rules. Do not add new experiment nodes or choose a different
    direction on your own; record a `blocked` status with the reason and move to
    the next node if a node cannot be executed safely or unambiguously.
+2a. **Full-fledged experiment requirement (owner directive, 2026-12-29).**
+   Every node must be tested with a full-fledged experiment comparable to the
+   pre-Astra protocol—not closed from a small local screen with wide intervals.
+   Use a fresh-local paired seat-swapped Macondo full-game panel with matched
+   or disclosed fair clocks, prospective sample-size/power justification for a
+   meaningful target effect, predeclared gates, and complete artifact/audit
+   reporting. Local calibration/root/static-world/feasibility diagnostics are
+   design or sanity checks only; they may not decide a node's fate. If a local
+   screen fails or is ambiguous, record `inconclusive` (or `blocked` with reason)
+   and proceed to the full experiment—only a full experiment gate (or an
+   explicitly documented feasibility/safety restriction approved by the owner)
+   may mark a node `fail`/closed. Reopened small-screen nodes must be given the
+   full experiment treatment; if a node cannot fit a valid full experiment,
+   mark it `blocked`/`inconclusive`, not `fail`.
 3. Record the result with
    `experiment_tree.py update --id <ID> --status <success|fail|inconclusive|stopped|blocked|excluded> --summary "..."`
    and attach artifact paths. Keep exactly one node active (`running`) at a
