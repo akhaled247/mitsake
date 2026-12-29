@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T20:20:54+00:00",
+  "updated_at": "2026-12-29T20:24:57+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -734,24 +734,28 @@
       "kind": "experiment",
       "title": "Value shrinkage by novelty",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Interpolate game-trained afterstate utility with native equity by out-of-support distance from training states.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, reduce rare-state regret without increasing overall regret, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Novelty-shrunk utility on 300 fresh games/4,941 states (d0 .448). 80 roots/16 eval worlds: rare regret 14.231 vs unshrunk 14.091 (+0.141 CI [-3.497,+4.269]); overall regret 18.466 vs 18.284 (+.181); eval spread candidate -27.840 vs native -27.638 (-.202 CI [-5.367,+4.741]); all gates failed. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1467000001-1467000260), activation 100%, switches vs native 66/120=55.0%, select 435ms mean/max 1493ms, 0 slow roots. Tier1 (120 roots x16 eval worlds, all-six regret): rare-regret delta -4.081 CI [-8.841,+0.159], overall regret delta -0.891 CI [-3.042,+1.303] (regret legs pass on points), but delta spread cand-native -1.993 CI [-5.340,+1.415] — CI upper below +2.0 MEME, the predeclared futility trigger; delta MP -0.01432. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A110_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A110_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A110_SHRINKAGE_2026-12-28.md",
         "docs/research/discovery/A110_SHRINKAGE_PREREG_2026-12-28.md",
+        "docs/research/discovery/A110_TIER01_2026-12-29.md",
+        "docs/research/discovery/A110_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A110_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A110_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a110_shrink.py"
+        "docs/research/discovery/tools/a110_shrink.py",
+        "docs/research/discovery/tools/a110_tier01.py"
       ],
       "children": [
         "VALUE-110"
       ],
       "created_at": "2026-12-28T13:31:36+00:00",
-      "updated_at": "2026-12-29T05:01:39+00:00"
+      "updated_at": "2026-12-29T20:24:57+00:00"
     },
     "A111": {
       "id": "A111",
@@ -30976,6 +30980,18 @@
       "node": "A109",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1464000001-1464000240), activation 100%, switches 53/120=44.2%"
+    },
+    {
+      "at": "2026-12-29T20:21:08+00:00",
+      "node": "A110",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T20:24:57+00:00",
+      "node": "A110",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1467000001-1467000260), activation 100%, switches vs native 66"
     }
   ]
 }
