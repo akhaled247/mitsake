@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T02:32:37+00:00",
+  "updated_at": "2026-12-29T02:36:38+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5007,15 +5007,20 @@
       "kind": "experiment",
       "title": "Expire a leave when its last useful partner disappears",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when a retained fragment needs a nearly exhausted letter class. Compute chance of seeing a productive complement before the fragment breaks up, conditional on alternative completions. Compare to timeless pair synergy.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that the board can supply an equivalent through-letter.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Lower regret 5% in low-supply strata with no reversal in high supply. Require F for transfer. Retain A115 gate. Fresh disjoint local development vs frozen control, held-out continuation regret down and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Leave-expiry pricing (equity - 3*E[uncompleted need-turns over 3 own turns]) on 80 fresh need-fragment roots (1321840013-1321840923): transfer F 2.768 PASS; low-supply regret 22.434 vs control 24.132 (reduction 7.03% PASS >=5%), high-supply 15.040 vs 16.506 no reversal PASS, overall regret 18.552 vs 20.128 PASS; spread -11.298 vs native -12.825 point up but candidate-native CI [-2.802,+5.891] lower>0 FAIL; all 80 complete. Retained CI gate failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY115_EXPIRE_2026-12-28.md",
+        "docs/research/discovery/RECOVERY115_EXPIRE_PREREG_2026-12-28.md",
+        "docs/research/discovery/RECOVERY115_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/recovery115_expire.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:01+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T02:36:38+00:00"
     },
     "RECOVERY-116": {
       "id": "RECOVERY-116",
@@ -27284,6 +27289,18 @@
       "node": "RECOVERY-114",
       "action": "update",
       "detail": "status=fail; Expensive-tile carrying-cost pricing (equity - 0.30*E[stranded face-turns over 3 own turns]) on 60 fresh roots (1379834062-1379835582): transfer F 7.654 PASS (M"
+    },
+    {
+      "at": "2026-12-29T02:32:49+00:00",
+      "node": "RECOVERY-115",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T02:36:38+00:00",
+      "node": "RECOVERY-115",
+      "action": "update",
+      "detail": "status=fail; Leave-expiry pricing (equity - 3*E[uncompleted need-turns over 3 own turns]) on 80 fresh need-fragment roots (1321840013-1321840923): transfer F 2.768 PASS; low"
     }
   ]
 }
