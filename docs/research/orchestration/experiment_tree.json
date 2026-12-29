@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:11:57+00:00",
+  "updated_at": "2026-12-29T03:14:18+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -546,7 +546,8 @@
         "Q-OFFSET",
         "Q-SUCCESSOR",
         "PIVOT",
-        "BURST"
+        "BURST",
+        "SEVENVALUE"
       ],
       "created_at": "2026-12-28T13:31:35+00:00",
       "updated_at": "2026-12-28T15:29:05+00:00"
@@ -2627,7 +2628,8 @@
         "docs/research/discovery/tools/a188_shadow.py"
       ],
       "children": [
-        "PRICE-188"
+        "PRICE-188",
+        "KEEPCHOICE"
       ],
       "created_at": "2026-12-28T13:33:40+00:00",
       "updated_at": "2026-12-28T18:59:03+00:00"
@@ -5179,15 +5181,20 @@
       "kind": "experiment",
       "title": "Cash premiums before the board spends them",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when several exposed multipliers and a slow attractive keep. Estimate first-use time of reachable premium squares by either seat and depreciate waits by survival. Contrast persistent premium inventory.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that occupied premiums may simply shift scores to another lane.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Gain one net multiplier point over four plies. Require F for transfer. Retain A123 gate. Fresh disjoint local development vs frozen control, higher multiplier points captured and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Premium first-use survival pricing (equity + discounted 4-ply net multiplier) on 60 fresh exposed-premium roots (1374354015-1374354482): transfer F 4.062 PASS (MSE 6.341 vs persistent-inventory 25.758); net multiplier candidate +0.717 vs control -0.403 (gain +1.120 PASS >=1) and actor points 6.832 vs 5.970 PASS, but eval MP 0.38229 vs native 0.39375 FAIL with candidate-native MP CI [-0.03906,+0.01510] FAIL; all 60 complete. Retained MP gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO123_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO123_PREMIUM_2026-12-28.md",
+        "docs/research/discovery/TEMPO123_PREMIUM_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo123_premium.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:06+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:14:18+00:00"
     },
     "TEMPO-124": {
       "id": "TEMPO-124",
@@ -7501,7 +7508,9 @@
       "gate": "Inherit ROOT. H on fresh initial deals or first replies as specified, independent seat swaps. Pair equivalent placements where available, stratify score and leave otherwise. Compare turn-four net then all-game MP, never discard untriggered starts. Cut turn-four net regret 10%. Require F for transfer. Retain A406 gate. Fresh disjoint local development vs frozen control, lower net regret by turn four and spread up, parity and clean matched clocks.",
       "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by AXIS in portfolio triage. Orientation can make the same opening look like two strategies or collapse distinct word directions. Establish valid equ",
       "artifacts": [],
-      "children": [],
+      "children": [
+        "OPENMIX"
+      ],
       "created_at": "2026-12-28T14:12:23+00:00",
       "updated_at": "2026-12-28T15:06:45+00:00"
     },
@@ -7581,7 +7590,9 @@
       "gate": "Inherit ROOT. H on initial public histories through two own turns. Compare legal alternatives with physical draw-before-return, correct zero count and single center premium use. Pair initial deals and report seat strata as well as overall outcomes. Cut initial exchange regret 10% against both alternatives. Require F for transfer. Retain A411 gate. Fresh disjoint local development vs frozen control, lower first-play exchange regret and MP up, parity and clean matched clocks.",
       "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by AXIS in portfolio triage. First-seat opportunity and rack quality differ. Small opening subgroups offer little independent information until cente",
       "artifacts": [],
-      "children": [],
+      "children": [
+        "TRADEMARGIN"
+      ],
       "created_at": "2026-12-28T14:12:26+00:00",
       "updated_at": "2026-12-28T15:06:45+00:00"
     },
@@ -8671,7 +8682,8 @@
       "artifacts": [],
       "children": [
         "CREDIT-BATCH",
-        "CREDIT-RECOURSE"
+        "CREDIT-RECOURSE",
+        "CONTEST"
       ],
       "created_at": "2026-12-28T14:54:44+00:00",
       "updated_at": "2026-12-28T14:54:44+00:00"
@@ -16660,6 +16672,525 @@
       "children": [],
       "created_at": "2026-12-29T03:11:14+00:00",
       "updated_at": "2026-12-29T03:11:14+00:00"
+    },
+    "SEVENVALUE": {
+      "id": "SEVENVALUE",
+      "parent": "A103",
+      "kind": "experiment",
+      "title": "Does the premium on rarer bingos survive counting every turn?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). Replace a conditional mean comparison with per-turn contributions of seven-tile base points, bonus incidence and all ordinary points. Test predictions of paired differences against bingo frequency alone and undivided quantiles. The archival conditional mean gain can coexist with fewer bingo points per play.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=3% lower paired total score MSE against both controls and >=55% correct net contrast signs. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if the bonus incidence loss outweighs base points or better accounting cannot distinguish actions.",
+      "artifacts": [],
+      "children": [
+        "SEVENVALUE-TAKE",
+        "SEVENVALUE-SORT",
+        "SEVENVALUE-MIXTURE"
+      ],
+      "created_at": "2026-12-29T03:12:02+00:00",
+      "updated_at": "2026-12-29T03:12:02+00:00"
+    },
+    "SEVENVALUE-TAKE": {
+      "id": "SEVENVALUE-TAKE",
+      "parent": "SEVENVALUE",
+      "kind": "experiment",
+      "title": "Disentangle legal supply from voluntary bingo uptake",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). In simulated acting views log whether a seven exists, whether one is played and the score forgone for the best ordinary option. Randomize continuation between free choice and mandatory best seven when available. Compare marginal points per assigned root.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=5% of feasible cases decline under free choice and >=0.75 point net difference on roots with competing alternatives with replicated sign. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if near-universal uptake means the apparent premium reflects availability, or the responder exploits forced play.",
+      "artifacts": [],
+      "children": [
+        "SEVENVALUE-INCREMENT"
+      ],
+      "created_at": "2026-12-29T03:12:02+00:00",
+      "updated_at": "2026-12-29T03:12:02+00:00"
+    },
+    "SEVENVALUE-INCREMENT": {
+      "id": "SEVENVALUE-INCREMENT",
+      "parent": "SEVENVALUE-TAKE",
+      "kind": "experiment",
+      "title": "Estimate the value of a seven relative to the best ordinary alternative",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). For the next acting rack pair the best seven with the best nonseven on the same board. Assign both in separate continuations and estimate opportunity-weighted excess through the rival turn, using zero when no seven exists. Benchmark gross seven contribution.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=3% lower paired net contrast MSE and a positive excess estimate after paying lost leave and response cost. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if high-scoring bingos occur on boards where ordinary plays also score exceptionally well.",
+      "artifacts": [],
+      "children": [
+        "SEVENVALUE-BACKSTOP"
+      ],
+      "created_at": "2026-12-29T03:12:04+00:00",
+      "updated_at": "2026-12-29T03:12:04+00:00"
+    },
+    "SEVENVALUE-BACKSTOP": {
+      "id": "SEVENVALUE-BACKSTOP",
+      "parent": "SEVENVALUE-INCREMENT",
+      "kind": "experiment",
+      "title": "Avoid paying twice for a bingo that displaces a strong ordinary play",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). Use only the excess over the ordinary alternative in the continuation forecast. Preserve the ordinary fallback and its probability on all paths. Compare with gross expected bingo points and integrated A103 at unchanged candidate support.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=1 point better two-turn net on eligible roots with no rise in forgone high-value sevens. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if the ordinary baseline already includes bingo optionality or noisy candidate maxima erase the gain.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:04+00:00",
+      "updated_at": "2026-12-29T03:12:04+00:00"
+    },
+    "SEVENVALUE-SORT": {
+      "id": "SEVENVALUE-SORT",
+      "parent": "SEVENVALUE",
+      "kind": "experiment",
+      "title": "Distinguish drawing a stronger word from having more ways to place it",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). Partition legal sevens by newly spent multiset and resulting word. Compare the distribution of best scores with one uniformly selected placement per word in simulated views. Predict the incremental spread from placement choice above word availability.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=1 point placement benefit per available world and >=2% lower public seven contribution MSE beyond word counts. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if one flexible word dominates, duplicate representations inflate placement multiplicity or through letters confound the grouping.",
+      "artifacts": [],
+      "children": [
+        "SEVENVALUE-CROSS",
+        "SEVENVALUE-GAIN"
+      ],
+      "created_at": "2026-12-29T03:12:05+00:00",
+      "updated_at": "2026-12-29T03:12:05+00:00"
+    },
+    "SEVENVALUE-CROSS": {
+      "id": "SEVENVALUE-CROSS",
+      "parent": "SEVENVALUE-SORT",
+      "kind": "experiment",
+      "title": "Locate bingo value hidden by binary premium and cross flags",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). For the same legal word decompose placement score range into reused letters, multiplier increments and perpendicular words. Compare expected excess over the cheapest placement with any-premium and any-cross flags, both weak archival separators.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require exact score reconstruction and >=3% held-out reduction in excess prediction MAE with prospective public contribution gain. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if the mean difference comes from different words or one lexicon-specific extension.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:05+00:00",
+      "updated_at": "2026-12-29T03:12:05+00:00"
+    },
+    "SEVENVALUE-GAIN": {
+      "id": "SEVENVALUE-GAIN",
+      "parent": "SEVENVALUE-SORT",
+      "kind": "experiment",
+      "title": "Reserve value for routing a future seven around a costly reply",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). When two future placements of a seven exist, measure the difference between highest gross and best reply-adjusted placement after charging the points given up. Propagate only this recourse differential to early keep choice, ablate to gross-best.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=0.75 point increase in realized net on eligible assignments and no fall in overall next-turn contribution. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if a hypothetical choice depends on a hidden opponent rack or the continuation never selects the forecast route.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:07+00:00",
+      "updated_at": "2026-12-29T03:12:07+00:00"
+    },
+    "SEVENVALUE-MIXTURE": {
+      "id": "SEVENVALUE-MIXTURE",
+      "parent": "SEVENVALUE",
+      "kind": "experiment",
+      "title": "Is the quantile error concentrated at the bonus discontinuity?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). Estimate ordinary and seven conditional final-margin distributions with prospective public incidence weights. Reconstruct the mixture CDF before inversion and compare to single A103 quantiles at the win threshold. Include ties explicitly.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=2% lower held-out CRPS and lower paired win-probability difference error with calibrated tie mass. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if sparse conditional tails or selection by the continuation spoil the mixture even when global calibration improves.",
+      "artifacts": [],
+      "children": [
+        "SEVENVALUE-SWITCH"
+      ],
+      "created_at": "2026-12-29T03:12:07+00:00",
+      "updated_at": "2026-12-29T03:12:07+00:00"
+    },
+    "SEVENVALUE-SWITCH": {
+      "id": "SEVENVALUE-SWITCH",
+      "parent": "SEVENVALUE-MIXTURE",
+      "kind": "experiment",
+      "title": "Use a distributional change only when the bonus moves probability across a tie",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/value_conversion_model.py (post_reply_features). At guard-compliant disagreements replace A103 integrated utility by mixture win plus half tie probability only if removing the estimated bonus component for attribution reverses the preference. Compare against unrestricted mixture and A103.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Seven-tile plays 1221/6906 vs 1084/5739, conditional score +2.15 [0.77,3.47], frequency -1.21 pp. A103 local MP +0.01172 vs native, A149 better Brier but MP -0.0135, E04 535 vs 536 bingos. Archival correlation is noncausal. Randomize guarded early alternatives on new roots. Pair coherent worlds, evaluate next own turn and settlement independently. Use seven physical placements, zero contribution on other turns and separate terminal states. Compare to frozen A103 and KLV, never train on conditional human choices.",
+      "gate": "Require >=55% directional correctness on independently scored disagreements and no decrease on predeclared trailing stratum. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely opportunities in 10-25% of replies, lower realized leverage. Target +0.01 to +0.02 MP if incremental net ranks persist. At most three finalists and eight selection worlds, 400 ms incremental. Native fallback on truncation or missing support. Reject if crossing the threshold reflects interpolation artifacts, many tied outcomes or a different continuation policy.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:08+00:00",
+      "updated_at": "2026-12-29T03:12:08+00:00"
+    },
+    "KEEPCHOICE": {
+      "id": "KEEPCHOICE",
+      "parent": "A188",
+      "kind": "experiment",
+      "title": "Is higher retention just a lack of worthwhile spending opportunities?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility). Decompose occupancy-weighted retention into forced keep, forced spend and discretionary choice using the complete legal support and then the native slate. Compare two-turn net contrasts with a held-tile indicator after controlling for best spend opportunity.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. At least one S retained when held +3.49 pp overall (interval includes zero), CSW15+ +5.96 [0.54,11.18], blank +4.44 [-0.99,9.65]. M1476 already retains both more often. A188 switched 0/60 vs control, RECOVERY-116 surplus -0.193. Archival correlation is noncausal. In new acting views identify whether both spend and keep are feasible inside the guard before choosing. Pair assignments, score immediate sacrifice and match length and exposure. Stratify physical duplicates and separate represented letters from blanks.",
+      "gate": "Require >=10% of held roots discretionary and >=3% lower held-out paired net MSE over any-retained plus KLV. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect S or blank choices on 5-20% of early roots. An indiscriminate incentive could lose MP. Target +0.005-0.015 MP from correcting actual opportunity costs. At most six legal pairs and eight common selection worlds, 300 ms extra. Use native if support, parity or clock fails. Reject if the leave table already prices the decision or apparent discretion reflects actions the guard forbids.",
+      "artifacts": [],
+      "children": [
+        "KEEPCHOICE-SECOND",
+        "KEEPCHOICE-SUBSTITUTE",
+        "KEEPCHOICE-TENDER"
+      ],
+      "created_at": "2026-12-29T03:12:08+00:00",
+      "updated_at": "2026-12-29T03:12:08+00:00"
+    },
+    "KEEPCHOICE-SECOND": {
+      "id": "KEEPCHOICE-SECOND",
+      "parent": "KEEPCHOICE",
+      "kind": "experiment",
+      "title": "Distinguish saving the last S from reducing a duplicate",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility). Within double-S opportunities contrast retaining two, retaining one and spending both. Estimate marginal value of the second copy from paired continuations conditional on one-copy value and word access. Compare with the study binary keep flag.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. At least one S retained when held +3.49 pp overall (interval includes zero), CSW15+ +5.96 [0.54,11.18], blank +4.44 [-0.99,9.65]. M1476 already retains both more often. A188 switched 0/60 vs control, RECOVERY-116 surplus -0.193. Archival correlation is noncausal. In new acting views identify whether both spend and keep are feasible inside the guard before choosing. Pair assignments, score immediate sacrifice and match length and exposure. Stratify physical duplicates and separate represented letters from blanks.",
+      "gate": "Require >=1 point difference between successive marginal values with stable sign and >=2% lower net MSE on duplicate roots. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect S or blank choices on 5-20% of early roots. An indiscriminate incentive could lose MP. Target +0.005-0.015 MP from correcting actual opportunity costs. At most six legal pairs and eight common selection worlds, 300 ms extra. Use native if support, parity or clock fails. Reject if rare double expenditures or favorable draws after shedding a copy explain the apparent premium.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:09+00:00",
+      "updated_at": "2026-12-29T03:12:09+00:00"
+    },
+    "KEEPCHOICE-SUBSTITUTE": {
+      "id": "KEEPCHOICE-SUBSTITUTE",
+      "parent": "KEEPCHOICE",
+      "kind": "experiment",
+      "title": "How much is it worth to assign a blank as S while holding a natural S?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility). Pair identical displayed words and squares using natural S vs blank as S. Preserve scored tile identity, price the actual point difference and separate immediate cross scoring from ensuing opportunity cost. Compare with identical non-S substitutions.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. At least one S retained when held +3.49 pp overall (interval includes zero), CSW15+ +5.96 [0.54,11.18], blank +4.44 [-0.99,9.65]. M1476 already retains both more often. A188 switched 0/60 vs control, RECOVERY-116 surplus -0.193. Archival correlation is noncausal. In new acting views identify whether both spend and keep are feasible inside the guard before choosing. Pair assignments, score immediate sacrifice and match length and exposure. Stratify physical duplicates and separate represented letters from blanks.",
+      "gate": "Require S-specific excess over the KLV and lost-score prediction >=1 point in absolute value with replicated sign and >=1% natural game support. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect S or blank choices on 5-20% of early roots. An indiscriminate incentive could lose MP. Target +0.005-0.015 MP from correcting actual opportunity costs. At most six legal pairs and eight common selection worlds, 300 ms extra. Use native if support, parity or clock fails. Reject if a general blank premium explains the contrast or changing printed tile values also changes later board scoring.",
+      "artifacts": [],
+      "children": [
+        "KEEPCHOICE-BOARD"
+      ],
+      "created_at": "2026-12-29T03:12:10+00:00",
+      "updated_at": "2026-12-29T03:12:10+00:00"
+    },
+    "KEEPCHOICE-BOARD": {
+      "id": "KEEPCHOICE-BOARD",
+      "parent": "KEEPCHOICE-SUBSTITUTE",
+      "kind": "experiment",
+      "title": "Separate the future value of the retained tile from the planted board value",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility). On legal natural and wildcard twins attribute all later score from reusing the disputed square via exact word breakdown. Compare the paired residual after removing realized reuse points for accounting only with the full contrast.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. At least one S retained when held +3.49 pp overall (interval includes zero), CSW15+ +5.96 [0.54,11.18], blank +4.44 [-0.99,9.65]. M1476 already retains both more often. A188 switched 0/60 vs control, RECOVERY-116 surplus -0.193. Archival correlation is noncausal. In new acting views identify whether both spend and keep are feasible inside the guard before choosing. Pair assignments, score immediate sacrifice and match length and exposure. Stratify physical duplicates and separate represented letters from blanks.",
+      "gate": "Require >=0.5 point absolute paired reuse differential and >=2% lower out-of-sample net error including the public square value. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect S or blank choices on 5-20% of early roots. An indiscriminate incentive could lose MP. Target +0.005-0.015 MP from correcting actual opportunity costs. At most six legal pairs and eight common selection worlds, 300 ms extra. Use native if support, parity or clock fails. Reject if the two boards are rarely revisited or strategic reactions dominate the mechanical accounting.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:11+00:00",
+      "updated_at": "2026-12-29T03:12:11+00:00"
+    },
+    "KEEPCHOICE-TENDER": {
+      "id": "KEEPCHOICE-TENDER",
+      "parent": "KEEPCHOICE",
+      "kind": "experiment",
+      "title": "Estimate the break-even price for spending a scarce tile today",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, leave_features, value_for_metric), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility). For matched guarded spend and keep pairs estimate the maximum immediate sacrifice justified by paired residual continuation value above KLV. Select only when the paid price lies across that learned boundary from native. Compare with constant S and blank credits.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. At least one S retained when held +3.49 pp overall (interval includes zero), CSW15+ +5.96 [0.54,11.18], blank +4.44 [-0.99,9.65]. M1476 already retains both more often. A188 switched 0/60 vs control, RECOVERY-116 surplus -0.193. Archival correlation is noncausal. In new acting views identify whether both spend and keep are feasible inside the guard before choosing. Pair assignments, score immediate sacrifice and match length and exposure. Stratify physical duplicates and separate represented letters from blanks.",
+      "gate": "Require lower realized regret by >=1 point on eligible pairs and positive direction separately at low and high opportunity cost. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect S or blank choices on 5-20% of early roots. An indiscriminate incentive could lose MP. Target +0.005-0.015 MP from correcting actual opportunity costs. At most six legal pairs and eight common selection worlds, 300 ms extra. Use native if support, parity or clock fails. Reject if the boundary merely repeats static equity, reverses after opponent response or relies on rare double holdings.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:12:11+00:00",
+      "updated_at": "2026-12-29T03:12:11+00:00"
+    },
+    "OPENMIX": {
+      "id": "OPENMIX",
+      "parent": "CENTER-406",
+      "kind": "experiment",
+      "title": "Does a shorter opening help after removing seven-tile composition?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Standardize the length and leave contrast to a common probability of legal sevens, then estimate the effect of choosing short vs long on racks without one. Compare with pooled length ranking using assignment weights and track earned points separately.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv. Opening plays 250 vs 202, seven-tile 31 vs 40. Mean length difference -0.253 overall, implied nonseven means 940/219 vs 706/162 (gap -0.066, no separate CI), CSW15+ 335/80 vs 522/117. G01 changed 68/371 opening placements but missed full MP. Archival correlation is noncausal. On fresh turn-zero racks enumerate legal alternatives, retain all deals including nonplays, and randomize assignments in common support. Separate seven availability from uptake, match ordinary score and leave table, mirror with transpose and pair independent replies.",
+      "gate": "Require >=10% natural common support and >=0.75 point two-turn net difference in the frozen predicted direction on nonseven pairs. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Every first seat has an opening decision, likely <25% with comparable choices. A single improved turn may yield +0.005-0.015 MP/game. Compare at most four finalists for 350 ms extra with matched clocks. On incomplete support keep native. Reject if the gap disappears once bingos and forced lengths are separated or only one lexicon has support.",
+      "artifacts": [],
+      "children": [
+        "OPENMIX-IDENTITY",
+        "OPENMIX-CARRY"
+      ],
+      "created_at": "2026-12-29T03:13:15+00:00",
+      "updated_at": "2026-12-29T03:13:15+00:00"
+    },
+    "OPENMIX-IDENTITY": {
+      "id": "OPENMIX-IDENTITY",
+      "parent": "OPENMIX",
+      "kind": "experiment",
+      "title": "Remove deterministic geometry from the opening comparison",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). For any legal empty-board word of length k from 2 to 7, derive frontier 2k+2 and lanes 2k+4 plus one if a word endpoint is center. Verify on fresh placements and replace both counts with length and the endpoint flag. Test the remaining public reply residual against a length-only model.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv. Opening plays 250 vs 202, seven-tile 31 vs 40. Mean length difference -0.253 overall, implied nonseven means 940/219 vs 706/162 (gap -0.066, no separate CI), CSW15+ 335/80 vs 522/117. G01 changed 68/371 opening placements but missed full MP. Archival correlation is noncausal. On fresh turn-zero racks enumerate legal alternatives, retain all deals including nonplays, and randomize assignments in common support. Separate seven availability from uptake, match ordinary score and leave table, mirror with transpose and pair independent replies.",
+      "gate": "Require zero identity or transpose errors, identical fitted predictions under equivalent bases within 1e-6, and >=2% lower reply difference MSE to retain endpoint information. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Every first seat has an opening decision, likely <25% with comparable choices. A single improved turn may yield +0.005-0.015 MP/game. Compare at most four finalists for 350 ms extra with matched clocks. On incomplete support keep native. Reject if board coordinates, a nonstandard board or counting a later play as the opener invalidate the identities, or no residual remains.",
+      "artifacts": [],
+      "children": [
+        "OPENMIX-ENDPOINT",
+        "OPENMIX-LOCK"
+      ],
+      "created_at": "2026-12-29T03:13:15+00:00",
+      "updated_at": "2026-12-29T03:13:15+00:00"
+    },
+    "OPENMIX-ENDPOINT": {
+      "id": "OPENMIX-ENDPOINT",
+      "parent": "OPENMIX-IDENTITY",
+      "kind": "experiment",
+      "title": "Does the extra empty half-line support a real seven?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Within the same word, score and length randomize endpoint-at-center vs internal-center offsets. Measure actual use of the extra seven-cell run for an extension of the opening word, separating through-word and perpendicular replies. Compare with the raw extra-lane prediction.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv. Opening plays 250 vs 202, seven-tile 31 vs 40. Mean length difference -0.253 overall, implied nonseven means 940/219 vs 706/162 (gap -0.066, no separate CI), CSW15+ 335/80 vs 522/117. G01 changed 68/371 opening placements but missed full MP. Archival correlation is noncausal. On fresh turn-zero racks enumerate legal alternatives, retain all deals including nonplays, and randomize assignments in common support. Separate seven availability from uptake, match ordinary score and leave table, mirror with transpose and pair independent replies.",
+      "gate": "Require >=1% realized extension uptake on eligible roots and >=0.5 point total reply difference in the same direction. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Every first seat has an opening decision, likely <25% with comparable choices. A single improved turn may yield +0.005-0.015 MP/game. Compare at most four finalists for 350 ms extra with matched clocks. On incomplete support keep native. Reject if a seven-cell run adjoining an entire word usually requires an impossible extension or premium placement drives all the value.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:13:16+00:00",
+      "updated_at": "2026-12-29T03:13:16+00:00"
+    },
+    "OPENMIX-LOCK": {
+      "id": "OPENMIX-LOCK",
+      "parent": "OPENMIX-IDENTITY",
+      "kind": "experiment",
+      "title": "Can a long opening force the reply to reuse two adjacent letters?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). At identical length and endpoint state vary orthographic ordering across score-matched anagrams. Predict the contribution of parallel replies making at least two simultaneous crosswords using joint legal letter constraints vs the sum of single checks.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv. Opening plays 250 vs 202, seven-tile 31 vs 40. Mean length difference -0.253 overall, implied nonseven means 940/219 vs 706/162 (gap -0.066, no separate CI), CSW15+ 335/80 vs 522/117. G01 changed 68/371 opening placements but missed full MP. Archival correlation is noncausal. On fresh turn-zero racks enumerate legal alternatives, retain all deals including nonplays, and randomize assignments in common support. Separate seven availability from uptake, match ordinary score and leave table, mirror with transpose and pair independent replies.",
+      "gate": "Require >=3% lower public multi-cross contribution MSE and >=1% lower whole-turn MAE without an axis effect. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Every first seat has an opening decision, likely <25% with comparable choices. A single improved turn may yield +0.005-0.015 MP/game. Compare at most four finalists for 350 ms extra with matched clocks. On incomplete support keep native. Reject if perpendicular bingos or simply one new hook dominate, or multiple legal cross checks are redundant.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:13:16+00:00",
+      "updated_at": "2026-12-29T03:13:16+00:00"
+    },
+    "OPENMIX-CARRY": {
+      "id": "OPENMIX-CARRY",
+      "parent": "OPENMIX",
+      "kind": "experiment",
+      "title": "Does costly retained face work better when fewer opening letters are supplied?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). On nonseven racks cross short vs long with high vs low length-residual face. Estimate interaction in own return points after subtracting KLV and actual opening cost, using matched alternatives at each length. Compare additive main effects.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv. Opening plays 250 vs 202, seven-tile 31 vs 40. Mean length difference -0.253 overall, implied nonseven means 940/219 vs 706/162 (gap -0.066, no separate CI), CSW15+ 335/80 vs 522/117. G01 changed 68/371 opening placements but missed full MP. Archival correlation is noncausal. On fresh turn-zero racks enumerate legal alternatives, retain all deals including nonplays, and randomize assignments in common support. Separate seven availability from uptake, match ordinary score and leave table, mirror with transpose and pair independent replies.",
+      "gate": "Require >=1 point absolute interaction with train sign replicated and >=5% support for all four legal cells. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Every first seat has an opening decision, likely <25% with comparable choices. A single improved turn may yield +0.005-0.015 MP/game. Compare at most four finalists for 350 ms extra with matched clocks. On incomplete support keep native. Reject if the apparent interaction is starting rack strength, zero leaves or an artifact of one responder.",
+      "artifacts": [],
+      "children": [
+        "OPENMIX-DECIDE"
+      ],
+      "created_at": "2026-12-29T03:13:17+00:00",
+      "updated_at": "2026-12-29T03:13:17+00:00"
+    },
+    "OPENMIX-DECIDE": {
+      "id": "OPENMIX-DECIDE",
+      "parent": "OPENMIX-CARRY",
+      "kind": "experiment",
+      "title": "Shorten only for a keep that profits from the smaller board",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Apply just the validated length by residual keep interaction to ordinary first plays, holding exchange admission fixed. Benchmark always taking the shorter tied alternative and the existing opening ranker.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv. Opening plays 250 vs 202, seven-tile 31 vs 40. Mean length difference -0.253 overall, implied nonseven means 940/219 vs 706/162 (gap -0.066, no separate CI), CSW15+ 335/80 vs 522/117. G01 changed 68/371 opening placements but missed full MP. Archival correlation is noncausal. On fresh turn-zero racks enumerate legal alternatives, retain all deals including nonplays, and randomize assignments in common support. Separate seven availability from uptake, match ordinary score and leave table, mirror with transpose and pair independent replies.",
+      "gate": "Require >=1 point higher net through the first return on eligible starts and no drop in opponent-adjusted opening value on either seat assignment. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Every first seat has an opening decision, likely <25% with comparable choices. A single improved turn may yield +0.005-0.015 MP/game. Compare at most four finalists for 350 ms extra with matched clocks. On incomplete support keep native. Reject if opening points are never recovered or a promising keep requires a lane the short play does not supply.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:13:18+00:00",
+      "updated_at": "2026-12-29T03:13:18+00:00"
+    },
+    "TRADEMARGIN": {
+      "id": "TRADEMARGIN",
+      "parent": "INIT-411",
+      "kind": "experiment",
+      "title": "Is exchanging closer to even a consequence of more turn-zero trades?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), mitsake/scrabble_engine/moves.py (generate_exchanges), mitsake/scrabble_engine/agents.py (_exchange_if_strictly_better), mitsake/scrabble_engine/exchange_simulation.py (simulate_public_action), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply). Model opportunity, take-up and value separately with an explicit mass at zero for starters. Standardize by starter share, phase and predecision play deficit. Compare margin thresholds estimated on exchange events vs the full legal risk set.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and report 4.3. Turn-zero exchange 9.2% vs 11.4%, interval spans zero. All exchanges n=87 vs 114 at mean margin -6.61 vs -16.62 (uncertain), M1476 zero. TRADE-PLAY matches spend, INIT-411 prices center. Archival correlation is noncausal. On fresh deals log all legal exchange opportunities including those with good placements, distinguish turn zero, first placement and reply. Randomize best admitted exchange vs play before selection under common rules. Compare margins on overlapping legal opportunities and retain all assignments.",
+      "gate": "Require >=3% lower out-of-sample paired value MSE for the opportunity model and nonzero signed exchange advantage on a prespecified stratum. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely <10% of first turns and fewer later switches. Aim +0.005 MP/game, low power unless current omission is severe. Limit to two legal exchanges plus native play, 400 ms incremental, use native for partial or ineligible sets. Never change legality or pass rules. Reject if turn-zero mixture alone explains the difference or positive contrasts only occur when no scoring placement exists.",
+      "artifacts": [],
+      "children": [
+        "TRADEMARGIN-ROLE",
+        "TRADEMARGIN-LATE",
+        "TRADEMARGIN-LOAD"
+      ],
+      "created_at": "2026-12-29T03:13:19+00:00",
+      "updated_at": "2026-12-29T03:13:19+00:00"
+    },
+    "TRADEMARGIN-ROLE": {
+      "id": "TRADEMARGIN-ROLE",
+      "parent": "TRADEMARGIN",
+      "kind": "experiment",
+      "title": "When does the recorded reply actually open the board?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), mitsake/scrabble_engine/moves.py (generate_exchanges), mitsake/scrabble_engine/agents.py (_exchange_if_strictly_better), mitsake/scrabble_engine/exchange_simulation.py (simulate_public_action), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply). After randomized first-turn trade or placement separately track turn-one score, first center score and first response to a populated board. Compare forecasts indexed by turn number with those indexed by occupancy and prior nonplay type. Include further nonplays.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and report 4.3. Turn-zero exchange 9.2% vs 11.4%, interval spans zero. All exchanges n=87 vs 114 at mean margin -6.61 vs -16.62 (uncertain), M1476 zero. TRADE-PLAY matches spend, INIT-411 prices center. Archival correlation is noncausal. On fresh deals log all legal exchange opportunities including those with good placements, distinguish turn zero, first placement and reply. Randomize best admitted exchange vs play before selection under common rules. Compare margins on overlapping legal opportunities and retain all assignments.",
+      "gate": "Require >=2% lower two-turn net forecast MAE under role indexing and >=5% role disagreements per start. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely <10% of first turns and fewer later switches. Aim +0.005 MP/game, low power unless current omission is severe. Limit to two legal exchanges plus native play, 400 ms incremental, use native for partial or ineligible sets. Never change legality or pass rules. Reject if turn-one role rarely changes or a high score credited to a reply was merely first use of center.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:13:19+00:00",
+      "updated_at": "2026-12-29T03:13:19+00:00"
+    },
+    "TRADEMARGIN-LATE": {
+      "id": "TRADEMARGIN-LATE",
+      "parent": "TRADEMARGIN",
+      "kind": "experiment",
+      "title": "Does a delayed first exchange have a different cost at equal deficit?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), mitsake/scrabble_engine/moves.py (generate_exchanges), mitsake/scrabble_engine/agents.py (_exchange_if_strictly_better), mitsake/scrabble_engine/exchange_simulation.py (simulate_public_action), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply). Compare randomized trade effects on first personal turn vs later at the same observed margin, best playable equity and bag support, separating first seat from second. Compare exchange-eligible occasions with matched prior public low scores, never condition on eventual trade.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and report 4.3. Turn-zero exchange 9.2% vs 11.4%, interval spans zero. All exchanges n=87 vs 114 at mean margin -6.61 vs -16.62 (uncertain), M1476 zero. TRADE-PLAY matches spend, INIT-411 prices center. Archival correlation is noncausal. On fresh deals log all legal exchange opportunities including those with good placements, distinguish turn zero, first placement and reply. Randomize best admitted exchange vs play before selection under common rules. Compare margins on overlapping legal opportunities and retain all assignments.",
+      "gate": "Require >=1 point absolute treatment interaction on common support and consistent sign under both responders. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely <10% of first turns and fewer later switches. Aim +0.005 MP/game, low power unless current omission is severe. Limit to two legal exchanges plus native play, 400 ms incremental, use native for partial or ineligible sets. Never change legality or pass rules. Reject if no overlap exists after controlling for phase, or the timing effect is board occupancy.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:13:20+00:00",
+      "updated_at": "2026-12-29T03:13:20+00:00"
+    },
+    "TRADEMARGIN-LOAD": {
+      "id": "TRADEMARGIN-LOAD",
+      "parent": "TRADEMARGIN",
+      "kind": "experiment",
+      "title": "Are fewer traded tiles a byproduct of unloading more face per tile?",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), mitsake/scrabble_engine/moves.py (generate_exchanges), mitsake/scrabble_engine/agents.py (_exchange_if_strictly_better), mitsake/scrabble_engine/exchange_simulation.py (simulate_public_action), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply). Cross exchange count and face removed within rack at matched leave equity. Estimate score recovery through next two turns net of the best foregone placement. Compare face concentration with count-only and total-face forecasts.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and report 4.3. Turn-zero exchange 9.2% vs 11.4%, interval spans zero. All exchanges n=87 vs 114 at mean margin -6.61 vs -16.62 (uncertain), M1476 zero. TRADE-PLAY matches spend, INIT-411 prices center. Archival correlation is noncausal. On fresh deals log all legal exchange opportunities including those with good placements, distinguish turn zero, first placement and reply. Randomize best admitted exchange vs play before selection under common rules. Compare margins on overlapping legal opportunities and retain all assignments.",
+      "gate": "Require >=3% lower paired net MSE and >=0.75 point advantage for predicted better same-count offers. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely <10% of first turns and fewer later switches. Aim +0.005 MP/game, low power unless current omission is severe. Limit to two legal exchanges plus native play, 400 ms incremental, use native for partial or ineligible sets. Never change legality or pass rules. Reject if the table value already captures heavy-tile disposal or the best alternative has different leave length.",
+      "artifacts": [],
+      "children": [
+        "TRADEMARGIN-WINDOW"
+      ],
+      "created_at": "2026-12-29T03:13:21+00:00",
+      "updated_at": "2026-12-29T03:13:21+00:00"
+    },
+    "TRADEMARGIN-WINDOW": {
+      "id": "TRADEMARGIN-WINDOW",
+      "parent": "TRADEMARGIN-LOAD",
+      "kind": "experiment",
+      "title": "Prefer a selective exchange only where the lost turn is recoverable",
+      "area": "opening_policy",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, opening_value_for_metric, parse_gcg), mitsake/scrabble_engine/moves.py (generate_exchanges), mitsake/scrabble_engine/agents.py (_exchange_if_strictly_better), mitsake/scrabble_engine/exchange_simulation.py (simulate_public_action), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply). Enable one legal exchange outside the placement guard when the estimated count by face recovery exceeds the best scoring alternative after charging its actual value. Compare count-only offer, standing exchange logic and native.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and report 4.3. Turn-zero exchange 9.2% vs 11.4%, interval spans zero. All exchanges n=87 vs 114 at mean margin -6.61 vs -16.62 (uncertain), M1476 zero. TRADE-PLAY matches spend, INIT-411 prices center. Archival correlation is noncausal. On fresh deals log all legal exchange opportunities including those with good placements, distinguish turn zero, first placement and reply. Randomize best admitted exchange vs play before selection under common rules. Compare margins on overlapping legal opportunities and retain all assignments.",
+      "gate": "Require >=1 point higher net through two own returns on qualifying deals and no rise in repeated exchanges. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Likely <10% of first turns and fewer later switches. Aim +0.005 MP/game, low power unless current omission is severe. Limit to two legal exchanges plus native play, 400 ms incremental, use native for partial or ineligible sets. Never change legality or pass rules. Reject if a second weak turn absorbs the redraw benefit or apparent lift comes from trading against weak replies.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:13:22+00:00",
+      "updated_at": "2026-12-29T03:13:22+00:00"
+    },
+    "CONTEST": {
+      "id": "CONTEST",
+      "parent": "CREDIT",
+      "kind": "experiment",
+      "title": "Which side of a leave versus defense disagreement warrants more work?",
+      "area": "search_architecture",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/game_search_budget.py (GameSearchBudget), mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_native/src/search.rs (diagnostic_depth2_trial_values, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements). In a crossed assignment spend equal extra CPU refining rival legal response support, refining own refill conversion, splitting across both or extending uniform native sampling. Compare reduction in independently settled choice regret per second at common finalists.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P3-A. GCG has no clock fields. G01 improved spread without MP, S02 cost 2.89x for -4.566 spread. REPLYTURN and FACEVALUE posit different ways of losing the same close decision. Archival correlation is noncausal. Defer until both public diagnostics show held-out signal and natural disagreements. Randomize equal-cost search assignments on fresh matched roots with guard and final action measured. Log actual local time and charge all scouting. No human latency inference.",
+      "gate": "Require >=5% natural disagreement incidence and >=15% lower regret per equal CPU than uniform on those roots with same ordering on untouched games. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect simultaneous opposing recommendations on <10% of turns. Target +0.005 to +0.015 MP/game from reallocating search at fixed cost. Reallocate <=500 ms inside turn and game caps. Keep completed native result if time or parity fails. No partial matrix voting. Reject if both forecasts merely restate native margin or the guard erases their proposed switches.",
+      "artifacts": [],
+      "children": [
+        "CONTEST-REPLY",
+        "CONTEST-REFILL",
+        "CONTEST-JOINT"
+      ],
+      "created_at": "2026-12-29T03:14:01+00:00",
+      "updated_at": "2026-12-29T03:14:01+00:00"
+    },
+    "CONTEST-REPLY": {
+      "id": "CONTEST-REPLY",
+      "parent": "CONTEST",
+      "kind": "experiment",
+      "title": "Does the apparent defensive win depend on omitting a rival substitute?",
+      "area": "search_architecture",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/game_search_budget.py (GameSearchBudget), mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_native/src/search.rs (diagnostic_depth2_trial_values, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements). When a geometry model cites one removed response, spend the marginal batch on distinct legal replacement routes in the same simulated views rather than extra rack draws. Compare full-turn choice regret holding responder choice rule fixed.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P3-A. GCG has no clock fields. G01 improved spread without MP, S02 cost 2.89x for -4.566 spread. REPLYTURN and FACEVALUE posit different ways of losing the same close decision. Archival correlation is noncausal. Defer until both public diagnostics show held-out signal and natural disagreements. Randomize equal-cost search assignments on fresh matched roots with guard and final action measured. Log actual local time and charge all scouting. No human latency inference.",
+      "gate": "Require >=10% lower independently assessed regret at equal cost and disappearance of predicted support omissions on >=20% of flagged cases. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect simultaneous opposing recommendations on <10% of turns. Target +0.005 to +0.015 MP/game from reallocating search at fixed cost. Reallocate <=500 ms inside turn and game caps. Keep completed native result if time or parity fails. No partial matrix voting. Reject if a strong substitute was already in the responder menu or extra opportunities bias one action by maximization.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:01+00:00",
+      "updated_at": "2026-12-29T03:14:01+00:00"
+    },
+    "CONTEST-REFILL": {
+      "id": "CONTEST-REFILL",
+      "parent": "CONTEST",
+      "kind": "experiment",
+      "title": "Is uncertainty concentrated in the leave after an ordinary reply?",
+      "area": "search_architecture",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/game_search_budget.py (GameSearchBudget), mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_native/src/search.rs (diagnostic_depth2_trial_values, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements). For each sampled reply hold the simulated responder rack and its legal play fixed inside the sampler only and resample legal own refills conditional on that scenario, integrating actor choices without revealing the refill upstream. Contrast with more distinct replies at fixed joint-world evaluations.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P3-A. GCG has no clock fields. G01 improved spread without MP, S02 cost 2.89x for -4.566 spread. REPLYTURN and FACEVALUE posit different ways of losing the same close decision. Archival correlation is noncausal. Defer until both public diagnostics show held-out signal and natural disagreements. Randomize equal-cost search assignments on fresh matched roots with guard and final action measured. Log actual local time and charge all scouting. No human latency inference.",
+      "gate": "Require >=15% lower independent difference MSE per second and >=10% lower choice regret on forecast refill-sensitive roots. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect simultaneous opposing recommendations on <10% of turns. Target +0.005 to +0.015 MP/game from reallocating search at fixed cost. Reallocate <=500 ms inside turn and game caps. Keep completed native result if time or parity fails. No partial matrix voting. Reject if conditioning on the reply accidentally leaks a draw, breaks finite inventory or leaves little within-reply variance.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:03+00:00",
+      "updated_at": "2026-12-29T03:14:03+00:00"
+    },
+    "CONTEST-JOINT": {
+      "id": "CONTEST-JOINT",
+      "parent": "CONTEST",
+      "kind": "experiment",
+      "title": "Can independent refinements miss a leave that needs the very lane it opens?",
+      "area": "search_architecture",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/game_search_budget.py (GameSearchBudget), mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_native/src/search.rs (diagnostic_depth2_trial_values, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements). Compare crossed reply and refill estimates under coherent joint public worlds against an additive forecast fitted to the same marginal summaries. Allocate one paired second-turn evaluation to measure the interaction instead of two marginal probes.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P3-A. GCG has no clock fields. G01 improved spread without MP, S02 cost 2.89x for -4.566 spread. REPLYTURN and FACEVALUE posit different ways of losing the same close decision. Archival correlation is noncausal. Defer until both public diagnostics show held-out signal and natural disagreements. Randomize equal-cost search assignments on fresh matched roots with guard and final action measured. Log actual local time and charge all scouting. No human latency inference.",
+      "gate": "Require >=10% lower regret at equal total cost and reproduced interaction sign on withheld responder policies. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect simultaneous opposing recommendations on <10% of turns. Target +0.005 to +0.015 MP/game from reallocating search at fixed cost. Reallocate <=500 ms inside turn and game caps. Keep completed native result if time or parity fails. No partial matrix voting. Reject if two noisy marginal estimates create a spurious interaction or easy contacts are already captured.",
+      "artifacts": [],
+      "children": [
+        "CONTEST-ROUTE"
+      ],
+      "created_at": "2026-12-29T03:14:03+00:00",
+      "updated_at": "2026-12-29T03:14:03+00:00"
+    },
+    "CONTEST-ROUTE": {
+      "id": "CONTEST-ROUTE",
+      "parent": "CONTEST-JOINT",
+      "kind": "experiment",
+      "title": "Route the final batch to the disputed part of the evaluation",
+      "area": "search_architecture",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/game_search_budget.py (GameSearchBudget), mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_native/src/search.rs (diagnostic_depth2_trial_values, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements). Freeze a scheduler from randomized training-arm regret. On fresh conflicting roots allocate the final complete batch to reply alternatives, refill averaging or coupled continuation by predicted regret saved per CPU. Compare with best frozen single arm and uniform spend.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P3-A. GCG has no clock fields. G01 improved spread without MP, S02 cost 2.89x for -4.566 spread. REPLYTURN and FACEVALUE posit different ways of losing the same close decision. Archival correlation is noncausal. Defer until both public diagnostics show held-out signal and natural disagreements. Randomize equal-cost search assignments on fresh matched roots with guard and final action measured. Log actual local time and charge all scouting. No human latency inference.",
+      "gate": "Require >=10% lower held-out all-root regret at no greater total CPU, stable final choices on deterministic replay. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect simultaneous opposing recommendations on <10% of turns. Target +0.005 to +0.015 MP/game from reallocating search at fixed cost. Reallocate <=500 ms inside turn and game caps. Keep completed native result if time or parity fails. No partial matrix voting. Reject if the scheduler overfits to one response model, scouting consumes the budget or the clock causes asymmetric fallback.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:04+00:00",
+      "updated_at": "2026-12-29T03:14:04+00:00"
     }
   },
   "history": [
@@ -28386,6 +28917,198 @@
       "node": "TEMPO-122",
       "action": "update",
       "detail": "status=fail; Scoring-turn pace pricing transfer failed: mechanistic MAE 0.5253 vs mean-consumption 0.4083 (reduction -28.64% FAIL >=5%) on 120 snapshots despite MSE F 1.296 "
+    },
+    {
+      "at": "2026-12-29T03:12:02+00:00",
+      "node": "SEVENVALUE",
+      "action": "add",
+      "detail": "experiment under A103 (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:02+00:00",
+      "node": "SEVENVALUE-TAKE",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:04+00:00",
+      "node": "SEVENVALUE-INCREMENT",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE-TAKE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:04+00:00",
+      "node": "SEVENVALUE-BACKSTOP",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE-INCREMENT (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:05+00:00",
+      "node": "SEVENVALUE-SORT",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:05+00:00",
+      "node": "SEVENVALUE-CROSS",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE-SORT (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:07+00:00",
+      "node": "SEVENVALUE-GAIN",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE-SORT (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:07+00:00",
+      "node": "SEVENVALUE-MIXTURE",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:08+00:00",
+      "node": "SEVENVALUE-SWITCH",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE-MIXTURE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:08+00:00",
+      "node": "KEEPCHOICE",
+      "action": "add",
+      "detail": "experiment under A188 (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:09+00:00",
+      "node": "KEEPCHOICE-SECOND",
+      "action": "add",
+      "detail": "experiment under KEEPCHOICE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:10+00:00",
+      "node": "KEEPCHOICE-SUBSTITUTE",
+      "action": "add",
+      "detail": "experiment under KEEPCHOICE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:11+00:00",
+      "node": "KEEPCHOICE-BOARD",
+      "action": "add",
+      "detail": "experiment under KEEPCHOICE-SUBSTITUTE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:11+00:00",
+      "node": "KEEPCHOICE-TENDER",
+      "action": "add",
+      "detail": "experiment under KEEPCHOICE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:12:14+00:00",
+      "node": "TEMPO-123",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:13:15+00:00",
+      "node": "OPENMIX",
+      "action": "add",
+      "detail": "experiment under CENTER-406 (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:15+00:00",
+      "node": "OPENMIX-IDENTITY",
+      "action": "add",
+      "detail": "experiment under OPENMIX (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:16+00:00",
+      "node": "OPENMIX-ENDPOINT",
+      "action": "add",
+      "detail": "experiment under OPENMIX-IDENTITY (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:16+00:00",
+      "node": "OPENMIX-LOCK",
+      "action": "add",
+      "detail": "experiment under OPENMIX-IDENTITY (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:17+00:00",
+      "node": "OPENMIX-CARRY",
+      "action": "add",
+      "detail": "experiment under OPENMIX (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:18+00:00",
+      "node": "OPENMIX-DECIDE",
+      "action": "add",
+      "detail": "experiment under OPENMIX-CARRY (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:19+00:00",
+      "node": "TRADEMARGIN",
+      "action": "add",
+      "detail": "experiment under INIT-411 (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:19+00:00",
+      "node": "TRADEMARGIN-ROLE",
+      "action": "add",
+      "detail": "experiment under TRADEMARGIN (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:20+00:00",
+      "node": "TRADEMARGIN-LATE",
+      "action": "add",
+      "detail": "experiment under TRADEMARGIN (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:21+00:00",
+      "node": "TRADEMARGIN-LOAD",
+      "action": "add",
+      "detail": "experiment under TRADEMARGIN (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:13:22+00:00",
+      "node": "TRADEMARGIN-WINDOW",
+      "action": "add",
+      "detail": "experiment under TRADEMARGIN-LOAD (opening_policy, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:01+00:00",
+      "node": "CONTEST",
+      "action": "add",
+      "detail": "experiment under CREDIT (search_architecture, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:01+00:00",
+      "node": "CONTEST-REPLY",
+      "action": "add",
+      "detail": "experiment under CONTEST (search_architecture, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:03+00:00",
+      "node": "CONTEST-REFILL",
+      "action": "add",
+      "detail": "experiment under CONTEST (search_architecture, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:03+00:00",
+      "node": "CONTEST-JOINT",
+      "action": "add",
+      "detail": "experiment under CONTEST (search_architecture, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:04+00:00",
+      "node": "CONTEST-ROUTE",
+      "action": "add",
+      "detail": "experiment under CONTEST-JOINT (search_architecture, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:18+00:00",
+      "node": "TEMPO-123",
+      "action": "update",
+      "detail": "status=fail; Premium first-use survival pricing (equity + discounted 4-ply net multiplier) on 60 fresh exposed-premium roots (1374354015-1374354482): transfer F 4.062 PASS ("
     }
   ]
 }
