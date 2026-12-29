@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T04:57:16+00:00",
+  "updated_at": "2026-12-29T04:59:32+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5706,15 +5706,20 @@
       "kind": "experiment",
       "title": "Charge the immediate recapture after a bingo",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (bingo_access_residuals, search_choose_legacy), mitsake/scrabble_native/src/movegen.rs. Trigger when a prospective bingo creates a high-value new counterlane. Subtract only incremental opponent points enabled by that bingo relative to next-best ordinary play. Reuse the same plausible rival holdings.",
       "branch_reason": "E04 added 50 times access minus rack prior and barely changed conversions. Replace that bonus with a measured payoff channel over legal play, counting seven placed tiles regardless of word length. Main failure risk is that opponents may already have had an equally valuable reply elsewhere.",
       "gate": "Inherit ROOT. H at bag >=20, common legal reply and refill samples without replacement. Compare against binary access at matched rack potential, replace overlapping leave credit. Count misses, alternatives and concessions. Gain two net points through recapture at matched bingo scores. Require F for transfer. Retain A147 gate. Fresh disjoint local development vs frozen control, higher net points through reply and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. E04 changed decisions without increasing bingos. A rare conversion subtype cannot establish the net value of preservin",
-      "artifacts": [],
+      "summary": "Immediate-recapture charge (equity minus incremental opponent reply points vs best non-bingo reference, same rival holdings) closed at prediction: transfer on 76 snapshots (120 games 1384037001-1384037120, snapshot trigger widened pre-policy from 4 states) gave MSE 584.276 mechanistic = 584.276 static, MAE 18.489 both, F 1.0000 FAIL >1; predictions identical in 76/76 states (charge never overturned static top). Policy stage not run; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/CONVERT147_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/CONVERT147_RECAPTURE_2026-12-28.md",
+        "docs/research/discovery/CONVERT147_RECAPTURE_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/convert147_recapture.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:19+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T04:59:32+00:00"
     },
     "CONVERT-148": {
       "id": "CONVERT-148",
@@ -29986,6 +29991,18 @@
       "node": "CONVERT-146",
       "action": "update",
       "detail": "status=fail; Natural-only conversion pricing (equity +20*P_blankless_next2_no-blank-rack) on 60 fresh bingo roots (1382981012-1382982825, band extended pre-policy after 37/6"
+    },
+    {
+      "at": "2026-12-29T04:57:30+00:00",
+      "node": "CONVERT-147",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T04:59:32+00:00",
+      "node": "CONVERT-147",
+      "action": "update",
+      "detail": "status=fail; Immediate-recapture charge (equity minus incremental opponent reply points vs best non-bingo reference, same rival holdings) closed at prediction: transfer on 7"
     }
   ]
 }
