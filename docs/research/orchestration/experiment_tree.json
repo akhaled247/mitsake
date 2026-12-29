@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T04:27:16+00:00",
+  "updated_at": "2026-12-29T04:31:58+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5601,15 +5601,20 @@
       "kind": "experiment",
       "title": "Recover bingos spanning multiple islands",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (bingo_access_residuals, search_choose_legacy), mitsake/scrabble_native/src/movegen.rs. Trigger when two or more existing letters can lie in a long legal run. Generate seven-tile plays using at least two through-letters and subtract shorter alternatives. Compare full legality with the E04 length-7/8 filter.",
       "branch_reason": "E04 added 50 times access minus rack prior and barely changed conversions. Replace that bonus with a measured payoff channel over legal play, counting seven placed tiles regardless of word length. Main failure risk is that long conversions may be too rare to change initial choices.",
       "gate": "Inherit ROOT. H at bag >=20, common legal reply and refill samples without replacement. Compare against binary access at matched rack potential, replace overlapping leave credit. Count misses, alternatives and concessions. Zero misses vs exhaustive generation and positive net long-play yield. Require F for transfer. Retain A142 gate. Fresh disjoint local development vs frozen control, higher long conversion points and nonnegative MP, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. E04 changed decisions without increasing bingos. A rare conversion subtype cannot establish the net value of preservin",
-      "artifacts": [],
+      "summary": "Long-bingo yield pricing (equity + E[net long points over 4 plies], universe incl. all long plays) on 60 fresh long-play roots (1321459017-1321459978): transfer F 134.102 PASS (MSE 21.694 vs persistent 2909.267, 15 states); zero misses PASS; net long candidate +68.355 vs control +8.976 PASS positive; spread +31.720 vs control +39.866/native +40.329 FAIL with candidate-native CI [-15.777,-1.807] FAIL, MP 0.6490 vs control 0.6891 FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/CONVERT142_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/CONVERT142_LONG_2026-12-28.md",
+        "docs/research/discovery/CONVERT142_LONG_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/convert142_long.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:16+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T04:31:58+00:00"
     },
     "CONVERT-143": {
       "id": "CONVERT-143",
@@ -29901,6 +29906,18 @@
       "node": "CONVERT-141",
       "action": "update",
       "detail": "status=success; Bingo-surplus pricing (equity + E[next-turn D]) on 60 fresh kept-span roots (1325110005-1325110532): transfer MAE reduction 21.58% PASS and F 1.315 PASS (15.161"
+    },
+    {
+      "at": "2026-12-29T04:27:29+00:00",
+      "node": "CONVERT-142",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T04:31:58+00:00",
+      "node": "CONVERT-142",
+      "action": "update",
+      "detail": "status=fail; Long-bingo yield pricing (equity + E[net long points over 4 plies], universe incl. all long plays) on 60 fresh long-play roots (1321459017-1321459978): transfer"
     }
   ]
 }
