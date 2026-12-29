@@ -1,0 +1,258 @@
+{
+ "study": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28",
+ "generated_at": "2026-12-29T02:53:48.218767Z",
+ "retrieval_date": "2026-12-29",
+ "sources": [
+  {
+   "source": "Woogles public ConnectRPC/JSON API",
+   "base_url": "https://woogles.io/api/",
+   "endpoints": [
+    "POST crosstables_service.CrossTablesService/ListAnnotatedGames",
+    "POST crosstables_service.CrossTablesService/GetAnnotatedGame",
+    "POST user_service.ProfileService/GetProfile",
+    "POST game_service.GameMetadataService/GetRecentGames",
+    "POST game_service.GameMetadataService/GetGCG (for separate unverified native-account check)"
+   ],
+   "use": "Annotated-game list metadata, identity profile checks, stratified GCG verification sample, and separate limited native-account recent games.",
+   "retrieval": "Paced public POST requests without authentication/API key (~6.2 s minimum spacing; Retry-After honoured on observed HTTP 429).",
+   "license_terms": "Public Woogles API; liwords server code is AGPL-3.0; user-annotated game text is third-party content. Raw cache local only; not redistributed.",
+   "redistributable_raw": false
+  },
+  {
+   "source": "Cross-tables.com public annotated GCG page",
+   "endpoints": [
+    "GET https://www.cross-tables.com/annotatedselfgcg.php?u=<id>"
+   ],
+   "use": "Raw GCG retrieval for cross-table annotated-game corpus selected from Woogles metadata.",
+   "retrieval": "Polite paced GET (~0.45 s spacing); raw files cached only in local untracked temp directory.",
+   "license_terms": "Public cross-tables page; robots.txt permits path for general agents but sets Content-Signal ai-train=no and disallows named AI crawlers. Used observationally only; no model training, no raw redistribution.",
+   "redistributable_raw": false
+  },
+  {
+   "source": "elbbarcs.com Nigel Richards endgame archive",
+   "endpoints": [
+    "GET https://elbbarcs.com/en/EndGame/statistics.htm",
+    "GET https://elbbarcs.com/en/EndGame/description.htm"
+   ],
+   "use": "Manual public context check; raw archive/RawData.zip not downloaded or used in quantitative corpus because it bundles restricted dictionaries and reuse terms were not verified.",
+   "retrieval": "Public information pages inspected only.",
+   "license_terms": "No raw redistribution; excluded from corpus to avoid restricted lexicon assets and terms concerns.",
+   "redistributable_raw": false
+  },
+  {
+   "source": "Published WSC/WESPAC/cross-tables event records",
+   "endpoints": [],
+   "use": "Not separately scraped; some event/date context appears inside public annotated records, but systematic event-level verification was not performed.",
+   "retrieval": "None beyond annotated metadata.",
+   "license_terms": "Public event pages vary; no raw redistribution.",
+   "redistributable_raw": false
+  }
+ ],
+ "identity_evidence": {
+  "Nigel Richards cross-tables filter": "Exact full-name match on ListAnnotatedGames player_names; near-name annotations (e.g., Nigel Roy, Nigel Peltier) excluded; name-order/metadata variants such as 'Nigel_Richard' resolved to metadata name when token overlaps.",
+  "Woogles TheScrabblePlayer100": "ProfileService returned full_name='Nigel Richards', first_name='Nigel', last_name='Richards', country_code='my', user_id='HShy4fjNmFdrZJ63qkECET'. This is self-reported profile text and not conclusive identity proof; kept as separate unverified native sample.",
+  "Woogles thescrabbleplayer": "Distinct profile with blank full_name and different user_id; excluded."
+ },
+ "manifest_summary": {
+  "woogles": {
+   "status_200_count": 43,
+   "first_fetched_at": "2026-12-29T02:06:56.378778Z",
+   "last_fetched_at": "2026-12-29T02:29:20.853172Z",
+   "total_logged_entries": 43
+  },
+  "cross-tables": {
+   "status_200_count": 1264,
+   "first_fetched_at": "2026-12-29T02:10:59.859721Z",
+   "last_fetched_at": "2026-12-29T02:28:05.199125Z",
+   "total_logged_entries": 1264
+  },
+  "woogles-native": {
+   "status_200_count": 15,
+   "first_fetched_at": "2026-12-29T02:29:36.848813Z",
+   "last_fetched_at": "2026-12-29T02:31:06.619788Z",
+   "total_logged_entries": 15
+  }
+ },
+ "manifest_status_counts": {
+  "woogles|200": 43,
+  "cross-tables|200": 1264,
+  "woogles-native|200": 15
+ },
+ "coverage_by_platform": {
+  "control_pool": 250,
+  "cross-tables-annotated": 1014,
+  "woogles_native_unverified": 15
+ },
+ "woogles_cross_tables_verification": {
+  "verified_ids": 12,
+  "match_moves": 12,
+  "match_lexicon": 12,
+  "checked": [
+   {
+    "id": 11552,
+    "moves_match": true,
+    "woogles_lexicon": "CSW12",
+    "crosstables_lexicon": "CSW12"
+   },
+   {
+    "id": 13834,
+    "moves_match": true,
+    "woogles_lexicon": "CSW12",
+    "crosstables_lexicon": "CSW12"
+   },
+   {
+    "id": 16590,
+    "moves_match": true,
+    "woogles_lexicon": "CSW12",
+    "crosstables_lexicon": "CSW12"
+   },
+   {
+    "id": 22368,
+    "moves_match": true,
+    "woogles_lexicon": "CSW15",
+    "crosstables_lexicon": "CSW15"
+   },
+   {
+    "id": 25748,
+    "moves_match": true,
+    "woogles_lexicon": "TWL15",
+    "crosstables_lexicon": "TWL15"
+   },
+   {
+    "id": 2839,
+    "moves_match": true,
+    "woogles_lexicon": "CSW07",
+    "crosstables_lexicon": "CSW07"
+   },
+   {
+    "id": 30250,
+    "moves_match": true,
+    "woogles_lexicon": "CSW15",
+    "crosstables_lexicon": "CSW15"
+   },
+   {
+    "id": 34126,
+    "moves_match": true,
+    "woogles_lexicon": "CSW19",
+    "crosstables_lexicon": "CSW19"
+   },
+   {
+    "id": 39015,
+    "moves_match": true,
+    "woogles_lexicon": "NWL18",
+    "crosstables_lexicon": "NWL18"
+   },
+   {
+    "id": 49144,
+    "moves_match": true,
+    "woogles_lexicon": "CSW21",
+    "crosstables_lexicon": "CSW21"
+   },
+   {
+    "id": 59247,
+    "moves_match": true,
+    "woogles_lexicon": "CSW07",
+    "crosstables_lexicon": "CSW07"
+   },
+   {
+    "id": 59421,
+    "moves_match": true,
+    "woogles_lexicon": "CSW07",
+    "crosstables_lexicon": "CSW07"
+   }
+  ]
+ },
+ "woogles_native_recent_metadata": {
+  "n_games": 15,
+  "created_at_range": [
+   "2025-03-23T12:10:56.384186Z",
+   "2025-03-25T13:32:23.383219Z"
+  ],
+  "lexicons": {
+   "CSW24": 14,
+   "RD28": 1
+  },
+  "game_end_reasons": {
+   "RESIGNED": 6,
+   "STANDARD": 9
+  },
+  "scores_sample": [
+   [
+    1076,
+    4
+   ],
+   [
+    41,
+    2344
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    610,
+    17
+   ],
+   [
+    490,
+    290
+   ],
+   [
+    469,
+    348
+   ],
+   [
+    449,
+    518
+   ],
+   [
+    554,
+    435
+   ],
+   [
+    427,
+    299
+   ],
+   [
+    492,
+    370
+   ],
+   [
+    497,
+    494
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    260,
+    541
+   ],
+   [
+    491,
+    168
+   ],
+   [
+    200,
+    409
+   ]
+  ],
+  "opponents": [
+   "1728Scrabble",
+   "Clacker",
+   "Emmyosa",
+   "Jayninety",
+   "Jff",
+   "KayHar",
+   "Oluwadamilola",
+   "blackrat",
+   "cvhddrtfhgdrtfhdrgh",
+   "jog123",
+   "madatom"
+  ]
+ },
+ "raw_cache_policy": "Raw downloads live only in local temp cache; committed artifacts are derived tables/summaries/report/scripts, never raw GCG/notes.",
+ "privacy": "Only public game records. Rack data parsed for retrospective description only; no production/public-information feature uses historical opponent racks or hidden tiles.",
+ "lexicon_policy": "No restricted lexicon files read or redistributed. Lexicon labels are taken from public headers/metadata; lexicon-family mismatch is reported explicitly."
+}
