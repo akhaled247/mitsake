@@ -140,6 +140,9 @@ Never use a stage label to bypass confirmation, seed, or promotion safeguards.
    status snapshot.
 4. Named files only for the question at hand. Engine work runs from `mitsake/`
    with `mitsake/.venv`; see [`mitsake/AGENTS.md`](mitsake/AGENTS.md).
+5. Deterministic experiment lifecycle (brief -> prepare -> background run ->
+   one-command complete; no model polling/boilerplate): see
+   [`docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md`](docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md).
 
 Canonical machine state remains
 [`PRODUCTION_IDENTITIES.json`](docs/research/foundation/PRODUCTION_IDENTITIES.json)

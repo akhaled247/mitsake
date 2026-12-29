@@ -112,3 +112,17 @@ overrides: `MITSAKE_DEVELOPER_SESSION`, `MITSAKE_ORCHESTRATOR_SESSION`.
 - The developer may answer `blocked` and request a decision rather than
   inventing scientific intent.
 - The tool never edits engine source or promotes defaults.
+
+## Deterministic experiment lifecycle (2026-12-29)
+
+Mechanical node work is scripted so agent sessions only handle mechanism design,
+non-trivial coding, and judgment. See
+[`../harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md`](../harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md):
+`experiment_brief.py --node <ID>` (compact fresh-session brief),
+`prepare_node.py` (fresh local seeds/prereg/hashes), `run_experiment.py
+--background` (no model polling), `complete_node.py --verdict` (tree update,
+canonical result JSON, auto-rendered closeout/handoff, explicit-path commit,
+reply), and `run_queue.py` (batch Tier 0/1 screens). Keep orchestration messages
+compact: message IDs, node IDs, verdict paths, and one-line summaries; do not
+paste artifacts, full trees, or logs into directives.
+

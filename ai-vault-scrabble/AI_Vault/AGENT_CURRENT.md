@@ -23,11 +23,15 @@ research diary.
 - **Experiment queue (owner directive, 2026-12-28):** the experiment tree at
   `docs/research/orchestration/experiment_tree.json` is the exclusive work
   queue. Use `experiment_tree.py next --claim --json` to resume/claim one node
-  at a time, execute only that node, update its status/artifacts, and repeat
-  until `next` returns `exhausted`. Do not choose independent experiments or
-  add nodes; when exhausted, report and stop. Historical routes remain
-  evidence, not standing bans. No active panel or reserved official seed block;
-  the next unused official seed is reported by `harness_support.py seed-next`.
+  at a time, then the deterministic lifecycle scripts
+  (`experiment_brief.py`, `prepare_node.py`, `run_experiment.py --background`,
+  `complete_node.py`, `run_queue.py`) documented in
+  `docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md`. Use fresh per-node
+  briefs instead of carrying a long rolling context; do not choose independent
+  experiments or add nodes; when `next` returns `exhausted`, report and stop.
+  Historical routes remain evidence, not standing bans. No active panel or
+  reserved official seed block; the next unused official seed is reported by
+  `harness_support.py seed-next`.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
