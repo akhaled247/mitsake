@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T21:22:09+00:00",
+  "updated_at": "2026-12-29T21:29:40+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1253,24 +1253,28 @@
       "kind": "experiment",
       "title": "Cycle speed under scarcity",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/agents.py — Adapt turnover value to declining quality of the remaining unseen tile pool.",
       "branch_reason": "E01 held a shallow horizon. Model the remaining number and ownership of productive turns explicitly.",
       "gate": "Fresh disjoint local development vs frozen control, lower regret on depleted pools and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Supply-interaction ridge on 300 fresh games/4,888 states. 80 roots/16 eval worlds: depleted-pool (bag<=35, n17) regret 18.570 vs control 17.338 (FAIL); overall regret 19.080 vs 18.441; spread -13.696 vs native -15.785 (+2.089 CI [-1.995,+6.433]) and static -13.057; depleted/static/CI gates failed. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1528000001-1528000228), activation 100%, switches 63/120=52.5%, select 497ms mean/max 3294ms, 0 slow roots. Tier1 (16 eval worlds/root, all-six regret): depleted regret delta +1.254 CI [-2.152,+4.634], overall regret delta +2.482 CI [-0.621,+5.656] (both worse on points), delta spread cand-native -1.478 CI [-5.087,+1.942] (CI upper below +2.0 MEME futility trigger), delta vs control -2.482, delta MP -0.00573. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A128_CYCLE_2026-12-28.md",
         "docs/research/discovery/A128_CYCLE_PREREG_2026-12-28.md",
         "docs/research/discovery/A128_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A128_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A128_TIER01_2026-12-29.md",
+        "docs/research/discovery/A128_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A128_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A128_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a128_cycle.py"
+        "docs/research/discovery/tools/a128_cycle.py",
+        "docs/research/discovery/tools/a128_tier01.py"
       ],
       "children": [
         "TEMPO-128"
       ],
       "created_at": "2026-12-28T13:31:42+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T21:29:40+00:00"
     },
     "A129": {
       "id": "A129",
@@ -31264,6 +31268,18 @@
       "node": "A127",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1525000002-1525000238), activation 100%, switches 48/120=40.0%"
+    },
+    {
+      "at": "2026-12-29T21:22:24+00:00",
+      "node": "A128",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T21:29:40+00:00",
+      "node": "A128",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1528000001-1528000228), activation 100%, switches 63/120=52.5%"
     }
   ]
 }
