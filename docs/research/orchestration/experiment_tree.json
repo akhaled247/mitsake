@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:46:15+00:00",
+  "updated_at": "2026-12-29T03:48:34+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5475,15 +5475,20 @@
       "kind": "experiment",
       "title": "Predict two-stage multiplier use",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, g01_geometry_alternative), mitsake/scrabble_native/src/movegen.rs, mitsake/scrabble_native/src/evaluate.rs (equity). Trigger when a letter premium can create a route onto a word premium. Estimate chance that taking the first square enables either seat to cash the second, relative to additive square values. Track the actual order.",
       "branch_reason": "E02 repriced the same refill after one board change. Separate durable legal routes from immediate exposure, especially where a KLV hit suppresses the static exposure term. Main failure risk is that a high initial score can be misattributed to the later chain.",
       "gate": "Inherit ROOT. H at bag >=20. Hold score and physical expenditure fixed where feasible, otherwise block by score, leave and turnover. Compare maps before and after two replies against a simple count of anchors. Validate with legal moves. Raise net linked multiplier proceeds one point. Require F for transfer. Retain A136 gate. Fresh disjoint local development vs frozen control, more net chained points and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. Counts of squares or lanes can rise for both players. Establish incremental return conditional on ownership and legal ",
-      "artifacts": [],
+      "summary": "Two-stage multiplier chain pricing (equity + E[net linked points over 4 plies]) on 60 fresh letter-premium roots (1325563001-1325563267): transfer F 3.785 PASS (MSE 728.18 vs additive 2756.10); net linked candidate -1.293 vs control -2.156 (gain +0.864 FAIL >=1.0); spread -19.455 vs control -18.376 FAIL >control though candidate-native CI [+0.061,+10.643] PASS; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/SPACE136_CHAIN_2026-12-28.md",
+        "docs/research/discovery/SPACE136_CHAIN_PREREG_2026-12-28.md",
+        "docs/research/discovery/SPACE136_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/space136_chain.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:14+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:48:34+00:00"
     },
     "SPACE-137": {
       "id": "SPACE-137",
@@ -29799,6 +29804,18 @@
       "node": "SPACE-135",
       "action": "update",
       "detail": "status=fail; Sealed-pocket reopening pricing (equity + E[net pocket points over 4 plies]) on 60 fresh pocket roots (1324305095-1324306954): transfer F 64.479 PASS (MSE 5.535"
+    },
+    {
+      "at": "2026-12-29T03:46:29+00:00",
+      "node": "SPACE-136",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:48:34+00:00",
+      "node": "SPACE-136",
+      "action": "update",
+      "detail": "status=fail; Two-stage multiplier chain pricing (equity + E[net linked points over 4 plies]) on 60 fresh letter-premium roots (1325563001-1325563267): transfer F 3.785 PASS "
     }
   ]
 }
