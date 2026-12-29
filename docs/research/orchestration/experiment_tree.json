@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:28:53+00:00",
+  "updated_at": "2026-12-29T03:33:27+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5365,15 +5365,20 @@
       "kind": "experiment",
       "title": "Value a square whose occupation disconnects legal access",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, g01_geometry_alternative), mitsake/scrabble_native/src/movegen.rs, mitsake/scrabble_native/src/evaluate.rs (equity). Trigger when one anchor bridges two otherwise independent regions. Build a graph of legal placement footprints linked by shared anchor access. Remove the contested square and estimate lost follow-up scores by seat.",
       "branch_reason": "E02 repriced the same refill after one board change. Separate durable legal routes from immediate exposure, especially where a KLV hit suppresses the static exposure term. Main failure risk is that new letters can reconnect apparently separated regions.",
       "gate": "Inherit ROOT. H at bag >=20. Hold score and physical expenditure fixed where feasible, otherwise block by score, leave and turnover. Compare maps before and after two replies against a simple count of anchors. Validate with legal moves. Cut two-reply mobility error 5% vs raw anchor degree. Require F for transfer. Retain A131 gate. Fresh disjoint local development vs frozen control, lower future mobility prediction error and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. Counts of squares or lanes can rise for both players. Establish incremental return conditional on ownership and legal ",
-      "artifacts": [],
+      "summary": "Contested-square mobility pricing (equity +0.05*(E[next mobility]-root mobility)) on 60 fresh contested roots (1393724006-1393724786): transfer MAE reduction 21.02% PASS and F 1.823 PASS (796.11 vs raw-anchor 1007.94); mobility candidate 1186.2 vs control 1085.3; spread -2.855 vs control -3.731 PASS but vs native -2.811 FAIL, candidate-native CI [-4.296,+3.981] FAIL; all 60 complete. CI gate failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/SPACE131_CUT_2026-12-28.md",
+        "docs/research/discovery/SPACE131_CUT_PREREG_2026-12-28.md",
+        "docs/research/discovery/SPACE131_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/space131_cut.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:10+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:33:27+00:00"
     },
     "SPACE-132": {
       "id": "SPACE-132",
@@ -29697,6 +29702,18 @@
       "node": "TEMPO-130",
       "action": "update",
       "detail": "status=fail; Scoreless-settlement counter transfer infeasible: 0 qualifying snapshots in 120 static games (streak>=1, bag>=8, max<20 never occur under static-equity play), f"
+    },
+    {
+      "at": "2026-12-29T03:29:05+00:00",
+      "node": "SPACE-131",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:33:27+00:00",
+      "node": "SPACE-131",
+      "action": "update",
+      "detail": "status=fail; Contested-square mobility pricing (equity +0.05*(E[next mobility]-root mobility)) on 60 fresh contested roots (1393724006-1393724786): transfer MAE reduction 21"
     }
   ]
 }
