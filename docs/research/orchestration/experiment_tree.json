@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:10:17+00:00",
+  "updated_at": "2026-12-29T03:10:50+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5134,15 +5134,20 @@
       "kind": "experiment",
       "title": "Predict who makes the final full refill",
       "area": "early_midgame_eval",
-      "status": "running",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when bag 8-24 with different tile expenditures. Fit each seat's distribution of tiles consumed conditional on board and public pace. Integrate the last untruncated draw event and its net payoff.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that a full refill can delay going out.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce last-full-refill Brier 5% vs mean consumption. Require F for transfer. Retain A121 gate. Fresh disjoint local development vs frozen control, better seat prediction and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Pace-simulation last-refill pricing (equity +20*p_lastfull) on 60 fresh bag20-24 roots (1348446007-1348446122): transfer Brier mech 0.2944 vs mean-consumption 0.5000 (reduction 41.12% PASS, F 1.698 PASS); eval MP candidate 0.49479 vs native 0.49531 (FAIL >native) with candidate-native MP CI [-0.01719,+0.01615] FAIL; spread +2.769 vs control +2.085/native +2.000 descriptive; all 60 complete. Retained MP gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO121_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO121_PACE_2026-12-28.md",
+        "docs/research/discovery/TEMPO121_PACE_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo121_pace.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:04+00:00",
-      "updated_at": "2026-12-29T03:08:44+00:00"
+      "updated_at": "2026-12-29T03:10:50+00:00"
     },
     "TEMPO-122": {
       "id": "TEMPO-122",
@@ -16419,9 +16424,62 @@
       "gate": "Require >=3% lower sibling difference MSE vs frontier and exposure counts with positive prospective public score improvement. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
       "summary": "Expect frontier changes on most placements, informative ties on 5-15%. Plausible +0.005 MP/game if routine replies move. Evaluate <=3 finalists in 200 ms extra and revert to native on incomplete contact maps. Reject if most contact loss belongs to multi-anchor plays that remain legal.",
       "artifacts": [],
-      "children": [],
+      "children": [
+        "BORDER-TIGHTEN",
+        "BORDER-FAN"
+      ],
       "created_at": "2026-12-29T03:10:17+00:00",
       "updated_at": "2026-12-29T03:10:17+00:00"
+    },
+    "BORDER-TIGHTEN": {
+      "id": "BORDER-TIGHTEN",
+      "parent": "BORDER",
+      "kind": "experiment",
+      "title": "Separate new contact from forced double checks",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). At equal frontier change measure the mass of cells that gain a second orthogonal word constraint. Compare the legal high-scoring reply loss there with equally numerous new single-check contacts.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Frontier change -0.120 [-0.235,-0.005], CSW15+ -0.322, small uncertain post-frontier and cross-rate differences. A138 forecast aggregate growth and A139 axis did not transfer. Archival correlation is noncausal. Assign equal-spend actions on new common roots, stratify by initial density, score and lane edit. Test reply consequences under both H responders. Require transpose parity and use axis alone as a placebo.",
+      "gate": "Require >=5% lower error on simulated probability of a 30+ ordinary reply and lower public Brier loss. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect frontier changes on most placements, informative ties on 5-15%. Plausible +0.005 MP/game if routine replies move. Evaluate <=3 finalists in 200 ms extra and revert to native on incomplete contact maps. Reject if the extra cross instead supplies easy points or two apparent checks are the same constraint.",
+      "artifacts": [],
+      "children": [
+        "BORDER-SELECT"
+      ],
+      "created_at": "2026-12-29T03:10:18+00:00",
+      "updated_at": "2026-12-29T03:10:18+00:00"
+    },
+    "BORDER-FAN": {
+      "id": "BORDER-FAN",
+      "parent": "BORDER",
+      "kind": "experiment",
+      "title": "Count distinct one-tile scoring choices behind a narrow edge",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Track a newly created single-cell intersection that supports several legal letters and scores in both axes. Estimate the best single-tile reply and its opportunity cost versus multi-tile plays at fixed premium state.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Frontier change -0.120 [-0.235,-0.005], CSW15+ -0.322, small uncertain post-frontier and cross-rate differences. A138 forecast aggregate growth and A139 axis did not transfer. Archival correlation is noncausal. Assign equal-spend actions on new common roots, stratify by initial density, score and lane edit. Test reply consequences under both H responders. Require transpose parity and use axis alone as a placebo.",
+      "gate": "Require >=3% lower public single-tile contribution MSE and higher realized turn score on predicted dangerous narrow edges. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect frontier changes on most placements, informative ties on 5-15%. Plausible +0.005 MP/game if routine replies move. Evaluate <=3 finalists in 200 ms extra and revert to native on incomplete contact maps. Reject if such replies merely preserve a weak rack or displace superior long replies.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:10:18+00:00",
+      "updated_at": "2026-12-29T03:10:18+00:00"
+    },
+    "BORDER-SELECT": {
+      "id": "BORDER-SELECT",
+      "parent": "BORDER-TIGHTEN",
+      "kind": "experiment",
+      "title": "Favor restrictive contacts only when they suppress inexpensive continuations",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Rerank by the reduction in ordinary rival points achievable with <=2 spent tiles at a new double check, corrected for expected longer replacements. Compare to total-frontier minimization with identical budgets.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Frontier change -0.120 [-0.235,-0.005], CSW15+ -0.322, small uncertain post-frontier and cross-rate differences. A138 forecast aggregate growth and A139 axis did not transfer. Archival correlation is noncausal. Assign equal-spend actions on new common roots, stratify by initial density, score and lane edit. Test reply consequences under both H responders. Require transpose parity and use axis alone as a placebo.",
+      "gate": "Require >=0.75 point reduction in whole reply score on disagreements and nonnegative own return delta. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect frontier changes on most placements, informative ties on 5-15%. Plausible +0.005 MP/game if routine replies move. Evaluate <=3 finalists in 200 ms extra and revert to native on incomplete contact maps. Reject if strong checks also destroy our cheap return plays or long replies dominate.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:10:20+00:00",
+      "updated_at": "2026-12-29T03:10:20+00:00"
     }
   },
   "history": [
@@ -28052,6 +28110,30 @@
       "node": "BORDER",
       "action": "add",
       "detail": "experiment under LANEEDIT-EDGE (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:18+00:00",
+      "node": "BORDER-TIGHTEN",
+      "action": "add",
+      "detail": "experiment under BORDER (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:18+00:00",
+      "node": "BORDER-FAN",
+      "action": "add",
+      "detail": "experiment under BORDER (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:20+00:00",
+      "node": "BORDER-SELECT",
+      "action": "add",
+      "detail": "experiment under BORDER-TIGHTEN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:50+00:00",
+      "node": "TEMPO-121",
+      "action": "update",
+      "detail": "status=fail; Pace-simulation last-refill pricing (equity +20*p_lastfull) on 60 fresh bag20-24 roots (1348446007-1348446122): transfer Brier mech 0.2944 vs mean-consumption 0"
     }
   ]
 }
