@@ -579,14 +579,15 @@ class FoundationObservabilityTests(unittest.TestCase):
     def test_foundation_ui_single_page_and_status_labels(self):
         index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="content"', index)
-        self.assertNotIn('class="tabs"', index)
+        self.assertIn('data-view="tree"', index)
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("renderFoundation", "foundationTone", "Foundation health unavailable",
                       "no composite score", "verified", "failed", "unknown", "stale", "not_applicable",
-                      "renderOverview", "renderEfficiency", "renderSystem"):
+                      "renderOverview", "renderEfficiency", "renderSystem", "renderTreeView"):
             self.assertIn(token, app)
         self.assertIn("Context & allowance", app)
         self.assertIn("Git synchronization", app)
+        self.assertIn("Experiment tree", app)
         self.assertNotIn("Data sources & provenance", app)
         self.assertNotIn("Collector health & freshness", app)
 
@@ -873,6 +874,9 @@ class SecurityAndHttpTests(unittest.TestCase):
     def test_collector_endpoints_and_404(self):
         st, hd, body = self.req("/api/collectors"); self.assertEqual(st, 200)
         st, hd, body = self.req("/api/experiments"); self.assertEqual(st, 200)
+        st, hd, body = self.req("/api/tree"); self.assertEqual(st, 200)
+        tree = json.loads(body)
+        self.assertIn("nodes", tree); self.assertIn(tree.get("root"), tree["nodes"])
         st, hd, body = self.req("/api/experiment/nope"); self.assertEqual(st, 404)
         st, hd, body = self.req("/nope"); self.assertEqual(st, 404)
 

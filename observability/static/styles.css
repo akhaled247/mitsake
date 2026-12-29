@@ -30,6 +30,10 @@ h3 { font-size: 12px; margin: 14px 0 5px; font-weight: 650; color: var(--muted);
 .mono { font-family: var(--mono); font-size: 12px; }
 .session-line { margin: 0 0 8px; }
 .top-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tabs { display: flex; gap: 4px; margin-top: 10px; border-bottom: 1px solid var(--border); }
+.tab { background: transparent; color: var(--muted); border: 0; border-bottom: 2px solid transparent; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
 .badge { display: inline-block; padding: 2px 7px; border: 1px solid var(--border); border-radius: 3px; background: var(--panel-2); font-size: 11px; font-weight: 650; white-space: nowrap; }
 .badge.good { color: var(--good); border-color: var(--good); }
 .badge.warn { color: var(--warn); border-color: var(--warn); }
@@ -117,6 +121,20 @@ details[open] summary { color: var(--text); }
 .control-btn.danger:hover:not(:disabled), .control-btn.danger.active { border-color: var(--bad); color: var(--bad); }
 .control-btn:disabled { opacity: .55; cursor: wait; }
 .control-message { margin-top: 5px; font-size: 11px; color: var(--muted); }
+.tree-view { margin-top: 6px; }
+.tree-toolbar { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 10px; }
+.tree-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--border); display: inline-block; }
+.tree-controls { display: flex; gap: 5px; }
+.tree-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: start; }
+@media (max-width: 900px) { .tree-layout { grid-template-columns: 1fr; } }
+.tree-canvas { border: 1px solid var(--border); background: var(--bg-2); min-width: 0; height: min(78vh, 860px); overflow: hidden; }
+.tree-svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.tree-svg.dragging { cursor: grabbing; }
+.tree-node { cursor: pointer; }
+.tree-node:hover { stroke: #ffffff; stroke-width: 1.4; }
+.tree-detail { position: sticky; top: 10px; max-height: min(78vh, 860px); overflow: auto; }
 .footer-note { color: var(--muted); font-size: 11px; margin-top: 24px; text-align: right; }
 .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
 .stale { color: var(--warn); font-size: 11px; }

@@ -3,8 +3,15 @@
   'use strict';
   const S = {
     snapshot: null, connected: false, error: null, lastFetchAt: 0, inFlight: false,
-    tab: 'overview', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
+    tab: 'overview', view: 'home', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
+    tree: null, treeAt: 0, treeLoading: false, treeError: null, treeSelected: null,
+    treeTransform: { k: 1, tx: 0, ty: 0 },
+  };
+  const TREE_STATUS_COLORS = {
+    proposed: '#6ea8ff', running: '#e6b450', success: '#4fd18b', fail: '#ff6b6b',
+    inconclusive: '#c084fc', stopped: '#6b7280', blocked: '#ff9f43', excluded: '#4c1d95',
+    unknown: '#9aa4b2',
   };
   const PALETTE = ['#5aa9ff', '#42d392', '#f2c14e', '#c084fc', '#ff8f6b', '#6bd5e1', '#f472b6', '#a3e635'];
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -890,6 +897,206 @@
     return card;
   }
 
+  async function fetchTree() {
+    if (S.treeLoading) return;
+    S.treeLoading = true;
+    try {
+      const r = await fetch('/api/tree', { cache: 'no-store' });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      S.tree = j;
+      S.treeAt = Date.now();
+      S.treeError = null;
+    } catch (e) {
+      S.treeError = String((e && e.message) || e);
+    } finally {
+      S.treeLoading = false;
+      if (S.view === 'tree') render();
+    }
+  }
+
+  function layoutRadialTree(tree) {
+    const nodes = tree.nodes || {};
+    const root = tree.root || 'ROOT';
+    const children = new Map();
+    for (const [id, n] of Object.entries(nodes)) {
+      children.set(id, (n.children || []).filter(c => nodes[c]));
+    }
+    const leaves = [];
+    const intervals = new Map();
+    function collect(id) {
+      const ch = children.get(id) || [];
+      if (!ch.length) {
+        const idx = leaves.length;
+        leaves.push(id);
+        intervals.set(id, [idx, idx]);
+        return [idx, idx];
+      }
+      let start = null;
+      let end = null;
+      for (const c of ch) {
+        const r = collect(c);
+        if (start === null) start = r[0];
+        end = r[1];
+      }
+      intervals.set(id, [start, end]);
+      return [start, end];
+    }
+    collect(root);
+    const totalLeaves = Math.max(1, leaves.length);
+    const pos = new Map();
+    function place(id, depth) {
+      const [start, end] = intervals.get(id) || [0, 0];
+      const mid = (start + end) / 2;
+      const angle = -Math.PI / 2 + (mid + 0.5) * 2 * Math.PI / totalLeaves;
+      const radius = depth === 0 ? 0 : 120 + depth * 130;
+      pos.set(id, { angle, depth, radius, x: Math.cos(angle) * radius, y: Math.sin(angle) * radius });
+    }
+    place(root, 0);
+    let remaining = false;
+    for (const id of Object.keys(nodes)) {
+      if (pos.has(id)) continue;
+      place(id, 2);
+      remaining = true;
+    }
+    return { nodes, root, children, pos, leaves: totalLeaves };
+  }
+
+  function renderTreeView() {
+    const root = h('div', { class: 'tree-view' });
+    const head = h('div', { class: 'tree-toolbar' },
+      h('div', null,
+        h('h2', { class: 'page-title', style: 'margin-bottom:4px' }, 'Experiment tree'),
+        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes · updated ${S.tree.tree_updated_at || 'unknown'} · fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading experiment tree...')));
+    if (!S.tree && !S.treeError) {
+      root.appendChild(head);
+      root.appendChild(h('div', { class: 'card muted' }, 'Loading experiment tree...'));
+      return root;
+    }
+    if (!S.tree) {
+      root.appendChild(head);
+      root.appendChild(h('div', { class: 'card alert bad' }, 'Unable to load experiment tree: ' + S.treeError));
+      root.appendChild(h('button', { class: 'btn', onclick: () => fetchTree() }, 'Retry'));
+      return root;
+    }
+    const counts = {};
+    for (const n of Object.values(S.tree.nodes || {})) counts[n.status] = (counts[n.status] || 0) + 1;
+    const legend = h('div', { class: 'tree-legend' });
+    const statusOrder = ['proposed', 'running', 'success', 'fail', 'inconclusive', 'stopped', 'blocked', 'excluded'];
+    const allStatuses = [...new Set([...statusOrder, ...Object.keys(counts)])].filter(s => counts[s]);
+    for (const status of allStatuses) {
+      const color = TREE_STATUS_COLORS[status] || TREE_STATUS_COLORS.unknown;
+      legend.appendChild(h('span', { class: 'legend-item' },
+        h('span', { class: 'legend-dot', style: `background:${color}` }),
+        `${status} (${counts[status]})`));
+    }
+    head.appendChild(legend);
+    const controls = h('div', { class: 'tree-controls' },
+      h('button', { class: 'btn', onclick: () => { S.treeTransform.k = Math.min(12, S.treeTransform.k * 1.25); updateTreeTransform(); } }, 'Zoom +'),
+      h('button', { class: 'btn', onclick: () => { S.treeTransform.k = Math.max(0.25, S.treeTransform.k / 1.25); updateTreeTransform(); } }, 'Zoom -'),
+      h('button', { class: 'btn', onclick: () => { S.treeTransform = { k: 1, tx: 0, ty: 0 }; updateTreeTransform(); } }, 'Reset'));
+    head.appendChild(controls);
+    root.appendChild(head);
+    const layout = layoutRadialTree(S.tree);
+    const svg = svgEl('svg', { class: 'tree-svg', viewBox: '-1150 -1150 2300 2300', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Full experiment tree' });
+    const g = svgEl('g', {});
+    svg.appendChild(g);
+    for (const [id, n] of Object.entries(layout.nodes)) {
+      const p = layout.pos.get(id);
+      if (!p) continue;
+      if (n.parent && layout.pos.has(n.parent)) {
+        const pp = layout.pos.get(n.parent);
+        g.appendChild(svgEl('line', { x1: pp.x.toFixed(2), y1: pp.y.toFixed(2), x2: p.x.toFixed(2), y2: p.y.toFixed(2), stroke: '#2b3340', 'stroke-width': '0.9' }));
+      }
+    }
+    for (const [id, n] of Object.entries(layout.nodes)) {
+      const p = layout.pos.get(id);
+      if (!p) continue;
+      const color = n.kind === 'root' ? '#9aa4b2' : (TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown);
+      const r = n.kind === 'root' ? 9 : (p.depth <= 1 ? 5 : (p.depth <= 3 ? 4 : 3.2));
+      const circle = svgEl('circle', {
+        cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: r,
+        fill: color, stroke: S.treeSelected === id ? '#ffffff' : '#0f1115',
+        'stroke-width': S.treeSelected === id ? 1.6 : 0.6,
+        class: 'tree-node' + (id === layout.root ? ' root' : ''),
+      });
+      const title = svgEl('title');
+      title.textContent = `${id} [${n.status}${n.tier != null ? ' · tier ' + n.tier : ''}] ${n.title || ''}${n.summary ? '\n' + String(n.summary).slice(0, 300) : ''}`;
+      circle.appendChild(title);
+      circle.addEventListener('click', (e) => { e.stopPropagation(); S.treeSelected = id; render(); });
+      g.appendChild(circle);
+    }
+    svg.appendChild(g);
+    let drag = null;
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * 2300 - 1150;
+      const cy = ((e.clientY - rect.top) / rect.height) * 2300 - 1150;
+      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      const k0 = S.treeTransform.k;
+      const k1 = Math.max(0.25, Math.min(12, k0 * factor));
+      const wx = (cx - S.treeTransform.tx) / k0;
+      const wy = (cy - S.treeTransform.ty) / k0;
+      S.treeTransform.k = k1;
+      S.treeTransform.tx = cx - wx * k1;
+      S.treeTransform.ty = cy - wy * k1;
+      updateTreeTransform();
+    }, { passive: false });
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, tx: S.treeTransform.tx, ty: S.treeTransform.ty };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('dragging');
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const rect = svg.getBoundingClientRect();
+      const scale = 2300 / Math.max(1, rect.width);
+      S.treeTransform.tx = drag.tx + (e.clientX - drag.x) * scale;
+      S.treeTransform.ty = drag.ty + (e.clientY - drag.y) * scale;
+      updateTreeTransform();
+    });
+    const endDrag = (e) => { if (drag) { drag = null; svg.classList.remove('dragging'); try { svg.releasePointerCapture(e.pointerId); } catch (_) {} } };
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    const canvas = h('div', { class: 'tree-canvas' }, svg);
+    const detail = h('aside', { class: 'tree-detail card' });
+    const selected = S.treeSelected && layout.nodes[S.treeSelected];
+    if (selected) {
+      const n = selected;
+      detail.appendChild(h('h2', null, n.title || n.id));
+      detail.appendChild(h('div', { class: 'pill-row' },
+        badge(n.status || 'unknown', n.status === 'success' ? 'good' : n.status === 'fail' ? 'bad' : n.status === 'running' ? 'warn' : 'neutral'),
+        n.kind === 'root' ? badge('root', 'neutral') : badge(n.area || 'area', 'neutral'),
+        n.tier != null ? badge('tier ' + n.tier, 'neutral') : null));
+      detail.appendChild(kv([
+        ['ID', n.id],
+        ['Parent', n.parent || '—'],
+        ['Children', String((n.children || []).length)],
+        ['Artifacts', String((n.artifacts || []).length)],
+      ], true));
+      if (n.summary) detail.appendChild(h('div', { class: 'section-label' }, 'Evidence / notes'));
+      if (n.summary) detail.appendChild(h('div', { class: 'tiny prose' }, n.summary));
+      if (n.artifacts?.length) {
+        detail.appendChild(h('div', { class: 'section-label' }, 'Artifacts'));
+        detail.appendChild(linkRow(n.artifacts));
+      }
+    } else {
+      detail.appendChild(h('h2', null, 'Select a node'));
+      detail.appendChild(h('div', { class: 'muted small' }, 'Click a circle to inspect its status, area, parent, and evidence. Scroll to zoom; drag to pan.'));
+    }
+    root.appendChild(h('div', { class: 'tree-layout' }, canvas, detail));
+    return root;
+  }
+
+  function updateTreeTransform() {
+    const g = document.querySelector('.tree-svg > g');
+    if (!g) return;
+    const t = S.treeTransform;
+    g.setAttribute('transform', `translate(${t.tx.toFixed(2)} ${t.ty.toFixed(2)}) scale(${t.k.toFixed(4)})`);
+  }
+
   function render() {
     renderHeader();
     renderAlerts();
@@ -909,17 +1116,22 @@
       contentNode.appendChild(h('div', { class: 'card' }, h('div', { class: 'muted' }, S.error ? 'Unable to load snapshot: ' + S.error : 'Loading live snapshot…')));
       return;
     }
-    const sections = [
-      ['overview', 'Overview', renderOverview()],
-      ['efficiency', 'Context & allowance', renderEfficiency()],
-      ['system', 'Git synchronization', renderSystem()],
-    ];
-    for (const [id, title, view] of sections) {
-      const block = h('section', { class: 'page-block', id: `section-${id}`, dataset: { section: id } },
-        id === 'overview' ? renderControlBar() : null,
-        h('h2', { class: 'page-title' }, title),
-        view);
-      contentNode.appendChild(block);
+    if (S.view === 'tree') {
+      contentNode.appendChild(renderTreeView());
+      updateTreeTransform();
+    } else {
+      const sections = [
+        ['overview', 'Overview', renderOverview()],
+        ['efficiency', 'Context & allowance', renderEfficiency()],
+        ['system', 'Git synchronization', renderSystem()],
+      ];
+      for (const [id, title, view] of sections) {
+        const block = h('section', { class: 'page-block', id: `section-${id}`, dataset: { section: id } },
+          id === 'overview' ? renderControlBar() : null,
+          h('h2', { class: 'page-title' }, title),
+          view);
+        contentNode.appendChild(block);
+      }
     }
     contentNode.appendChild(h('div', { class: 'footer-note' }, 'Localhost observability · control endpoint localhost-only · auto-refresh 3s · values derive from listed sources; stale/unavailable values are labeled.'));
     if (focusState) {
@@ -957,6 +1169,7 @@
     const prev = S.snapshot;
     try {
       S.snapshot = nextSnap; S.connected = true; S.error = null; S.lastFetchAt = Date.now(); S.loading = false;
+      if (S.view === 'tree' && (!S.tree || Date.now() - S.treeAt > 30000)) void fetchTree();
       render();
     } catch (e) {
       S.snapshot = prev; S.connected = false;
@@ -973,6 +1186,15 @@
     });
   }
 
+  const tabsEl = document.getElementById('tabs');
+  if (tabsEl) tabsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button.tab');
+    if (!btn) return;
+    S.view = btn.dataset.view || 'home';
+    document.querySelectorAll('#tabs button.tab').forEach(b => b.classList.toggle('active', b === btn));
+    if (S.view === 'tree' && (!S.tree || Date.now() - S.treeAt > 30000)) void fetchTree();
+    render();
+  });
   refresh();
   setInterval(refresh, 3000);
   setInterval(tickLive, 1000);

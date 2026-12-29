@@ -32,6 +32,7 @@ from parsers import redact  # noqa: E402
 STATIC = HERE / "static"
 ALLOWED_ARTIFACT_ROOTS = [ROOT / "docs" / "research", ROOT / "ai-vault-scrabble" / "AI_Vault" / "experiments"]
 ALLOWED_STATIC = {"index.html", "app.js", "styles.css"}
+EXPERIMENT_TREE_PATH = ROOT / "docs" / "research" / "orchestration" / "experiment_tree.json"
 CONTROL_PATH = ROOT / "docs" / "research" / "persistence" / "USER_CONTROL.json"
 VALID_CONTROL_ACTIONS = {
     "all_go": ("active", "dashboard control: all go"),
@@ -58,6 +59,35 @@ def _read_json(path, default=None):
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception:
         return default
+
+
+def load_experiment_tree(path=None):
+    path = Path(path or EXPERIMENT_TREE_PATH)
+    tree = json.loads(path.read_text(encoding="utf-8"))
+    nodes = {}
+    for nid, n in (tree.get("nodes") or {}).items():
+        if not isinstance(n, dict):
+            continue
+        nodes[nid] = {
+            "id": n.get("id", nid),
+            "parent": n.get("parent"),
+            "kind": n.get("kind", "experiment"),
+            "title": n.get("title", nid),
+            "area": n.get("area", ""),
+            "status": n.get("status", "unknown"),
+            "tier": n.get("tier"),
+            "summary": n.get("summary", ""),
+            "children": n.get("children", []),
+            "artifacts": n.get("artifacts", []),
+        }
+    return {
+        "schema": "mitsake-experiment-tree-view/v1",
+        "generated_at": _utc_iso(),
+        "source": str(path),
+        "tree_updated_at": tree.get("updated_at"),
+        "root": tree.get("root", "ROOT"),
+        "nodes": nodes,
+    }
 
 
 def apply_control_action(config, snap, action, control_path=None):
@@ -272,6 +302,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(404, {"error": "experiment_not_found", "id": exp_id})
         if path == "/api/artifact":
             return self._artifact(parsed.query)
+        if path == "/api/tree":
+            try:
+                return self._json(200, load_experiment_tree())
+            except Exception as exc:
+                return self._json(500, {"error": "tree_read_failed", "message": f"{type(exc).__name__}: {exc}"})
         if path == "/api/control":
             return self._json(405, {"error": "method_not_allowed", "allowed": ["POST"]})
         # static files
