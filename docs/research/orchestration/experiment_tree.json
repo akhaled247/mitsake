@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:15:44+00:00",
+  "updated_at": "2026-12-29T03:17:44+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5223,15 +5223,20 @@
       "kind": "experiment",
       "title": "Deny a full refill to a high-turnover reply",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when bag 7-14 and a large rival play can exhaust it. Forecast reply draw shortfall conditional on tiles spent, compare identical reply scores with and without truncated draws. Charge our own shortened runway.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that a short rack can help the rival go out.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce rival next-turn points one point net of own lost opportunities. Require F for transfer. Retain A125 gate. Fresh disjoint local development vs frozen control, less rival refill value and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Low-bag refill-denial pricing (equity - E[opp next2] -2*own shortfall) on 60 fresh bag7-14 roots (1349741002-1349741093): transfer F 2.310 PASS (MSE 477.67 vs persistent-pace 1103.60); opp next2 candidate 68.404 vs control 69.657 (reduction 1.253 PASS >=1.0); spread -28.714 vs control -29.069 PASS but vs native -27.671 FAIL, candidate-native CI [-3.451,+1.327] FAIL; all 60 complete. Retained spread gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO125_DENY_2026-12-28.md",
+        "docs/research/discovery/TEMPO125_DENY_PREREG_2026-12-28.md",
+        "docs/research/discovery/TEMPO125_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/tools/tempo125_deny.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:07+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:17:44+00:00"
     },
     "TEMPO-126": {
       "id": "TEMPO-126",
@@ -16695,7 +16700,8 @@
       "children": [
         "SEVENVALUE-TAKE",
         "SEVENVALUE-SORT",
-        "SEVENVALUE-MIXTURE"
+        "SEVENVALUE-MIXTURE",
+        "ANSWERSEVEN"
       ],
       "created_at": "2026-12-29T03:12:02+00:00",
       "updated_at": "2026-12-29T03:12:02+00:00"
@@ -17440,6 +17446,110 @@
       "children": [],
       "created_at": "2026-12-29T03:15:27+00:00",
       "updated_at": "2026-12-29T03:15:27+00:00"
+    },
+    "ANSWERSEVEN": {
+      "id": "ANSWERSEVEN",
+      "parent": "SEVENVALUE",
+      "kind": "experiment",
+      "title": "Is the reply to a bingo a new scoring opportunity or a change of risk budget?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Cross enabling score-sensitive utility with enabling features for routes that use the last seven placed cells. Measure separately the causal effects of those policy inputs and their interaction on paired settled regret, contrasting A103 without either input. Do not interpret the historical event as randomized.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Following rival sevens, own bingo frequency -4.24 pp [-7.85,-0.75] on 1143 vs 991 plays, modern -3.32 [-7.81,+1.20], score uncertain. Both groups bingo more trailing. VALUE-102 improved Brier yet lost 0.01133 MP vs control. Archival correlation is noncausal. On fresh natural roots after rival seven-tile placements assign alternative replies. Compare with overlapping high-score nonseven predecessors matched on current margin, seat, bag and board. Randomize feature availability inside the decision rule only. Keep actual score and rules fixed, include nonplays in policy effects.",
+      "gate": "Require >=10% lower held-out regret vs the better single input and >=5% affected-root action disagreement with stable paired sign outside openings. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect one or more such shocks in many games but close choices on 5-15% of affected roots. Target +0.005-0.015 MP, possible reversal against different replies. At most three alternatives and eight paired selection worlds, 400 ms incremental. No inferred private leave or actual future draws. Native fallback on ambiguous history or incomplete batch. Reject if the last-action flag proxies current deficit or the board already encodes all useful access.",
+      "artifacts": [],
+      "children": [
+        "ANSWERSEVEN-CONTACT",
+        "ANSWERSEVEN-RACE",
+        "ANSWERSEVEN-HISTORY"
+      ],
+      "created_at": "2026-12-29T03:16:09+00:00",
+      "updated_at": "2026-12-29T03:16:09+00:00"
+    },
+    "ANSWERSEVEN-CONTACT": {
+      "id": "ANSWERSEVEN-CONTACT",
+      "parent": "ANSWERSEVEN",
+      "kind": "experiment",
+      "title": "Does a new seven help an ordinary counter more than a return bingo?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Label legal reply routes that rely on newly placed letters by contact provenance. Compare the best ordinary and seven-tile gains above legal alternatives using entirely older contacts, with no removal of board tiles. Treat missing alternatives as a separate class.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Following rival sevens, own bingo frequency -4.24 pp [-7.85,-0.75] on 1143 vs 991 plays, modern -3.32 [-7.81,+1.20], score uncertain. Both groups bingo more trailing. VALUE-102 improved Brier yet lost 0.01133 MP vs control. Archival correlation is noncausal. On fresh natural roots after rival seven-tile placements assign alternative replies. Compare with overlapping high-score nonseven predecessors matched on current margin, seat, bag and board. Randomize feature availability inside the decision rule only. Keep actual score and rules fixed, include nonplays in policy effects.",
+      "gate": "Require >=1 point excess ordinary opportunity relative to seven on common support and >=2% lower net forecast error over raw availability. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect one or more such shocks in many games but close choices on 5-15% of affected roots. Target +0.005-0.015 MP, possible reversal against different replies. At most three alternatives and eight paired selection worlds, 400 ms incremental. No inferred private leave or actual future draws. Native fallback on ambiguous history or incomplete batch. Reject if the ordinary maximum is larger only because far more placements were sampled, or the older routes are usually absent.",
+      "artifacts": [],
+      "children": [
+        "ANSWERSEVEN-IMMEDIATE"
+      ],
+      "created_at": "2026-12-29T03:16:09+00:00",
+      "updated_at": "2026-12-29T03:16:09+00:00"
+    },
+    "ANSWERSEVEN-IMMEDIATE": {
+      "id": "ANSWERSEVEN-IMMEDIATE",
+      "parent": "ANSWERSEVEN-CONTACT",
+      "kind": "experiment",
+      "title": "Use a high-scoring counter before its new contact disappears",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Among nonseven alternatives after an opposing bingo, compare taking a new double-scoring contact now with saving a stronger leave. Price the chance of losing that specific scoring contact before the next own move. Compare to generic recent-contact value at fixed margin.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Following rival sevens, own bingo frequency -4.24 pp [-7.85,-0.75] on 1143 vs 991 plays, modern -3.32 [-7.81,+1.20], score uncertain. Both groups bingo more trailing. VALUE-102 improved Brier yet lost 0.01133 MP vs control. Archival correlation is noncausal. On fresh natural roots after rival seven-tile placements assign alternative replies. Compare with overlapping high-score nonseven predecessors matched on current margin, seat, bag and board. Randomize feature availability inside the decision rule only. Keep actual score and rules fixed, include nonplays in policy effects.",
+      "gate": "Require >=1 point better net through next own turn on eligible roots and no decrease in cumulative seven contribution over two own turns. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect one or more such shocks in many games but close choices on 5-15% of affected roots. Target +0.005-0.015 MP, possible reversal against different replies. At most three alternatives and eight paired selection worlds, 400 ms incremental. No inferred private leave or actual future draws. Native fallback on ambiguous history or incomplete batch. Reject if the temporary contact is replaceable, or cashing it permits another high reply.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:16:10+00:00",
+      "updated_at": "2026-12-29T03:16:10+00:00"
+    },
+    "ANSWERSEVEN-RACE": {
+      "id": "ANSWERSEVEN-RACE",
+      "parent": "ANSWERSEVEN",
+      "kind": "experiment",
+      "title": "Is responding to a deficit different when the rival has just refilled seven?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). On bag 31+ distinguish complete renewal from partial renewal using observed tiles spent. Compare forecasts of both sides scoring a seven within the next two complete pairs at identical current margin and geometry, versus a model omitting renewal. Marginalize public unseen without carrying an old rival keep past a reset.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Following rival sevens, own bingo frequency -4.24 pp [-7.85,-0.75] on 1143 vs 991 plays, modern -3.32 [-7.81,+1.20], score uncertain. Both groups bingo more trailing. VALUE-102 improved Brier yet lost 0.01133 MP vs control. Archival correlation is noncausal. On fresh natural roots after rival seven-tile placements assign alternative replies. Compare with overlapping high-score nonseven predecessors matched on current margin, seat, bag and board. Randomize feature availability inside the decision rule only. Keep actual score and rules fixed, include nonplays in policy effects.",
+      "gate": "Require >=3% lower joint event log loss and >=2% lower paired net contrast MSE on an independent responder policy. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect one or more such shocks in many games but close choices on 5-15% of affected roots. Target +0.005-0.015 MP, possible reversal against different replies. At most three alternatives and eight paired selection worlds, 400 ms incremental. No inferred private leave or actual future draws. Native fallback on ambiguous history or incomplete batch. Reject if complete renewal already follows from the public tile ledger or the effect disappears when matched on current board.",
+      "artifacts": [],
+      "children": [
+        "ANSWERSEVEN-WINDOW"
+      ],
+      "created_at": "2026-12-29T03:16:11+00:00",
+      "updated_at": "2026-12-29T03:16:11+00:00"
+    },
+    "ANSWERSEVEN-WINDOW": {
+      "id": "ANSWERSEVEN-WINDOW",
+      "parent": "ANSWERSEVEN-RACE",
+      "kind": "experiment",
+      "title": "Choose whether to preserve a comeback lane against a fully renewed rack",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). When behind after a full rival refill, estimate the probability we profit from a contested route before it is consumed, jointly pricing rival use and our alternative ordinary counter. Compare renewal-aware gating against always opening when behind and margin-only A103.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Following rival sevens, own bingo frequency -4.24 pp [-7.85,-0.75] on 1143 vs 991 plays, modern -3.32 [-7.81,+1.20], score uncertain. Both groups bingo more trailing. VALUE-102 improved Brier yet lost 0.01133 MP vs control. Archival correlation is noncausal. On fresh natural roots after rival seven-tile placements assign alternative replies. Compare with overlapping high-score nonseven predecessors matched on current margin, seat, bag and board. Randomize feature availability inside the decision rule only. Keep actual score and rules fixed, include nonplays in policy effects.",
+      "gate": "Require >=0.75 point higher two-pair net on affected roots with nonnegative MP direction against both score-first and leave-first responses. Require final switches on >=5% of eligible early/mid turns and >=2% natural games. Count all deals. H settled MP Holm deal 95% lower >0 and spread >= control under both continuations vs frozen native and ablation. Independent F required. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect one or more such shocks in many games but close choices on 5-15% of affected roots. Target +0.005-0.015 MP, possible reversal against different replies. At most three alternatives and eight paired selection worlds, 400 ms incremental. No inferred private leave or actual future draws. Native fallback on ambiguous history or incomplete batch. Reject if trying to create volatility simply gifts the first use to a fresh rival rack.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:16:12+00:00",
+      "updated_at": "2026-12-29T03:16:12+00:00"
+    },
+    "ANSWERSEVEN-HISTORY": {
+      "id": "ANSWERSEVEN-HISTORY",
+      "parent": "ANSWERSEVEN",
+      "kind": "experiment",
+      "title": "Can a score shock induce a redundant second risk adjustment?",
+      "area": "early_midgame_eval",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/agents.py (SearchAgent._apply_a103_quantile_forecast), mitsake/scrabble_engine/a103_quantile_model.py (integrated_utility), mitsake/scrabble_engine/evaluate.py (remaining_letters, leave_value, equity), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Match natural roots with similar remaining score distribution, public opportunities and current deficit but different last-turn swing. Randomize masking the previous margin in the candidate while retaining current margin. Contrast a history interaction with state-only utility on paired action effects.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Following rival sevens, own bingo frequency -4.24 pp [-7.85,-0.75] on 1143 vs 991 plays, modern -3.32 [-7.81,+1.20], score uncertain. Both groups bingo more trailing. VALUE-102 improved Brier yet lost 0.01133 MP vs control. Archival correlation is noncausal. On fresh natural roots after rival seven-tile placements assign alternative replies. Compare with overlapping high-score nonseven predecessors matched on current margin, seat, bag and board. Randomize feature availability inside the decision rule only. Keep actual score and rules fixed, include nonplays in policy effects.",
+      "gate": "Require >=5% lower independently settled regret and stable sign after excluding return bingos to retain history. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect one or more such shocks in many games but close choices on 5-15% of affected roots. Target +0.005-0.015 MP, possible reversal against different replies. At most three alternatives and eight paired selection worlds, 400 ms incremental. No inferred private leave or actual future draws. Native fallback on ambiguous history or incomplete batch. Reject if history only repeats current deficit, the effect depends on opponent identity or surviving pathways have no overlap.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:16:12+00:00",
+      "updated_at": "2026-12-29T03:16:12+00:00"
     }
   },
   "history": [
@@ -29454,6 +29564,54 @@
       "node": "TEMPO-124",
       "action": "update",
       "detail": "status=fail; Scarce-tile race pricing transfer failed: mechanistic MAE 20.133 vs independent enumeration 18.518 (reduction -8.72% FAIL >=5%) and MSE F 0.957 FAIL on 120 snap"
+    },
+    {
+      "at": "2026-12-29T03:15:56+00:00",
+      "node": "TEMPO-125",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:16:09+00:00",
+      "node": "ANSWERSEVEN",
+      "action": "add",
+      "detail": "experiment under SEVENVALUE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:16:09+00:00",
+      "node": "ANSWERSEVEN-CONTACT",
+      "action": "add",
+      "detail": "experiment under ANSWERSEVEN (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:16:10+00:00",
+      "node": "ANSWERSEVEN-IMMEDIATE",
+      "action": "add",
+      "detail": "experiment under ANSWERSEVEN-CONTACT (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:16:11+00:00",
+      "node": "ANSWERSEVEN-RACE",
+      "action": "add",
+      "detail": "experiment under ANSWERSEVEN (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:16:12+00:00",
+      "node": "ANSWERSEVEN-WINDOW",
+      "action": "add",
+      "detail": "experiment under ANSWERSEVEN-RACE (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:16:12+00:00",
+      "node": "ANSWERSEVEN-HISTORY",
+      "action": "add",
+      "detail": "experiment under ANSWERSEVEN (early_midgame_eval, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:17:44+00:00",
+      "node": "TEMPO-125",
+      "action": "update",
+      "detail": "status=fail; Low-bag refill-denial pricing (equity - E[opp next2] -2*own shortfall) on 60 fresh bag7-14 roots (1349741002-1349741093): transfer F 2.310 PASS (MSE 477.67 vs p"
     }
   ]
 }
