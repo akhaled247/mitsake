@@ -1,0 +1,76 @@
+{
+  "schema": "mitsake-value109-training-evidence/v1",
+  "stage": "train",
+  "experiment": "VALUE-109",
+  "freeze": "docs/research/discovery/VALUE109_MODEL_FREEZE_2026-12-28.json",
+  "training": {
+    "rows": 4944,
+    "decisions_logged": 2528,
+    "randomized_decisions": 2528,
+    "pooled_probs": [
+      0.048341423948220066,
+      0.7891889158576052,
+      0.16246966019417475
+    ],
+    "label_counts": {
+      "own_r1": [
+        225,
+        3873,
+        846
+      ],
+      "own_r2": [
+        242,
+        3922,
+        780
+      ],
+      "riv_r1": [
+        230,
+        3901,
+        813
+      ],
+      "riv_r2": [
+        259,
+        3911,
+        774
+      ]
+    },
+    "prices": {
+      "own_r1": [
+        11.355555555555556,
+        31.876581461399432,
+        78.26359338061465
+      ],
+      "own_r2": [
+        11.090909090909092,
+        31.75038245792963,
+        79.0
+      ],
+      "riv_r1": [
+        11.304347826086957,
+        31.821840553704178,
+        78.66543665436654
+      ],
+      "riv_r2": [
+        11.11969111969112,
+        31.60751725901304,
+        78.88501291989664
+      ]
+    }
+  },
+  "seed_bands": {
+    "train_start": 1323352001,
+    "train_games": 300,
+    "calib_start": 1323354001,
+    "calib_games": 120,
+    "root_start": 1323356001,
+    "root_max": 1323356600,
+    "roots": 60,
+    "selection_start": 1323365001,
+    "selection_worlds": 12,
+    "eval_start": 1323366001,
+    "eval_worlds": 16,
+    "agent_start": 1323367001,
+    "bootstrap_seed": 1323368001
+  },
+  "elapsed_seconds": 21.79
+}

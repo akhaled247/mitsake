@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T02:10:21+00:00",
+  "updated_at": "2026-12-29T02:14:48+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4873,15 +4873,24 @@
       "kind": "experiment",
       "title": "Predict the first break in an ordinary scoring sequence",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when two viable moves differ in stall and bingo risk. Fit competing hazards for seven-tile play, sub-15 score and ordinary continuation for each seat through two rounds. Price event-specific continuation, compare to pooled rates.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that censoring at a reset can favor rapid turnover regardless of payoff.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Reduce event log loss 3% and improve realized two-round differential. Require F for transfer. Retain A109 gate. Fresh disjoint local development vs frozen control, better event log loss and positive spread, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. A101 had noisy static-suffix labels. A collection of competing value heads can all exploit game state without recoverin",
-      "artifacts": [],
+      "summary": "Two-round event hazards (300 randomized games, 4944 rows) passed calibration vs pooled rates: event log loss 0.5736 vs 0.7170 (reduction 20.0%, CI [-.1506,-.1360] PASS), Y2 MAE 30.42 vs 33.98 PASS, transfer F 1.239 PASS. Policy on 60 fresh roots (12 sel/16 eval worlds): spread -17.618 vs static control -14.600 (FAIL) and native -18.403 (mean up but candidate-native CI [-3.888,+5.319] FAIL); two-round diff -9.229 vs -10.496 PASS; all 60 complete. Policy gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/VALUE109_EVENT_2026-12-28.md",
+        "docs/research/discovery/VALUE109_EVENT_PREREG_2026-12-28.md",
+        "docs/research/discovery/VALUE109_EVENT_WEIGHTS_2026-12-28.json",
+        "docs/research/discovery/VALUE109_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/VALUE109_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/VALUE109_TRAINING_DECISIONS_2026-12-28.jsonl.gz",
+        "docs/research/discovery/VALUE109_TRAINING_EVIDENCE_2026-12-28.json",
+        "docs/research/discovery/tools/value109_events.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:04:58+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T02:14:48+00:00"
     },
     "VALUE-110": {
       "id": "VALUE-110",
@@ -27191,6 +27200,18 @@
       "node": "RECOVERY-111",
       "action": "update",
       "detail": "status=fail; Recovery-priced leave on 60 fresh weak-rack roots (1325326005-1325327258, bag>=20, max<=20), 12 selection/16 eval worlds: consecutive sub-20 candidate 1.0906 vs"
+    },
+    {
+      "at": "2026-12-29T02:10:33+00:00",
+      "node": "VALUE-109",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T02:14:48+00:00",
+      "node": "VALUE-109",
+      "action": "update",
+      "detail": "status=fail; Two-round event hazards (300 randomized games, 4944 rows) passed calibration vs pooled rates: event log loss 0.5736 vs 0.7170 (reduction 20.0%, CI [-.1506,-.136"
     }
   ]
 }
