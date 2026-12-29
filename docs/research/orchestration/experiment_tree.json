@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T21:32:10+00:00",
+  "updated_at": "2026-12-29T21:35:09+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1311,11 +1311,11 @@
       "kind": "experiment",
       "title": "Scoreless sequence pressure",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/agents.py — Integrate risk of premature scoreless termination into blocked midgame valuation.",
       "branch_reason": "E01 held a shallow horizon. Model the remaining number and ownership of productive turns explicitly.",
       "gate": "Fresh disjoint local development vs frozen control, better termination calibration and positive blocked-state MP, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000 games: 30 blocked opportunities (>=20 trigger). Follow-up 300 train games/4,903 states: 120-game calibration Brier .008848 vs base .009068 (delta -.000219 CI [-.000526,+.0000468], CI upper not <0). Calibration gate failed; blocked MP not run; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 census PASS: 22/1000 blocked opportunities (2.2%, trigger >=20) on fresh seeds 1535000001-1535001000. Tier1 calib Brier delta -0.000588 CI [-0.000988,-0.000231] (significantly lower); blocked policy (60 fresh roots 1535300011-1535303182, switches 14/60=23.3%, select 382ms mean): delta spread cand-native -0.201 CI [-3.464,+3.295] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.050, delta MP +0.00208. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A130_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A130_MODEL_FREEZE_2026-12-28.json",
@@ -1323,14 +1323,18 @@
         "docs/research/discovery/A130_SCORELESS_CENSUS_2026-12-28.json",
         "docs/research/discovery/A130_SCORELESS_FOLLOWUP_PREREG_2026-12-28.md",
         "docs/research/discovery/A130_SCORELESS_PREREG_2026-12-28.md",
+        "docs/research/discovery/A130_TIER01_2026-12-29.md",
+        "docs/research/discovery/A130_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A130_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A130_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a130_term.py"
+        "docs/research/discovery/tools/a130_term.py",
+        "docs/research/discovery/tools/a130_tier01.py"
       ],
       "children": [
         "TEMPO-130"
       ],
       "created_at": "2026-12-28T13:31:42+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T21:35:09+00:00"
     },
     "A131": {
       "id": "A131",
@@ -31296,6 +31300,18 @@
       "node": "A129",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1532000001-1532000252), activation 100%, switches 39/120=32.5%"
+    },
+    {
+      "at": "2026-12-29T21:32:25+00:00",
+      "node": "A130",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T21:35:09+00:00",
+      "node": "A130",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 census PASS: 22/1000 blocked opportunities (2.2%, trigger >=20) on fresh seeds 1535000001"
     }
   ]
 }
