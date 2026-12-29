@@ -233,6 +233,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
     )
     parser.add_argument(
+        "--search-a101-paired-advantage",
+        action="store_true",
+    )
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
@@ -718,6 +722,7 @@ def main(argv: list[str] | None = None) -> int:
     search_bingo_access_residual = bool(args.search_bingo_access_residual)
     search_mlmc_turn_pair = bool(args.search_mlmc_turn_pair)
     search_g01_same_score_geometry = bool(args.search_g01_same_score_geometry)
+    search_a101_paired_advantage = bool(args.search_a101_paired_advantage)
     if (
         not 0 <= search_bagless_wdl_certification_min_tiles
         <= search_bagless_wdl_certification_max_tiles <= 14
@@ -977,6 +982,7 @@ def main(argv: list[str] | None = None) -> int:
             search_bingo_access_residual=search_bingo_access_residual,
             search_mlmc_turn_pair=search_mlmc_turn_pair,
             search_g01_same_score_geometry=search_g01_same_score_geometry,
+            search_a101_paired_advantage=search_a101_paired_advantage,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -1095,6 +1101,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_bingo_access_residual"] = search_bingo_access_residual
     report["search_mlmc_turn_pair"] = search_mlmc_turn_pair
     report["search_g01_same_score_geometry"] = search_g01_same_score_geometry
+    report["search_a101_paired_advantage"] = search_a101_paired_advantage
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.

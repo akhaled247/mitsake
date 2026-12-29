@@ -143,6 +143,7 @@ def _search_agent(
     bingo_access_residual: bool = False,
     mlmc_turn_pair: bool = False,
     g01_same_score_geometry: bool = False,
+    a101_paired_advantage: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -242,6 +243,7 @@ def _search_agent(
         bingo_access_residual=bingo_access_residual,
         mlmc_turn_pair=mlmc_turn_pair,
         g01_same_score_geometry=g01_same_score_geometry,
+        a101_paired_advantage=a101_paired_advantage,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -358,6 +360,7 @@ def play_search_vs_macondo(
     search_bingo_access_residual: bool = False,
     search_mlmc_turn_pair: bool = False,
     search_g01_same_score_geometry: bool = False,
+    search_a101_paired_advantage: bool = False,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -524,6 +527,7 @@ def play_search_vs_macondo(
         bingo_access_residual=search_bingo_access_residual,
         mlmc_turn_pair=search_mlmc_turn_pair,
         g01_same_score_geometry=search_g01_same_score_geometry,
+        a101_paired_advantage=search_a101_paired_advantage,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,

@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T05:02:32+00:00",
+  "updated_at": "2026-12-29T07:37:46+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -477,12 +477,15 @@
       "kind": "experiment",
       "title": "Paired continuation advantage",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Learn point margin differences to game end from randomized paired actions on common public deals and cross-fit by game.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, lower held-out top-choice regret, positive paired spread CI and nonnegative MP, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29: prior small-screen result is diagnostic only; must run a full-fledged paired Macondo full-game experiment with adequate prospective power. Prior screen: Completed development holdout preserved. 60 roots x 4 deals, 11 switches. Regret fell 0.70, MP delta +0.00417, paired spread +0.70 with 95% CI [-4.742, +6.267]. Failed predeclared positive lower bound. No external advancement.",
+      "summary": "Full Protocol P panel (160 fresh clusters 1417300001-1417300160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.37031 vs control 0.36875 (delta +0.00156 PASS >=0); paired spread +4.363 with 95% CI [-7.722,+16.378] FAIL lower>0; activation 614/2481=24.7% PASS (progress-row audit; control 0); all 160 clusters valid, max overrun 0ms, arms differ only in A101 flag. Observed paired SDs (MP 0.400, spread 78.5) exceed design assumptions (MDE 0.089MP/17.4pts). Full-experiment gate failed; candidate stays default-off; closed fail without retuning.",
       "artifacts": [
+        "docs/research/discovery/A101_FULL_PANEL_2026-12-29.md",
+        "docs/research/discovery/A101_FULL_PANEL_PREREG_2026-12-28.md",
+        "docs/research/discovery/A101_FULL_PANEL_RESULTS_2026-12-28.json",
         "docs/research/discovery/A101_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A101_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A101_PAIRED_CONTINUATION_PREREG_2026-12-28.md",
@@ -490,7 +493,7 @@
       ],
       "children": [],
       "created_at": "2026-12-28T13:31:34+00:00",
-      "updated_at": "2026-12-29T05:01:39+00:00"
+      "updated_at": "2026-12-29T07:37:46+00:00"
     },
     "A102": {
       "id": "A102",
@@ -30854,6 +30857,18 @@
       "node": "CONVERT-148",
       "action": "update",
       "detail": "status=blocked; Local transfer diagnostic zero-event: 238 snapshots (120 games 1385807001-1385807120), realized seeded completions 0/238 and mechanistic/static world prediction"
+    },
+    {
+      "at": "2026-12-29T05:02:45+00:00",
+      "node": "A101",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T07:37:46+00:00",
+      "node": "A101",
+      "action": "update",
+      "detail": "status=fail; Full Protocol P panel (160 fresh clusters 1417300001-1417300160, 640 games vs pinned Macondo Zig v1.0.8, matched 5s/250ms): candidate MP 0.37031 vs control 0.36"
     }
   ]
 }
