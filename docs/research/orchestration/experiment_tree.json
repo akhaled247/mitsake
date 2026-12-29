@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:41:46+00:00",
+  "updated_at": "2026-12-29T03:46:15+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5454,15 +5454,20 @@
       "kind": "experiment",
       "title": "Reopen a sealed scoring pocket",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, g01_geometry_alternative), mitsake/scrabble_native/src/movegen.rs, mitsake/scrabble_native/src/evaluate.rs (equity). Trigger when an isolated hole becomes connected by a short bridge. Measure added legal short cross plays inside the newly accessible pocket minus immediate rival access, versus global frontier gain.",
       "branch_reason": "E02 repriced the same refill after one board change. Separate durable legal routes from immediate exposure, especially where a KLV hit suppresses the static exposure term. Main failure risk is that opening the pocket may give first access away.",
       "gate": "Inherit ROOT. H at bag >=20. Hold score and physical expenditure fixed where feasible, otherwise block by score, leave and turnover. Compare maps before and after two replies against a simple count of anchors. Validate with legal moves. Gain one net point from reopened cells over four plies. Require F for transfer. Retain A135 gate. Fresh disjoint local development vs frozen control, higher pocket points and margin up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. Counts of squares or lanes can rise for both players. Establish incremental return conditional on ownership and legal ",
-      "artifacts": [],
+      "summary": "Sealed-pocket reopening pricing (equity + E[net pocket points over 4 plies]) on 60 fresh pocket roots (1324305095-1324306954): transfer F 64.479 PASS (MSE 5.535 vs frontier-size 356.875); net pocket candidate +3.555 vs control +0.718 (gain +2.838 PASS >=1) and actor pocket 3.760 vs 1.018 PASS; spread -30.129 vs control -32.080/native -30.984 point up but candidate-native CI [-2.649,+4.469] FAIL; all 60 complete. CI gate failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/SPACE135_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/SPACE135_POCKET_2026-12-28.md",
+        "docs/research/discovery/SPACE135_POCKET_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/space135_pocket.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:13+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:46:15+00:00"
     },
     "SPACE-136": {
       "id": "SPACE-136",
@@ -29782,6 +29787,18 @@
       "node": "SPACE-134",
       "action": "update",
       "detail": "status=fail; Joint cross-check pricing (equity + E[joint]-E[false] next pairs) on 60 fresh false-viable roots (1329227002-1329227127): transfer F 2.215 PASS (MSE 18.419 vs i"
+    },
+    {
+      "at": "2026-12-29T03:41:59+00:00",
+      "node": "SPACE-135",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:46:15+00:00",
+      "node": "SPACE-135",
+      "action": "update",
+      "detail": "status=fail; Sealed-pocket reopening pricing (equity + E[net pocket points over 4 plies]) on 60 fresh pocket roots (1324305095-1324306954): transfer F 64.479 PASS (MSE 5.535"
     }
   ]
 }
