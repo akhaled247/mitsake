@@ -29,20 +29,36 @@ work items for this session until all options are exhausted.
    safeguard rules. Do not add new experiment nodes or choose a different
    direction on your own; record a `blocked` status with the reason and move to
    the next node if a node cannot be executed safely or unambiguously.
-2a. **Full-fledged experiment requirement (owner directive, 2026-12-29).**
-   Every node must be tested with a full-fledged experiment comparable to the
-   pre-Astra protocol—not closed from a small local screen with wide intervals.
-   Use a fresh-local paired seat-swapped Macondo full-game panel with matched
-   or disclosed fair clocks, prospective sample-size/power justification for a
-   meaningful target effect, predeclared gates, and complete artifact/audit
-   reporting. Local calibration/root/static-world/feasibility diagnostics are
-   design or sanity checks only; they may not decide a node's fate. If a local
-   screen fails or is ambiguous, record `inconclusive` (or `blocked` with reason)
-   and proceed to the full experiment—only a full experiment gate (or an
-   explicitly documented feasibility/safety restriction approved by the owner)
-   may mark a node `fail`/closed. Reopened small-screen nodes must be given the
-   full experiment treatment; if a node cannot fit a valid full experiment,
-   mark it `blocked`/`inconclusive`, not `fail`.
+2a. **Tiered adaptive experiment/pruning protocol (owner directive, 2026-12-29).**
+   Nodes are a branching decision tree, not 900 mandatory full panels. Use tiers
+   and prune/branch as evidence arrives; record the tier and evidence in the
+   node summary.
+   - **Tier 0 — feasibility/activation (fast):** deterministic or basic checks of
+     legal activation, natural opportunity/trigger rate, parity/correctness,
+     clock/fallback safety, data availability, and cost. This is not a strength
+     CI test. Prune/stop (`stopped`/`blocked`) only if clearly infeasible/inactive
+     or unsafe; otherwise advance.
+   - **Tier 1 — bounded screening/selection:** fresh independent samples with a
+     predeclared **futility/promotion** rule for whether a full Tier-2 panel is
+     worth paying for. It is not a miniature confirmation test and does not
+     require `CI lower > 0`. Prune a branch on clear futility/harm (e.g., upper
+     confidence bound below the minimum economically meaningful effect, or
+     hopeless predicted Tier-2 power at feasible sample size); promote promising
+     nodes to Tier 2; mark ambiguous cases `inconclusive` and either add a
+     targeted fix/child or stop the branch. Never prune a node from one tiny
+     proxy screen with a huge CI when the effect is still plausible.
+   - **Tier 2 — full-fledged experiment:** fresh-local paired seat-swapped
+     Macondo full-game panel with matched or disclosed fair clocks, prospective
+     sample-size/power justification for the target effect (prior standard,
+     e.g. 40–160+ clusters as justified), predeclared gates, complete
+     audits/artifacts. Only Tier 2 can mark `success`/advancement or final `fail`
+     for a strength claim; Tier 2 panels are reserved for Tier-1 promotions and
+     finalists, not every node.
+   - **Branching:** honest success/promotion → Tier-2/confirmation child or
+     deeper branch; `fail`/Tier-1 futility → prune that subtree (do not run its
+     children); `inconclusive` → spawn a targeted power/instrument/variant fix
+     or stop; `blocked` → record reason and move on. Re-evaluate/prune the queue
+     continuously so compute goes to the highest-ceiling surviving branches.
 3. Record the result with
    `experiment_tree.py update --id <ID> --status <success|fail|inconclusive|stopped|blocked|excluded> --summary "..."`
    and attach artifact paths. Keep exactly one node active (`running`) at a
