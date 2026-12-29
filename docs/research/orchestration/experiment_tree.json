@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:18:57+00:00",
+  "updated_at": "2026-12-29T03:21:00+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5265,15 +5265,20 @@
       "kind": "experiment",
       "title": "Check whether a two-step investment matures in time",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when setup requires two further own turns and bag 8-25. Weight planned payoff by probability both turns occur with live access. Compare to the identical setup valued as though both turns were certain.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that stale opportunities may be replaced by better moves.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce expired investments 15% without lower realized setup points. Require F for transfer. Retain A127 gate. Fresh disjoint local development vs frozen control, higher realized setup return and margin up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Two-turn maturation pricing (equity + E[matured next2 payoff]) on 60 fresh bag8-25 roots (1315891002-1315891125): transfer F 2.068 PASS (MSE 672.80 vs certain-value 1391.36); eval expired candidate 0.02917 vs control 0.02500 (reduction -16.67% FAIL >=15%), next2 points 69.715 vs 70.718 FAIL not-lower, spread +5.243 vs control +5.303 FAIL and candidate-native CI [-1.079,+5.177] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO127_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO127_MATURE_2026-12-28.md",
+        "docs/research/discovery/TEMPO127_MATURE_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo127_mature.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:08+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:21:00+00:00"
     },
     "TEMPO-128": {
       "id": "TEMPO-128",
@@ -29629,6 +29634,18 @@
       "node": "TEMPO-126",
       "action": "update",
       "detail": "status=fail; Lead-state pace survival transfer failed: mechanistic lead-loss Brier 0.11384 vs margin/bag logistic 0.11045 (reduction -3.07% FAIL >=3%) and F 0.970 FAIL on 33"
+    },
+    {
+      "at": "2026-12-29T03:19:10+00:00",
+      "node": "TEMPO-127",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:21:00+00:00",
+      "node": "TEMPO-127",
+      "action": "update",
+      "detail": "status=fail; Two-turn maturation pricing (equity + E[matured next2 payoff]) on 60 fresh bag8-25 roots (1315891002-1315891125): transfer F 2.068 PASS (MSE 672.80 vs certain-v"
     }
   ]
 }
