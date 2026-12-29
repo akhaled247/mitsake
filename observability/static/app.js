@@ -969,13 +969,13 @@
     const status = n.status || 'unknown';
     const summary = n.summary || '';
     if (status === 'fail') {
-      if (n.tier != null) return `failed - Tier ${n.tier}`;
-      if (/tier\s*1/i.test(summary)) return 'failed - Tier 1';
-      if (/tier\s*2/i.test(summary)) return 'failed - Tier 2';
+      if (n.tier != null) return `fail @ T${n.tier}`;
+      if (/tier\s*1/i.test(summary)) return 'fail @ T1';
+      if (/tier\s*2/i.test(summary)) return 'fail @ T2';
     }
     if (status === 'stopped') {
-      if (n.tier != null) return `failed - Tier ${n.tier}`;
-      if (/prune_tier1|failed.*tier\s*1/i.test(summary)) return 'failed - Tier 1';
+      if (n.tier != null) return `fail @ T${n.tier}`;
+      if (/prune_tier1|failed.*tier\s*1/i.test(summary)) return 'fail @ T1';
       return 'stopped (pre-run)';
     }
     return status;
@@ -1013,7 +1013,7 @@
     detail.appendChild(h('div', { class: 'pill-row' },
       badge(treeStatusLabel(n), n.status === 'success' ? 'good' : (n.status === 'fail' ? 'bad' : (n.status === 'running' ? 'warn' : 'neutral'))),
       n.kind === 'root' ? badge('root', 'neutral') : badge(n.area || 'area', 'neutral'),
-      n.tier != null ? badge('tier ' + n.tier, 'neutral') : null));
+      (n.tier != null && n.status !== 'fail' && n.status !== 'stopped') ? badge('tier ' + n.tier, 'neutral') : null));
     detail.appendChild(kv([
       ['ID', n.id],
       ['Parent', n.parent || '?'],
@@ -1159,7 +1159,7 @@
       counts.set(label, cur);
     }
     const legend = h('div', { class: 'tree-legend' });
-    const statusOrder = ['proposed', 'running', 'success', 'failed - Tier 1', 'failed - Tier 2', 'fail', 'inconclusive', 'stopped (pre-run)', 'blocked', 'excluded'];
+    const statusOrder = ['proposed', 'running', 'success', 'fail @ T1', 'fail @ T2', 'fail', 'inconclusive', 'stopped (pre-run)', 'blocked', 'excluded'];
     const allLabels = [...new Set([...statusOrder, ...counts.keys()])].filter(l => counts.has(l));
     for (const label of allLabels) {
       const entry = counts.get(label);

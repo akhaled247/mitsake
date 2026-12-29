@@ -585,7 +585,7 @@ class FoundationObservabilityTests(unittest.TestCase):
                       "no composite score", "verified", "failed", "unknown", "stale", "not_applicable",
                       "renderOverview", "renderEfficiency", "renderSystem", "renderTreeView", "renderTreeList"):
             self.assertIn(token, app)
-        for token in ("Context & allowance", "Git synchronization", "Experiment tree", "Dependency chain", "most recently updated first"):
+        for token in ("Context & allowance", "Git synchronization", "Experiment tree", "Dependency chain", "most recently updated first", "fail @ T${n.tier}"):
             self.assertIn(token, app)
         self.assertNotIn("Data sources & provenance", app)
         self.assertNotIn("Collector health & freshness", app)

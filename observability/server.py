@@ -324,7 +324,7 @@ class Handler(BaseHTTPRequestHandler):
             body = p.read_bytes()
             ctype = mimetypes.guess_type(str(p))[0] or "application/octet-stream"
             self.send_response(200)
-            self._security_headers(ctype=ctype + "; charset=utf-8", no_store=False)
+            self._security_headers(ctype=ctype + "; charset=utf-8", no_store=True)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             if not getattr(self, "_head_only", False):
