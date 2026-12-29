@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:08:31+00:00",
+  "updated_at": "2026-12-29T03:10:17+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4692,7 +4692,8 @@
       ],
       "children": [
         "SPACE-G01",
-        "SENTE"
+        "SENTE",
+        "REPLYTURN"
       ],
       "created_at": "2026-12-28T13:50:28+00:00",
       "updated_at": "2026-12-28T21:27:37+00:00"
@@ -5133,7 +5134,7 @@
       "kind": "experiment",
       "title": "Predict who makes the final full refill",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "running",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when bag 8-24 with different tile expenditures. Fit each seat's distribution of tiles consumed conditional on board and public pace. Integrate the last untruncated draw event and its net payoff.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that a full refill can delay going out.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce last-full-refill Brier 5% vs mean consumption. Require F for transfer. Retain A121 gate. Fresh disjoint local development vs frozen control, better seat prediction and MP up, parity and clean matched clocks.",
@@ -5141,7 +5142,7 @@
       "artifacts": [],
       "children": [],
       "created_at": "2026-12-28T14:05:04+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:08:44+00:00"
     },
     "TEMPO-122": {
       "id": "TEMPO-122",
@@ -15930,6 +15931,497 @@
       "children": [],
       "created_at": "2026-12-29T00:26:18+00:00",
       "updated_at": "2026-12-29T00:26:18+00:00"
+    },
+    "REPLYTURN": {
+      "id": "REPLYTURN",
+      "parent": "G01",
+      "kind": "experiment",
+      "title": "Can a change of placement predict the next opposing turn?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Estimate signed turn-score differences from lane, premium and frontier edits above a frozen preboard, margin, bag, own points and leave model. Score nonplays as zero only if observed. Unlike G01, learn a differential before spending equity.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=3% paired difference MSE reduction and >=1% prospective turn MAE reduction with same direction outside openings. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if a good fit between games vanishes between placements of the same tiles.",
+      "artifacts": [],
+      "children": [
+        "REPLYTURN-HURDLE",
+        "REPLYTURN-ORDINARY",
+        "REPLYTURN-OFFMENU",
+        "LANEEDIT",
+        "PREMIUMEDIT"
+      ],
+      "created_at": "2026-12-29T03:08:36+00:00",
+      "updated_at": "2026-12-29T03:08:36+00:00"
+    },
+    "REPLYTURN-HURDLE": {
+      "id": "REPLYTURN-HURDLE",
+      "parent": "REPLYTURN",
+      "kind": "experiment",
+      "title": "Separate nonplay mass from poorer scoring plays",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Factor expected turn points into play probability times conditional mean. Compare joint hurdle loss to a single score distribution with identical inputs. Include legal zero-point placements in the play class.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=2% better held-out joint log loss and lower unconditional turn CRPS. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if nonplay coding alone explains the gap or conditioning on selected plays reverses the marginal contrast.",
+      "artifacts": [],
+      "children": [
+        "REPLYTURN-SWAP"
+      ],
+      "created_at": "2026-12-29T03:08:36+00:00",
+      "updated_at": "2026-12-29T03:08:36+00:00"
+    },
+    "REPLYTURN-SWAP": {
+      "id": "REPLYTURN-SWAP",
+      "parent": "REPLYTURN-HURDLE",
+      "kind": "experiment",
+      "title": "Can a cramped board induce a profitable exchange for the rival?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). In simulated actor views cross placement assignment with permission for voluntary exchange, retaining legal passes and forced exits. Estimate the interaction on rival points through their second turn vs immediate zero credit.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=0.5 point change in the paired two-turn contrast from enabling exchange and correct sign on independent exchange-capable play. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if exchanges are too rare or their apparent value comes from coding missed observations as passes.",
+      "artifacts": [],
+      "children": [
+        "REPLYTURN-REBOUND"
+      ],
+      "created_at": "2026-12-29T03:08:38+00:00",
+      "updated_at": "2026-12-29T03:08:38+00:00"
+    },
+    "REPLYTURN-REBOUND": {
+      "id": "REPLYTURN-REBOUND",
+      "parent": "REPLYTURN-SWAP",
+      "kind": "experiment",
+      "title": "Price the rebound after an induced nonplay",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). For finalists replace only the nonplay branch of one-reply value with its expected through-refill net above a matched zero-turn baseline. Compare to hurdle-only reranking with identical voluntary exchange policy.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=0.5 point higher two-turn net on eligible roots and no loss on exchange-disabled stress games. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if the new rack improves the opponent score but our free turn more than offsets it, or branch weights drift.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:08:38+00:00",
+      "updated_at": "2026-12-29T03:08:38+00:00"
+    },
+    "REPLYTURN-ORDINARY": {
+      "id": "REPLYTURN-ORDINARY",
+      "parent": "REPLYTURN",
+      "kind": "experiment",
+      "title": "Does geometry suppress ordinary points even with bonus risk fixed?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Partition unconditional reply points into sub-seven placements, seven-tile base and 50 bonus, zero elsewhere. Score each contribution on every assignment against a model with only bingo risk and score context.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require ordinary component explains >=50% of a positive predicted suppression on frozen high-contrast pairs and reduces its own difference MSE >=3%. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if a few bonus outcomes drive the total or the ordinary component only tracks substitution into bingos.",
+      "artifacts": [],
+      "children": [
+        "REPLYTURN-FLOOR",
+        "REPLYTURN-CONVERT"
+      ],
+      "created_at": "2026-12-29T03:08:39+00:00",
+      "updated_at": "2026-12-29T03:08:39+00:00"
+    },
+    "REPLYTURN-FLOOR": {
+      "id": "REPLYTURN-FLOOR",
+      "parent": "REPLYTURN-ORDINARY",
+      "kind": "experiment",
+      "title": "Distinguish a depressed routine reply from removal of one jackpot",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). For the same sampled responder compare geometry effects on expected capped turn score at 35 and excess above 35. Estimate each before observing type and compare with max-score-only forecasts.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=3% lower capped-score difference MSE and mean capped reduction >=0.5 on predicted defensive pairs under both reply rules. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if score clipping changes the apparent winner or legal alternatives refill the middle of the distribution.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:08:39+00:00",
+      "updated_at": "2026-12-29T03:08:39+00:00"
+    },
+    "REPLYTURN-CONVERT": {
+      "id": "REPLYTURN-CONVERT",
+      "parent": "REPLYTURN-ORDINARY",
+      "kind": "experiment",
+      "title": "Spend a point only against persistent ordinary reply loss",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Compare guard-compliant unequal-score finalists using the held-out ordinary reply residual conditional on native reply estimate, keeping bonus and exchange branches fixed. Debit own lost points once and ablate only that residual.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=1 point lower ordinary contribution net of own sacrifice on eligible roots without higher total opposing points through turn two. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if training on equal scores does not transport to unequal finalists or defense blocks our own conversion.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:08:41+00:00",
+      "updated_at": "2026-12-29T03:08:41+00:00"
+    },
+    "REPLYTURN-OFFMENU": {
+      "id": "REPLYTURN-OFFMENU",
+      "parent": "REPLYTURN",
+      "kind": "experiment",
+      "title": "Can geometry explain responses a maximum-score simulator omits?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Fit identical public forecasts on assigned positions facing max-score and leave-aware responders. Test their difference on actual next-turn scores against a constant opponent bias adjustment, without linking identities.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and contrasts.csv. Reply turn score -1.74 [-2.54,-0.91], CSW15+ -1.51. Placements 6389/6521 vs 5426/5487 imply roughly -1.43 conditional, no conditional CI. VALUE-106 rival MAE improved only 0.987%, G01 MP -0.0031. Archival correlation is noncausal. Randomize legal placements within score and identical physical spend blocks on new bag 31+ roots. Pair on shared public worlds and test forecasts prospectively on independent played games. Distinguish first opposing turn, terminal absence and censored observation.",
+      "gate": "Require >=2% lower difference MSE on held-out reply policies and >=1% lower prospective MAE than constant adjustment. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect scored replies on most roots but same-spend pairs on perhaps 10-25%. A one-point reply shift may buy less than 0.01 MP/game. Cap at two placements and eight paired selection worlds, 250 ms extra per root. Use native on incomplete pairs. Reject if expected downshifts in scoring reflect a better leave for the rival or an opponent-specific simulation artifact.",
+      "artifacts": [],
+      "children": [
+        "RESPONDER"
+      ],
+      "created_at": "2026-12-29T03:08:41+00:00",
+      "updated_at": "2026-12-29T03:08:41+00:00"
+    },
+    "LANEEDIT": {
+      "id": "LANEEDIT",
+      "parent": "REPLYTURN",
+      "kind": "experiment",
+      "title": "What does a lost open run remove from a legal reply menu?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Map pre and post maximal adjacent empty runs of length >=7 by physical span. Compare aggregate counts with a ledger of births, cuts and newly connected runs predicting score changes. Preboard is fixed so subtracting its count alone cannot rerank siblings.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require >=3% lower paired reply MSE over count plus context and no mapped forecast change on transpose. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if a change of endpoints merely renames a lane or connectivity is inherited from the position.",
+      "artifacts": [],
+      "children": [
+        "LANEEDIT-FRAGMENT",
+        "LANEEDIT-EDGE",
+        "LANEEDIT-CHURN"
+      ],
+      "created_at": "2026-12-29T03:09:24+00:00",
+      "updated_at": "2026-12-29T03:09:24+00:00"
+    },
+    "LANEEDIT-FRAGMENT": {
+      "id": "LANEEDIT-FRAGMENT",
+      "parent": "LANEEDIT",
+      "kind": "experiment",
+      "title": "Identify splits that create more lanes but fewer starts",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Match siblings on occupied count. Contrast the run count with the union of seven-cell start intervals surviving cross-checks, distinguishing division into long fragments from a lost central window.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require >=5% lower held-out error for probability of a legal seven-tile response in simulated actor views and lower public bingo Brier loss on sign disagreements. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if runs with many starts share the same infeasible tile requirements.",
+      "artifacts": [],
+      "children": [
+        "LANEEDIT-BRIDGE"
+      ],
+      "created_at": "2026-12-29T03:09:24+00:00",
+      "updated_at": "2026-12-29T03:09:24+00:00"
+    },
+    "LANEEDIT-BRIDGE": {
+      "id": "LANEEDIT-BRIDGE",
+      "parent": "LANEEDIT-FRAGMENT",
+      "kind": "experiment",
+      "title": "Recover the replies hidden by the empty-run definition",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). When an empty span drops below seven, partition reply support into placements spanning the inserted letters and all others. Add only the probability mass of worlds rescued by a spanning bingo to the run forecast.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require >=10% of predicted lost bingo worlds rescued and >=3% lower prospective bingo Brier loss. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if a playable bridge merely duplicates a bingo offered elsewhere in the same world.",
+      "artifacts": [],
+      "children": [
+        "LANEEDIT-VETO"
+      ],
+      "created_at": "2026-12-29T03:09:25+00:00",
+      "updated_at": "2026-12-29T03:09:25+00:00"
+    },
+    "LANEEDIT-EDGE": {
+      "id": "LANEEDIT-EDGE",
+      "parent": "LANEEDIT",
+      "kind": "experiment",
+      "title": "Does a newly adjacent lane have a usable point of entry?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Among unchanged long empty spans newly counted after play, distinguish a hook at the end from multiple perpendicular attachment points. Predict realized reply score from the number of distinct legal contact cells rather than span length.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require >=3% lower reply difference MSE vs birth count and a positive contact gradient after matching length. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if the new attachment restricts the main word more than it helps or a distant anchor explains the score.",
+      "artifacts": [],
+      "children": [
+        "BORDER"
+      ],
+      "created_at": "2026-12-29T03:09:25+00:00",
+      "updated_at": "2026-12-29T03:09:25+00:00"
+    },
+    "LANEEDIT-CHURN": {
+      "id": "LANEEDIT-CHURN",
+      "parent": "LANEEDIT",
+      "kind": "experiment",
+      "title": "Detect dangerous substitutions at unchanged lane count",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). On equal net counts quantify opposing score relocated from surviving runs to newly opened runs. Compare matched births and deaths with pure no-change using shared responder worlds, allocating multi-run plays once by main axis and start.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require >=1 point larger absolute paired turn contrast in predicted high churn than in unchanged controls and >=55% correct signed ordering. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if a few bingos or arbitrary ownership of a cross cause the difference.",
+      "artifacts": [],
+      "children": [
+        "LANEEDIT-PAYBACK"
+      ],
+      "created_at": "2026-12-29T03:09:27+00:00",
+      "updated_at": "2026-12-29T03:09:27+00:00"
+    },
+    "LANEEDIT-VETO": {
+      "id": "LANEEDIT-VETO",
+      "parent": "LANEEDIT-BRIDGE",
+      "kind": "experiment",
+      "title": "Withhold defensive credit for an apparent closure that creates a bridge",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). When a forecast favors a lane cut, restore the no-geometry ranking only if new through-letter replies reverse its estimated benefit. Compare with always trusting cuts and a frequency-matched random veto.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require >=1 point reduction in realized opponent score on triggered contrasts with nonnegative own next-play delta. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if ordinary scoring losses justify the apparent cut even when bingo access survives.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:09:27+00:00",
+      "updated_at": "2026-12-29T03:09:27+00:00"
+    },
+    "LANEEDIT-PAYBACK": {
+      "id": "LANEEDIT-PAYBACK",
+      "parent": "LANEEDIT-CHURN",
+      "kind": "experiment",
+      "title": "Trade a disappearing route for a route we can reuse",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_native/src/search.rs (board_bingo_rack_patterns), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). On equal net counts price only the differential in points scored on newborn spans by the opponent now and our return after their move, counting destruction as zero. Compare to one-turn substitution penalty and native.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Post lanes -0.362 [-0.621,-0.109], change -0.098 [-0.194,-0.003], CSW15+ changes -0.138. Axis near null. A138 improved frontier MAE without transfer, A169 denied 0.181 but lost 0.100 net. Archival correlation is noncausal. Randomize predeclared legal sibling placements at constant spend and points on new nonopening prefixes. Pair simulated actor responses, then predict observed public turn points on untouched games. Use transpose with coordinate remapping as a negative control.",
+      "gate": "Require higher paired two-turn net by >=1 point on churn pairs including all destroyed routes. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect some lane edits on most open boards, useful disagreement on 5-15% of roots. Target around +0.01 MP/game if repeated. At most four finalists, eight common selection worlds, 350 ms total increment. Fall back as a batch to native on timeout or unsupported pattern. Reject if rivals move elsewhere, denying no value, or our follow-up gain was already valued by leave.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:09:28+00:00",
+      "updated_at": "2026-12-29T03:09:28+00:00"
+    },
+    "PREMIUMEDIT": {
+      "id": "PREMIUMEDIT",
+      "parent": "REPLYTURN",
+      "kind": "experiment",
+      "title": "Does denying adjacency really save premium points?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode). Decompose adjacent premium stock into squares occupied, exposed for the first time and already accessible. Predict next-turn incremental points over unit scoring by transition type against post-count and ordinary letter score.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Adjacent empty premiums -0.251 [-0.479,-0.032], change -0.016 [-0.055,+0.024], modern change -0.075. Fewer premium hits despite unclear uplift. G01 missed MP despite positive spread. Archival correlation is noncausal. Assign legal actions from identical boards on new public prefixes, block on points, retained rack and phase. Reprice only scored legal responses offline under unit multipliers for accounting. Never alter live rules or infer hidden replies.",
+      "gate": "Require >=3% lower premium-increment MAE and >=1% lower whole-turn MAE on independent public games. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect actionable adjacent changes on 10-30% of midgame roots. A few repeated prevented multipliers could buy 0.005-0.02 MP, with high substitution risk. Compare two placements and <=8 paired selection worlds, 300 ms extra. Native fallback on incomplete scoring or accounting mismatch. Reject if mature boards have fewer remaining bonuses regardless of the intervention.",
+      "artifacts": [],
+      "children": [
+        "PREMIUMEDIT-JUMP",
+        "PREMIUMEDIT-DOUBLE",
+        "PREMIUMEDIT-AVOID"
+      ],
+      "created_at": "2026-12-29T03:09:28+00:00",
+      "updated_at": "2026-12-29T03:09:28+00:00"
+    },
+    "PREMIUMEDIT-JUMP": {
+      "id": "PREMIUMEDIT-JUMP",
+      "parent": "PREMIUMEDIT",
+      "kind": "experiment",
+      "title": "Measure bonuses reachable beyond the adjacency perimeter",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode). Detect first usable nonadjacent premiums reached through newly provided letter contacts on legal replies. Estimate their extra uptake after a placement that reduces the adjacent stock vs an adjacent-only model.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Adjacent empty premiums -0.251 [-0.479,-0.032], change -0.016 [-0.055,+0.024], modern change -0.075. Fewer premium hits despite unclear uplift. G01 missed MP despite positive spread. Archival correlation is noncausal. Assign legal actions from identical boards on new public prefixes, block on points, retained rack and phase. Reprice only scored legal responses offline under unit multipliers for accounting. Never alter live rules or infer hidden replies.",
+      "gate": "Require >=10% of apparent adjacent savings displaced beyond the perimeter and >=3% lower total premium difference MSE. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect actionable adjacent changes on 10-30% of midgame roots. A few repeated prevented multipliers could buy 0.005-0.02 MP, with high substitution risk. Compare two placements and <=8 paired selection worlds, 300 ms extra. Native fallback on incomplete scoring or accounting mismatch. Reject if the premiums were already available off old anchors or displacement leaves the same reply score.",
+      "artifacts": [],
+      "children": [
+        "PREMIUMEDIT-SUBSTITUTE"
+      ],
+      "created_at": "2026-12-29T03:09:30+00:00",
+      "updated_at": "2026-12-29T03:09:30+00:00"
+    },
+    "PREMIUMEDIT-DOUBLE": {
+      "id": "PREMIUMEDIT-DOUBLE",
+      "parent": "PREMIUMEDIT",
+      "kind": "experiment",
+      "title": "Price simultaneous main and cross multiplier use once",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode). On a new adjacent square tag responses that score the tile in two words. Use exact score decomposition with symmetric allocation of interactions between active multipliers. Compare with one-word exposure and premium count.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Adjacent empty premiums -0.251 [-0.479,-0.032], change -0.016 [-0.055,+0.024], modern change -0.075. Fewer premium hits despite unclear uplift. G01 missed MP despite positive spread. Archival correlation is noncausal. Assign legal actions from identical boards on new public prefixes, block on points, retained rack and phase. Reprice only scored legal responses offline under unit multipliers for accounting. Never alter live rules or infer hidden replies.",
+      "gate": "Require reconstruct full premium increment to 1e-6 points and improve reply difference MSE >=2% on held-out contact pairs. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect actionable adjacent changes on 10-30% of midgame roots. A few repeated prevented multipliers could buy 0.005-0.02 MP, with high substitution risk. Compare two placements and <=8 paired selection worlds, 300 ms extra. Native fallback on incomplete scoring or accounting mismatch. Reject if blank placement, simultaneous multipliers or the existing word score absorb the predicted increment.",
+      "artifacts": [],
+      "children": [
+        "PREMIUMEDIT-CROSS"
+      ],
+      "created_at": "2026-12-29T03:09:30+00:00",
+      "updated_at": "2026-12-29T03:09:30+00:00"
+    },
+    "PREMIUMEDIT-AVOID": {
+      "id": "PREMIUMEDIT-AVOID",
+      "parent": "PREMIUMEDIT",
+      "kind": "experiment",
+      "title": "Is bypassing a bonus more defensive than cashing it?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode). Compare matched pairs that leave a multiplier isolated vs consume it while exposing a different one. Charge actual own score difference, control for newly placed face values, compare with a rule favoring fewer surviving multipliers.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Adjacent empty premiums -0.251 [-0.479,-0.032], change -0.016 [-0.055,+0.024], modern change -0.075. Fewer premium hits despite unclear uplift. G01 missed MP despite positive spread. Archival correlation is noncausal. Assign legal actions from identical boards on new public prefixes, block on points, retained rack and phase. Reprice only scored legal responses offline under unit multipliers for accounting. Never alter live rules or infer hidden replies.",
+      "gate": "Require >=0.75 point improvement in predicted safer arm on realized two-turn net and positive direction excluding openings. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect actionable adjacent changes on 10-30% of midgame roots. A few repeated prevented multipliers could buy 0.005-0.02 MP, with high substitution risk. Compare two placements and <=8 paired selection worlds, 300 ms extra. Native fallback on incomplete scoring or accounting mismatch. Reject if the opportunity cost of avoiding a premium dominates or only unmatched expensive tiles show the effect.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:09:31+00:00",
+      "updated_at": "2026-12-29T03:09:31+00:00"
+    },
+    "PREMIUMEDIT-SUBSTITUTE": {
+      "id": "PREMIUMEDIT-SUBSTITUTE",
+      "parent": "PREMIUMEDIT-JUMP",
+      "kind": "experiment",
+      "title": "Debit only the bonus the opponent cannot replace elsewhere",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode). For each paired world compute the best legal replacement after the tempting route is removed from consideration for accounting. Reduce the exposure term by the fallback score, then test actual unrestricted play against gross exposure pricing.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Adjacent empty premiums -0.251 [-0.479,-0.032], change -0.016 [-0.055,+0.024], modern change -0.075. Fewer premium hits despite unclear uplift. G01 missed MP despite positive spread. Archival correlation is noncausal. Assign legal actions from identical boards on new public prefixes, block on points, retained rack and phase. Reprice only scored legal responses offline under unit multipliers for accounting. Never alter live rules or infer hidden replies.",
+      "gate": "Require >=1 point better paired reply suppression on forecast disagreements without worse own return. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect actionable adjacent changes on 10-30% of midgame roots. A few repeated prevented multipliers could buy 0.005-0.02 MP, with high substitution risk. Compare two placements and <=8 paired selection worlds, 300 ms extra. Native fallback on incomplete scoring or accounting mismatch. Reject if leave-aware opponents prefer the substitute before intervention or alternative routes also disappear.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:09:31+00:00",
+      "updated_at": "2026-12-29T03:09:31+00:00"
+    },
+    "PREMIUMEDIT-CROSS": {
+      "id": "PREMIUMEDIT-CROSS",
+      "parent": "PREMIUMEDIT-DOUBLE",
+      "kind": "experiment",
+      "title": "Protect against double collection without flattening the board",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_native/src/search.rs (g01_geometry_alternative, depth2_trial_value_with_terminal_mode). Correct the sampled finalist score only for the residual probability of dual-word collection beyond native reply value. Compare to all adjacent-premium suppression at equal switch opportunity.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Adjacent empty premiums -0.251 [-0.479,-0.032], change -0.016 [-0.055,+0.024], modern change -0.075. Fewer premium hits despite unclear uplift. G01 missed MP despite positive spread. Archival correlation is noncausal. Assign legal actions from identical boards on new public prefixes, block on points, retained rack and phase. Reprice only scored legal responses offline under unit multipliers for accounting. Never alter live rules or infer hidden replies.",
+      "gate": "Require >=0.5 fewer actual rival multiplier points on eligible roots without reducing two-turn net. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect actionable adjacent changes on 10-30% of midgame roots. A few repeated prevented multipliers could buy 0.005-0.02 MP, with high substitution risk. Compare two placements and <=8 paired selection worlds, 300 ms extra. Native fallback on incomplete scoring or accounting mismatch. Reject if rare dual collections cannot move ordinary games or their probability is already priced.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:09:33+00:00",
+      "updated_at": "2026-12-29T03:09:33+00:00"
+    },
+    "RESPONDER": {
+      "id": "RESPONDER",
+      "parent": "REPLYTURN-OFFMENU",
+      "kind": "experiment",
+      "title": "Is board defense portable across opponents with different scoring preferences?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/bayesian_action_mixture.py (predict_then_update), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo). Estimate policy-specific changes in public reply score per legal contact lost, controlling for postmove margin and bingo opportunity predictions. Compare varying slopes with opponent intercepts plus a common slope.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections on player heterogeneity and margin, derived/player_summary.csv and phase_metrics.csv. Trailing by >20 vs ahead >20 bingo rates about 20% vs 14.5% focal and 21.3% vs 14.5% elite. STYLE-221 tracks a fixed type mixture. Archival correlation is noncausal. Randomize frozen response policies across fresh deals and cross assigned sibling actions within roots. Block by natural preturn margin, seat and bag, hold out an entire responder family. No identity, timing or classifier from the archive.",
+      "gate": "Require >=3% lower held-out action contrast MSE on unseen policies and accurate direction on independent prospective replies. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect margin strata on most games and repeat evidence in perhaps one quarter. Target +0.005 to +0.015 MP if response slopes differ. Two finalists, eight paired selection worlds, <=300 ms extra. Insufficient history or partial batch restores unadapted native choice. Reject if intercepts absorb opponent quality or only one responder supplies the result.",
+      "artifacts": [],
+      "children": [
+        "RESPONDER-SCORE",
+        "RESPONDER-RESET",
+        "RESPONDER-MIX"
+      ],
+      "created_at": "2026-12-29T03:10:11+00:00",
+      "updated_at": "2026-12-29T03:10:11+00:00"
+    },
+    "RESPONDER-SCORE": {
+      "id": "RESPONDER-SCORE",
+      "parent": "RESPONDER",
+      "kind": "experiment",
+      "title": "Separate scoreboard response from the board that produced the score",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/bayesian_action_mixture.py (predict_then_update), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo). On the identical legal position compare responders using true public margin with matched responders masking margin in their utility only. Keep actual scoring, settlement and policy identity fixed. Estimate interaction with assigned access loss.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections on player heterogeneity and margin, derived/player_summary.csv and phase_metrics.csv. Trailing by >20 vs ahead >20 bingo rates about 20% vs 14.5% focal and 21.3% vs 14.5% elite. STYLE-221 tracks a fixed type mixture. Archival correlation is noncausal. Randomize frozen response policies across fresh deals and cross assigned sibling actions within roots. Block by natural preturn margin, seat and bag, hold out an entire responder family. No identity, timing or classifier from the archive.",
+      "gate": "Require >=0.75 point change in the defensive treatment contrast between policies and replicated sign in both seats. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect margin strata on most games and repeat evidence in perhaps one quarter. Target +0.005 to +0.015 MP if response slopes differ. Two finalists, eight paired selection worlds, <=300 ms extra. Insufficient history or partial batch restores unadapted native choice. Reject if natural high deficits merely select open boards or the margin-aware policy seldom changes a reply.",
+      "artifacts": [],
+      "children": [
+        "RESPONDER-SEVEN"
+      ],
+      "created_at": "2026-12-29T03:10:11+00:00",
+      "updated_at": "2026-12-29T03:10:11+00:00"
+    },
+    "RESPONDER-SEVEN": {
+      "id": "RESPONDER-SEVEN",
+      "parent": "RESPONDER-SCORE",
+      "kind": "experiment",
+      "title": "Does a seven-tile shock matter after conditioning on margin?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/bayesian_action_mixture.py (predict_then_update), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo). Contrast reactions to our seven-tile turn and equally costly high-scoring shorter moves on common support. Randomly mask only the last action flag at prediction time, retaining board and score. The study post-bingo difference was -4.24 pp overall but uncertain in modern CSW.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections on player heterogeneity and margin, derived/player_summary.csv and phase_metrics.csv. Trailing by >20 vs ahead >20 bingo rates about 20% vs 14.5% focal and 21.3% vs 14.5% elite. STYLE-221 tracks a fixed type mixture. Archival correlation is noncausal. Randomize frozen response policies across fresh deals and cross assigned sibling actions within roots. Block by natural preturn margin, seat and bag, hold out an entire responder family. No identity, timing or classifier from the archive.",
+      "gate": "Require >=2% lower prospective rival bingo Brier loss and positive conditional turn-score gain over board and score alone. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect margin strata on most games and repeat evidence in perhaps one quarter. Target +0.005 to +0.015 MP if response slopes differ. Two finalists, eight paired selection worlds, <=300 ms extra. Insufficient history or partial batch restores unadapted native choice. Reject if bag depletion, visible layout or refill size fully reveals the event, or overlap fails.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:10:12+00:00",
+      "updated_at": "2026-12-29T03:10:12+00:00"
+    },
+    "RESPONDER-RESET": {
+      "id": "RESPONDER-RESET",
+      "parent": "RESPONDER",
+      "kind": "experiment",
+      "title": "Can a complete rack renewal separate stable preferences from inventory history?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/bayesian_action_mixture.py (predict_then_update), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo). After an observed rival seven-tile move, reset inferred inventory persistence while retaining only the estimated response to lane closures. Compare full reset, no reset and selective reset on next two public replies with coherent unseen sampling.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections on player heterogeneity and margin, derived/player_summary.csv and phase_metrics.csv. Trailing by >20 vs ahead >20 bingo rates about 20% vs 14.5% focal and 21.3% vs 14.5% elite. STYLE-221 tracks a fixed type mixture. Archival correlation is noncausal. Randomize frozen response policies across fresh deals and cross assigned sibling actions within roots. Block by natural preturn margin, seat and bag, hold out an entire responder family. No identity, timing or classifier from the archive.",
+      "gate": "Require >=2% lower prospective joint public reply log loss than both resets on unseen responders. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect margin strata on most games and repeat evidence in perhaps one quarter. Target +0.005 to +0.015 MP if response slopes differ. Two finalists, eight paired selection worlds, <=300 ms extra. Insufficient history or partial batch restores unadapted native choice. Reject if apparent persistence was a run of correlated layouts or the prior style estimate is too noisy within one game.",
+      "artifacts": [],
+      "children": [
+        "RESPONDER-SHRINK"
+      ],
+      "created_at": "2026-12-29T03:10:13+00:00",
+      "updated_at": "2026-12-29T03:10:13+00:00"
+    },
+    "RESPONDER-SHRINK": {
+      "id": "RESPONDER-SHRINK",
+      "parent": "RESPONDER-RESET",
+      "kind": "experiment",
+      "title": "Adapt defense only when the opponent reveals a repeatable response slope",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/bayesian_action_mixture.py (predict_then_update), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo). From earlier public replies update a shrunk interaction between lost contacts and ordinary score residual, freezing the common score-level term. Compare to constant sensitivity and type-only adaptation with the same rack prior.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections on player heterogeneity and margin, derived/player_summary.csv and phase_metrics.csv. Trailing by >20 vs ahead >20 bingo rates about 20% vs 14.5% focal and 21.3% vs 14.5% elite. STYLE-221 tracks a fixed type mixture. Archival correlation is noncausal. Randomize frozen response policies across fresh deals and cross assigned sibling actions within roots. Block by natural preturn margin, seat and bag, hold out an entire responder family. No identity, timing or classifier from the archive.",
+      "gate": "Require >=2% better prospective turn MAE and no negative MP point estimate against a fixed nonadaptive responder. Count every assignment. Require >=2% natural games with a final switch, higher settled MP (Holm deal 95% lower >0) and spread >= control under both H continuations vs frozen native and ablation. F separately. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect margin strata on most games and repeat evidence in perhaps one quarter. Target +0.005 to +0.015 MP if response slopes differ. Two finalists, eight paired selection worlds, <=300 ms extra. Insufficient history or partial batch restores unadapted native choice. Reject if updates chase the boards we chose to offer or the opponent changes tactics after falling behind.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:10:14+00:00",
+      "updated_at": "2026-12-29T03:10:14+00:00"
+    },
+    "RESPONDER-MIX": {
+      "id": "RESPONDER-MIX",
+      "parent": "RESPONDER",
+      "kind": "experiment",
+      "title": "Separate a population defense effect from endogenous opponent weighting",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "mitsake/scrabble_engine/bayesian_action_mixture.py (predict_then_update), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo). Run a crossed focal-policy by responder design on the same seats and openings. Compare apparent reply suppression under duration-weighted turns, equal games and policy-balanced action effects. Keep early exits as outcomes.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections on player heterogeneity and margin, derived/player_summary.csv and phase_metrics.csv. Trailing by >20 vs ahead >20 bingo rates about 20% vs 14.5% focal and 21.3% vs 14.5% elite. STYLE-221 tracks a fixed type mixture. Archival correlation is noncausal. Randomize frozen response policies across fresh deals and cross assigned sibling actions within roots. Block by natural preturn margin, seat and bag, hold out an entire responder family. No identity, timing or classifier from the archive.",
+      "gate": "Require a positive game-weighted defense contrast with lower bound >0 under each of two held-out response families for portability. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect margin strata on most games and repeat evidence in perhaps one quarter. Target +0.005 to +0.015 MP if response slopes differ. Two finalists, eight paired selection worlds, <=300 ms extra. Insufficient history or partial batch restores unadapted native choice. Reject if long games dominate the effect or pooled gains reverse when each responder sees identical positions.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:10:17+00:00",
+      "updated_at": "2026-12-29T03:10:17+00:00"
+    },
+    "BORDER": {
+      "id": "BORDER",
+      "parent": "LANEEDIT-EDGE",
+      "kind": "experiment",
+      "title": "Does the loss of a boundary square remove a move or just another contact?",
+      "area": "opponent_response",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, board_geometry, make_play_features), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions), mitsake/scrabble_engine/terminal_rollout.py (make_public_world). Tag adjacent empty cells as new, shared or retired. Compare counts with distinct legal replies whose only point of contact is a retired cell, estimated on simulated actor menus. Predict opposing ordinary points beyond lanes and premiums.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/contrasts.csv. Frontier change -0.120 [-0.235,-0.005], CSW15+ -0.322, small uncertain post-frontier and cross-rate differences. A138 forecast aggregate growth and A139 axis did not transfer. Archival correlation is noncausal. Assign equal-spend actions on new common roots, stratify by initial density, score and lane edit. Test reply consequences under both H responders. Require transpose parity and use axis alone as a placebo.",
+      "gate": "Require >=3% lower sibling difference MSE vs frontier and exposure counts with positive prospective public score improvement. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect frontier changes on most placements, informative ties on 5-15%. Plausible +0.005 MP/game if routine replies move. Evaluate <=3 finalists in 200 ms extra and revert to native on incomplete contact maps. Reject if most contact loss belongs to multi-anchor plays that remain legal.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:10:17+00:00",
+      "updated_at": "2026-12-29T03:10:17+00:00"
     }
   },
   "history": [
@@ -27386,6 +27878,180 @@
       "node": "RECOVERY-120",
       "action": "update",
       "detail": "status=fail; Stem-pivot Q1 pricing (equity + 25th-percentile next2 points over 12 worlds) on 60 fresh equal-size-keep roots (1318743007-1318743548): transfer F 1.777 PASS (M"
+    },
+    {
+      "at": "2026-12-29T03:08:36+00:00",
+      "node": "REPLYTURN",
+      "action": "add",
+      "detail": "experiment under G01 (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:36+00:00",
+      "node": "REPLYTURN-HURDLE",
+      "action": "add",
+      "detail": "experiment under REPLYTURN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:38+00:00",
+      "node": "REPLYTURN-SWAP",
+      "action": "add",
+      "detail": "experiment under REPLYTURN-HURDLE (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:38+00:00",
+      "node": "REPLYTURN-REBOUND",
+      "action": "add",
+      "detail": "experiment under REPLYTURN-SWAP (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:39+00:00",
+      "node": "REPLYTURN-ORDINARY",
+      "action": "add",
+      "detail": "experiment under REPLYTURN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:39+00:00",
+      "node": "REPLYTURN-FLOOR",
+      "action": "add",
+      "detail": "experiment under REPLYTURN-ORDINARY (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:41+00:00",
+      "node": "REPLYTURN-CONVERT",
+      "action": "add",
+      "detail": "experiment under REPLYTURN-ORDINARY (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:41+00:00",
+      "node": "REPLYTURN-OFFMENU",
+      "action": "add",
+      "detail": "experiment under REPLYTURN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:08:44+00:00",
+      "node": "TEMPO-121",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:09:24+00:00",
+      "node": "LANEEDIT",
+      "action": "add",
+      "detail": "experiment under REPLYTURN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:24+00:00",
+      "node": "LANEEDIT-FRAGMENT",
+      "action": "add",
+      "detail": "experiment under LANEEDIT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:25+00:00",
+      "node": "LANEEDIT-BRIDGE",
+      "action": "add",
+      "detail": "experiment under LANEEDIT-FRAGMENT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:25+00:00",
+      "node": "LANEEDIT-EDGE",
+      "action": "add",
+      "detail": "experiment under LANEEDIT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:27+00:00",
+      "node": "LANEEDIT-CHURN",
+      "action": "add",
+      "detail": "experiment under LANEEDIT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:27+00:00",
+      "node": "LANEEDIT-VETO",
+      "action": "add",
+      "detail": "experiment under LANEEDIT-BRIDGE (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:28+00:00",
+      "node": "LANEEDIT-PAYBACK",
+      "action": "add",
+      "detail": "experiment under LANEEDIT-CHURN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:28+00:00",
+      "node": "PREMIUMEDIT",
+      "action": "add",
+      "detail": "experiment under REPLYTURN (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:30+00:00",
+      "node": "PREMIUMEDIT-JUMP",
+      "action": "add",
+      "detail": "experiment under PREMIUMEDIT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:30+00:00",
+      "node": "PREMIUMEDIT-DOUBLE",
+      "action": "add",
+      "detail": "experiment under PREMIUMEDIT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:31+00:00",
+      "node": "PREMIUMEDIT-AVOID",
+      "action": "add",
+      "detail": "experiment under PREMIUMEDIT (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:31+00:00",
+      "node": "PREMIUMEDIT-SUBSTITUTE",
+      "action": "add",
+      "detail": "experiment under PREMIUMEDIT-JUMP (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:09:33+00:00",
+      "node": "PREMIUMEDIT-CROSS",
+      "action": "add",
+      "detail": "experiment under PREMIUMEDIT-DOUBLE (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:11+00:00",
+      "node": "RESPONDER",
+      "action": "add",
+      "detail": "experiment under REPLYTURN-OFFMENU (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:11+00:00",
+      "node": "RESPONDER-SCORE",
+      "action": "add",
+      "detail": "experiment under RESPONDER (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:12+00:00",
+      "node": "RESPONDER-SEVEN",
+      "action": "add",
+      "detail": "experiment under RESPONDER-SCORE (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:13+00:00",
+      "node": "RESPONDER-RESET",
+      "action": "add",
+      "detail": "experiment under RESPONDER (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:14+00:00",
+      "node": "RESPONDER-SHRINK",
+      "action": "add",
+      "detail": "experiment under RESPONDER-RESET (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:17+00:00",
+      "node": "RESPONDER-MIX",
+      "action": "add",
+      "detail": "experiment under RESPONDER (opponent_response, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:10:17+00:00",
+      "node": "BORDER",
+      "action": "add",
+      "detail": "experiment under LANEEDIT-EDGE (opponent_response, proposed)"
     }
   ]
 }
