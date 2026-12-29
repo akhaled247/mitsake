@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T02:24:07+00:00",
+  "updated_at": "2026-12-29T02:28:29+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -4965,15 +4965,20 @@
       "kind": "experiment",
       "title": "Price a sustained shortage of vowels",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when a consonant-heavy keep when few vowels remain unseen. Compute the probability of two vowel-free refills through alternating removals and multiply by measured forced-dump loss. Match number of vowels now.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that wildcards or consonant-only exits break the link between mix and playability.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Reduce consecutive vowel-free low turns 10%. Require F for transfer. Retain A113 gate. Fresh disjoint local development vs frozen control, fewer vowel-starved passes or exchanges and spread up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. Separate tile-specific penalties can all charge the same delayed exit. Test one duration-sensitive return first. Planni",
-      "artifacts": [],
+      "summary": "Sustained vowel-shortage pricing (lambda=5.0 from measured forced-dump loss 4.686) on 60 fresh consonant-heavy roots (1313670081-1313672791, exactly one initial vowel each): transfer F 882 PASS but only 12 snapshots; eval consecutive vowel-free-low candidate 0.00521 vs static control 0.00521 (reduction 0% FAIL >=10%) and vs static-penalty 0.00104 FAIL; forced turns 0.0 all selectors FAIL fewer; spread -0.654 vs control -0.352 and native -0.651 (FAIL) with candidate-native CI [-5.529,+5.364] FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/RECOVERY113_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/RECOVERY113_VOWEL_2026-12-28.md",
+        "docs/research/discovery/RECOVERY113_VOWEL_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/recovery113_vowel.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:00+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T02:28:29+00:00"
     },
     "RECOVERY-114": {
       "id": "RECOVERY-114",
@@ -27250,6 +27255,18 @@
       "node": "RECOVERY-112",
       "action": "update",
       "detail": "status=fail; Mechanistic joint-clearance pricing (equity - 3*E[retained dup-turns over 3 own turns], 12 worlds) on 60 fresh duplicate-rack roots (1345864007-1345864504): tra"
+    },
+    {
+      "at": "2026-12-29T02:24:19+00:00",
+      "node": "RECOVERY-113",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T02:28:29+00:00",
+      "node": "RECOVERY-113",
+      "action": "update",
+      "detail": "status=fail; Sustained vowel-shortage pricing (lambda=5.0 from measured forced-dump loss 4.686) on 60 fresh consonant-heavy roots (1313670081-1313672791, exactly one initial"
     }
   ]
 }
