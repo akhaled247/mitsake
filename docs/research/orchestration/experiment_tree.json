@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T21:46:07+00:00",
+  "updated_at": "2026-12-29T21:46:21+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -281,7 +281,8 @@
         "E02"
       ],
       "created_at": "2026-12-28T03:38:46+00:00",
-      "updated_at": "2026-12-28T04:22:32+00:00"
+      "updated_at": "2026-12-28T04:22:32+00:00",
+      "tier": 2
     },
     "E02": {
       "id": "E02",
@@ -303,7 +304,8 @@
         "E03"
       ],
       "created_at": "2026-12-28T04:23:04+00:00",
-      "updated_at": "2026-12-28T05:34:16+00:00"
+      "updated_at": "2026-12-28T05:34:16+00:00",
+      "tier": 2
     },
     "O01": {
       "id": "O01",
@@ -359,7 +361,8 @@
         "V01"
       ],
       "created_at": "2026-12-28T05:39:26+00:00",
-      "updated_at": "2026-12-28T06:27:10+00:00"
+      "updated_at": "2026-12-28T06:27:10+00:00",
+      "tier": 2
     },
     "V01": {
       "id": "V01",
@@ -412,7 +415,8 @@
         "PUBLICCOST"
       ],
       "created_at": "2026-12-28T06:39:31+00:00",
-      "updated_at": "2026-12-28T08:02:37+00:00"
+      "updated_at": "2026-12-28T08:02:37+00:00",
+      "tier": 2
     },
     "E04": {
       "id": "E04",
@@ -445,7 +449,8 @@
         "SPELL"
       ],
       "created_at": "2026-12-28T08:03:12+00:00",
-      "updated_at": "2026-12-28T10:58:22+00:00"
+      "updated_at": "2026-12-28T10:58:22+00:00",
+      "tier": 2
     },
     "S02": {
       "id": "S02",
@@ -469,7 +474,8 @@
         "A331"
       ],
       "created_at": "2026-12-28T10:58:55+00:00",
-      "updated_at": "2026-12-28T13:42:05+00:00"
+      "updated_at": "2026-12-28T13:42:05+00:00",
+      "tier": 2
     },
     "A101": {
       "id": "A101",
@@ -493,7 +499,8 @@
       ],
       "children": [],
       "created_at": "2026-12-28T13:31:34+00:00",
-      "updated_at": "2026-12-29T07:37:46+00:00"
+      "updated_at": "2026-12-29T07:37:46+00:00",
+      "tier": 2
     },
     "A102": {
       "id": "A102",
@@ -521,7 +528,8 @@
         "VALUE-102"
       ],
       "created_at": "2026-12-28T13:31:35+00:00",
-      "updated_at": "2026-12-29T10:12:46+00:00"
+      "updated_at": "2026-12-29T10:12:46+00:00",
+      "tier": 2
     },
     "A103": {
       "id": "A103",
@@ -584,7 +592,8 @@
         "VALUE-104"
       ],
       "created_at": "2026-12-28T13:31:35+00:00",
-      "updated_at": "2026-12-29T12:39:21+00:00"
+      "updated_at": "2026-12-29T12:39:21+00:00",
+      "tier": 2
     },
     "A105": {
       "id": "A105",
@@ -612,7 +621,8 @@
         "VALUE-105"
       ],
       "created_at": "2026-12-28T13:31:35+00:00",
-      "updated_at": "2026-12-29T15:12:38+00:00"
+      "updated_at": "2026-12-29T15:12:38+00:00",
+      "tier": 2
     },
     "A106": {
       "id": "A106",
@@ -640,7 +650,8 @@
         "VALUE-106"
       ],
       "created_at": "2026-12-28T13:31:35+00:00",
-      "updated_at": "2026-12-29T17:45:52+00:00"
+      "updated_at": "2026-12-29T17:45:52+00:00",
+      "tier": 2
     },
     "A107": {
       "id": "A107",
@@ -668,7 +679,8 @@
         "VALUE-107"
       ],
       "created_at": "2026-12-28T13:31:36+00:00",
-      "updated_at": "2026-12-29T20:16:00+00:00"
+      "updated_at": "2026-12-29T20:16:00+00:00",
+      "tier": 2
     },
     "A108": {
       "id": "A108",
@@ -676,11 +688,11 @@
       "kind": "experiment",
       "title": "Doubly robust leave value",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Combine randomized action propensities with continuation regressions to correct selective play of good leaves.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, lower holdout policy value bias and positive paired spread, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1461000001-1461000259), activation 100%, switches vs native 53/120=44.2%, select 99.5ms mean. Tier1 (16 eval worlds/root): delta spread cand-native +2.581 CI [-0.578,+5.689] (meets +2.0 MEME point leg), but bias delta cand-Q +2.692 CI [+1.110,+4.299] — DR significantly worse calibrated, the predeclared harm trigger. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1461000001-1461000259), activation 100%, switches vs native 53/120=44.2%, select 99.5ms mean. Tier1 (16 eval worlds/root): delta spread cand-native +2.581 CI [-0.578,+5.689] (meets +2.0 MEME point leg), but bias delta cand-Q +2.692 CI [+1.110,+4.299] — DR significantly worse calibrated, the predeclared harm trigger. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A108_DR_2026-12-28.md",
         "docs/research/discovery/A108_DR_PREREG_2026-12-28.md",
@@ -697,7 +709,8 @@
         "VALUE-108"
       ],
       "created_at": "2026-12-28T13:31:36+00:00",
-      "updated_at": "2026-12-29T20:18:27+00:00"
+      "updated_at": "2026-12-29T20:18:27+00:00",
+      "tier": 1
     },
     "A109": {
       "id": "A109",
@@ -734,11 +747,11 @@
       "kind": "experiment",
       "title": "Value shrinkage by novelty",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs — Interpolate game-trained afterstate utility with native equity by out-of-support distance from training states.",
       "branch_reason": "E01/E02 used local board residuals. Replace the continuation target with game outcomes across all eligible choices, outside E03 guard training.",
       "gate": "Fresh disjoint local development vs frozen control, reduce rare-state regret without increasing overall regret, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1467000001-1467000260), activation 100%, switches vs native 66/120=55.0%, select 435ms mean/max 1493ms, 0 slow roots. Tier1 (120 roots x16 eval worlds, all-six regret): rare-regret delta -4.081 CI [-8.841,+0.159], overall regret delta -0.891 CI [-3.042,+1.303] (regret legs pass on points), but delta spread cand-native -1.993 CI [-5.340,+1.415] — CI upper below +2.0 MEME, the predeclared futility trigger; delta MP -0.01432. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1467000001-1467000260), activation 100%, switches vs native 66/120=55.0%, select 435ms mean/max 1493ms, 0 slow roots. Tier1 (120 roots x16 eval worlds, all-six regret): rare-regret delta -4.081 CI [-8.841,+0.159], overall regret delta -0.891 CI [-3.042,+1.303] (regret legs pass on points), but delta spread cand-native -1.993 CI [-5.340,+1.415] — CI upper below +2.0 MEME, the predeclared futility trigger; delta MP -0.01432. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A110_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A110_MODEL_FREEZE_2026-12-28.json",
@@ -755,7 +768,8 @@
         "VALUE-110"
       ],
       "created_at": "2026-12-28T13:31:36+00:00",
-      "updated_at": "2026-12-29T20:24:57+00:00"
+      "updated_at": "2026-12-29T20:24:57+00:00",
+      "tier": 1
     },
     "A111": {
       "id": "A111",
@@ -850,11 +864,11 @@
       "kind": "experiment",
       "title": "Stranded high tiles",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py + scrabble_native/src/evaluate.rs — Value long retention costs of expensive tiles using empirical disposal hazards by phase.",
       "branch_reason": "E04 priced immediate bingo access. Model repeated rack transitions and their scoring costs independently of board survival.",
       "gate": "Fresh disjoint local development vs frozen control, lower points stranded over next three turns and MP up, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1479000001-1479000260), activation 100%, switches 51/120=42.5%, select 442ms mean/max 2294ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.361 CI [-3.985,+1.288] (CI upper below +2.0 MEME futility trigger), delta vs control -1.805 CI [-3.222,-0.559] (entirely negative, second futility trigger), delta MP -0.00182, stranded delta -0.146 CI [-0.388,+0.031]. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1479000001-1479000260), activation 100%, switches 51/120=42.5%, select 442ms mean/max 2294ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.361 CI [-3.985,+1.288] (CI upper below +2.0 MEME futility trigger), delta vs control -1.805 CI [-3.222,-0.559] (entirely negative, second futility trigger), delta MP -0.00182, stranded delta -0.146 CI [-0.388,+0.031]. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A114_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A114_MODEL_FREEZE_2026-12-28.json",
@@ -871,7 +885,8 @@
         "RECOVERY-114"
       ],
       "created_at": "2026-12-28T13:31:37+00:00",
-      "updated_at": "2026-12-29T20:34:17+00:00"
+      "updated_at": "2026-12-29T20:34:17+00:00",
+      "tier": 1
     },
     "A115": {
       "id": "A115",
@@ -963,11 +978,11 @@
       "kind": "experiment",
       "title": "Rack entropy collapse",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py + scrabble_native/src/evaluate.rs — Penalize refills likely to lose multiple distinct playable short groups simultaneously.",
       "branch_reason": "E04 priced immediate bingo access. Model repeated rack transitions and their scoring costs independently of board survival.",
       "gate": "Fresh disjoint local development vs frozen control, fewer forced dumps and positive spread, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1492000001-1492000226), activation 100%, switches 44/120=36.7%, select 425ms mean/max 1566ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -0.487 CI [-2.910,+1.891] (CI upper below +2.0 MEME futility trigger), delta vs control +0.031 CI [-1.006,+1.224], delta MP +0.00573, forced-dump delta +0.00260 CI [-0.00156,+0.00833]. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1492000001-1492000226), activation 100%, switches 44/120=36.7%, select 425ms mean/max 1566ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -0.487 CI [-2.910,+1.891] (CI upper below +2.0 MEME futility trigger), delta vs control +0.031 CI [-1.006,+1.224], delta MP +0.00573, forced-dump delta +0.00260 CI [-0.00156,+0.00833]. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A118_ENTROPY_2026-12-28.md",
         "docs/research/discovery/A118_ENTROPY_PREREG_2026-12-28.md",
@@ -984,7 +999,8 @@
         "RECOVERY-118"
       ],
       "created_at": "2026-12-28T13:31:39+00:00",
-      "updated_at": "2026-12-29T20:50:49+00:00"
+      "updated_at": "2026-12-29T20:50:49+00:00",
+      "tier": 1
     },
     "A119": {
       "id": "A119",
@@ -1021,11 +1037,11 @@
       "kind": "experiment",
       "title": "Flexible stem pivots",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py + scrabble_native/src/evaluate.rs — Value rack subsets able to pivot to multiple unrelated productive families following poor draws.",
       "branch_reason": "E04 priced immediate bingo access. Model repeated rack transitions and their scoring costs independently of board survival.",
       "gate": "Fresh disjoint local development vs frozen control, higher lower-quartile next-two-turn points and spread up, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1498000001-1498000253), activation 100%, switches 51/120=42.5%, select 414ms mean/max 1274ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +0.437 CI [-2.319,+3.216] (below +2.0 MEME leg, CI upper above MEME), delta vs control -0.210 CI [-1.713,+1.318], delta MP +0.00495, next2-points delta -0.907 CI [-1.699,-0.227] (CI upper <0 futility/harm trigger; Q25 delta -1.266). Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1498000001-1498000253), activation 100%, switches 51/120=42.5%, select 414ms mean/max 1274ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +0.437 CI [-2.319,+3.216] (below +2.0 MEME leg, CI upper above MEME), delta vs control -0.210 CI [-1.713,+1.318], delta MP +0.00495, next2-points delta -0.907 CI [-1.699,-0.227] (CI upper <0 futility/harm trigger; Q25 delta -1.266). Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A120_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A120_MODEL_FREEZE_2026-12-28.json",
@@ -1042,7 +1058,8 @@
         "RECOVERY-120"
       ],
       "created_at": "2026-12-28T13:31:40+00:00",
-      "updated_at": "2026-12-29T20:55:16+00:00"
+      "updated_at": "2026-12-29T20:55:16+00:00",
+      "tier": 1
     },
     "A121": {
       "id": "A121",
@@ -1195,11 +1212,11 @@
       "kind": "experiment",
       "title": "Lead preservation horizon",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/agents.py — Estimate remaining scoring opportunities required for a trailing side to overturn current lead.",
       "branch_reason": "E01 held a shallow horizon. Model the remaining number and ownership of productive turns explicitly.",
       "gate": "Fresh disjoint local development vs frozen control, lower lead-state Brier error and MP up, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1522000001-1522000273), activation 100%, switches 59/120=49.2%, select 416ms mean/max 1160ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.386 CI [-3.748,+0.851] (CI upper below +2.0 MEME futility trigger), delta vs control +0.390 CI [-2.553,+3.331], delta MP +0.00104. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1522000001-1522000273), activation 100%, switches 59/120=49.2%, select 416ms mean/max 1160ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.386 CI [-3.748,+0.851] (CI upper below +2.0 MEME futility trigger), delta vs control +0.390 CI [-2.553,+3.331], delta MP +0.00104. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A126_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A126_LEAD_2026-12-28.md",
@@ -1216,7 +1233,8 @@
         "TEMPO-126"
       ],
       "created_at": "2026-12-28T13:31:41+00:00",
-      "updated_at": "2026-12-29T21:19:19+00:00"
+      "updated_at": "2026-12-29T21:19:19+00:00",
+      "tier": 1
     },
     "A127": {
       "id": "A127",
@@ -1253,11 +1271,11 @@
       "kind": "experiment",
       "title": "Cycle speed under scarcity",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/agents.py — Adapt turnover value to declining quality of the remaining unseen tile pool.",
       "branch_reason": "E01 held a shallow horizon. Model the remaining number and ownership of productive turns explicitly.",
       "gate": "Fresh disjoint local development vs frozen control, lower regret on depleted pools and spread up, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1528000001-1528000228), activation 100%, switches 63/120=52.5%, select 497ms mean/max 3294ms, 0 slow roots. Tier1 (16 eval worlds/root, all-six regret): depleted regret delta +1.254 CI [-2.152,+4.634], overall regret delta +2.482 CI [-0.621,+5.656] (both worse on points), delta spread cand-native -1.478 CI [-5.087,+1.942] (CI upper below +2.0 MEME futility trigger), delta vs control -2.482, delta MP -0.00573. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1528000001-1528000228), activation 100%, switches 63/120=52.5%, select 497ms mean/max 3294ms, 0 slow roots. Tier1 (16 eval worlds/root, all-six regret): depleted regret delta +1.254 CI [-2.152,+4.634], overall regret delta +2.482 CI [-0.621,+5.656] (both worse on points), delta spread cand-native -1.478 CI [-5.087,+1.942] (CI upper below +2.0 MEME futility trigger), delta vs control -2.482, delta MP -0.00573. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A128_CYCLE_2026-12-28.md",
         "docs/research/discovery/A128_CYCLE_PREREG_2026-12-28.md",
@@ -1274,7 +1292,8 @@
         "TEMPO-128"
       ],
       "created_at": "2026-12-28T13:31:42+00:00",
-      "updated_at": "2026-12-29T21:29:40+00:00"
+      "updated_at": "2026-12-29T21:29:40+00:00",
+      "tier": 1
     },
     "A129": {
       "id": "A129",
@@ -1282,11 +1301,11 @@
       "kind": "experiment",
       "title": "Exchange cutoff anticipation",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/agents.py — Price loss of future exchange rights as tile expenditure approaches the legal cutoff.",
       "branch_reason": "E01 held a shallow horizon. Model the remaining number and ownership of productive turns explicitly.",
       "gate": "Fresh disjoint local development vs frozen control, fewer trapped poor racks after cutoff and MP up, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1532000001-1532000252), activation 100%, switches 39/120=32.5%, select 443ms mean/max 1981ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.516 CI [-3.847,+0.679] (CI upper below +2.0 MEME futility trigger), delta vs control +0.430 CI [-0.452,+1.572], delta MP -0.00547, trapped delta 0.000000 CI [0,0] (near-degenerate at bag>=20 roots). Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1532000001-1532000252), activation 100%, switches 39/120=32.5%, select 443ms mean/max 1981ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.516 CI [-3.847,+0.679] (CI upper below +2.0 MEME futility trigger), delta vs control +0.430 CI [-0.452,+1.572], delta MP -0.00547, trapped delta 0.000000 CI [0,0] (near-degenerate at bag>=20 roots). Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A129_CUTOFF_2026-12-28.md",
         "docs/research/discovery/A129_CUTOFF_PREREG_2026-12-28.md",
@@ -1303,7 +1322,8 @@
         "TEMPO-129"
       ],
       "created_at": "2026-12-28T13:31:42+00:00",
-      "updated_at": "2026-12-29T21:32:10+00:00"
+      "updated_at": "2026-12-29T21:32:10+00:00",
+      "tier": 1
     },
     "A130": {
       "id": "A130",
@@ -1342,11 +1362,11 @@
       "kind": "experiment",
       "title": "Anchor cut vertices",
       "area": "early_midgame_eval",
-      "status": "stopped",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/board.rs + scrabble_native/src/evaluate.rs — Price squares whose occupation disconnects whole regions of playable space.",
       "branch_reason": "E02 isolated a one-reply board change. Model persistent geometric constraints on both players without a same-rack residual.",
       "gate": "Fresh disjoint local development vs frozen control, lower future mobility prediction error and spread up, parity and clean matched clocks.",
-      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1538000001-1538000237), activation 100%, switches 86/120=71.7%, select 457ms mean/max 2059ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -5.433 CI [-8.678,-2.290], vs control -5.445 CI [-9.213,-1.812], delta MP -0.03125 CI [-0.05156,-0.01120], next2 delta -5.910 CI [-7.801,-4.129], Q25 delta -6.484 — every endpoint significantly worse, multiple predeclared prune triggers fire. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
+      "summary": "FAILED - Tier 1 (pruned at Tier 1; not a Tier 2 strength failure). Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1538000001-1538000237), activation 100%, switches 86/120=71.7%, select 457ms mean/max 2059ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -5.433 CI [-8.678,-2.290], vs control -5.445 CI [-9.213,-1.812], delta MP -0.03125 CI [-0.05156,-0.01120], next2 delta -5.910 CI [-7.801,-4.129], Q25 delta -6.484 — every endpoint significantly worse, multiple predeclared prune triggers fire. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A131_CUT_2026-12-28.md",
         "docs/research/discovery/A131_CUT_PREREG_2026-12-28.md",
@@ -1363,7 +1383,8 @@
         "SPACE-131"
       ],
       "created_at": "2026-12-28T13:32:38+00:00",
-      "updated_at": "2026-12-29T21:40:27+00:00"
+      "updated_at": "2026-12-29T21:40:27+00:00",
+      "tier": 1
     },
     "A132": {
       "id": "A132",
@@ -1400,7 +1421,7 @@
       "kind": "experiment",
       "title": "Edge migration",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "running",
       "hypothesis": "mitsake/scrabble_native/src/board.rs + scrabble_native/src/evaluate.rs — Forecast when growth along a flank will release outer premium rows.",
       "branch_reason": "E02 isolated a one-reply board change. Model persistent geometric constraints on both players without a same-rack residual.",
       "gate": "Fresh disjoint local development vs frozen control, better outer-row score forecasts and spread up, parity and clean matched clocks.",
@@ -1417,7 +1438,7 @@
         "SPACE-133"
       ],
       "created_at": "2026-12-28T13:32:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-29T21:46:21+00:00"
     },
     "A134": {
       "id": "A134",
@@ -4817,7 +4838,8 @@
         "REPLYTURN"
       ],
       "created_at": "2026-12-28T13:50:28+00:00",
-      "updated_at": "2026-12-28T21:27:37+00:00"
+      "updated_at": "2026-12-28T21:27:37+00:00",
+      "tier": 2
     },
     "VALUE-102": {
       "id": "VALUE-102",
@@ -31344,6 +31366,12 @@
       "node": "A132",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1542000001-1542000286), activation 100%, switches 46/120=38.3%"
+    },
+    {
+      "at": "2026-12-29T21:46:21+00:00",
+      "node": "A133",
+      "action": "update",
+      "detail": "status=running"
     }
   ]
 }

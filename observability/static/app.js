@@ -965,6 +965,22 @@
     return 4;
   }
 
+  function treeStatusLabel(n) {
+    const status = n.status || 'unknown';
+    const summary = n.summary || '';
+    if (status === 'fail') {
+      if (n.tier != null) return `failed - Tier ${n.tier}`;
+      if (/tier\s*1/i.test(summary)) return 'failed - Tier 1';
+      if (/tier\s*2/i.test(summary)) return 'failed - Tier 2';
+    }
+    if (status === 'stopped') {
+      if (n.tier != null) return `failed - Tier ${n.tier}`;
+      if (/prune_tier1|failed.*tier\s*1/i.test(summary)) return 'failed - Tier 1';
+      return 'stopped (pre-run)';
+    }
+    return status;
+  }
+
   function treeDependencyChain(nodes, id) {
     const chain = [];
     const seen = new Set();
@@ -995,7 +1011,7 @@
     const n = selected;
     detail.appendChild(h('h2', null, n.title || n.id));
     detail.appendChild(h('div', { class: 'pill-row' },
-      badge(n.status || 'unknown', n.status === 'success' ? 'good' : (n.status === 'fail' ? 'bad' : (n.status === 'running' ? 'warn' : 'neutral'))),
+      badge(treeStatusLabel(n), n.status === 'success' ? 'good' : (n.status === 'fail' ? 'bad' : (n.status === 'running' ? 'warn' : 'neutral'))),
       n.kind === 'root' ? badge('root', 'neutral') : badge(n.area || 'area', 'neutral'),
       n.tier != null ? badge('tier ' + n.tier, 'neutral') : null));
     detail.appendChild(kv([
@@ -1057,7 +1073,7 @@
       const row = h('tr', { class: 'expandable' + (S.treeSelected === n.id ? ' selected' : ''), onclick: () => selectTreeNode(n.id) },
         h('td', { class: 'tiny' }, n.updated_at ? `${fmtTime(n.updated_at)} ? ${fmtRel(n.updated_at)}` : '?'),
         h('td', { class: 'mono' }, n.id),
-        h('td', null, h('span', { class: 'legend-dot', style: `background:${color};display:inline-block;margin-right:4px` }), n.status, n.tier != null ? ` ? T${n.tier}` : ''),
+        h('td', null, h('span', { class: 'legend-dot', style: `background:${color};display:inline-block;margin-right:4px` }), treeStatusLabel(n)),
         h('td', { class: 'tiny' }, n.area || '?'),
         h('td', { class: 'mono' }, n.parent || '?'),
         h('td', null, n.title || ''),
@@ -1102,7 +1118,7 @@
         }, open ? '?' : '?') : h('span', { class: 'tree-toggle-spacer' }, '?'),
         h('span', { class: 'legend-dot tree-row-dot', style: `background:${color}` }),
         h('span', { class: 'mono tree-row-id' }, id),
-        h('span', { class: 'tree-row-status' }, n.status, n.tier != null ? ` ? T${n.tier}` : ''),
+        h('span', { class: 'tree-row-status' }, treeStatusLabel(n)),
         h('span', { class: 'tree-row-area' }, n.area || ''),
         h('span', { class: 'tree-row-title' }, n.title || ''),
         h('span', { class: 'tree-row-updated tiny' }, n.updated_at ? fmtRel(n.updated_at) : ''));
@@ -1134,16 +1150,22 @@
       root.appendChild(h('button', { class: 'btn', onclick: () => fetchTree() }, 'Retry'));
       return root;
     }
-    const counts = {};
-    for (const n of Object.values(S.tree.nodes || {})) counts[n.status] = (counts[n.status] || 0) + 1;
+    const counts = new Map();
+    for (const n of Object.values(S.tree.nodes || {})) {
+      const label = treeStatusLabel(n);
+      const color = n.status === 'root' ? '#9aa4b2' : (TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown);
+      const cur = counts.get(label) || { count: 0, color };
+      cur.count += 1;
+      counts.set(label, cur);
+    }
     const legend = h('div', { class: 'tree-legend' });
-    const statusOrder = ['proposed', 'running', 'success', 'fail', 'inconclusive', 'stopped', 'blocked', 'excluded'];
-    const allStatuses = [...new Set([...statusOrder, ...Object.keys(counts)])].filter(s => counts[s]);
-    for (const status of allStatuses) {
-      const color = TREE_STATUS_COLORS[status] || TREE_STATUS_COLORS.unknown;
+    const statusOrder = ['proposed', 'running', 'success', 'failed - Tier 1', 'failed - Tier 2', 'fail', 'inconclusive', 'stopped (pre-run)', 'blocked', 'excluded'];
+    const allLabels = [...new Set([...statusOrder, ...counts.keys()])].filter(l => counts.has(l));
+    for (const label of allLabels) {
+      const entry = counts.get(label);
       legend.appendChild(h('span', { class: 'legend-item' },
-        h('span', { class: 'legend-dot', style: `background:${color}` }),
-        `${status} (${counts[status]})`));
+        h('span', { class: 'legend-dot', style: `background:${entry.color}` }),
+        `${label} (${entry.count})`));
     }
     const viewToggle = h('div', { class: 'tree-controls' },
       h('button', { class: 'btn' + (S.treeMode !== 'list' ? ' active' : ''), onclick: () => { S.treeMode = 'tree'; render(); } }, 'Tree'),
