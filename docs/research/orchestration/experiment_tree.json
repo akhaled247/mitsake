@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T05:01:40+00:00",
+  "updated_at": "2026-12-29T05:02:32+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5727,15 +5727,20 @@
       "kind": "experiment",
       "title": "Seed a missing through-letter",
       "area": "early_midgame_eval",
-      "status": "running",
+      "status": "blocked",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (bingo_access_residuals, search_choose_legacy), mitsake/scrabble_native/src/movegen.rs. Trigger when a completion needs a scarce letter that can be placed now. Trace legal eight-letter opportunities using the newly installed tile, after rival interference. Compare to matched placements putting it outside the target run.",
       "branch_reason": "E04 added 50 times access minus rack prior and barely changed conversions. Replace that bonus with a measured payoff channel over legal play, counting seven placed tiles regardless of word length. Main failure risk is that the retained stem may require spending the very tile being installed.",
       "gate": "Inherit ROOT. H at bag >=20, common legal reply and refill samples without replacement. Compare against binary access at matched rack potential, replace overlapping leave credit. Count misses, alternatives and concessions. Increase surviving seeded completions 10% with positive net payoff. Require F for transfer. Retain A148 gate. Fresh disjoint local development vs frozen control, more seeded completions and positive net margin, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. E04 changed decisions without increasing bingos. A rare conversion subtype cannot establish the net value of preservin",
-      "artifacts": [],
+      "summary": "Local transfer diagnostic zero-event: 238 snapshots (120 games 1385807001-1385807120), realized seeded completions 0/238 and mechanistic/static world predictions all 0.0, so transfer F is undefined (0/0), not a fail under TASK.md s2a. Detection sanity scan found main_word populated and len>=8 plays exist (315/244079 enumerated), confirming rarity not parser failure. Full-panel feasibility blocked: at this activation rate a paired seat-swapped Macondo panel cannot accumulate enough triggered decisions to power a meaningful mechanism-specific effect, and the candidate reduces to the static top with no positive seeded probability. Recorded blocked on documented feasibility restriction; no policy evaluated, no integration.",
+      "artifacts": [
+        "docs/research/discovery/CONVERT148_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/CONVERT148_SEED_2026-12-28.md",
+        "docs/research/discovery/CONVERT148_SEED_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/convert148_seed.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:20+00:00",
-      "updated_at": "2026-12-29T04:59:44+00:00"
+      "updated_at": "2026-12-29T05:02:32+00:00"
     },
     "CONVERT-149": {
       "id": "CONVERT-149",
@@ -30843,6 +30848,12 @@
       "node": "RENEW-TURN",
       "action": "update",
       "detail": "status=proposed; REOPENED BY OWNER 2026-12-29: prior small-screen result is diagnostic only; must run a full-fledged paired Macondo full-game experiment with adequate prospectiv"
+    },
+    {
+      "at": "2026-12-29T05:02:32+00:00",
+      "node": "CONVERT-148",
+      "action": "update",
+      "detail": "status=blocked; Local transfer diagnostic zero-event: 238 snapshots (120 games 1385807001-1385807120), realized seeded completions 0/238 and mechanistic/static world prediction"
     }
   ]
 }
