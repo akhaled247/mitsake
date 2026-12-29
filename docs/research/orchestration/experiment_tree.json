@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:56:41+00:00",
+  "updated_at": "2026-12-29T03:59:37+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5559,15 +5559,20 @@
       "kind": "experiment",
       "title": "Replace productive hooks as they are consumed",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, g01_geometry_alternative), mitsake/scrabble_native/src/movegen.rs, mitsake/scrabble_native/src/evaluate.rs (equity). Trigger when a move uses a scarce hook but may create another. Track births and deaths of legal extensions with positive incremental score over two rounds. Compare net renewal to current inventory.",
       "branch_reason": "E02 repriced the same refill after one board change. Separate durable legal routes from immediate exposure, especially where a KLV hit suppresses the static exposure term. Main failure risk is that new hooks may be usable only by the rival.",
       "gate": "Inherit ROOT. H at bag >=20. Hold score and physical expenditure fixed where feasible, otherwise block by score, leave and turnover. Compare maps before and after two replies against a simple count of anchors. Validate with legal moves. Cut productive-hook forecast error 5%. Require F for transfer. Retain A140 gate. Fresh disjoint local development vs frozen control, lower hook inventory forecast error and MP up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by ACCESS in portfolio triage. Counts of squares or lanes can rise for both players. Establish incremental return conditional on ownership and legal ",
-      "artifacts": [],
+      "summary": "Productive-hook renewal pricing (equity +0.5*E[net renewal over two rounds]) on 60 fresh scarce-hook roots (1322643001-1322643381): transfer MAE reduction 22.84% PASS and F 2.004 PASS (14.352 vs current-inventory 18.600); renewal candidate +3.735 vs control +2.846; eval MP 0.42969 vs native 0.43906 FAIL with candidate-native MP CI [-0.03385,+0.01458] FAIL; all 60 complete. Retained MP gates failed; no integration; closed fail.",
+      "artifacts": [
+        "docs/research/discovery/SPACE140_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/SPACE140_HOOK_2026-12-28.md",
+        "docs/research/discovery/SPACE140_HOOK_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/space140_hook.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:15+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:59:37+00:00"
     },
     "CONVERT-141": {
       "id": "CONVERT-141",
@@ -29867,6 +29872,18 @@
       "node": "SPACE-139",
       "action": "update",
       "detail": "status=fail; Weaker-direction pricing (equity +2*E[surviving perpendicular routes]) on 60 fresh dominant-axis roots (1322830018-1322830272): transfer F 4.499 PASS (MSE 708.8"
+    },
+    {
+      "at": "2026-12-29T03:56:54+00:00",
+      "node": "SPACE-140",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:59:37+00:00",
+      "node": "SPACE-140",
+      "action": "update",
+      "detail": "status=fail; Productive-hook renewal pricing (equity +0.5*E[net renewal over two rounds]) on 60 fresh scarce-hook roots (1322643001-1322643381): transfer MAE reduction 22.84"
     }
   ]
 }
