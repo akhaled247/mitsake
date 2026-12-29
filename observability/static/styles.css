@@ -135,6 +135,20 @@ details[open] summary { color: var(--text); }
 .tree-node { cursor: pointer; }
 .tree-node:hover { stroke: #ffffff; stroke-width: 1.4; }
 .tree-detail { position: sticky; top: 10px; max-height: min(78vh, 860px); overflow: auto; }
+.link-btn { background: transparent; border: 1px solid var(--border); border-radius: 3px; color: var(--accent); padding: 1px 5px; font: inherit; font-size: 11px; cursor: pointer; margin: 1px 2px 1px 0; }
+.link-btn:hover { border-color: var(--accent); }
+.link-btn.current { color: var(--text); border-color: var(--text); font-weight: 650; }
+.dependency-chain { line-height: 1.8; margin-bottom: 5px; }
+.child-links { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 6px; }
+.btn.active { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+.tree-list-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.tree-list-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: start; }
+@media (max-width: 900px) { .tree-list-layout { grid-template-columns: 1fr; } }
+.tree-list-main { min-width: 0; }
+.tree-list-table { max-height: min(78vh, 860px); overflow: auto; border: 1px solid var(--border); background: var(--bg-2); }
+.tree-list-table table { border-collapse: collapse; }
+.tree-list-table th { position: sticky; top: 0; background: var(--bg-2); z-index: 1; }
+.tree-list-table tr.selected { background: rgba(110,168,255,.14); }
 .footer-note { color: var(--muted); font-size: 11px; margin-top: 24px; text-align: right; }
 .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
 .stale { color: var(--warn); font-size: 11px; }

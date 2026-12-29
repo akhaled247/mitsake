@@ -6,7 +6,7 @@
     tab: 'overview', view: 'home', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
     tree: null, treeAt: 0, treeLoading: false, treeError: null, treeSelected: null,
-    treeTransform: { k: 1, tx: 0, ty: 0 },
+    treeMode: 'graph', treeSearch: '', treeTransform: { k: 1, tx: 0, ty: 0 },
   };
   const TREE_STATUS_COLORS = {
     proposed: '#6ea8ff', running: '#e6b450', success: '#4fd18b', fail: '#ff6b6b',
@@ -953,13 +953,118 @@
       pos.set(id, { angle, depth, radius, x: Math.cos(angle) * radius, y: Math.sin(angle) * radius });
     }
     place(root, 0);
-    let remaining = false;
     for (const id of Object.keys(nodes)) {
-      if (pos.has(id)) continue;
-      place(id, 2);
-      remaining = true;
+      if (!pos.has(id)) place(id, 2);
     }
     return { nodes, root, children, pos, leaves: totalLeaves };
+  }
+
+  function treeNodeRadius(node, depth) {
+    if (node && node.kind === 'root') return 9;
+    if (depth != null) return depth <= 1 ? 5 : (depth <= 3 ? 4 : 3.2);
+    return 4;
+  }
+
+  function treeDependencyChain(nodes, id) {
+    const chain = [];
+    const seen = new Set();
+    let cur = id;
+    while (cur && nodes[cur] && !seen.has(cur)) {
+      seen.add(cur);
+      chain.unshift(cur);
+      cur = nodes[cur].parent;
+    }
+    return chain;
+  }
+
+  function selectTreeNode(id) {
+    S.treeSelected = id;
+    render();
+  }
+
+  function renderTreeNodeDetail(nodes, id) {
+    const detail = h('aside', { class: 'tree-detail card' });
+    const selected = id && nodes[id];
+    if (!selected) {
+      detail.appendChild(h('h2', null, 'Select a node'));
+      detail.appendChild(h('div', { class: 'muted small' }, 'Click a circle or a list row to inspect its status, area, parent, dependency chain, children, and evidence. Graph: scroll to zoom, drag to pan.'));
+      return detail;
+    }
+    const n = selected;
+    detail.appendChild(h('h2', null, n.title || n.id));
+    detail.appendChild(h('div', { class: 'pill-row' },
+      badge(n.status || 'unknown', n.status === 'success' ? 'good' : (n.status === 'fail' ? 'bad' : (n.status === 'running' ? 'warn' : 'neutral'))),
+      n.kind === 'root' ? badge('root', 'neutral') : badge(n.area || 'area', 'neutral'),
+      n.tier != null ? badge('tier ' + n.tier, 'neutral') : null));
+    detail.appendChild(kv([
+      ['ID', n.id],
+      ['Parent', n.parent || '?'],
+      ['Children', String((n.children || []).filter(c => nodes[c]).length)],
+      ['Updated', n.updated_at ? `${fmtTime(n.updated_at)} (${fmtRel(n.updated_at)})` : '?'],
+      ['Artifacts', String((n.artifacts || []).length)],
+    ], true));
+    const chain = treeDependencyChain(nodes, n.id);
+    detail.appendChild(h('div', { class: 'section-label' }, 'Dependency chain (root ? node)'));
+    const chainRow = h('div', { class: 'dependency-chain' });
+    chain.forEach((cid, i) => {
+      if (i) chainRow.appendChild(h('span', { class: 'muted' }, ' ? '));
+      chainRow.appendChild(h('button', { class: 'link-btn' + (cid === n.id ? ' current' : ''), onclick: () => selectTreeNode(cid) }, cid));
+    });
+    detail.appendChild(chainRow);
+    const kids = (n.children || []).filter(c => nodes[c]);
+    if (kids.length) {
+      detail.appendChild(h('div', { class: 'section-label' }, `Direct children (${kids.length})`));
+      const kr = h('div', { class: 'child-links' });
+      for (const cid of kids) {
+        const cn = nodes[cid];
+        kr.appendChild(h('button', { class: 'link-btn', onclick: () => selectTreeNode(cid), title: cn.title || cid },
+          `${cid} [${cn.status}]`));
+      }
+      detail.appendChild(kr);
+    }
+    if (n.summary) detail.appendChild(h('div', { class: 'section-label' }, 'Evidence / notes'));
+    if (n.summary) detail.appendChild(h('div', { class: 'tiny prose' }, n.summary));
+    if (n.artifacts?.length) {
+      detail.appendChild(h('div', { class: 'section-label' }, 'Artifacts'));
+      detail.appendChild(linkRow(n.artifacts));
+    }
+    return detail;
+  }
+
+  function renderTreeList(tree) {
+    const nodes = tree.nodes || {};
+    const q = (S.treeSearch || '').trim().toLowerCase();
+    const rows = Object.values(nodes).filter(n => {
+      if (!q) return true;
+      return [n.id, n.title, n.status, n.area, n.parent, n.tier, n.summary].join(' ').toLowerCase().includes(q);
+    }).sort((a, b) => {
+      const ta = a.updated_at || '';
+      const tb = b.updated_at || '';
+      if (ta !== tb) return tb.localeCompare(ta);
+      return String(a.id).localeCompare(String(b.id));
+    });
+    const toolbar = h('div', { class: 'tree-list-toolbar' },
+      h('input', { id: 'tree-list-search', type: 'search', placeholder: 'Search id, title, status, area, parent, summary...', value: S.treeSearch, oninput: (e) => { S.treeSearch = e.target.value; render(); } }),
+      h('span', { class: 'tiny' }, `${rows.length} of ${Object.keys(nodes).length} nodes ? most recently updated first`));
+    const table = h('table');
+    table.appendChild(h('thead', null, h('tr', null,
+      ['Updated', 'ID', 'Status', 'Area', 'Parent', 'Title', 'Summary'].map(c => h('th', null, c)))));
+    const tb = h('tbody');
+    for (const n of rows) {
+      const color = TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown;
+      const row = h('tr', { class: 'expandable' + (S.treeSelected === n.id ? ' selected' : ''), onclick: () => selectTreeNode(n.id) },
+        h('td', { class: 'tiny' }, n.updated_at ? `${fmtTime(n.updated_at)} ? ${fmtRel(n.updated_at)}` : '?'),
+        h('td', { class: 'mono' }, n.id),
+        h('td', null, h('span', { class: 'legend-dot', style: `background:${color};display:inline-block;margin-right:4px` }), n.status, n.tier != null ? ` ? T${n.tier}` : ''),
+        h('td', { class: 'tiny' }, n.area || '?'),
+        h('td', { class: 'mono' }, n.parent || '?'),
+        h('td', null, n.title || ''),
+        h('td', { class: 'tiny' }, String(n.summary || '').slice(0, 160)));
+      tb.appendChild(row);
+    }
+    table.appendChild(tb);
+    const listMain = h('div', { class: 'tree-list-main' }, toolbar, h('div', { class: 'table-wrap tree-list-table' }, table));
+    return h('div', { class: 'tree-list-layout' }, listMain, renderTreeNodeDetail(nodes, S.treeSelected));
   }
 
   function renderTreeView() {
@@ -967,7 +1072,7 @@
     const head = h('div', { class: 'tree-toolbar' },
       h('div', null,
         h('h2', { class: 'page-title', style: 'margin-bottom:4px' }, 'Experiment tree'),
-        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes · updated ${S.tree.tree_updated_at || 'unknown'} · fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading experiment tree...')));
+        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes ? updated ${S.tree.tree_updated_at || 'unknown'} ? fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading experiment tree...')));
     if (!S.tree && !S.treeError) {
       root.appendChild(head);
       root.appendChild(h('div', { class: 'card muted' }, 'Loading experiment tree...'));
@@ -990,43 +1095,81 @@
         h('span', { class: 'legend-dot', style: `background:${color}` }),
         `${status} (${counts[status]})`));
     }
+    const viewToggle = h('div', { class: 'tree-controls' },
+      h('button', { class: 'btn' + (S.treeMode === 'graph' ? ' active' : ''), onclick: () => { S.treeMode = 'graph'; render(); } }, 'Graph'),
+      h('button', { class: 'btn' + (S.treeMode === 'list' ? ' active' : ''), onclick: () => { S.treeMode = 'list'; render(); } }, 'List'));
+    head.appendChild(viewToggle);
     head.appendChild(legend);
     const controls = h('div', { class: 'tree-controls' },
       h('button', { class: 'btn', onclick: () => { S.treeTransform.k = Math.min(12, S.treeTransform.k * 1.25); updateTreeTransform(); } }, 'Zoom +'),
       h('button', { class: 'btn', onclick: () => { S.treeTransform.k = Math.max(0.25, S.treeTransform.k / 1.25); updateTreeTransform(); } }, 'Zoom -'),
       h('button', { class: 'btn', onclick: () => { S.treeTransform = { k: 1, tx: 0, ty: 0 }; updateTreeTransform(); } }, 'Reset'));
-    head.appendChild(controls);
+    if (S.treeMode !== 'list') head.appendChild(controls);
     root.appendChild(head);
+    if (S.treeMode === 'list') {
+      root.appendChild(renderTreeList(S.tree));
+      return root;
+    }
     const layout = layoutRadialTree(S.tree);
-    const svg = svgEl('svg', { class: 'tree-svg', viewBox: '-1150 -1150 2300 2300', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Full experiment tree' });
+    const nodes = layout.nodes;
+    const selected = S.treeSelected && nodes[S.treeSelected] ? nodes[S.treeSelected] : null;
+    const chain = selected ? treeDependencyChain(nodes, S.treeSelected) : [];
+    const chainSet = new Set(chain);
+    const chainEdges = new Set();
+    for (let i = 1; i < chain.length; i++) chainEdges.add(`${nodes[chain[i]].parent}>${chain[i]}`);
+    const childSet = new Set(selected ? (selected.children || []).filter(c => nodes[c]) : []);
+    const svg = svgEl('svg', { class: 'tree-svg', viewBox: '-1150 -1150 2300 2300', preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Full experiment dependency tree' });
+    const defs = svgEl('defs');
+    function addArrow(id, color) {
+      const marker = svgEl('marker', { id, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '4.5', markerHeight: '4.5', orient: 'auto-start-reverse' });
+      marker.appendChild(svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: color }));
+      defs.appendChild(marker);
+    }
+    addArrow('tree-arrow', '#4b5563');
+    addArrow('tree-arrow-path', '#6ea8ff');
+    addArrow('tree-arrow-child', '#4fd18b');
+    svg.appendChild(defs);
     const g = svgEl('g', {});
     svg.appendChild(g);
-    for (const [id, n] of Object.entries(layout.nodes)) {
+    for (const [id, n] of Object.entries(nodes)) {
       const p = layout.pos.get(id);
-      if (!p) continue;
-      if (n.parent && layout.pos.has(n.parent)) {
-        const pp = layout.pos.get(n.parent);
-        g.appendChild(svgEl('line', { x1: pp.x.toFixed(2), y1: pp.y.toFixed(2), x2: p.x.toFixed(2), y2: p.y.toFixed(2), stroke: '#2b3340', 'stroke-width': '0.9' }));
-      }
+      if (!p || !n.parent || !layout.pos.has(n.parent)) continue;
+      const pp = layout.pos.get(n.parent);
+      const pnode = nodes[n.parent];
+      const rChild = treeNodeRadius(n, p.depth);
+      const dx = p.x - pp.x; const dy = p.y - pp.y; const len = Math.hypot(dx, dy) || 1;
+      const x2 = p.x - dx / len * (rChild + 1.5);
+      const y2 = p.y - dy / len * (rChild + 1.5);
+      const isPath = chainEdges.has(`${n.parent}>${id}`);
+      const isChild = selected && n.parent === selected.id;
+      const color = isPath ? '#6ea8ff' : (isChild ? '#4fd18b' : '#2b3340');
+      const marker = isPath ? 'url(#tree-arrow-path)' : (isChild ? 'url(#tree-arrow-child)' : 'url(#tree-arrow)');
+      g.appendChild(svgEl('line', {
+        x1: pp.x.toFixed(2), y1: pp.y.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2),
+        stroke: color, 'stroke-width': isPath || isChild ? '1.7' : '0.8', 'marker-end': marker,
+      }));
     }
-    for (const [id, n] of Object.entries(layout.nodes)) {
+    for (const [id, n] of Object.entries(nodes)) {
       const p = layout.pos.get(id);
       if (!p) continue;
       const color = n.kind === 'root' ? '#9aa4b2' : (TREE_STATUS_COLORS[n.status] || TREE_STATUS_COLORS.unknown);
-      const r = n.kind === 'root' ? 9 : (p.depth <= 1 ? 5 : (p.depth <= 3 ? 4 : 3.2));
+      const r = treeNodeRadius(n, p.depth);
+      let stroke = '#0f1115';
+      let sw = 0.6;
+      if (chainSet.has(id)) { stroke = '#6ea8ff'; sw = 1.4; }
+      if (childSet.has(id)) { stroke = '#4fd18b'; sw = 1.4; }
+      if (S.treeSelected === id) { stroke = '#ffffff'; sw = 1.8; }
       const circle = svgEl('circle', {
         cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: r,
-        fill: color, stroke: S.treeSelected === id ? '#ffffff' : '#0f1115',
-        'stroke-width': S.treeSelected === id ? 1.6 : 0.6,
+        fill: color, stroke, 'stroke-width': sw,
         class: 'tree-node' + (id === layout.root ? ' root' : ''),
       });
       const title = svgEl('title');
-      title.textContent = `${id} [${n.status}${n.tier != null ? ' · tier ' + n.tier : ''}] ${n.title || ''}${n.summary ? '\n' + String(n.summary).slice(0, 300) : ''}`;
+      title.textContent = `${id} [${n.status}${n.tier != null ? ' ? tier ' + n.tier : ''}]${n.parent ? ' parent=' + n.parent : ''} ? ${n.title || ''}${n.summary ? '\n' + String(n.summary).slice(0, 300) : ''}`;
       circle.appendChild(title);
-      circle.addEventListener('click', (e) => { e.stopPropagation(); S.treeSelected = id; render(); });
+      circle.addEventListener('click', (e) => { e.stopPropagation(); selectTreeNode(id); });
       g.appendChild(circle);
     }
-    svg.appendChild(g);
     let drag = null;
     svg.addEventListener('wheel', (e) => {
       e.preventDefault();
@@ -1061,32 +1204,7 @@
     svg.addEventListener('pointerup', endDrag);
     svg.addEventListener('pointercancel', endDrag);
     const canvas = h('div', { class: 'tree-canvas' }, svg);
-    const detail = h('aside', { class: 'tree-detail card' });
-    const selected = S.treeSelected && layout.nodes[S.treeSelected];
-    if (selected) {
-      const n = selected;
-      detail.appendChild(h('h2', null, n.title || n.id));
-      detail.appendChild(h('div', { class: 'pill-row' },
-        badge(n.status || 'unknown', n.status === 'success' ? 'good' : n.status === 'fail' ? 'bad' : n.status === 'running' ? 'warn' : 'neutral'),
-        n.kind === 'root' ? badge('root', 'neutral') : badge(n.area || 'area', 'neutral'),
-        n.tier != null ? badge('tier ' + n.tier, 'neutral') : null));
-      detail.appendChild(kv([
-        ['ID', n.id],
-        ['Parent', n.parent || '—'],
-        ['Children', String((n.children || []).length)],
-        ['Artifacts', String((n.artifacts || []).length)],
-      ], true));
-      if (n.summary) detail.appendChild(h('div', { class: 'section-label' }, 'Evidence / notes'));
-      if (n.summary) detail.appendChild(h('div', { class: 'tiny prose' }, n.summary));
-      if (n.artifacts?.length) {
-        detail.appendChild(h('div', { class: 'section-label' }, 'Artifacts'));
-        detail.appendChild(linkRow(n.artifacts));
-      }
-    } else {
-      detail.appendChild(h('h2', null, 'Select a node'));
-      detail.appendChild(h('div', { class: 'muted small' }, 'Click a circle to inspect its status, area, parent, and evidence. Scroll to zoom; drag to pan.'));
-    }
-    root.appendChild(h('div', { class: 'tree-layout' }, canvas, detail));
+    root.appendChild(h('div', { class: 'tree-layout' }, canvas, renderTreeNodeDetail(nodes, S.treeSelected)));
     return root;
   }
 

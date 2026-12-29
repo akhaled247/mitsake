@@ -583,11 +583,10 @@ class FoundationObservabilityTests(unittest.TestCase):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("renderFoundation", "foundationTone", "Foundation health unavailable",
                       "no composite score", "verified", "failed", "unknown", "stale", "not_applicable",
-                      "renderOverview", "renderEfficiency", "renderSystem", "renderTreeView"):
+                      "renderOverview", "renderEfficiency", "renderSystem", "renderTreeView", "renderTreeList"):
             self.assertIn(token, app)
-        self.assertIn("Context & allowance", app)
-        self.assertIn("Git synchronization", app)
-        self.assertIn("Experiment tree", app)
+        for token in ("Context & allowance", "Git synchronization", "Experiment tree", "Dependency chain", "most recently updated first"):
+            self.assertIn(token, app)
         self.assertNotIn("Data sources & provenance", app)
         self.assertNotIn("Collector health & freshness", app)
 
@@ -877,6 +876,7 @@ class SecurityAndHttpTests(unittest.TestCase):
         st, hd, body = self.req("/api/tree"); self.assertEqual(st, 200)
         tree = json.loads(body)
         self.assertIn("nodes", tree); self.assertIn(tree.get("root"), tree["nodes"])
+        self.assertTrue(any("updated_at" in n and "parent" in n for n in tree["nodes"].values()))
         st, hd, body = self.req("/api/experiment/nope"); self.assertEqual(st, 404)
         st, hd, body = self.req("/nope"); self.assertEqual(st, 404)
 

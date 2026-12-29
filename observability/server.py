@@ -79,6 +79,8 @@ def load_experiment_tree(path=None):
             "summary": n.get("summary", ""),
             "children": n.get("children", []),
             "artifacts": n.get("artifacts", []),
+            "created_at": n.get("created_at"),
+            "updated_at": n.get("updated_at"),
         }
     return {
         "schema": "mitsake-experiment-tree-view/v1",
