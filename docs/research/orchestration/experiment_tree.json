@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T03:14:18+00:00",
+  "updated_at": "2026-12-29T03:15:44+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5202,15 +5202,20 @@
       "kind": "experiment",
       "title": "Race for the first draw of a scarce high-impact tile",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (depth2_trial_value_with_terminal_mode), mitsake/scrabble_engine/agents.py (SearchAgent.choose). Trigger when one unseen blank or unique power tile and unequal draw lengths. Integrate which seat first draws the tile, including probability already held by a simulated rival. Weight by conversion surplus over an ordinary draw.",
       "branch_reason": "E02 stopped after one reply. The tempo ledger found just 12 additional cost-free leave-one opportunities within support and guard. Test earlier changes in ownership of future turns, without forcing a bag remainder. Main failure risk is that obtaining a rare tile may add little when usable lanes disappear.",
       "gate": "Inherit ROOT. H with alternating legal consumption, no fixed draw order visible to a policy. Match initial bag count and lead, compare to a model ignoring the proposed transition. Score through settlement including unspent tiles. Reduce public-world draw-value error 5% against independent enumeration. Require F for transfer. Retain A124 gate. Fresh disjoint local development vs frozen control, better held-out draw-value calibration and margin up, parity and clean matched clocks.",
-      "summary": "Restored to proposed by owner directive: no planning supersession/pruning; retain candidate for tree validation. Prior note: superseded by RENEW in portfolio triage. The tempo ledger shows substantial support and score constraints. Turn counts alone do not identify who gained points. ",
-      "artifacts": [],
+      "summary": "Scarce-tile race pricing transfer failed: mechanistic MAE 20.133 vs independent enumeration 18.518 (reduction -8.72% FAIL >=5%) and MSE F 0.957 FAIL on 120 snapshots; policy stage not run per prereg. Closed fail without integration.",
+      "artifacts": [
+        "docs/research/discovery/TEMPO124_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/TEMPO124_RACE_2026-12-28.md",
+        "docs/research/discovery/TEMPO124_RACE_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/tempo124_race.py"
+      ],
       "children": [],
       "created_at": "2026-12-28T14:05:07+00:00",
-      "updated_at": "2026-12-28T15:06:45+00:00"
+      "updated_at": "2026-12-29T03:15:44+00:00"
     },
     "TEMPO-125": {
       "id": "TEMPO-125",
@@ -12416,7 +12421,8 @@
         "CERTIFY-DRAW",
         "CERTIFY-DISTANCE",
         "RESIDUES",
-        "SEPARATOR"
+        "SEPARATOR",
+        "FINISHRATE"
       ],
       "created_at": "2026-12-28T20:20:00+00:00",
       "updated_at": "2026-12-28T20:20:00+00:00"
@@ -15866,7 +15872,8 @@
       "artifacts": [],
       "children": [
         "CANARY-BOUNDARY",
-        "CANARY-MISSING"
+        "CANARY-MISSING",
+        "PUBLICRECORD"
       ],
       "created_at": "2026-12-29T00:25:49+00:00",
       "updated_at": "2026-12-29T00:25:49+00:00"
@@ -17191,6 +17198,248 @@
       "children": [],
       "created_at": "2026-12-29T03:14:04+00:00",
       "updated_at": "2026-12-29T03:14:04+00:00"
+    },
+    "PUBLICRECORD": {
+      "id": "PUBLICRECORD",
+      "parent": "CANARY",
+      "kind": "experiment",
+      "title": "Can the public study denominators be reproduced from event lineage?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_position, parse_gcg, verification_stats), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Build a scope ledger for source, eligibility, actor role, game, turn, event type and metric denominator. Separate the 273 main challenged attempts from 278 across scopes. Compare derived aggregate totals and paired synthetic re-encodings with a flat turn export.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections 2-3 and 5, derived/games.csv.gz. Main 1264 games, 29989 valid plays. Five identity mismatches among 580, mirrors 12/12, native 15 separate. CANARY checks identifiers, here event semantics can change. Archival correlation is noncausal. Reconcile local aggregate provenance only. Independently encode fresh actor-visible legal traces as paired synthetic public records with controlled discrepancies, compare extracted states to the public event ledger. No original names, text, rack histories or outcome labels imported.",
+      "gate": "Require exact 1264 main games, 30708 valid turns and 29989 plays reconciled, zero synthetic scope errors and every exclusion reason counted. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Applies to every ingested game. Zero direct MP, protects downstream signs and denominators. Offline <=5 CPU minutes per 512 records after generation, no decision path. Quarantine ambiguous records, preserve counts and original files, fail closed on missing metadata. Reject if an extra native account, an unattributed adjustment or a duplicated actor enters the main denominator.",
+      "artifacts": [],
+      "children": [
+        "PUBLICRECORD-MIRROR",
+        "PUBLICRECORD-ROTATE",
+        "PUBLICRECORD-CREDIT",
+        "PUBLICSHIFT"
+      ],
+      "created_at": "2026-12-29T03:14:49+00:00",
+      "updated_at": "2026-12-29T03:14:49+00:00"
+    },
+    "PUBLICRECORD-MIRROR": {
+      "id": "PUBLICRECORD-MIRROR",
+      "parent": "PUBLICRECORD",
+      "kind": "experiment",
+      "title": "Detect duplicated public games without leaking identity into models",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_position, parse_gcg, verification_stats), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Match within-source event sequences under harmless header, alias and formatting changes. Contrast exact public sequence agreement with near matches differing by one legal turn. Retain ambiguous pairs in a linked split unit, with anonymous identities only in provenance.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections 2-3 and 5, derived/games.csv.gz. Main 1264 games, 29989 valid plays. Five identity mismatches among 580, mirrors 12/12, native 15 separate. CANARY checks identifiers, here event semantics can change. Archival correlation is noncausal. Reconcile local aggregate provenance only. Independently encode fresh actor-visible legal traces as paired synthetic public records with controlled discrepancies, compare extracted states to the public event ledger. No original names, text, rack histories or outcome labels imported.",
+      "gate": "Require all planted duplicates share one deal split, zero merges of distinct synthetic games and all five historical identity exceptions remain outside focal summaries. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Applies to every ingested game. Zero direct MP, protects downstream signs and denominators. Offline <=5 CPU minutes per 512 records after generation, no decision path. Quarantine ambiguous records, preserve counts and original files, fail closed on missing metadata. Reject if shared openings collide, mirror normalization masks divergent tails or identity recovery is required to separate ambiguous records.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:49+00:00",
+      "updated_at": "2026-12-29T03:14:49+00:00"
+    },
+    "PUBLICRECORD-ROTATE": {
+      "id": "PUBLICRECORD-ROTATE",
+      "parent": "PUBLICRECORD",
+      "kind": "experiment",
+      "title": "Reconcile vertical openings with first scored placements",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_position, parse_gcg, verification_stats), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Derived main transpose counts 414+58=472 disagree with section 5 citing 473. Distinguish raw turn zero from first valid play after nonplays. Transpose board, premiums, blank locations and actions together and compare normalized spans, score and signed reply links.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections 2-3 and 5, derived/games.csv.gz. Main 1264 games, 29989 valid plays. Five identity mismatches among 580, mirrors 12/12, native 15 separate. CANARY checks identifiers, here event semantics can change. Archival correlation is noncausal. Reconcile local aggregate provenance only. Independently encode fresh actor-visible legal traces as paired synthetic public records with controlled discrepancies, compare extracted states to the public event ledger. No original names, text, rack histories or outcome labels imported.",
+      "gate": "Require account for all 472 main flags or flag discrepancy explicitly, zero synthetic differences and identical eligibility after two transpositions. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Applies to every ingested game. Zero direct MP, protects downstream signs and denominators. Offline <=5 CPU minutes per 512 records after generation, no decision path. Quarantine ambiguous records, preserve counts and original files, fail closed on missing metadata. Reject if first attempted play was withdrawn, the wrong event sets the axis or relative orientation leaks into absolute geometry.",
+      "artifacts": [],
+      "children": [
+        "PUBLICRECORD-UNDO"
+      ],
+      "created_at": "2026-12-29T03:14:50+00:00",
+      "updated_at": "2026-12-29T03:14:50+00:00"
+    },
+    "PUBLICRECORD-UNDO": {
+      "id": "PUBLICRECORD-UNDO",
+      "parent": "PUBLICRECORD-ROTATE",
+      "kind": "experiment",
+      "title": "Do challenged placements contaminate the next legal board?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_position, parse_gcg, verification_stats), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Wrap paired synthetic legal sequences with a withdrawn attempt, correction line and nonplacement adjustments. Track accepted board state separately from turn ownership and awarded points. Compare with merely deleting text rows, quarantining the two reported conflicts.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections 2-3 and 5, derived/games.csv.gz. Main 1264 games, 29989 valid plays. Five identity mismatches among 580, mirrors 12/12, native 15 separate. CANARY checks identifiers, here event semantics can change. Archival correlation is noncausal. Reconcile local aggregate provenance only. Independently encode fresh actor-visible legal traces as paired synthetic public records with controlled discrepancies, compare extracted states to the public event ledger. No original names, text, rack histories or outcome labels imported.",
+      "gate": "Require exact public board, actor, score and next-reply linkage for every supported case, all planted conflicts flagged before feature extraction. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Applies to every ingested game. Zero direct MP, protects downstream signs and denominators. Offline <=5 CPU minutes per 512 records after generation, no decision path. Quarantine ambiguous records, preserve counts and original files, fail closed on missing metadata. Reject if the parser restores cells but advances the wrong actor or treats an adjustment as a scored reply.",
+      "artifacts": [],
+      "children": [
+        "PUBLICRECORD-ABSENT"
+      ],
+      "created_at": "2026-12-29T03:14:51+00:00",
+      "updated_at": "2026-12-29T03:14:51+00:00"
+    },
+    "PUBLICRECORD-ABSENT": {
+      "id": "PUBLICRECORD-ABSENT",
+      "parent": "PUBLICRECORD-UNDO",
+      "kind": "experiment",
+      "title": "Can a truncated reply look like successful defense?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_position, parse_gcg, verification_stats), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scripts/ex043_macondo_panel.py (turn_observer). Using the 68 incomplete flags and 26 leave omissions as failure types, inject random and score-dependent truncation into fresh complete public traces. Compare all-available estimates and bounded sensitivity to the known complete synthetic contrast. Preserve terminal absence, zero placement and pass separately.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections 2-3 and 5, derived/games.csv.gz. Main 1264 games, 29989 valid plays. Five identity mismatches among 580, mirrors 12/12, native 15 separate. CANARY checks identifiers, here event semantics can change. Archival correlation is noncausal. Reconcile local aggregate provenance only. Independently encode fresh actor-visible legal traces as paired synthetic public records with controlled discrepancies, compare extracted states to the public event ledger. No original names, text, rack histories or outcome labels imported.",
+      "gate": "Require zero false zeroes, correct eligible counts, and bounds covering the complete contrast for every prespecified censoring pattern. Report unresolved if bounds cross zero. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Applies to every ingested game. Zero direct MP, protects downstream signs and denominators. Offline <=5 CPU minutes per 512 records after generation, no decision path. Quarantine ambiguous records, preserve counts and original files, fail closed on missing metadata. Reject if bounds assume random censoring under selective omission or a missing leave silently deletes an observed reply.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:52+00:00",
+      "updated_at": "2026-12-29T03:14:52+00:00"
+    },
+    "PUBLICRECORD-CREDIT": {
+      "id": "PUBLICRECORD-CREDIT",
+      "parent": "PUBLICRECORD",
+      "kind": "experiment",
+      "title": "Reconcile two rackout credit conventions without comparing inflated scores",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_position, parse_gcg, verification_stats), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scripts/ex043_macondo_panel.py (turn_observer). From independent settled public margins encode equivalent single double-credit and split credit/debit records, without rack faces. Compare canonical margin, outcome and pre-adjustment turn points. Report 1201 single, 35 split, 3 other, 25 absent as separate original strata.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report sections 2-3 and 5, derived/games.csv.gz. Main 1264 games, 29989 valid plays. Five identity mismatches among 580, mirrors 12/12, native 15 separate. CANARY checks identifiers, here event semantics can change. Archival correlation is noncausal. Reconcile local aggregate provenance only. Independently encode fresh actor-visible legal traces as paired synthetic public records with controlled discrepancies, compare extracted states to the public event ledger. No original names, text, rack histories or outcome labels imported.",
+      "gate": "Require zero synthetic margin, MP or pre-settlement score mismatches and explicit unknown status for unsupported endings. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Applies to every ingested game. Zero direct MP, protects downstream signs and denominators. Offline <=5 CPU minutes per 512 records after generation, no decision path. Quarantine ambiguous records, preserve counts and original files, fail closed on missing metadata. Reject if double adjustment, a time penalty or an incomplete terminal record enters ordinary points.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:52+00:00",
+      "updated_at": "2026-12-29T03:14:52+00:00"
+    },
+    "PUBLICSHIFT": {
+      "id": "PUBLICSHIFT",
+      "parent": "PUBLICRECORD",
+      "kind": "experiment",
+      "title": "Can group composition manufacture a defensive signature?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Create public pseudo-cohorts by deliberate enrichment on predecision seat, phase, prior score and responder policy under a common move rule. Contrast raw reply gap with standardized gap on overlap. Then plant a randomized geometry intervention to measure attenuation.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and player_summary.csv. NWL plays 5313 control vs 1268 focal and 449 other elite, CSW 841 vs 5512 and 5244. Reply gap persists in CSW15+ but some retention contrasts weaken. REPLYTURN concerns within-position effects. Archival correlation is noncausal. Use archival summaries only for scope checks. Randomize frozen responder and legal placements on independent public starts. Compare matched natural game estimates with constructed sampling shifts of known assignment probabilities, holding out complete deal lineages.",
+      "gate": "Require absolute adjusted null bias <0.25 points and >=90% recovery of the known randomized contrast over frozen repetitions, with effective sample >=50% of raw. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "All P1/P2 shortlists face this risk, zero direct MP. No portability claim when common support is thin. Offline <=30 CPU minutes per frozen 512-game block after generation. No search overhead. Quarantine unsupported contrasts and retain original all-deal H/F results. Reject if positivity fails or postmove variables are needed to remove the artifact.",
+      "artifacts": [],
+      "children": [
+        "PUBLICSHIFT-CLUSTER",
+        "PUBLICSHIFT-LEXICON",
+        "PUBLICSHIFT-SHIFT"
+      ],
+      "created_at": "2026-12-29T03:14:53+00:00",
+      "updated_at": "2026-12-29T03:14:53+00:00"
+    },
+    "PUBLICSHIFT-CLUSTER": {
+      "id": "PUBLICSHIFT-CLUSTER",
+      "parent": "PUBLICSHIFT",
+      "kind": "experiment",
+      "title": "Are intervals driven by recurring opponents or shared games?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Compare union-of-game cluster resampling to crossed responder-family and deal resampling with simulated repeated pairings and shared games. Check coverage of a known null across 500 fixed resamples of an independent synthetic population.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and player_summary.csv. NWL plays 5313 control vs 1268 focal and 449 other elite, CSW 841 vs 5512 and 5244. Reply gap persists in CSW15+ but some retention contrasts weaken. REPLYTURN concerns within-position effects. Archival correlation is noncausal. Use archival summaries only for scope checks. Randomize frozen responder and legal placements on independent public starts. Compare matched natural game estimates with constructed sampling shifts of known assignment probabilities, holding out complete deal lineages.",
+      "gate": "Require nominal 95% intervals cover 92-98% of synthetic nulls with no clone crossing splits and no unsupported extrapolation to new families. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "All P1/P2 shortlists face this risk, zero direct MP. No portability claim when common support is thin. Offline <=30 CPU minutes per frozen 512-game block after generation. No search overhead. Quarantine unsupported contrasts and retain original all-deal H/F results. Reject if too few distinct policies identify a population variance or duplicated turns masquerade as new games.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:53+00:00",
+      "updated_at": "2026-12-29T03:14:53+00:00"
+    },
+    "PUBLICSHIFT-LEXICON": {
+      "id": "PUBLICSHIFT-LEXICON",
+      "parent": "PUBLICSHIFT",
+      "kind": "experiment",
+      "title": "Does a contact forecast survive a change of legal word set?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Freeze a NWL23-only geometry model. If another compatible lexicon is already locally authorized, separate shared legal placements from lexicon-specific reply support at common prefixes legal in both. Compare within-rule forecast gains with unrestricted natural games per lexicon.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and player_summary.csv. NWL plays 5313 control vs 1268 focal and 449 other elite, CSW 841 vs 5512 and 5244. Reply gap persists in CSW15+ but some retention contrasts weaken. REPLYTURN concerns within-position effects. Archival correlation is noncausal. Use archival summaries only for scope checks. Randomize frozen responder and legal placements on independent public starts. Compare matched natural game estimates with constructed sampling shifts of known assignment probabilities, holding out complete deal lineages.",
+      "gate": "Require >=1% lower public turn MAE in each supported ruleset, stable contrast sign on joint support and no pooling. Otherwise mark portability unresolved. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "All P1/P2 shortlists face this risk, zero direct MP. No portability claim when common support is thin. Offline <=30 CPU minutes per frozen 512-game block after generation. No search overhead. Quarantine unsupported contrasts and retain original all-deal H/F results. Reject if conditioning on shared plays removes the hard cases or lexicon assets, distribution or scoring rules are incompatible.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:54+00:00",
+      "updated_at": "2026-12-29T03:14:54+00:00"
+    },
+    "PUBLICSHIFT-SHIFT": {
+      "id": "PUBLICSHIFT-SHIFT",
+      "parent": "PUBLICSHIFT",
+      "kind": "experiment",
+      "title": "Do phase weights turn one response benefit into a misleading game average?",
+      "area": "eval_infrastructure",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, bootstrap_diff_ci, filter_scope, norm_name), mitsake/scrabble_engine/macondo_match.py (play_search_vs_macondo), mitsake/scripts/ex043_macondo_panel.py (turn_observer), mitsake/scrabble_engine/opponent_model_choice.py (score_root_actions). Use the study early vs late bingo differences to prespecify phase blocks. Compare weighting by observed turns to fixed preassignment game weights under randomized interventions that can shorten games. Validate against the all-assigned paired settlement estimand.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, derived/group_metrics.csv and player_summary.csv. NWL plays 5313 control vs 1268 focal and 449 other elite, CSW 841 vs 5512 and 5244. Reply gap persists in CSW15+ but some retention contrasts weaken. REPLYTURN concerns within-position effects. Archival correlation is noncausal. Use archival summaries only for scope checks. Randomize frozen responder and legal placements on independent public starts. Compare matched natural game estimates with constructed sampling shifts of known assignment probabilities, holding out complete deal lineages.",
+      "gate": "Require absolute MP reconstruction error <=0.005 on independent games and correct sign of every resolved treatment effect. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "All P1/P2 shortlists face this risk, zero direct MP. No portability claim when common support is thin. Offline <=30 CPU minutes per frozen 512-game block after generation. No search overhead. Quarantine unsupported contrasts and retain original all-deal H/F results. Reject if conditioning on a later phase selects survivors or the first change alters how many opportunities can occur.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:14:55+00:00",
+      "updated_at": "2026-12-29T03:14:55+00:00"
+    },
+    "FINISHRATE": {
+      "id": "FINISHRATE",
+      "parent": "CERTIFY",
+      "kind": "experiment",
+      "title": "Is a lower rackout percentage just a longer bag-empty phase?",
+      "area": "endgame_exact",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/game.py (Game._settle_playout, Game._settle_six_zeros), mitsake/scrabble_engine/endgame.py (public_view_exact_eligible, solve_exact), mitsake/scrabble_native/src/endgame.rs (solve_outcome_bounded, prove_outcome_value_bounded). Separate probability of reaching empty bag, first mover, number of live plays there, chance of having an out and eventual winner of the race. Compare play-weighted rates with one terminal event per deal under crossed local policies.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P6-A and derived/group_metrics.csv. Rackout 41.6% of 891 plays vs 37.4% of 671 (+4.2 pp [0.3,8.3]), M1476 23.1% of 260. Passes 4/895 vs 3/674 vs 21/281 turns. M1291 only 7/50 paired proofs, M1484 0/20. Archival correlation is noncausal. Prospectively census fresh complete public games by seat and first eligibility, counting skipped bands. Pair legal alternatives only at predeclared natural roots with game weighting. Match starting margin, tiles and scoreless count, keep unresolved cases explicit. No unconditional enumeration.",
+      "gate": "Require complete accounting to settlement, >=2% of games with distinct legal outcome-relevant alternatives and a remaining >=3 pp game-level exit difference after standardization to motivate follow-up. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect many bag-empty turns but <2% of games with a reversible result. Upper-bound MP per deal by reachable outcome swing before investing. Offline census <=100 ms per observed turn. Only after >=2% natural game reach for a disputed action allow one <=250 ms bounded proof per game. Preserve exact defaults, on any uncertainty retain native. Reject if the play denominator inflates the human reference or the apparent deficit disappears at common entry states.",
+      "artifacts": [],
+      "children": [
+        "FINISHRATE-BAG",
+        "FINISHRATE-PASS"
+      ],
+      "created_at": "2026-12-29T03:15:25+00:00",
+      "updated_at": "2026-12-29T03:15:25+00:00"
+    },
+    "FINISHRATE-BAG": {
+      "id": "FINISHRATE-BAG",
+      "parent": "FINISHRATE",
+      "kind": "experiment",
+      "title": "Is a leave-one choice absent, vetoed or deliberately declined?",
+      "area": "endgame_exact",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/game.py (Game._settle_playout, Game._settle_six_zeros), mitsake/scrabble_engine/endgame.py (public_view_exact_eligible, solve_exact), mitsake/scrabble_native/src/endgame.rs (solve_outcome_bounded, prove_outcome_value_bounded). For bag b in 2 through 8 count legal plays spending exactly b-1 physical tiles, then their admission, post-guard ranking and choice. Compare first opportunity per deal with all plays. M1476 9.6% of 188 vs 22.4% of 531 and 21.3% of 464.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P6-A and derived/group_metrics.csv. Rackout 41.6% of 891 plays vs 37.4% of 671 (+4.2 pp [0.3,8.3]), M1476 23.1% of 260. Passes 4/895 vs 3/674 vs 21/281 turns. M1291 only 7/50 paired proofs, M1484 0/20. Archival correlation is noncausal. Prospectively census fresh complete public games by seat and first eligibility, counting skipped bands. Pair legal alternatives only at predeclared natural roots with game weighting. Match starting margin, tiles and scoreless count, keep unresolved cases explicit. No unconditional enumeration.",
+      "gate": "Require >=2% natural deals lose a guard-eligible alternative before ranking and positive independent paired settled MP lower bound for the omitted option vs selected. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect many bag-empty turns but <2% of games with a reversible result. Upper-bound MP per deal by reachable outcome swing before investing. Offline census <=100 ms per observed turn. Only after >=2% natural game reach for a disputed action allow one <=250 ms bounded proof per game. Preserve exact defaults, on any uncertainty retain native. Reject if the apparent gap is bag size mix, lack of legal support, or confusing leave-one-in-rack with leave-one-in-bag.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:15:26+00:00",
+      "updated_at": "2026-12-29T03:15:26+00:00"
+    },
+    "FINISHRATE-PASS": {
+      "id": "FINISHRATE-PASS",
+      "parent": "FINISHRATE",
+      "kind": "experiment",
+      "title": "Which passes actually surrender a scoring chance?",
+      "area": "endgame_exact",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/game.py (Game._settle_playout, Game._settle_six_zeros), mitsake/scrabble_engine/endgame.py (public_view_exact_eligible, solve_exact), mitsake/scrabble_native/src/endgame.rs (solve_outcome_bounded, prove_outcome_value_bounded). In bag-empty PublicViews separate no legal play, voluntary pass with a scoring move, scoreless play and fallback. Pair the first voluntary pass with native best scoring play through settlement, retaining forced passes in the incidence denominator.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P6-A and derived/group_metrics.csv. Rackout 41.6% of 891 plays vs 37.4% of 671 (+4.2 pp [0.3,8.3]), M1476 23.1% of 260. Passes 4/895 vs 3/674 vs 21/281 turns. M1291 only 7/50 paired proofs, M1484 0/20. Archival correlation is noncausal. Prospectively census fresh complete public games by seat and first eligibility, counting skipped bands. Pair legal alternatives only at predeclared natural roots with game weighting. Match starting margin, tiles and scoreless count, keep unresolved cases explicit. No unconditional enumeration.",
+      "gate": "Require >=2% of games with voluntary passes and positive lower bound for scoring instead after weighting all games. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect many bag-empty turns but <2% of games with a reversible result. Upper-bound MP per deal by reachable outcome swing before investing. Offline census <=100 ms per observed turn. Only after >=2% natural game reach for a disputed action allow one <=250 ms bounded proof per game. Preserve exact defaults, on any uncertainty retain native. Reject if passes are forced, tactically correct under six-zero settlement or miscoded corrections.",
+      "artifacts": [],
+      "children": [
+        "FINISHRATE-WITNESS"
+      ],
+      "created_at": "2026-12-29T03:15:27+00:00",
+      "updated_at": "2026-12-29T03:15:27+00:00"
+    },
+    "FINISHRATE-WITNESS": {
+      "id": "FINISHRATE-WITNESS",
+      "parent": "FINISHRATE-PASS",
+      "kind": "experiment",
+      "title": "Can an available out certify a mistake on a voluntary pass?",
+      "area": "endgame_exact",
+      "status": "proposed",
+      "hypothesis": "docs/research/discovery/TOP_PLAYER_PLATFORM_STUDY_2026-12-28/tools/analyze_top_player_study.py (audit definition only, parse_engine_reference, value_for_metric), mitsake/scrabble_engine/native_bridge.py (native_list_plays, native_score_placements), mitsake/scrabble_engine/game.py (Game.public_view, Game.apply), mitsake/scrabble_engine/game.py (Game._settle_playout, Game._settle_six_zeros), mitsake/scrabble_engine/endgame.py (public_view_exact_eligible, solve_exact), mitsake/scrabble_native/src/endgame.rs (solve_outcome_bounded, prove_outcome_value_bounded). Only after PASS reach and cost gates, on bag-empty voluntary passes with a legal immediate out compare its exact settled result with a bounded upper bound on the pass using one opponent refutation. Demand strict WDL dominance. Shadow only, compare with existing exact-eligible handling.",
+      "branch_reason": "TOP_PLAYER_PLATFORM_STUDY_2026-12-28, report P6-A and derived/group_metrics.csv. Rackout 41.6% of 891 plays vs 37.4% of 671 (+4.2 pp [0.3,8.3]), M1476 23.1% of 260. Passes 4/895 vs 3/674 vs 21/281 turns. M1291 only 7/50 paired proofs, M1484 0/20. Archival correlation is noncausal. Prospectively census fresh complete public games by seat and first eligibility, counting skipped bands. Pair legal alternatives only at predeclared natural roots with game weighting. Match starting margin, tiles and scoreless count, keep unresolved cases explicit. No unconditional enumeration.",
+      "gate": "Require all certificates agree with independent exact outcomes where available, no unsound witnesses, >=50% completed in budget and >=1% natural games show a distinct externally observed candidate decision. Diagnostic only, zero direct MP. Freeze before independent H holdout. Use Holm deal 95% bounds for improvements. No advance on uncertain or proxy-only results. Any policy needs separate H/F. ROOT H/F apply. Fresh collision-checked local nonofficial seeds, deal-disjoint fit, pilot, holdout and transfer, independent choice and scoring streams. PublicView only with acting rack and public history, coherent actor-local worlds. No archive training or imitation, hidden labels, future inputs or asset export. Match 5 s turns (250 ms reserve) and game clocks. Audit legality, parity, costs and all fallbacks, zero overruns. Opt-in, default off. No official runs, promotion, default changes or claims.",
+      "summary": "Expect many bag-empty turns but <2% of games with a reversible result. Upper-bound MP per deal by reachable outcome swing before investing. Offline census <=100 ms per observed turn. Only after >=2% natural game reach for a disputed action allow one <=250 ms bounded proof per game. Preserve exact defaults, on any uncertainty retain native. Reject if the existing threshold already catches these errors, a pass induces a better finish or proof costs breach the cap.",
+      "artifacts": [],
+      "children": [],
+      "created_at": "2026-12-29T03:15:27+00:00",
+      "updated_at": "2026-12-29T03:15:27+00:00"
     }
   },
   "history": [
@@ -29109,6 +29358,102 @@
       "node": "TEMPO-123",
       "action": "update",
       "detail": "status=fail; Premium first-use survival pricing (equity + discounted 4-ply net multiplier) on 60 fresh exposed-premium roots (1374354015-1374354482): transfer F 4.062 PASS ("
+    },
+    {
+      "at": "2026-12-29T03:14:31+00:00",
+      "node": "TEMPO-124",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-29T03:14:49+00:00",
+      "node": "PUBLICRECORD",
+      "action": "add",
+      "detail": "experiment under CANARY (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:49+00:00",
+      "node": "PUBLICRECORD-MIRROR",
+      "action": "add",
+      "detail": "experiment under PUBLICRECORD (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:50+00:00",
+      "node": "PUBLICRECORD-ROTATE",
+      "action": "add",
+      "detail": "experiment under PUBLICRECORD (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:51+00:00",
+      "node": "PUBLICRECORD-UNDO",
+      "action": "add",
+      "detail": "experiment under PUBLICRECORD-ROTATE (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:52+00:00",
+      "node": "PUBLICRECORD-ABSENT",
+      "action": "add",
+      "detail": "experiment under PUBLICRECORD-UNDO (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:52+00:00",
+      "node": "PUBLICRECORD-CREDIT",
+      "action": "add",
+      "detail": "experiment under PUBLICRECORD (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:53+00:00",
+      "node": "PUBLICSHIFT",
+      "action": "add",
+      "detail": "experiment under PUBLICRECORD (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:53+00:00",
+      "node": "PUBLICSHIFT-CLUSTER",
+      "action": "add",
+      "detail": "experiment under PUBLICSHIFT (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:54+00:00",
+      "node": "PUBLICSHIFT-LEXICON",
+      "action": "add",
+      "detail": "experiment under PUBLICSHIFT (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:14:55+00:00",
+      "node": "PUBLICSHIFT-SHIFT",
+      "action": "add",
+      "detail": "experiment under PUBLICSHIFT (eval_infrastructure, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:15:25+00:00",
+      "node": "FINISHRATE",
+      "action": "add",
+      "detail": "experiment under CERTIFY (endgame_exact, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:15:26+00:00",
+      "node": "FINISHRATE-BAG",
+      "action": "add",
+      "detail": "experiment under FINISHRATE (endgame_exact, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:15:27+00:00",
+      "node": "FINISHRATE-PASS",
+      "action": "add",
+      "detail": "experiment under FINISHRATE (endgame_exact, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:15:27+00:00",
+      "node": "FINISHRATE-WITNESS",
+      "action": "add",
+      "detail": "experiment under FINISHRATE-PASS (endgame_exact, proposed)"
+    },
+    {
+      "at": "2026-12-29T03:15:44+00:00",
+      "node": "TEMPO-124",
+      "action": "update",
+      "detail": "status=fail; Scarce-tile race pricing transfer failed: mechanistic MAE 20.133 vs independent enumeration 18.518 (reduction -8.72% FAIL >=5%) and MSE F 0.957 FAIL on 120 snap"
     }
   ]
 }
