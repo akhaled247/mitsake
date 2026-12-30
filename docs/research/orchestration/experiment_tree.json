@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:31:35+00:00",
+  "updated_at": "2026-12-30T05:34:12+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2497,24 +2497,28 @@
       "kind": "experiment",
       "title": "Empirical swing kernel",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Convolve phase-conditioned future net scoring increments into a tie-aware win curve.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, Brier loss down and paired MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Empirical phase-conditioned swing kernel (300 train games, sigma 15) on 120 calib games: Brier .18493 vs control .20569 (PASS). 60 roots/16 eval worlds: MP .45990 vs native .48125 (-.02135 CI [-.04583,+.00365]) and control .47813; spread -14.164 vs native -10.939 and control -9.803. MP gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1750000003-1750000276), activation 100%, switches 85/120=70.8%, select 189ms mean/max 652ms, 0 slow roots. Calibration swing-kernel Brier delta -0.01950 CI [-0.02338,-0.01540] PASS. Tier1 (16 eval worlds/root): delta spread cand-native -1.047 CI [-5.381,+3.343] (below +2.0 MEME leg), delta vs control -2.657 CI [-7.240,+1.923], delta MP +0.00026, next2 delta -7.576 CI [-9.850,-5.428] (entirely negative: prune trigger fired), Q25 delta -5.766. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A171_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A171_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A171_SWING_2026-12-28.md",
         "docs/research/discovery/A171_SWING_PREREG_2026-12-28.md",
+        "docs/research/discovery/A171_TIER01_2026-12-29.md",
+        "docs/research/discovery/A171_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A171_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A171_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a171_swing.py"
+        "docs/research/discovery/tools/a171_swing.py",
+        "docs/research/discovery/tools/a171_tier01.py"
       ],
       "children": [
         "RISK-171"
       ],
       "created_at": "2026-12-28T13:33:35+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:34:12+00:00"
     },
     "A172": {
       "id": "A172",
@@ -31982,6 +31986,18 @@
       "node": "A170",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1745000002-1745000239), activation 100%, switches 40/120=33.3%"
+    },
+    {
+      "at": "2026-12-30T05:31:47+00:00",
+      "node": "A171",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:34:12+00:00",
+      "node": "A171",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1750000003-1750000276), activation 100%, switches 85/120=70.8%"
     }
   ]
 }
