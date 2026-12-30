@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T10:50:44+00:00",
+  "updated_at": "2026-12-30T13:10:02+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5339,20 +5339,28 @@
       "kind": "experiment",
       "title": "Price time until a rack can score normally again",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when legal maximum <=20 and multiple feasible leaves. Estimate restricted mean time to a legal 25-point play under each disposal and subtract foregone points until recovery. Contrast one-turn best-score forecasts.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that blocked boards can depress all racks equally.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Cut consecutive sub-20 turns 10%. Require F for transfer. Retain A111 gate. Fresh disjoint local development vs frozen control, fewer consecutive low scores and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Recovery-priced leave on 60 fresh weak-rack roots (1325326005-1325327258, bag>=20, max<=20), 12 selection/16 eval worlds: consecutive sub-20 candidate 1.0906 vs static control 1.1510 (reduction 5.25%, FAIL >=10%); transfer F 1.055 PASS; sub20 count 1.334 vs 1.396 PASS; spread candidate -34.410 vs control -35.255 and native -34.428 but candidate-native paired CI [-4.361,+4.378] lower>0 FAIL; all 60 complete. Gates failed; no integration; closed fail.",
+      "summary": "Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread -1.36875 CI [-6.609375,+3.878125] FAIL mean>0 and CI lower>0 (primary gate); delta MP -0.01875 FAIL mean>0 (CI [-0.046875,+0.009375]); activation 101/1304=7.7% PASS (fallbacks 2); all clusters valid, clocks clean (max overrun 0.0 ms), arms differ only in search_recovery111_price. Node closed fail; candidate stays default-off.",
       "artifacts": [
+        "docs/research/discovery/RECOVERY-111_CLOSEOUT_2026-12-29.md",
+        "docs/research/discovery/RECOVERY-111_RESULT_2026-12-29.json",
         "docs/research/discovery/RECOVERY111_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/RECOVERY111_PRICE_2026-12-28.md",
         "docs/research/discovery/RECOVERY111_PRICE_PREREG_2026-12-28.md",
+        "docs/research/discovery/RECOVERY111_TIER01_2026-12-29.md",
+        "docs/research/discovery/RECOVERY111_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/RECOVERY111_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/RECOVERY111_TIER2_PREREG_2026-12-29.md",
+        "docs/research/discovery/RECOVERY111_TIER2_RESULTS_2026-12-29.json",
         "docs/research/discovery/tools/recovery111_price.py"
       ],
       "children": [],
       "created_at": "2026-12-28T14:04:58+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T13:10:02+00:00",
+      "tier": 2
     },
     "RECOVERY-112": {
       "id": "RECOVERY-112",
@@ -32418,6 +32426,18 @@
       "node": "VALUE-108",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1860000001-1860000234), activation 100%, switches 78/120=65.0%"
+    },
+    {
+      "at": "2026-12-30T10:50:57+00:00",
+      "node": "RECOVERY-111",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T13:10:02+00:00",
+      "node": "RECOVERY-111",
+      "action": "update",
+      "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread -1.36875 CI [-6.609375,+3.878125] FAIL mean>0 and CI lower>0 (primary gate"
     }
   ]
 }
