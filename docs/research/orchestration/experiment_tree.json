@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:49:00+00:00",
+  "updated_at": "2026-12-30T06:00:54+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2585,24 +2585,28 @@
       "kind": "experiment",
       "title": "Conditional comeback tail",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Model probability of several consecutive explosive scores when trailing heavily.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, lower tail calibration error and comeback MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Heavy-trail tail kernel (300 train games) on 120 calib games: 816 tail states ECE .03272 vs global control .03030 (FAIL); tail Brier .16270 vs .16277. 60 trailing roots/16 eval worlds: MP .22708 vs native .25260 (-.02552 CI [-.05573,+.00417]) and control .26510; spread -67.544 vs native -59.282. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh trailing roots (1765000008-1765000529), activation 100%, switches 81/120=67.5%, select 181ms mean/max 577ms, 0 slow roots. Calibration: per-game tail-ECE delta +0.00635 CI [+0.00214,+0.01049] (entirely positive: prune trigger fired; pooled ECE candidate 0.04702 vs control 0.02949). Tier1 (16 eval worlds/root): delta spread cand-native +2.046 CI [-1.734,+5.888] (passes +2.0 MEME leg on points), delta vs control +0.572 CI [-3.419,+4.491], delta MP +0.01146, next2 delta -5.865 CI [-8.071,-3.750] (entirely negative: prune trigger fired), Q25 delta -5.406. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1. (Two pre-outcome tool defects caught and fixed; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A174_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A174_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A174_TAIL_2026-12-28.md",
         "docs/research/discovery/A174_TAIL_PREREG_2026-12-28.md",
+        "docs/research/discovery/A174_TIER01_2026-12-29.md",
+        "docs/research/discovery/A174_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A174_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A174_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a174_tail.py"
+        "docs/research/discovery/tools/a174_tail.py",
+        "docs/research/discovery/tools/a174_tier01.py"
       ],
       "children": [
         "RISK-174"
       ],
       "created_at": "2026-12-28T13:33:36+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:00:54+00:00"
     },
     "A175": {
       "id": "A175",
@@ -32030,6 +32034,18 @@
       "node": "A173",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1760000002-1760000219), activation 100%, switches 87/120=72.5%"
+    },
+    {
+      "at": "2026-12-30T05:49:13+00:00",
+      "node": "A174",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:00:54+00:00",
+      "node": "A174",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh trailing roots (1765000008-1765000529), activation 100%, switches 81/"
     }
   ]
 }
