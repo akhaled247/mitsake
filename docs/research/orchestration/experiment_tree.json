@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:52:00+00:00",
+  "updated_at": "2026-12-30T03:54:19+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1837,23 +1837,27 @@
       "kind": "experiment",
       "title": "Bingo aftermath penalty",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Account for points conceded by opening premium counterlanes specifically after our potential bingo.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, higher net points through reply and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Direct one-reply net selector on 60 fresh roots/16 eval worlds: net through reply -8.720 vs static -13.413 (+4.693 CI [+3.403,+6.031], PASS); but eval MP .36615 vs native .37552 (-.00938 CI [-.04010,+.02135]) and control .38594; MP gates failed. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1620000006-1620000239), activation 100%, switches 82/120=68.3%, select 185ms mean/max 1102ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.356 CI [-4.723,+1.992] (CI upper +1.992 just below +2.0 MEME futility trigger, applied as written), delta vs control -2.376 CI [-6.108,+1.445], delta MP -0.00052, net-through-reply delta +4.346 CI [+3.268,+5.485] PASS (mechanism endpoint works), Q25 net delta +3.156. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A147_AFTERMATH_2026-12-28.md",
         "docs/research/discovery/A147_AFTERMATH_PREREG_2026-12-28.md",
         "docs/research/discovery/A147_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a147_after.py"
+        "docs/research/discovery/A147_TIER01_2026-12-29.md",
+        "docs/research/discovery/A147_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A147_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a147_after.py",
+        "docs/research/discovery/tools/a147_tier01.py"
       ],
       "children": [
         "CONVERT-147",
         "REPLY-FORK"
       ],
       "created_at": "2026-12-28T13:32:43+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:54:19+00:00"
     },
     "A148": {
       "id": "A148",
@@ -31598,6 +31602,18 @@
       "node": "A146",
       "action": "update",
       "detail": "status=blocked; Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1615000001-1615001000 (stream 1615100001+i): unreached 0, bag<20 6, no_blankl"
+    },
+    {
+      "at": "2026-12-30T03:52:13+00:00",
+      "node": "A147",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:54:19+00:00",
+      "node": "A147",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1620000006-1620000239), activation 100%, switches 82/120=68.3%"
     }
   ]
 }
