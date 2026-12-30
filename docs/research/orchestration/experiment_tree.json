@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:54:19+00:00",
+  "updated_at": "2026-12-30T03:56:32+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1865,22 +1865,26 @@
       "kind": "experiment",
       "title": "Cross-letter seeding",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Identify when placing a needed fixed letter substitutes for an otherwise exhausted completion draw.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, more seeded completions and positive net margin, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Word-seeding selector on 60 fresh roots/16 eval worlds: words 2.600 vs control 1.917 (PASS); spread -21.397 vs native -17.302 (-4.095 CI [-9.100,+.694]) and static -16.778; MP .4203/.4266/.4438. Spread/CI failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1625000002-1625000235), activation 100%, switches 63/120=52.5%, select 1.4ms mean/max 3.9ms (deterministic selector), 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -1.913 CI [-5.271,+1.402] (CI upper below +2.0 MEME: prune trigger fired), delta vs control -3.705 CI [-6.318,-1.185] (entirely negative: prune trigger fired), delta MP -0.00599, words-formed delta +0.608 CI [+0.442,+0.792] PASS (mechanism endpoint works), Q25 delta +1.000. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1. (First launch discarded pre-outcome on inverted root band; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A148_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A148_SEED_2026-12-28.md",
         "docs/research/discovery/A148_SEED_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a148_seed.py"
+        "docs/research/discovery/A148_TIER01_2026-12-29.md",
+        "docs/research/discovery/A148_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A148_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a148_seed.py",
+        "docs/research/discovery/tools/a148_tier01.py"
       ],
       "children": [
         "CONVERT-148"
       ],
       "created_at": "2026-12-28T13:32:43+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:56:32+00:00"
     },
     "A149": {
       "id": "A149",
@@ -31614,6 +31618,18 @@
       "node": "A147",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1620000006-1620000239), activation 100%, switches 82/120=68.3%"
+    },
+    {
+      "at": "2026-12-30T03:54:33+00:00",
+      "node": "A148",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:56:32+00:00",
+      "node": "A148",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1625000002-1625000235), activation 100%, switches 63/120=52.5%"
     }
   ]
 }
