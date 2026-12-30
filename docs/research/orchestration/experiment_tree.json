@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:24:23+00:00",
+  "updated_at": "2026-12-30T05:26:16+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2416,22 +2416,26 @@
       "kind": "experiment",
       "title": "Forced extension trap",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs + scrabble_engine/evaluate.py — Set up a lane where likely opponent extensions become anchors for our retained suffix.",
       "branch_reason": "E01 measured realized refill score. Test deliberate multi-move commitments with public opponent interference and an abandonment option.",
       "gate": "Fresh disjoint local development vs frozen control, higher post-extension scoring and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Extension-trap selector on 60 fresh roots/16 eval worlds: post-extension score 15.551 vs control 15.051 (+.500 CI [-.486,+1.610], PASS); spread -18.797 vs native -16.711 and control -17.478; MP .41771/.41771/.42292. Spread/CI gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1735000001-1735000235), activation 100%, switches 44/120=36.7%, select 371ms mean/max 1112ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +2.052 CI [-0.349,+4.536] (passes +2.0 MEME leg on points), delta vs control +0.727 CI [-1.254,+2.934], delta MP -0.00052 (fails MP promotion leg on points), post-extension delta +0.431 CI [-0.145,+1.142], Q25 delta +0.766. Decision inconclusive_stop per frozen rule: no promotion (MP leg fails), no clear futility (all CIs cross thresholds); branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A168_HOLDOUT_RESULTS_2026-12-28.json",
+        "docs/research/discovery/A168_TIER01_2026-12-29.md",
+        "docs/research/discovery/A168_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A168_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A168_TRAP_2026-12-28.md",
         "docs/research/discovery/A168_TRAP_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/a168_tier01.py",
         "docs/research/discovery/tools/a168_trap.py"
       ],
       "children": [
         "PLAN-168"
       ],
       "created_at": "2026-12-28T13:33:35+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:26:16+00:00"
     },
     "A169": {
       "id": "A169",
@@ -31934,6 +31938,18 @@
       "node": "A167",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1730000001-1730000276), activation 100%, switches 62/120=51.7%"
+    },
+    {
+      "at": "2026-12-30T05:24:36+00:00",
+      "node": "A168",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:26:16+00:00",
+      "node": "A168",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1735000001-1735000235), activation 100%, switches 44/120=36.7%"
     }
   ]
 }
