@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:46:32+00:00",
+  "updated_at": "2026-12-30T06:48:50+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2816,24 +2816,28 @@
       "kind": "experiment",
       "title": "Leave length neutrality",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/klv2_reader.py — Correct systematic cross-length shifts in projected value after accounting for earned points.",
       "branch_reason": "E04 retained the leave baseline. Test explicit tile opportunity costs within the baseline, independent of access bonuses.",
       "gate": "Fresh disjoint local development vs frozen control, lower length-stratified bias and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Per-length static-equity bias correction (300 train games) on 120 calib games: length-stratified bias 1.948 vs control 10.681 (PASS). 60 roots/16 eval worlds: spread -29.545 vs native -28.692 (-.853 CI [-3.749,+2.110]) and control -28.736; MP .37031/.37448/.37552; switches 24/60. Bias passed; spread gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1798000004-1798000248), activation 100%, switches 40/120=33.3%, select 0.01ms mean/max 0.03ms (deterministic selector), 0 slow roots. Calibration: per-game stratified-bias delta -7.540 CI [-8.259,-6.799] PASS (pooled length bias candidate 1.861 vs control 9.798). Tier1 (16 eval worlds/root): delta spread cand-native -0.245 CI [-3.466,+2.996] (below +2.0 MEME leg), delta vs control -0.964 CI [-2.856,+0.655], delta MP -0.00703, next2 delta -0.763 CI [-1.503,-0.180] (entirely negative: prune trigger fired), Q25 delta -0.563. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A182_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A182_LENGTH_2026-12-28.md",
         "docs/research/discovery/A182_LENGTH_PREREG_2026-12-28.md",
         "docs/research/discovery/A182_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A182_TIER01_2026-12-29.md",
+        "docs/research/discovery/A182_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A182_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A182_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a182_length.py"
+        "docs/research/discovery/tools/a182_length.py",
+        "docs/research/discovery/tools/a182_tier01.py"
       ],
       "children": [
         "PRICE-182"
       ],
       "created_at": "2026-12-28T13:33:38+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:48:50+00:00"
     },
     "A183": {
       "id": "A183",
@@ -32158,6 +32162,18 @@
       "node": "A181",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1795000001-1795000267), activation 100%, switches 34/120=28.3%"
+    },
+    {
+      "at": "2026-12-30T06:46:44+00:00",
+      "node": "A182",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:48:50+00:00",
+      "node": "A182",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1798000004-1798000248), activation 100%, switches 40/120=33.3%"
     }
   ]
 }
