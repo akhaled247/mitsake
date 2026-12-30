@@ -210,7 +210,7 @@ class PredictionDateTests(unittest.TestCase):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("fmtDateTime", "runs out", "label = runoutText",
                       "All A experiments", "axxx_completion", "predicted_at_ms",
-                      "earliestRunout", "est. "):
+                      "monthlyRunout", "monthly runs out", "est. "):
             self.assertIn(token, app)
         self.assertNotIn("kpiItem('Agent'", app)
 

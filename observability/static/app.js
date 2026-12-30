@@ -358,10 +358,16 @@
       .map(([name]) => ({ name, eta: projMap[name]?.eta_hours_to_100 }))
       .filter(x => Number.isFinite(x.eta))
       .sort((a, b) => a.eta - b.eta);
-    const earliestRunout = runouts[0] || null;
-    const allowanceValue = earliestRunout
-      ? `${earliestRunout.name} runs out ${fmtDateTime(baseMs + earliestRunout.eta * 3600000)}`
-      : (topMeter ? `${topMeter[0]} ${topMeter[1].percent ?? '?'}% · resets ${topMeter[1].resets_at ? fmtRel(topMeter[1].resets_at) : '?'}` : 'unavailable');
+    const monthlyRunout = runouts.find(x => x.name === 'monthly') || null;
+    const monthlyMeter = meters.monthly || null;
+    const monthlyRate = typeof projMap.monthly?.rate_pct_per_hour === 'number' ? projMap.monthly.rate_pct_per_hour : null;
+    const allowanceValue = monthlyRunout
+      ? `monthly runs out ${fmtDateTime(baseMs + monthlyRunout.eta * 3600000)}`
+      : (monthlyMeter
+        ? (monthlyRate !== null && monthlyRate <= 0
+          ? 'monthly: no runout predicted'
+          : `monthly resets ${monthlyMeter.resets_at ? fmtRel(monthlyMeter.resets_at) : 'first'}`)
+        : (topMeter ? `${topMeter[0]} ${topMeter[1].percent ?? '?'}% · resets ${topMeter[1].resets_at ? fmtRel(topMeter[1].resets_at) : '?'}` : 'unavailable'));
     const allowanceTitle = runouts.length
       ? 'Predicted allowance run-out by meter (local snapshot projection): ' + runouts.map(x => `${x.name} ${fmtDateTime(baseMs + x.eta * 3600000)} (ETA ${x.eta.toFixed(1)} h)`).join('; ')
       : '';
