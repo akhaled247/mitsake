@@ -35,6 +35,7 @@ def parse_args():
     p.add_argument("--a106-future-points", action="store_true")
     p.add_argument("--a107-policy-distill", action="store_true")
     p.add_argument("--a133-edge-migration", action="store_true")
+    p.add_argument("--a141-bingo-cost", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -88,6 +89,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-a107-policy-distill"]
     elif args.a133_edge_migration:
         candidate = ["--search-a133-edge-migration"]
+    elif args.a141_bingo_cost:
+        candidate = ["--search-a141-bingo-cost"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -299,6 +302,17 @@ def aggregate(args):
             "cand_a133_elapsed_ms": add(cand, "a133_elapsed_ms"),
             "ctrl_a133_active": int(add(ctrl, "a133_active")),
             "ctrl_a133_changed_vs_native": int(add(ctrl, "a133_changed_vs_native")),
+            "cand_a141_eligible": int(add(cand, "a141_eligible")),
+            "cand_a141_active": int(add(cand, "a141_active")),
+            "cand_a141_fallbacks": int(add(cand, "a141_fallbacks")),
+            "cand_a141_candidates": int(add(cand, "a141_candidates")),
+            "cand_a141_changed_vs_native": int(add(cand, "a141_changed_vs_native")),
+            "cand_a141_selected_not_equity_top": int(add(cand, "a141_selected_not_equity_top")),
+            "cand_a141_score_guard_overrides": int(add(cand, "a141_score_guard_overrides")),
+            "cand_a141_selected_model_score_sum": add(cand, "a141_selected_model_score_sum"),
+            "cand_a141_elapsed_ms": add(cand, "a141_elapsed_ms"),
+            "ctrl_a141_active": int(add(ctrl, "a141_active")),
+            "ctrl_a141_changed_vs_native": int(add(ctrl, "a141_changed_vs_native")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -570,6 +584,28 @@ def aggregate(args):
             if sum(r["cand_decisions"] for r in rows) else None
         ),
         "a133_edge_migration": bool(args.a133_edge_migration),
+        "cand_a141_eligible_total": sum(r["cand_a141_eligible"] for r in rows),
+        "cand_a141_active_total": sum(r["cand_a141_active"] for r in rows),
+        "cand_a141_fallbacks_total": sum(r["cand_a141_fallbacks"] for r in rows),
+        "cand_a141_candidates_total": sum(r["cand_a141_candidates"] for r in rows),
+        "cand_a141_changed_vs_native_total": sum(r["cand_a141_changed_vs_native"] for r in rows),
+        "cand_a141_selected_not_equity_top_total": sum(r["cand_a141_selected_not_equity_top"] for r in rows),
+        "cand_a141_score_guard_overrides_total": sum(r["cand_a141_score_guard_overrides"] for r in rows),
+        "cand_a141_selected_model_score_sum": round(sum(r["cand_a141_selected_model_score_sum"] for r in rows), 6),
+        "cand_a141_elapsed_ms_total": round(sum(r["cand_a141_elapsed_ms"] for r in rows), 3),
+        "ctrl_a141_active_total": sum(r["ctrl_a141_active"] for r in rows),
+        "ctrl_a141_changed_vs_native_total": sum(r["ctrl_a141_changed_vs_native"] for r in rows),
+        "cand_a141_switch_rate_eligible": (
+            sum(r["cand_a141_changed_vs_native"] for r in rows)
+            / sum(r["cand_a141_active"] for r in rows)
+            if sum(r["cand_a141_active"] for r in rows) else None
+        ),
+        "cand_a141_all_turn_coverage": (
+            sum(r["cand_a141_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "a141_bingo_cost": bool(args.a141_bingo_cost),
         "cand_mlmc_switch_rate_eligible": (
             sum(r["cand_mlmc_changed_vs_native"] for r in rows)
             / sum(r["cand_mlmc_active"] for r in rows)

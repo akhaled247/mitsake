@@ -403,6 +403,26 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "a133_elapsed_ms": round(
             float(getattr(agent, "cumulative_a133_elapsed_ms", 0.0)), 3
         ),
+        "a141_eligible": int(getattr(agent, "cumulative_a141_eligible", 0)),
+        "a141_active": int(getattr(agent, "cumulative_a141_active", 0)),
+        "a141_fallbacks": int(getattr(agent, "cumulative_a141_fallbacks", 0)),
+        "a141_candidates": int(getattr(agent, "cumulative_a141_candidates", 0)),
+        "a141_changed_vs_native": int(
+            getattr(agent, "cumulative_a141_changed_vs_native", 0)
+        ),
+        "a141_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a141_selected_not_equity_top", 0)
+        ),
+        "a141_score_guard_overrides": int(
+            getattr(agent, "cumulative_a141_score_guard_overrides", 0)
+        ),
+        "a141_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a141_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a141_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a141_elapsed_ms", 0.0)), 3
+        ),
         "g01_eligible": int(getattr(agent, "cumulative_g01_eligible", 0)),
         "g01_active": int(getattr(agent, "cumulative_g01_active", 0)),
         "g01_fallbacks": int(getattr(agent, "cumulative_g01_fallbacks", 0)),
