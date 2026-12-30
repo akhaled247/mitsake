@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:50:47+00:00",
+  "updated_at": "2026-12-30T03:52:00+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1807,11 +1807,11 @@
       "kind": "experiment",
       "title": "Blankless resilience",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "blocked",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Value paths to full-rack scores that remain available if no future wildcard is drawn.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, higher conversion without blanks and positive spread, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000: 21 blankless-bingo opportunities (>=20). Train 300 games; calib Brier .15374 vs .15827 (PASS). 21 roots/16 eval worlds: blankless conversions .1488 vs .1607 (FAIL); spread -6.039 vs native -1.997 (-4.042 CI [-11.572,+3.146]) and static -3.033; MP .4613/.4777/.4851. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1615000001-1615001000 (stream 1615100001+i): unreached 0, bag<20 6, no_blankless 879, no_two_feasible 104, opportunities 11 (1.1%) vs >=20 trigger (prior census 21/1000; trigger applied as written, no expansion/retest). Decision blocked_tier0_opportunity_infeasible per frozen trigger; no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A146_BLANKLESS_2026-12-28.md",
         "docs/research/discovery/A146_BLANKLESS_CENSUS_2026-12-28.json",
@@ -1819,13 +1819,17 @@
         "docs/research/discovery/A146_BLANKLESS_FOLLOWUP_PREREG_2026-12-28.md",
         "docs/research/discovery/A146_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A146_MODEL_FREEZE_2026-12-28.json",
-        "docs/research/discovery/tools/a146_blankless.py"
+        "docs/research/discovery/A146_TIER01_2026-12-29.md",
+        "docs/research/discovery/A146_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A146_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a146_blankless.py",
+        "docs/research/discovery/tools/a146_tier01.py"
       ],
       "children": [
         "CONVERT-146"
       ],
       "created_at": "2026-12-28T13:32:43+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:52:00+00:00"
     },
     "A147": {
       "id": "A147",
@@ -31582,6 +31586,18 @@
       "node": "A145",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: fresh census 23/1000 fishing opportunities (trigger >=20; prior 22), policy roots 6"
+    },
+    {
+      "at": "2026-12-30T03:50:59+00:00",
+      "node": "A146",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:52:00+00:00",
+      "node": "A146",
+      "action": "update",
+      "detail": "status=blocked; Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1615000001-1615001000 (stream 1615100001+i): unreached 0, bag<20 6, no_blankl"
     }
   ]
 }
