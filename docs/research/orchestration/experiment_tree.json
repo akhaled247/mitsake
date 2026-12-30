@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:34:00+00:00",
+  "updated_at": "2026-12-30T07:39:44+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5087,22 +5087,26 @@
       "kind": "experiment",
       "title": "Score the probability of converting a lead after the reply",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when two moves with similar equity but different post-reply leads. Fit win, tie and loss jointly on public post-reply states, then average win plus half tie over replies. Match on pre-action margin and compare to margin-plus-bag alone.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that game-level calibration can merely recognize already won positions.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Cut MP Brier by 2% and improve within-root ranking. Require F for transfer. Retain A102 gate. Fresh disjoint local development vs frozen control, lower Brier loss and paired MP CI above zero, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Brier calibration passed: 5.235% relative Brier reduction vs margin+bag (95% CI 3.13-7.67%, 1,989 states/120 fresh games). Within-root ranking failed: candidate eval MP 0.46172 vs baseline 0.47305 and native 0.46992; candidate-baseline -0.01133 CI [-0.03398,+0.00977]; regret 0.11836 vs 0.10703. No retuning, no panel; route closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1830000001-1830000123), activation 100%, switches 31/120=25.8% vs native (39/120 vs baseline control), select 708ms mean/max 1975ms (12-world selection, 4 workers), 0 slow roots. Calibration: per-game Brier delta -0.01714 CI [-0.02389,-0.01021] PASS significant (relative reduction +4.24% CI [+2.42%,+6.26%], pooled Brier 0.38712 vs 0.40426). Tier1 (16 eval worlds/root): delta spread cand-native -1.139 CI [-2.541,+0.183] (CI upper below +2.0 MEME: prune trigger fired), delta vs baseline +0.363, delta MP +0.00469, regret delta -0.01042 CI [-0.02240,+0.00130], Q25 delta 0.000. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/VALUE102_CONVERSION_2026-12-28.md",
         "docs/research/discovery/VALUE102_CONVERSION_PREREG_2026-12-28.md",
         "docs/research/discovery/VALUE102_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/VALUE102_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/VALUE102_TIER01_2026-12-29.md",
+        "docs/research/discovery/VALUE102_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE102_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/tools/value102_conversion.py",
+        "docs/research/discovery/tools/value102_tier01.py",
         "mitsake/scrabble_engine/value_conversion_model.py"
       ],
       "children": [],
       "created_at": "2026-12-28T14:04:49+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:39:44+00:00"
     },
     "VALUE-103": {
       "id": "VALUE-103",
@@ -32302,6 +32306,18 @@
       "node": "A190",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1825000001-1825000235), activation 100%, switches 46/120=38.3%"
+    },
+    {
+      "at": "2026-12-30T07:34:12+00:00",
+      "node": "VALUE-102",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:39:44+00:00",
+      "node": "VALUE-102",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1830000001-1830000123), activation 100%, switches 31/120=25.8%"
     }
   ]
 }
