@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:44:37+00:00",
+  "updated_at": "2026-12-30T03:47:28+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1748,24 +1748,28 @@
       "kind": "experiment",
       "title": "Bingo race asymmetry",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Estimate which seat completes a high-value full-rack play first across alternating draw trajectories.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, lower first-bingo log loss and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: First-bingo ridge on 300 fresh games; calib 120 log loss 0.56390 vs control 0.60343 (delta -.0395 CI [-.0566,-.0196], PASS). 60 roots/16 eval worlds: MP .4427 vs native .4375 (+.0052 CI [-.0177,+.0281], CI fail) and control .4380; spread -0.778 CI [-5.435,+3.770]. MP CI gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1608000003-1608000250), activation 100%, switches 70/120=58.3%, select 414ms mean/max 1313ms, 0 slow roots. Calibration first-bingo logloss delta -0.04989 CI [-0.06775,-0.02777] PASS. Tier1 (16 eval worlds/root): delta spread cand-native +0.738 CI [-3.069,+4.667] (below +2.0 MEME leg), delta vs control -1.499 CI [-5.247,+2.273], delta MP -0.00026, next2 delta -3.882 CI [-5.481,-2.349] (entirely negative: prune trigger fired), Q25 delta -3.641. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A144_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A144_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A144_RACE_2026-12-28.md",
         "docs/research/discovery/A144_RACE_PREREG_2026-12-28.md",
+        "docs/research/discovery/A144_TIER01_2026-12-29.md",
+        "docs/research/discovery/A144_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A144_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A144_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a144_race.py"
+        "docs/research/discovery/tools/a144_race.py",
+        "docs/research/discovery/tools/a144_tier01.py"
       ],
       "children": [
         "CONVERT-144"
       ],
       "created_at": "2026-12-28T13:32:41+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:47:28+00:00"
     },
     "A145": {
       "id": "A145",
@@ -31550,6 +31554,18 @@
       "node": "A143",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: fresh census 45/1000 redundancy opportunities (trigger >=20; prior 39), policy root"
+    },
+    {
+      "at": "2026-12-30T03:44:50+00:00",
+      "node": "A144",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:47:28+00:00",
+      "node": "A144",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1608000003-1608000250), activation 100%, switches 70/120=58.3%"
     }
   ]
 }
