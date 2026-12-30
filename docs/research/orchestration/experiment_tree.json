@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:08:37+00:00",
+  "updated_at": "2026-12-30T04:10:58+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1921,24 +1921,28 @@
       "kind": "experiment",
       "title": "Partial stem salvage",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Price productive fallback scores after a failed completion draw using shorter subset words.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, better miss-conditional score and overall spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Next-score ridge on 300 fresh games; calib MAE 17.382 vs 17.833 (PASS). 60 roots/16 eval worlds: miss-conditional score 83.990 vs 84.126 (FAIL); spread 4.970 vs native 4.921 (+.049 CI [-3.625,+3.618]) and static 5.640; MP .5250/.5313/.5224. Static/CI/salvage gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1635000006-1635000257), activation 100%, switches 54/120=45.0%, select 393ms mean/max 1809ms, 0 slow roots. Calibration next-score MAE delta -0.375 CI [-0.664,-0.086] PASS. Tier1 (16 eval worlds/root): delta spread cand-native +0.866 CI [-2.643,+4.285] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.018 CI [-1.654,+1.758], delta MP -0.00104, salvage(next2) delta -0.326 CI [-0.968,+0.250], Q25 delta +0.203. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A150_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A150_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A150_SALVAGE_2026-12-28.md",
         "docs/research/discovery/A150_SALVAGE_PREREG_2026-12-28.md",
+        "docs/research/discovery/A150_TIER01_2026-12-29.md",
+        "docs/research/discovery/A150_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A150_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A150_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a150_salvage.py"
+        "docs/research/discovery/tools/a150_salvage.py",
+        "docs/research/discovery/tools/a150_tier01.py"
       ],
       "children": [
         "CONVERT-150"
       ],
       "created_at": "2026-12-28T13:32:43+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:10:58+00:00"
     },
     "A151": {
       "id": "A151",
@@ -31646,6 +31650,18 @@
       "node": "A149",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1630000003-1630000225), activation 100%, switches 66/120=55.0%"
+    },
+    {
+      "at": "2026-12-30T04:08:49+00:00",
+      "node": "A150",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:10:58+00:00",
+      "node": "A150",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1635000006-1635000257), activation 100%, switches 54/120=45.0%"
     }
   ]
 }
