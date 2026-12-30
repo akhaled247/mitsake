@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:55:39+00:00",
+  "updated_at": "2026-12-30T05:04:12+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2280,22 +2280,26 @@
       "kind": "experiment",
       "title": "Forked scoring threats",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs + scrabble_engine/evaluate.py — Construct two nonoverlapping threats usable by the same retained tile.",
       "branch_reason": "E01 measured realized refill score. Test deliberate multi-move commitments with public opponent interference and an abandonment option.",
       "gate": "Fresh disjoint local development vs frozen control, higher best surviving score and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Fork-aware selector on 60 fresh roots/16 eval worlds: best surviving score 43.573 vs control 43.971 (-.398 CI [-.994,+.117], FAIL); spread -29.176 vs native -30.740 (+1.564 CI [-2.866,+5.935]) and control -29.534; MP .38281/.38229/.36042. CI/score gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1710000003-1710000217), activation 100%, switches 45/120=37.5%, select 534ms mean/max 2457ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +1.588 CI [-1.010,+4.206] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control -0.936 CI [-2.835,+0.746], delta MP +0.00703, best-surviving-score delta -0.335 CI [-0.845,+0.123], Q25 delta +0.484. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way. (First tool generation discarded pre-outcome on regex mismatch; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A163_FORK_2026-12-28.md",
         "docs/research/discovery/A163_FORK_PREREG_2026-12-28.md",
         "docs/research/discovery/A163_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a163_fork.py"
+        "docs/research/discovery/A163_TIER01_2026-12-29.md",
+        "docs/research/discovery/A163_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A163_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a163_fork.py",
+        "docs/research/discovery/tools/a163_tier01.py"
       ],
       "children": [
         "PLAN-163"
       ],
       "created_at": "2026-12-28T13:33:34+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:04:12+00:00"
     },
     "A164": {
       "id": "A164",
@@ -31854,6 +31858,18 @@
       "node": "A162",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1705000004-1705000241), activation 100%, switches 47/120=39.2%"
+    },
+    {
+      "at": "2026-12-30T04:55:53+00:00",
+      "node": "A163",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:04:12+00:00",
+      "node": "A163",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1710000003-1710000217), activation 100%, switches 45/120=37.5%"
     }
   ]
 }
