@@ -36,6 +36,7 @@ def parse_args():
     p.add_argument("--a107-policy-distill", action="store_true")
     p.add_argument("--a133-edge-migration", action="store_true")
     p.add_argument("--a141-bingo-cost", action="store_true")
+    p.add_argument("--value104-option-value", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -91,6 +92,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-a133-edge-migration"]
     elif args.a141_bingo_cost:
         candidate = ["--search-a141-bingo-cost"]
+    elif args.value104_option_value:
+        candidate = ["--search-value104-option-value"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -313,6 +316,17 @@ def aggregate(args):
             "cand_a141_elapsed_ms": add(cand, "a141_elapsed_ms"),
             "ctrl_a141_active": int(add(ctrl, "a141_active")),
             "ctrl_a141_changed_vs_native": int(add(ctrl, "a141_changed_vs_native")),
+            "cand_value104_eligible": int(add(cand, "value104_eligible")),
+            "cand_value104_active": int(add(cand, "value104_active")),
+            "cand_value104_fallbacks": int(add(cand, "value104_fallbacks")),
+            "cand_value104_candidates": int(add(cand, "value104_candidates")),
+            "cand_value104_changed_vs_native": int(add(cand, "value104_changed_vs_native")),
+            "cand_value104_selected_not_equity_top": int(add(cand, "value104_selected_not_equity_top")),
+            "cand_value104_score_guard_overrides": int(add(cand, "value104_score_guard_overrides")),
+            "cand_value104_selected_model_score_sum": add(cand, "value104_selected_model_score_sum"),
+            "cand_value104_elapsed_ms": add(cand, "value104_elapsed_ms"),
+            "ctrl_value104_active": int(add(ctrl, "value104_active")),
+            "ctrl_value104_changed_vs_native": int(add(ctrl, "value104_changed_vs_native")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -606,6 +620,28 @@ def aggregate(args):
             if sum(r["cand_decisions"] for r in rows) else None
         ),
         "a141_bingo_cost": bool(args.a141_bingo_cost),
+        "cand_value104_eligible_total": sum(r["cand_value104_eligible"] for r in rows),
+        "cand_value104_active_total": sum(r["cand_value104_active"] for r in rows),
+        "cand_value104_fallbacks_total": sum(r["cand_value104_fallbacks"] for r in rows),
+        "cand_value104_candidates_total": sum(r["cand_value104_candidates"] for r in rows),
+        "cand_value104_changed_vs_native_total": sum(r["cand_value104_changed_vs_native"] for r in rows),
+        "cand_value104_selected_not_equity_top_total": sum(r["cand_value104_selected_not_equity_top"] for r in rows),
+        "cand_value104_score_guard_overrides_total": sum(r["cand_value104_score_guard_overrides"] for r in rows),
+        "cand_value104_selected_model_score_sum": round(sum(r["cand_value104_selected_model_score_sum"] for r in rows), 6),
+        "cand_value104_elapsed_ms_total": round(sum(r["cand_value104_elapsed_ms"] for r in rows), 3),
+        "ctrl_value104_active_total": sum(r["ctrl_value104_active"] for r in rows),
+        "ctrl_value104_changed_vs_native_total": sum(r["ctrl_value104_changed_vs_native"] for r in rows),
+        "cand_value104_switch_rate_eligible": (
+            sum(r["cand_value104_changed_vs_native"] for r in rows)
+            / sum(r["cand_value104_active"] for r in rows)
+            if sum(r["cand_value104_active"] for r in rows) else None
+        ),
+        "cand_value104_all_turn_coverage": (
+            sum(r["cand_value104_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "value104_option_value": bool(args.value104_option_value),
         "cand_mlmc_switch_rate_eligible": (
             sum(r["cand_mlmc_changed_vs_native"] for r in rows)
             / sum(r["cand_mlmc_active"] for r in rows)

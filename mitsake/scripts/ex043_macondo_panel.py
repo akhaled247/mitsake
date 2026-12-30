@@ -265,6 +265,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
     )
     parser.add_argument(
+        "--search-value104-option-value",
+        action="store_true",
+    )
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
@@ -758,6 +762,7 @@ def main(argv: list[str] | None = None) -> int:
     search_a107_policy_distill = bool(args.search_a107_policy_distill)
     search_a133_edge_migration = bool(args.search_a133_edge_migration)
     search_a141_bingo_cost = bool(args.search_a141_bingo_cost)
+    search_value104_option_value = bool(args.search_value104_option_value)
     if (
         not 0 <= search_bagless_wdl_certification_min_tiles
         <= search_bagless_wdl_certification_max_tiles <= 14
@@ -1025,6 +1030,7 @@ def main(argv: list[str] | None = None) -> int:
             search_a107_policy_distill=search_a107_policy_distill,
             search_a133_edge_migration=search_a133_edge_migration,
             search_a141_bingo_cost=search_a141_bingo_cost,
+            search_value104_option_value=search_value104_option_value,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -1151,6 +1157,7 @@ def main(argv: list[str] | None = None) -> int:
     report["search_a107_policy_distill"] = search_a107_policy_distill
     report["search_a133_edge_migration"] = search_a133_edge_migration
     report["search_a141_bingo_cost"] = search_a141_bingo_cost
+    report["search_value104_option_value"] = search_value104_option_value
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.
