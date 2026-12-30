@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T00:40:05+00:00",
+  "updated_at": "2026-12-30T00:42:22+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1454,24 +1454,28 @@
       "kind": "experiment",
       "title": "Cross-check bottlenecks",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/board.rs + scrabble_native/src/evaluate.rs — Price sequences of adjacent restrictive cross sets by their joint letter feasibility.",
       "branch_reason": "E02 isolated a one-reply board change. Model persistent geometric constraints on both players without a same-rack residual.",
       "gate": "Fresh disjoint local development vs frozen control, lower legal-play forecast error and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Cross-bottleneck ridge on 300 fresh games; calib MAE 944.54 vs 945.26 (marginal PASS). 60 roots/16 eval worlds: spread -5.615 vs native -5.365 (-.250 CI [-4.121,+3.738]) and static -6.384; MP .4682/.4760/.4698. Spread/CI/MP gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1555000003-1555000241), activation 100%, switches 77/120=64.2%, select 371ms mean/max 1904ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -5.861 CI [-9.335,-2.446], vs control -3.110 CI [-6.580,+0.381], delta MP -0.03177 CI [-0.04870,-0.01536], next2 delta -4.352 CI [-6.342,-2.468], Q25 delta -4.625 — every endpoint significantly worse, multiple predeclared prune triggers fire. Decision prune_tier1_futility; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/134_CROSS_PREREG_2026-12-28.md",
         "docs/research/discovery/A134_CROSS_2026-12-28.md",
         "docs/research/discovery/A134_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A134_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A134_TIER01_2026-12-29.md",
+        "docs/research/discovery/A134_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A134_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A134_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a134_cross.py"
+        "docs/research/discovery/tools/a134_cross.py",
+        "docs/research/discovery/tools/a134_tier01.py"
       ],
       "children": [
         "SPACE-134"
       ],
       "created_at": "2026-12-28T13:32:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T00:42:22+00:00"
     },
     "A135": {
       "id": "A135",
@@ -31386,6 +31390,18 @@
       "node": "A133",
       "action": "update",
       "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +2.941 CI [-7.847,+13.375] FAIL lower>0 (primary gate); delta MP +0.015625"
+    },
+    {
+      "at": "2026-12-30T00:40:20+00:00",
+      "node": "A134",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T00:42:22+00:00",
+      "node": "A134",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1555000003-1555000241), activation 100%, switches 77/120=64.2%"
     }
   ]
 }
