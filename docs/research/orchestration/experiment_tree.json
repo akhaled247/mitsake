@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T00:59:11+00:00",
+  "updated_at": "2026-12-30T03:40:39+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1657,25 +1657,33 @@
       "kind": "experiment",
       "title": "Bingo opportunity cost",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Value the incremental score of a bingo over best legal ordinary play including the resulting leave.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, lower held-out incremental-value error and positive spread, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000 games: 42 bingo opportunities (>=20 trigger). Bingo incremental ridge on 300 fresh games/407 bingo states: calib MAE 5.678 vs 12.139 (PASS). 42 roots/16 eval worlds: spread +8.246 vs native +8.972 (-.726 CI [-4.881,+3.188]) and static +8.365 (-.119); MP .5298/.5290/.5365. Policy gates failed; no integration/panel; closed.",
+      "summary": "Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +1.4625 CI [-11.3875,+14.41875] FAIL lower>0 (primary gate); delta MP +0.028125 PASS mean>0 (CI [-0.040625,+0.096875] crosses zero); activation 665/2529=26.3%; all clusters valid, clocks clean (max overrun 0.0 ms), arms differ only in search_a141_bingo_cost. Node closed fail; candidate stays default-off.",
       "artifacts": [
         "docs/research/discovery/A141_BINGO_2026-12-28.md",
         "docs/research/discovery/A141_BINGO_CENSUS_2026-12-28.json",
         "docs/research/discovery/A141_BINGO_CENSUS_PREREG_2026-12-28.md",
         "docs/research/discovery/A141_BINGO_FOLLOWUP_PREREG_2026-12-28.md",
+        "docs/research/discovery/A141_CLOSEOUT_2026-12-29.md",
         "docs/research/discovery/A141_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A141_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A141_RESULT_2026-12-29.json",
+        "docs/research/discovery/A141_TIER01_2026-12-29.md",
+        "docs/research/discovery/A141_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A141_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/A141_TIER2_PREREG_2026-12-29.md",
+        "docs/research/discovery/A141_TIER2_RESULTS_2026-12-29.json",
         "docs/research/discovery/tools/a141_bingo.py"
       ],
       "children": [
         "CONVERT-141"
       ],
       "created_at": "2026-12-28T13:32:41+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:40:39+00:00",
+      "tier": 2
     },
     "A142": {
       "id": "A142",
@@ -31498,6 +31506,18 @@
       "node": "A140",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1582000001-1582000256), activation 100%, switches 39/120=32.5%"
+    },
+    {
+      "at": "2026-12-30T00:59:24+00:00",
+      "node": "A141",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:40:39+00:00",
+      "node": "A141",
+      "action": "update",
+      "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +1.4625 CI [-11.3875,+14.41875] FAIL lower>0 (primary gate); delta MP +0.0"
     }
   ]
 }
