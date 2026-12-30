@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T10:32:21+00:00",
+  "updated_at": "2026-12-30T10:37:59+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5206,23 +5206,27 @@
       "kind": "experiment",
       "title": "Separate points earned from points conceded",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when opening a line raises both players' ceilings. Fit separate next-two-turn gross point heads and difference them once. Match immediate score and leave against a single net head with equal parameter budget.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that accuracy on open boards can mask the wrong sign on contested lanes.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Reduce both gross MAEs 2% and net ranking regret. Require F for transfer. Retain A106 gate. Fresh disjoint local development vs frozen control, both score errors lower and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Separate next-two-turn gross ridge heads (300 randomized games) vs single net head on 120 fresh static games (2002 states): own gross MAE 17.162 vs base 26.541 (reduction 35.3%, PASS); opp gross MAE 25.756 vs base 26.013 (reduction .987%, FAIL >=2%); net MAE 28.875 vs control 28.923 (PASS); F 1.0023 (PASS). Prediction gates failed; policy stage not run; closed fail.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1850000002-1850000245), activation 100%, switches 51/120=42.5% vs native (1/120 vs single-net control), select 487ms mean/max 2152ms (12-world selection, 4 workers), 0 slow roots. Calibration: per-game net MAE delta +0.02905 CI [-0.03494,+0.09451] (fails promotion leg on points; own-gross reduction +34.28% PASS descriptive, opp-gross +0.199% FAIL vs 2% prior gate, transfer F 0.99976). Tier1 (16 eval worlds/root): delta spread cand-native -1.845 CI [-4.431,+0.645] (CI upper below +2.0 MEME: prune trigger fired), delta vs control +0.018, delta MP -0.01016, regret delta 0.000. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/VALUE106_GROSS_2026-12-28.md",
         "docs/research/discovery/VALUE106_GROSS_PREREG_2026-12-28.md",
         "docs/research/discovery/VALUE106_GROSS_WEIGHTS_2026-12-28.json",
         "docs/research/discovery/VALUE106_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/VALUE106_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/VALUE106_TIER01_2026-12-29.md",
+        "docs/research/discovery/VALUE106_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE106_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/VALUE106_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/value106_gross.py"
+        "docs/research/discovery/tools/value106_gross.py",
+        "docs/research/discovery/tools/value106_tier01.py"
       ],
       "children": [],
       "created_at": "2026-12-28T14:04:56+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T10:37:59+00:00"
     },
     "VALUE-107": {
       "id": "VALUE-107",
@@ -32370,6 +32374,18 @@
       "node": "VALUE-105",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1845000002-1845000256), activation 100%, switches 56/120=46.7%"
+    },
+    {
+      "at": "2026-12-30T10:32:33+00:00",
+      "node": "VALUE-106",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T10:37:59+00:00",
+      "node": "VALUE-106",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1850000002-1850000245), activation 100%, switches 51/120=42.5%"
     }
   ]
 }
