@@ -152,6 +152,62 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(c["id"], "M9009"); self.assertEqual(c["outcome_class"], "Failed"); self.assertIn("NO STRENGTH INFERENCE", c["outcome"])
 
 
+class Tier2ChunkTests(unittest.TestCase):
+    def test_parse_chunked_panel_run_parent_only(self):
+        cmd = (r'"python.exe" docs\research\tools\early_rack_board_panel_dev.py '
+               r'--a133-edge-migration --base-seed 1548000001 --clusters 160 '
+               r'--chunk-clusters 4 --workers 2 --out C:\tmp\panel_out')
+        run = parsers.parse_chunked_panel_run(cmd)
+        self.assertEqual(run["clusters"], 160)
+        self.assertEqual(run["chunk_clusters"], 4)
+        self.assertEqual(run["chunks_per_arm"], 40)
+        self.assertEqual(run["total_chunks"], 80)
+        self.assertEqual(run["out_dir"], r"C:\tmp\panel_out")
+        ceil_run = parsers.parse_chunked_panel_run(cmd.replace("--clusters 160", "--clusters 161"))
+        self.assertEqual(ceil_run["total_chunks"], 82)
+        # Child chunk processes and unrelated commands are not parents.
+        self.assertIsNone(parsers.parse_chunked_panel_run(
+            "python ex043_macondo_panel.py --base-seed 1548000145 --games 8 --json-out C:\\tmp\\x_panel.json"))
+        self.assertIsNone(parsers.parse_chunked_panel_run(""))
+        self.assertIsNone(parsers.parse_chunked_panel_run(
+            "python early_rack_board_panel_dev.py --clusters 160"))
+
+    def test_process_collector_counts_completed_chunks(self):
+        d = mk_temp()
+        for i in range(3):
+            (d / f"candidate_{i}_panel.json").write_text("{}", encoding="utf-8")
+        (d / "candidate_0_progress.jsonl").write_text("{}\n", encoding="utf-8")
+        (d / "summary.json").write_text("{}", encoding="utf-8")
+        pc = collectors.ProcessCollector(collectors.ServiceConfig())
+        sample = [{
+            "ProcessId": 4242, "ParentProcessId": 1, "Name": "python.exe",
+            "CreationDate": "2026-01-01T00:00:00",
+            "CommandLine": f"python early_rack_board_panel_dev.py --clusters 160 --chunk-clusters 4 --out {d}",
+            "WorkingSetSize": 1024, "UserModeTime": 0, "KernelModeTime": 0,
+        }]
+        with mock.patch.object(pc, "_query", return_value=sample):
+            out = pc.collect()
+        tier2 = out["tier2_chunks"]
+        self.assertEqual(tier2["completed_chunks"], 3)
+        self.assertEqual(tier2["total_chunks"], 80)
+        self.assertTrue(tier2["running"])
+        self.assertEqual(tier2["pid"], 4242)
+        self.assertNotIn("out_dir", tier2)
+
+    def test_snapshot_surfaces_tier2_chunks_and_goal_pill_tokens(self):
+        snap = SnapshotRobustnessTests._snap({"processes": {
+            "processes": [],
+            "tier2_chunks": {"completed_chunks": 79, "total_chunks": 80, "running": True},
+        }})
+        self.assertEqual(snap["processes"]["tier2_chunks"]["completed_chunks"], 79)
+        self.assertEqual(snap["processes"]["tier2_chunks"]["total_chunks"], 80)
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        for token in ("tier2_chunks", "tier2.running",
+                      "`tier2 chunks ${tier2.completed_chunks}/${tier2.total_chunks}`",
+                      "goalText"):
+            self.assertIn(token, app)
+
+
 class ProgressTrackerTests(unittest.TestCase):
     def test_incremental_partial_malformed_rotation_arms(self):
         d = mk_temp(); p = d / "M9001_main_control_progress.jsonl"

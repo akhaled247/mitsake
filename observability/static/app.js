@@ -263,8 +263,17 @@
     const sp = clear($('#state-pill')); sp.className = `badge ${stateTone}`; sp.textContent = state;
     const gp = clear($('#goal-pill'));
     const gs = m.goal_status || 'unknown';
-    gp.className = `badge ${gs === 'active' ? 'good' : gs === 'paused' ? 'warn' : gs === 'complete' ? 'active' : 'neutral'}`;
-    gp.textContent = `goal ${gs}${m.goal_rounds != null ? ` ${m.goal_rounds}/${m.goal_max_rounds ?? '?'}` : ''}`;
+    const goalText = `goal ${gs}${m.goal_rounds != null ? ` ${m.goal_rounds}/${m.goal_max_rounds ?? '?'}` : ''}`;
+    const tier2 = snap.processes?.tier2_chunks;
+    if (tier2 && tier2.running && tier2.completed_chunks != null && tier2.total_chunks) {
+      gp.className = 'badge active';
+      gp.textContent = `tier2 chunks ${tier2.completed_chunks}/${tier2.total_chunks}`;
+      gp.title = `Tier 2 chunked panel running (${tier2.clusters} clusters, ${tier2.chunk_clusters}/chunk, both arms): ${tier2.completed_chunks} of ${tier2.total_chunks} chunks completed. ${goalText} while Tier 2 runs.`;
+    } else {
+      gp.className = `badge ${gs === 'active' ? 'good' : gs === 'paused' ? 'warn' : gs === 'complete' ? 'active' : 'neutral'}`;
+      gp.textContent = goalText;
+      gp.title = '';
+    }
     const sup = clear($('#supervisor-pill'));
     const sh = m.supervisor_health || {};
     sup.className = `badge ${sh.healthy ? 'good' : 'bad'}`;

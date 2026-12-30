@@ -25,7 +25,7 @@ from parsers import (
     attribution_for_process, classify_outcome, config_signature_key, excerpt,
     extract_experiment_ids_from_command, extract_experiment_record, extract_metrics,
     eta_from_completion_times, first_heading, iso_from_ms, iso_from_ns,
-    outcome_tone, parse_closeout_markdown, parse_job_command_features,
+    outcome_tone, parse_chunked_panel_run, parse_closeout_markdown, parse_job_command_features,
     parse_jsonl_objects, parse_preregistration, process_category, redact,
     split_markdown_sections,
 )
@@ -629,8 +629,25 @@ class ProcessCollector(BaseCollector):
             item["elapsed_seconds"] = round(max(0.0, t - (item["creation_ms"] or now_ms()) / 1000.0), 1) if item.get("creation_ms") else None
             procs.append(item)
         procs.sort(key=lambda x: (x.get("cpu_percent") or -1, x.get("working_set_bytes") or 0), reverse=True)
+        tier2_chunks = None
+        for item in procs:
+            run = parse_chunked_panel_run(item.get("command_full") or item.get("command"))
+            if not run:
+                continue
+            out = Path(run["out_dir"])
+            try:
+                completed = sum(1 for _ in out.glob("*_panel.json")) if out.is_dir() else 0
+            except OSError:
+                completed = None
+            tier2_chunks = {
+                "pid": item.get("pid"), "clusters": run["clusters"],
+                "chunk_clusters": run["chunk_clusters"], "chunks_per_arm": run["chunks_per_arm"],
+                "total_chunks": run["total_chunks"], "completed_chunks": completed,
+                "running": completed is not None and completed < run["total_chunks"],
+            }
+            break
         return {
-            "processes": procs, "recent_ended": list(self._recent_ended),
+            "processes": procs, "recent_ended": list(self._recent_ended), "tier2_chunks": tier2_chunks,
             "collected_at": iso_from_ms(now_ms()), "sample_time_s": t,
             "gpu": {"available": False, "reason": "no supported local GPU telemetry configured"},
             "source": "Win32_Process read-only query (PowerShell/CIM), sampled CPU delta",
@@ -1644,7 +1661,7 @@ class DashboardService:
             active_for_attr.append({"base_id": e.get("id"), "id": e.get("id"), "arm_ids": arm_ids})
         raw_procs = procs.get("processes") or []
         by_pid = {p["pid"]: p for p in raw_procs}
-        proc_out = {"main_research": [], "harness": [], "opencode_service": [], "uncertain": [], "other": [], "recent_ended": procs.get("recent_ended") or []}
+        proc_out = {"main_research": [], "harness": [], "opencode_service": [], "uncertain": [], "other": [], "recent_ended": procs.get("recent_ended") or [], "tier2_chunks": procs.get("tier2_chunks")}
         for p in raw_procs:
             p_full = dict(p)
             p_full["command"] = p.get("command_full") or p.get("command") or ""

@@ -393,6 +393,32 @@ def parse_job_command_features(command):
     return out
 
 
+def parse_chunked_panel_run(command):
+    """Parse a chunked panel-dev parent command (both arms per chunk).
+
+    Chunked panel runners schedule ceil(clusters / chunk_clusters) chunks
+    for each arm (control + candidate) and write one *_panel.json per
+    completed chunk into --out. Returns None for non-parent commands.
+    """
+    s = str(command or "")
+    if "_panel_dev.py" not in s:
+        return None
+
+    def _int(flag):
+        m = re.search(re.escape(flag) + r"\s+(\d+)", s)
+        return int(m.group(1)) if m else None
+
+    clusters = _int("--clusters")
+    chunk_clusters = _int("--chunk-clusters")
+    m = re.search(r"--out\s+(?:\"([^\"]+)\"|'([^']+)'|(\S+))", s)
+    if not clusters or not chunk_clusters or not m:
+        return None
+    out_dir = next(g for g in m.groups() if g)
+    chunks_per_arm = -(-clusters // chunk_clusters)
+    return {"clusters": clusters, "chunk_clusters": chunk_clusters, "out_dir": out_dir,
+            "chunks_per_arm": chunks_per_arm, "total_chunks": chunks_per_arm * 2}
+
+
 def process_category(name, command):
     s = (name or "").lower()
     c = (command or "").lower()
