@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:41:37+00:00",
+  "updated_at": "2026-12-30T06:44:17+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2758,24 +2758,28 @@
       "kind": "experiment",
       "title": "Phase transition recalibration",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Correct discontinuities in win value as search moves between early and late evaluation regimes.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, smaller boundary errors and positive MP, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Phase-transition smoothed swing kernel (300 train games) on 120 calib games: 230 boundary states boundary Brier .12719 vs hard control .12785 (PASS). 60 roots/16 eval worlds: MP .44896 vs static control .43906 (+.00990 CI [-.01667,+.03698], CI fail) and native .45365; spread -15.424 vs control -14.640. Boundary/point gates passed; CI gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1790000006-1790000246), activation 100%, switches 81/120=67.5%, select 221ms mean/max 1025ms, 0 slow roots. Calibration: per-game boundary-Brier delta -0.00022 CI [-0.00178,+0.00113] (passes on points per preregistered leg; pooled candidate 0.14414 vs control 0.14428). Tier1 (16 eval worlds/root): delta spread cand-native -0.026 CI [-3.608,+3.543] (below +2.0 MEME leg), delta vs control -2.408 CI [-6.200,+1.408], delta MP +0.00547, next2 delta -5.571 CI [-7.415,-3.778] (entirely negative: prune trigger fired), Q25 delta -5.203. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A180_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A180_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A180_PHASE_2026-12-28.md",
         "docs/research/discovery/A180_PHASE_PREREG_2026-12-28.md",
+        "docs/research/discovery/A180_TIER01_2026-12-29.md",
+        "docs/research/discovery/A180_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A180_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A180_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a180_phase.py"
+        "docs/research/discovery/tools/a180_phase.py",
+        "docs/research/discovery/tools/a180_tier01.py"
       ],
       "children": [
         "RISK-180"
       ],
       "created_at": "2026-12-28T13:33:38+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:44:17+00:00"
     },
     "A181": {
       "id": "A181",
@@ -32126,6 +32130,18 @@
       "node": "A179",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1780000002-1780000246), activation 100%, switches 77/120=64.2%"
+    },
+    {
+      "at": "2026-12-30T06:41:50+00:00",
+      "node": "A180",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:44:17+00:00",
+      "node": "A180",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1790000006-1790000246), activation 100%, switches 81/120=67.5%"
     }
   ]
 }
