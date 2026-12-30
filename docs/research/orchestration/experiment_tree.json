@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:30:56+00:00",
+  "updated_at": "2026-12-30T04:34:38+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2034,22 +2034,26 @@
       "kind": "experiment",
       "title": "Seven-tile reset",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "blocked",
       "hypothesis": "mitsake/scrabble_engine/exchange_simulation.py + scrabble_engine/agents.py — Detect racks where retaining any promising fragment materially impairs fresh-rack scoring potential.",
       "branch_reason": "E03 learned a guard on placements. Compare legal exchanges to actual play continuations with returned tiles handled under game rules.",
       "gate": "Fresh disjoint local development vs frozen control, full-reset regret down and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Full-reset selector on 60 fresh roots: only 3 switched; switched margin -17.917 CI [-44.0,+5.125] (FAIL); spread -23.525 vs native -18.352 and control -17.455; MP .41354 vs native .44323 (-.0297 CI [-.0599,+.0005]). Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 measured (tiered protocol; no Tier 2, no integration). Tier0 FAIL cost gates: 120/120 fresh roots (1660000002-1660000252), activation 100%, switches vs native 71/120=59.2%, reset switches 6, but select mean 4578ms (>2000 gate), max 11360ms, slow roots 54/120=45.0% (>5% gate). Endpoints recorded descriptively: delta spread cand-native -0.616 CI [-4.251,+2.955], vs control +1.593, delta MP +0.01224, switched-reset margin (n=6) -24.760 CI [-44.979,-4.542] (entirely negative; would have pruned). Decision blocked_tier0 per frozen rule (Tier 0 failure takes precedence); no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A154_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A154_RESET_2026-12-28.md",
         "docs/research/discovery/A154_RESET_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a154_reset.py"
+        "docs/research/discovery/A154_TIER01_2026-12-29.md",
+        "docs/research/discovery/A154_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A154_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a154_reset.py",
+        "docs/research/discovery/tools/a154_tier01.py"
       ],
       "children": [
         "EXCHANGE-154"
       ],
       "created_at": "2026-12-28T13:32:44+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:34:38+00:00"
     },
     "A155": {
       "id": "A155",
@@ -31710,6 +31714,18 @@
       "node": "A153",
       "action": "update",
       "detail": "status=blocked; Tier 0+Tier 1 measured (tiered protocol; no Tier 2, no integration). Tier0 FAIL cost gates: 120/120 fresh roots (1650000001-1650000269), activation 100%, switch"
+    },
+    {
+      "at": "2026-12-30T04:31:09+00:00",
+      "node": "A154",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:34:38+00:00",
+      "node": "A154",
+      "action": "update",
+      "detail": "status=blocked; Tier 0+Tier 1 measured (tiered protocol; no Tier 2, no integration). Tier0 FAIL cost gates: 120/120 fresh roots (1660000002-1660000252), activation 100%, switch"
     }
   ]
 }
