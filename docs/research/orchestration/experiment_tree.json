@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:00:32+00:00",
+  "updated_at": "2026-12-30T07:03:15+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2873,22 +2873,26 @@
       "kind": "experiment",
       "title": "Leave table projection",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/klv2_reader.py — Project sparse long leaves onto consistent subset marginals to stabilize unsupported combinations.",
       "branch_reason": "E04 retained the leave baseline. Test explicit tile opportunity costs within the baseline, independent of access bonuses.",
       "gate": "Fresh disjoint local development vs frozen control, lower sparse-leave regret and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Pair-marginal projected leave on 60 fresh roots/16 eval worlds: sparse-leave regret 14.397 vs static control 15.477 (-1.080 CI [-5.615,+3.238], PASS); spread -21.130 vs control -22.210 and native -18.913; MP .40208 vs control .40208 (delta 0 CI [-.02188,+.02396], FAIL >) and native .41667. MP gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1800000005-1800000260), activation 100%, switches 62/120=51.7%, select 10.3ms mean/max 198ms (deterministic projection), 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -0.360 CI [-3.272,+2.591] (below +2.0 MEME leg), delta vs control -4.064 CI [-6.935,-1.414] (entirely negative: prune trigger fired), delta MP +0.00391, sparse-leave regret delta +4.064 CI [+1.345,+6.915] (entirely positive: prune trigger fired; algebraically negative of spread-vs-control), Q25 regret delta 0.000. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A184_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A184_LEAVEPROJ_2026-12-28.md",
         "docs/research/discovery/A184_LEAVEPROJ_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a184_leaveproj.py"
+        "docs/research/discovery/A184_TIER01_2026-12-29.md",
+        "docs/research/discovery/A184_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A184_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a184_leaveproj.py",
+        "docs/research/discovery/tools/a184_tier01.py"
       ],
       "children": [
         "PRICE-184"
       ],
       "created_at": "2026-12-28T13:33:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:03:15+00:00"
     },
     "A185": {
       "id": "A185",
@@ -32190,6 +32194,18 @@
       "node": "A183",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: synthetic probe candidate error exactly 0.0 (control 2865.0 over 512 fresh cases se"
+    },
+    {
+      "at": "2026-12-30T07:00:45+00:00",
+      "node": "A184",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:03:15+00:00",
+      "node": "A184",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1800000005-1800000260), activation 100%, switches 62/120=51.7%"
     }
   ]
 }
