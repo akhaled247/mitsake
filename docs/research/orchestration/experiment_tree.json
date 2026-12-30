@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:20:13+00:00",
+  "updated_at": "2026-12-30T05:22:33+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2361,22 +2361,26 @@
       "kind": "experiment",
       "title": "Setup abandonment option",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs + scrabble_engine/evaluate.py — Revalue preparations after intervening board changes using flexible switch to unrelated newly drawn plays.",
       "branch_reason": "E01 measured realized refill score. Test deliberate multi-move commitments with public opponent interference and an abandonment option.",
       "gate": "Fresh disjoint local development vs frozen control, lower disrupted-plan regret and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Flexible-switch option selector on 60 fresh roots/16 eval worlds: regret 5.649 vs control 5.543 (+.106 CI [0.000,+.271], FAIL lower); spread -17.196 vs native -16.468 and control -17.403; MP .43281/.43385/.42865. All gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1725000001-1725000276), activation 100%, switches 47/120=39.2%, select 389ms mean/max 2057ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +1.331 CI [-1.147,+3.726] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.568 CI [-0.437,+1.815], delta MP +0.00443, regret delta -0.023 CI [-0.085,+0.032], Q25 regret delta 0.000. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A166_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A166_OPTION_2026-12-28.md",
         "docs/research/discovery/A166_OPTION_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a166_option.py"
+        "docs/research/discovery/A166_TIER01_2026-12-29.md",
+        "docs/research/discovery/A166_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A166_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a166_option.py",
+        "docs/research/discovery/tools/a166_tier01.py"
       ],
       "children": [
         "PLAN-166"
       ],
       "created_at": "2026-12-28T13:33:34+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:22:33+00:00"
     },
     "A167": {
       "id": "A167",
@@ -31902,6 +31906,18 @@
       "node": "A165",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1720000001-1720000256), activation 100%, switches 65/120=54.2%"
+    },
+    {
+      "at": "2026-12-30T05:20:26+00:00",
+      "node": "A166",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:22:33+00:00",
+      "node": "A166",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1725000001-1725000276), activation 100%, switches 47/120=39.2%"
     }
   ]
 }
