@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:00:54+00:00",
+  "updated_at": "2026-12-30T06:03:58+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2614,23 +2614,27 @@
       "kind": "experiment",
       "title": "Tie mass correction",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Preserve discrete score mass near a tie when valuing small swings.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, lower tie Brier and close-root MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Tie-mass vs smoothed kernel (300 train games): 623 close calib states tie Brier .22787 vs .22835 (calibration only). Frozen root band 9980200001-9980200500 yielded only 59/60 valid close roots, so preregistered holdout MP gate was not evaluated; closed infeasible without extending seed band.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh close roots (1768000011-1768000866; band widened prospectively to 2000 seeds), activation 100%, switches 80/120=66.7%, select 198ms mean/max 1022ms, 0 slow roots. Calibration: per-game tie-Brier delta -0.00029 CI [-0.00106,+0.00051] (passes on points per preregistered leg; pooled Brier candidate 0.23805 vs control 0.23773 worse). Tier1 (16 eval worlds/root): delta spread cand-native -5.964 CI [-10.106,-1.909] (entirely negative: prune trigger fired), delta vs control -8.336 CI [-12.692,-4.168] (entirely negative), delta MP -0.02552 CI [-0.04844,-0.00365] (entirely negative), next2 delta -9.410 CI [-11.836,-7.070] (entirely negative), Q25 delta -9.375. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A175_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A175_TIER01_2026-12-29.md",
+        "docs/research/discovery/A175_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A175_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A175_TIE_2026-12-28.md",
         "docs/research/discovery/A175_TIE_PREREG_2026-12-28.md",
         "docs/research/discovery/A175_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a175_tie.py"
+        "docs/research/discovery/tools/a175_tie.py",
+        "docs/research/discovery/tools/a175_tier01.py"
       ],
       "children": [
         "RISK-175"
       ],
       "created_at": "2026-12-28T13:33:36+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:03:58+00:00"
     },
     "A176": {
       "id": "A176",
@@ -32046,6 +32050,18 @@
       "node": "A174",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh trailing roots (1765000008-1765000529), activation 100%, switches 81/"
+    },
+    {
+      "at": "2026-12-30T06:01:07+00:00",
+      "node": "A175",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:03:58+00:00",
+      "node": "A175",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh close roots (1768000011-1768000866; band widened prospectively to 200"
     }
   ]
 }
