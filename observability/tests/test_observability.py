@@ -152,6 +152,69 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(c["id"], "M9009"); self.assertEqual(c["outcome_class"], "Failed"); self.assertIn("NO STRENGTH INFERENCE", c["outcome"])
 
 
+class PredictionDateTests(unittest.TestCase):
+    def test_axxx_completion_estimator_trailing_and_fallback(self):
+        from datetime import datetime, timedelta, timezone
+        def ms(dt):
+            return int(dt.timestamp() * 1000)
+        def iso(dt):
+            return dt.astimezone(timezone.utc).isoformat()
+        now = datetime(2026, 1, 8, tzinfo=timezone.utc)
+        nodes = [{"id": f"A{i}", "status": "fail", "updated_at": iso(now - timedelta(days=1))} for i in range(1, 8)]
+        nodes += [{"id": f"A{100 + i}", "status": "proposed", "updated_at": iso(now - timedelta(days=30))} for i in range(40)]
+        nodes += [{"id": "RECOVERY-1", "status": "proposed", "updated_at": iso(now)},
+                  {"id": "M9001", "status": "proposed", "updated_at": iso(now)}]
+        est = parsers.estimate_axxx_completion(nodes, ms(now))
+        self.assertEqual(est["total_axxx"], 47)
+        self.assertEqual(est["terminal_axxx"], 7)
+        self.assertEqual(est["remaining_axxx"], 40)
+        self.assertEqual(est["rate_per_day"], 1.0)
+        self.assertEqual(est["window_days"], 7.0)
+        self.assertEqual(est["predicted_at_ms"], ms(now + timedelta(days=40)))
+        # Overall-span fallback when nothing terminal in trailing 7d.
+        now2 = datetime(2026, 1, 20, tzinfo=timezone.utc)
+        base = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        nodes2 = [{"id": f"A{i}", "status": "success", "updated_at": iso(base + timedelta(days=i))} for i in range(10)]
+        nodes2 += [{"id": f"A{50 + i}", "status": "proposed", "updated_at": iso(base)} for i in range(10)]
+        est2 = parsers.estimate_axxx_completion(nodes2, ms(now2))
+        self.assertEqual(est2["remaining_axxx"], 10)
+        self.assertAlmostEqual(est2["rate_per_day"], 10 / 9, places=3)
+        self.assertEqual(est2["predicted_at_ms"], ms(now2 + timedelta(days=9)))
+        # Nothing remaining: predicted at latest terminal update.
+        est3 = parsers.estimate_axxx_completion(nodes2[:10], ms(now2))
+        self.assertEqual(est3["remaining_axxx"], 0)
+        self.assertEqual(est3["predicted_at_ms"], ms(base + timedelta(days=9)))
+
+    def test_axxx_completion_collector_and_snapshot(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime(2026, 1, 8, tzinfo=timezone.utc)
+        fixed_ms = int(now.timestamp() * 1000)
+        upd = (now - timedelta(days=1)).astimezone(timezone.utc).isoformat()
+        d = mk_temp()
+        tree_path = d / "experiment_tree.json"
+        nodes = {f"A{i}": {"id": f"A{i}", "status": "fail", "updated_at": upd} for i in range(1, 8)}
+        nodes.update({f"A{100 + i}": {"id": f"A{100 + i}", "status": "proposed", "updated_at": upd} for i in range(20)})
+        tree_path.write_text(json.dumps({"nodes": nodes}), encoding="utf-8")
+        cfg = collectors.ServiceConfig(); cfg.root = d
+        coll = collectors.ExperimentCollector(cfg, collectors.DirCache(d, ttl=0), collectors.JsonFileCache(ttl=0))
+        with mock.patch.object(collectors, "EXPERIMENT_TREE_PATH", tree_path), \
+             mock.patch.object(collectors, "now_ms", return_value=fixed_ms):
+            est = coll._axxx_completion()
+        self.assertEqual(est["remaining_axxx"], 20)
+        self.assertEqual(est["predicted_at_ms"], fixed_ms + 20 * 86_400_000)
+        snap = SnapshotRobustnessTests._snap({"experiments": {
+            "active_experiments": [], "axxx_completion": {"predicted_at_ms": 123, "remaining_axxx": 5}}})
+        self.assertEqual(snap["axxx_completion"]["predicted_at_ms"], 123)
+
+    def test_prediction_ui_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        for token in ("fmtDateTime", "runs out", "label = runoutText",
+                      "All A experiments", "axxx_completion", "predicted_at_ms",
+                      "earliestRunout", "est. "):
+            self.assertIn(token, app)
+        self.assertNotIn("kpiItem('Agent'", app)
+
+
 class Tier2ChunkTests(unittest.TestCase):
     def test_parse_chunked_panel_run_parent_only(self):
         cmd = (r'"python.exe" docs\research\tools\early_rack_board_panel_dev.py '

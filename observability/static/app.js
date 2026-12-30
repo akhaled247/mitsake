@@ -84,6 +84,12 @@
     if (Number.isNaN(d.getTime())) return String(iso);
     return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
   }
+  function fmtDateTime(ms) {
+    if (ms === null || ms === undefined || !Number.isFinite(Number(ms))) return '—';
+    const d = new Date(Number(ms));
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
   function fmtRel(iso) {
     if (!iso) return '—';
     const t = new Date(iso).getTime();
@@ -109,9 +115,12 @@
     let label = 'rate unavailable';
     let tone = 'neutral';
     let marker = null;
+    let runoutText = '';
     if (rate !== null) {
       if (eta !== null && Number.isFinite(eta)) {
-        label = `ETA ${eta.toFixed(1)} h`;
+        const runoutMs = (S.snapshot?.generated_ms || Date.now()) + eta * 3600000;
+        runoutText = `runs out ${fmtDateTime(runoutMs)}`;
+        label = runoutText;
         tone = 'runout';
         marker = 100;
       } else if (rate <= 0) {
@@ -124,7 +133,7 @@
       }
     }
     const title = proj
-      ? `local snapshot rate ${rate ?? '?'} %/h; ETA to 100%: ${eta !== null ? `${eta} h` : (rate !== null && rate <= 0 ? 'none (rate <= 0)' : 'not reached before reset')}; samples ${proj.samples ?? '?'} over ${proj.sample_window_hours ?? '?'} h`
+      ? `local snapshot rate ${rate ?? '?'} %/h; ETA to 100%: ${eta !== null ? `${eta} h${runoutText ? '; ' + runoutText : ''}` : (rate !== null && rate <= 0 ? 'none (rate <= 0)' : 'not reached before reset')}; samples ${proj.samples ?? '?'} over ${proj.sample_window_hours ?? '?'} h`
       : 'projection unavailable (needs accumulated snapshots)';
     bar.title = title;
     if (marker !== null) bar.appendChild(h('span', { class: `bar-marker ${tone}`, style: `left:${marker.toFixed(1)}%`, title }));
@@ -292,8 +301,8 @@
     }
   }
 
-  function kpiItem(label, value, attention = false, extra = null) {
-    return h('div', { class: 'kpi' + (attention ? ' attention' : '') },
+  function kpiItem(label, value, attention = false, extra = null, title = null) {
+    return h('div', { class: 'kpi' + (attention ? ' attention' : ''), title },
       h('span', { class: 'kpi-label' }, label),
       h('span', { class: 'kpi-value' }, (attention ? 'ATTENTION: ' : '') + value),
       extra);
@@ -343,15 +352,35 @@
     const collectors = snap.collectors || {};
     const unhealthy = Object.entries(collectors).filter(([, v]) => !v.healthy).map(([k]) => k);
     const totalCollectors = Object.keys(collectors).length;
-    const state = m.operational_state || 'UNKNOWN';
+    const baseMs = snap.generated_ms || Date.now();
+    const projMap = snap.efficiency?.allowance?.projection || {};
+    const runouts = meterEntries
+      .map(([name]) => ({ name, eta: projMap[name]?.eta_hours_to_100 }))
+      .filter(x => Number.isFinite(x.eta))
+      .sort((a, b) => a.eta - b.eta);
+    const earliestRunout = runouts[0] || null;
+    const allowanceValue = earliestRunout
+      ? `${earliestRunout.name} runs out ${fmtDateTime(baseMs + earliestRunout.eta * 3600000)}`
+      : (topMeter ? `${topMeter[0]} ${topMeter[1].percent ?? '?'}% · resets ${topMeter[1].resets_at ? fmtRel(topMeter[1].resets_at) : '?'}` : 'unavailable');
+    const allowanceTitle = runouts.length
+      ? 'Predicted allowance run-out by meter (local snapshot projection): ' + runouts.map(x => `${x.name} ${fmtDateTime(baseMs + x.eta * 3600000)} (ETA ${x.eta.toFixed(1)} h)`).join('; ')
+      : '';
+    const ax = snap.axxx_completion || {};
+    let axValue = 'no data';
+    if (ax.total_axxx > 0 && ax.remaining_axxx === 0) axValue = 'all complete';
+    else if (ax.predicted_at_ms) axValue = `est. ${fmtDateTime(ax.predicted_at_ms)} (${ax.remaining_axxx} left)`;
+    else if (ax.total_axxx > 0) axValue = `${ax.remaining_axxx} remaining — no estimate`;
+    const axTitle = ax.total_axxx
+      ? `Estimate: ${ax.method || ''}; rate ${ax.rate_per_day ?? '?'} terminal/day over ${ax.window_days ?? '?'}d (${ax.terminal_axxx}/${ax.total_axxx} terminal). Tree updated_at may reflect bulk seeding.`
+      : 'No A### nodes in experiment tree yet.';
     return h('section', { class: 'status-strip', 'aria-label': 'At a glance' },
-      kpiItem('Agent', state, ['BLOCKED_REQUIRING_USER', 'STOPPED'].includes(state)),
+      kpiItem('All A experiments', axValue, false, null, axTitle),
       kpiItem('Supervisor', sup.healthy ? 'healthy' : 'stale/unavailable', !sup.healthy),
       kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90,
         kpiSpark(S.trends.context, `Context utilization percent since page load (latest ${ctx.utilization_pct ?? '?'}%)`)),
-      kpiItem('Allowance', topMeter ? `${topMeter[0]} ${topMeter[1].percent ?? '?'}% · resets ${topMeter[1].resets_at ? fmtRel(topMeter[1].resets_at) : '?'}` : 'unavailable',
+      kpiItem('Allowance', allowanceValue,
         anyLimited || (topMeter && (Number(topMeter[1].percent) || 0) >= 90),
-        kpiSpark(S.trends.allowance, 'Rolling allowance percent since page load')),
+        kpiSpark(S.trends.allowance, 'Rolling allowance percent since page load'), allowanceTitle || null),
       kpiItem('Git sync', g.available ? (g.effective_status || g.status || 'unknown') : 'unavailable', gitAttention),
       kpiItem('Collectors', totalCollectors ? `${totalCollectors - unhealthy.length}/${totalCollectors} healthy${unhealthy.length ? ' — unhealthy: ' + unhealthy.join(', ') : ''}` : 'no data', unhealthy.length > 0));
   }

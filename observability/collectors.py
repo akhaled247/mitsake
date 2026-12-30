@@ -24,7 +24,7 @@ from pathlib import Path
 from parsers import (
     attribution_for_process, classify_outcome, config_signature_key, excerpt,
     extract_experiment_ids_from_command, extract_experiment_record, extract_metrics,
-    eta_from_completion_times, first_heading, iso_from_ms, iso_from_ns,
+    estimate_axxx_completion, eta_from_completion_times, first_heading, iso_from_ms, iso_from_ns,
     outcome_tone, parse_chunked_panel_run, parse_closeout_markdown, parse_job_command_features,
     parse_jsonl_objects, parse_preregistration, process_category, redact,
     split_markdown_sections,
@@ -37,6 +37,7 @@ PERSISTENCE_DIR = RESEARCH_DIR / "persistence"
 VAULT = ROOT / "ai-vault-scrabble" / "AI_Vault"
 EXPERIMENTS_DIR = VAULT / "experiments"
 EXPERIMENTS_JSONL = RESEARCH_DIR / "EXPERIMENTS.jsonl"
+EXPERIMENT_TREE_PATH = RESEARCH_DIR / "orchestration" / "experiment_tree.json"
 CHECKPOINT = RESEARCH_DIR / "SESSION_CHECKPOINT.md"
 HISTORY_BACKLOG = VAULT / "HYPOTHESIS_BACKLOG.md"
 NEGATIVE_RESULTS = RESEARCH_DIR / "NEGATIVE_RESULTS.md"
@@ -851,6 +852,23 @@ class ExperimentCollector(BaseCollector):
         recs = [extract_experiment_record(o, i) for i, o in enumerate(objs) if o.get("experiment") or o.get("id") or o.get("experiment_id")]
         return recs, issues
 
+    def _axxx_completion(self):
+        txt, err, _ = self.json_cache.read(EXPERIMENT_TREE_PATH, max_bytes=8_000_000)
+        if err or txt is None:
+            return {"total_axxx": 0, "terminal_axxx": 0, "remaining_axxx": 0,
+                    "predicted_at_ms": None, "eta_hours": None, "rate_per_day": None,
+                    "window_days": None, "window_terminal": None,
+                    "method": f"experiment tree unavailable: {err}"}
+        try:
+            tree = json.loads(txt)
+        except Exception as exc:
+            return {"total_axxx": 0, "terminal_axxx": 0, "remaining_axxx": 0,
+                    "predicted_at_ms": None, "eta_hours": None, "rate_per_day": None,
+                    "window_days": None, "window_terminal": None,
+                    "method": f"experiment tree malformed: {exc}"}
+        nodes = list((tree.get("nodes") or {}).values()) if isinstance(tree, dict) else []
+        return estimate_axxx_completion(nodes, now_ms())
+
     def _checkpoint_text(self):
         txt, err, _ = self.json_cache.read(CHECKPOINT, max_bytes=500_000)
         return txt or ""
@@ -1206,6 +1224,7 @@ class ExperimentCollector(BaseCollector):
             "recent_jobs": jobs[:8],
             "checkpoint": cp_fields,
             "between_experiments": len(active) == 0,
+            "axxx_completion": self._axxx_completion(),
             "known_jobs_error": jerr,
             "records_issues": rec_issues,
             "collected_at": iso_from_ms(now_ms()),
@@ -1855,6 +1874,7 @@ class DashboardService:
             "current_experiments": active,
             "current_experiment": active[0] if active else None,
             "between_experiments": between,
+            "axxx_completion": expdata.get("axxx_completion"),
             "current_checkpoint": expdata.get("checkpoint") or {},
             "latest_completed": latest,
             "latest_validated_improvements": history.get("latest_validated_improvements") or [],

@@ -346,6 +346,66 @@ def eta_from_completion_times(intervals_s, remaining_units, wall_times_s=None, c
     }
 
 
+AXXX_TERMINAL_STATUSES = {"success", "fail", "inconclusive", "stopped", "blocked", "excluded"}
+
+
+def _iso_to_ms(value):
+    s = str(value or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return int(dt.timestamp() * 1000)
+
+
+def estimate_axxx_completion(nodes, now_ms):
+    """Estimate when all A### tree nodes reach a terminal status.
+
+    Rate is terminal nodes updated in the trailing 7 days (when at least 5),
+    else all terminal nodes over their observed updated_at span (>= 1 day).
+    Deterministic and labeled an estimate: tree updated_at can reflect
+    bulk seeding/backfill, so the prediction is approximate.
+    """
+    axxx = [n for n in (nodes or []) if isinstance(n, dict) and re.fullmatch(r"A\d+", str(n.get("id") or ""))]
+    terminal = [n for n in axxx if str(n.get("status") or "") in AXXX_TERMINAL_STATUSES]
+    remaining = len(axxx) - len(terminal)
+    times = sorted(t for t in (_iso_to_ms(n.get("updated_at")) for n in terminal) if t is not None)
+    out = {
+        "total_axxx": len(axxx), "terminal_axxx": len(terminal), "remaining_axxx": remaining,
+        "predicted_at_ms": None, "eta_hours": None, "rate_per_day": None,
+        "window_days": None, "window_terminal": None,
+        "method": "terminal A### nodes updated in trailing 7d / 7",
+    }
+    if remaining <= 0:
+        out["predicted_at_ms"] = max(times) if times else None
+        out["eta_hours"] = 0 if times else None
+        return out
+    now_ms = int(now_ms)
+    trailing = [t for t in times if t >= now_ms - 7 * 86_400_000]
+    rate = None
+    if len(trailing) >= 5:
+        rate = len(trailing) / 7.0
+        out["window_days"] = 7.0
+        out["window_terminal"] = len(trailing)
+    elif len(times) >= 2:
+        span_days = (times[-1] - times[0]) / 86_400_000.0
+        if span_days >= 1.0:
+            rate = len(times) / span_days
+            out["window_days"] = round(span_days, 3)
+            out["window_terminal"] = len(times)
+            out["method"] = "all terminal A### nodes over observed updated_at span"
+    if rate and rate > 0:
+        eta_hours = remaining / rate * 24.0
+        out["rate_per_day"] = round(rate, 3)
+        out["eta_hours"] = round(eta_hours, 1)
+        out["predicted_at_ms"] = int(now_ms + eta_hours * 3_600_000)
+    return out
+
+
 def extract_experiment_ids_from_command(command):
     if not command:
         return {"base_ids": [], "arm_ids": [], "arms": [], "script_base_ids": []}
