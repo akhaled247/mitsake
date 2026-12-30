@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:10:58+00:00",
+  "updated_at": "2026-12-30T04:23:52+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1950,23 +1950,27 @@
       "kind": "experiment",
       "title": "Playable exchange frontier",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "blocked",
       "hypothesis": "mitsake/scrabble_engine/exchange_simulation.py + scrabble_engine/agents.py — Admit exchanges alongside ordinary plays even when legal scoring opportunities exist via continuation value.",
       "branch_reason": "E03 learned a guard on placements. Compare legal exchanges to actual play continuations with returned tiles handled under game rules.",
       "gate": "Fresh disjoint local development vs frozen control, positive switched-root margin CI and MP nonnegative, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Exchange-frontier selector on 60 fresh roots: only 1 switched exchange root, switched margin -18.06 CI [-18.06,-18.06] (FAIL); all-root MP candidate .42396 vs native .43646 (-.0125 CI [-.0349,+.0073], FAIL nonnegative); spread -19.726 vs native -18.960. No integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 measured (tiered protocol; no Tier 2, no integration). Tier0 FAIL cost gates: 120/120 fresh roots (1640000002-1640000254), activation 100%, switches vs native 78/120=65.0%, exchange switches 7, but select mean 4620ms (>2000 gate), max 11665ms, slow roots 47/120=39.2% (>5% gate). Endpoints recorded descriptively: delta spread cand-native -4.103 CI [-8.170,-0.049], vs control -3.403, delta MP -0.00286, switched-exchange margin (n=7) -27.830 CI [-43.134,-12.750] (all negative; would have pruned). Decision blocked_tier0 per frozen rule (Tier 0 failure takes precedence); no strength claim either way. (First launch discarded pre-outcome on undefined variable; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A151_EXCHANGE_2026-12-28.md",
         "docs/research/discovery/A151_EXCHANGE_PREREG_2026-12-28.md",
         "docs/research/discovery/A151_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a151_exchange.py"
+        "docs/research/discovery/A151_TIER01_2026-12-29.md",
+        "docs/research/discovery/A151_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A151_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a151_exchange.py",
+        "docs/research/discovery/tools/a151_tier01.py"
       ],
       "children": [
         "EXCHANGE-151",
         "DRAW-RETURN"
       ],
       "created_at": "2026-12-28T13:32:43+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:23:52+00:00"
     },
     "A152": {
       "id": "A152",
@@ -31662,6 +31666,18 @@
       "node": "A150",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1635000006-1635000257), activation 100%, switches 54/120=45.0%"
+    },
+    {
+      "at": "2026-12-30T04:11:11+00:00",
+      "node": "A151",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:23:52+00:00",
+      "node": "A151",
+      "action": "update",
+      "detail": "status=blocked; Tier 0+Tier 1 measured (tiered protocol; no Tier 2, no integration). Tier0 FAIL cost gates: 120/120 fresh roots (1640000002-1640000254), activation 100%, switch"
     }
   ]
 }
