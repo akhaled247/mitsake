@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:38:58+00:00",
+  "updated_at": "2026-12-30T06:41:37+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2729,24 +2729,28 @@
       "kind": "experiment",
       "title": "Distributional ambiguity",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Select actions robust to uncertainty in estimated game outcome tails using calibrated uncertainty sets.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, higher worst-block MP without overall MP loss, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Phase swing-kernel 90% LCB ambiguity selector (300 train games) on 120 calib games Brier .17382 vs baseline .19291. 60 roots/16 eval worlds: worst-block MP .37188 vs static control .38906 (FAIL); overall MP .40729 vs control .41198 (FAIL >=) and native .41302; spread -21.555 vs control -25.860 and native -23.855. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1780000002-1780000246), activation 100%, switches 77/120=64.2%, select 185ms mean/max 599ms, 0 slow roots. Calibration swing-kernel Brier delta -0.01717 CI [-0.02122,-0.01276] PASS. Tier1 (16 eval worlds/root): delta spread cand-native -2.050 CI [-6.144,+2.024] (below +2.0 MEME leg), delta vs control -5.561 CI [-10.620,-0.644] (entirely negative: prune trigger fired), delta MP +0.00417, worst-block MP delta -0.04297 (candidate 0.36406 vs control 0.40703), next2 delta -7.453 CI [-9.591,-5.419] (entirely negative: prune trigger fired), Q25 delta -6.734. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A179_AMBIGUITY_2026-12-28.md",
         "docs/research/discovery/A179_AMBIGUITY_PREREG_2026-12-28.md",
         "docs/research/discovery/A179_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A179_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A179_TIER01_2026-12-29.md",
+        "docs/research/discovery/A179_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A179_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A179_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a179_ambiguity.py"
+        "docs/research/discovery/tools/a179_ambiguity.py",
+        "docs/research/discovery/tools/a179_tier01.py"
       ],
       "children": [
         "RISK-179"
       ],
       "created_at": "2026-12-28T13:33:38+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:41:37+00:00"
     },
     "A180": {
       "id": "A180",
@@ -32110,6 +32114,18 @@
       "node": "A178",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh leading roots (1785000009-1785001211), activation 100%, switches 44/1"
+    },
+    {
+      "at": "2026-12-30T06:39:12+00:00",
+      "node": "A179",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:41:37+00:00",
+      "node": "A179",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1780000002-1780000246), activation 100%, switches 77/120=64.2%"
     }
   ]
 }
