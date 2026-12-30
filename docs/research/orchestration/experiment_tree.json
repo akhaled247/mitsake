@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:03:58+00:00",
+  "updated_at": "2026-12-30T06:06:11+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2642,24 +2642,28 @@
       "kind": "experiment",
       "title": "Variance leverage by seat",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Condition volatility preference on asymmetric remaining turn opportunity between seats.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, smaller seat calibration gap and overall MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Seat-conditioned swing kernel (300 train games) on 120 calib games: seat Brier gap .00319 vs control .00337 (PASS marginal). 60 roots/16 eval worlds: MP .41927 vs native .41979 (-.00052 CI [-.02813,+.02813]) and control .42292; spread -19.939 vs native -21.636. MP gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1770000003-1770000257), activation 100%, switches 74/120=61.7%, select 184ms mean/max 657ms, 0 slow roots. Calibration: per-game seat-gap delta +0.00001 CI [-0.00026,+0.00027] (essentially zero, fails promote leg on points; pooled gaps candidate 0.00419 vs control 0.00419 equal). Tier1 (16 eval worlds/root): delta spread cand-native -2.033 CI [-5.304,+1.279] (CI upper below +2.0 MEME: prune trigger fired), delta vs control -2.226 CI [-5.664,+1.260], delta MP -0.01042, next2 delta -6.793 CI [-8.679,-4.977] (entirely negative: prune trigger fired), Q25 delta -4.922. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A176_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A176_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A176_SEAT_2026-12-28.md",
         "docs/research/discovery/A176_SEAT_PREREG_2026-12-28.md",
+        "docs/research/discovery/A176_TIER01_2026-12-29.md",
+        "docs/research/discovery/A176_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A176_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A176_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a176_seat.py"
+        "docs/research/discovery/tools/a176_seat.py",
+        "docs/research/discovery/tools/a176_tier01.py"
       ],
       "children": [
         "RISK-176"
       ],
       "created_at": "2026-12-28T13:33:37+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:06:11+00:00"
     },
     "A177": {
       "id": "A177",
@@ -32062,6 +32066,18 @@
       "node": "A175",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh close roots (1768000011-1768000866; band widened prospectively to 200"
+    },
+    {
+      "at": "2026-12-30T06:04:10+00:00",
+      "node": "A176",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:06:11+00:00",
+      "node": "A176",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1770000003-1770000257), activation 100%, switches 74/120=61.7%"
     }
   ]
 }
