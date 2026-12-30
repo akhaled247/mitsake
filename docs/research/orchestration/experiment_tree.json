@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:45:24+00:00",
+  "updated_at": "2026-12-30T04:46:24+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2173,21 +2173,25 @@
       "kind": "experiment",
       "title": "Voluntary pass frontier",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "blocked",
       "hypothesis": "mitsake/scrabble_engine/exchange_simulation.py + scrabble_engine/agents.py — Compare legal pass against forced openings and exchanges in severe blocked positions.",
       "branch_reason": "E03 learned a guard on placements. Compare legal exchanges to actual play continuations with returned tiles handled under game rules.",
       "gate": "Fresh disjoint local development vs frozen control, higher blocked-position MP and no increase in erroneous terminations, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000 fresh prefixes: only 1 severe blocked no-legal-play opportunity (0.1%) vs >=20 trigger; 994 had legal play, 5 bag<20, 0 no exchange. Closed opportunity-infeasible; no pass-vs-exchange test/integration/panel.",
+      "summary": "Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1690000001-1690001000 (stream 1690100001+i): unreached 0, bag<20 5, has_legal_play 995, no_exchange 0, opportunities 0 (0.0%) vs >=20 trigger (prior census 1/1000). Decision blocked_tier0_opportunity_infeasible per frozen trigger; contingent Tier 1 not written; no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A159_PASS_2026-12-28.md",
         "docs/research/discovery/A159_PASS_CENSUS_2026-12-28.json",
-        "docs/research/discovery/A159_PASS_CENSUS_PREREG_2026-12-28.md"
+        "docs/research/discovery/A159_PASS_CENSUS_PREREG_2026-12-28.md",
+        "docs/research/discovery/A159_TIER01_2026-12-29.md",
+        "docs/research/discovery/A159_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A159_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a159_tier01.py"
       ],
       "children": [
         "EXCHANGE-159"
       ],
       "created_at": "2026-12-28T13:32:45+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:46:24+00:00"
     },
     "A160": {
       "id": "A160",
@@ -31790,6 +31794,18 @@
       "node": "A158",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1680000006-1680000253), activation 100%, switches 71/120=59.2%"
+    },
+    {
+      "at": "2026-12-30T04:45:36+00:00",
+      "node": "A159",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:46:24+00:00",
+      "node": "A159",
+      "action": "update",
+      "detail": "status=blocked; Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1690000001-1690001000 (stream 1690100001+i): unreached 0, bag<20 5, has_legal"
     }
   ]
 }
