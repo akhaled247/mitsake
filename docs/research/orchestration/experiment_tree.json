@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:54:33+00:00",
+  "updated_at": "2026-12-30T10:26:20+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5142,17 +5142,24 @@
       "kind": "experiment",
       "title": "Attribute delayed returns across consecutive own decisions",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when a low immediate return can create an option two turns later. Fit same-seat net reward plus next own state value with terminal settlement once. Contrast a frozen bootstrap target with one-step realized reward.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that a biased bootstrap can agree with itself and fail on real scores.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Reduce three-turn net RMSE 3% under both continuation policies. Require F for transfer. Retain A104 gate. Fresh disjoint local development vs frozen control, lower multi-turn prediction error and positive spread, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Delayed-return bootstrap model (300 randomized games) on two 120-game calib blocks: three-turn net RMSE reduction +0.94% static (63.461 vs 64.062; FAIL 3%) and -2.27% native (59.303 vs 57.988; FAIL); transfer F -42.21 (FAIL); TD final spread MSE 9900 vs margin control 5496 (+4404 CI [+3136,+5762], retained A104 gate FAIL). Policy stage not run; closed fail.",
+      "summary": "Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +6.090625 CI [-5.221875,+17.39375] FAIL lower>0 (primary gate); delta MP +0.03125 PASS mean>0 (CI [-0.0328125,+0.0953125] crosses zero); activation telemetry not evidenced (value104 diagnostics keys omitted from panel summaries by a wiring omission fixed post-panel in 95fa7bbb; hook activation verified by unit tests and nonzero arm deltas); all clusters valid, clocks clean (max overrun 0.0 ms), arms differ only in search_value104_option_value. Node closed fail; candidate stays default-off.",
       "artifacts": [
+        "docs/research/discovery/VALUE-104_CLOSEOUT_2026-12-29.md",
+        "docs/research/discovery/VALUE-104_RESULT_2026-12-29.json",
         "docs/research/discovery/VALUE104_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/VALUE104_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/VALUE104_OPTION_2026-12-28.md",
         "docs/research/discovery/VALUE104_OPTION_PREREG_2026-12-28.md",
         "docs/research/discovery/VALUE104_OPTION_WEIGHTS_2026-12-28.json",
+        "docs/research/discovery/VALUE104_TIER01_2026-12-29.md",
+        "docs/research/discovery/VALUE104_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE104_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/VALUE104_TIER2_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE104_TIER2_RESULTS_2026-12-29.json",
         "docs/research/discovery/VALUE104_TRAINING_EVIDENCE_2026-12-28.json",
         "docs/research/discovery/tools/value104_options.py"
       ],
@@ -5160,7 +5167,8 @@
         "LATENT"
       ],
       "created_at": "2026-12-28T14:04:55+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T10:26:20+00:00",
+      "tier": 2
     },
     "VALUE-105": {
       "id": "VALUE-105",
@@ -32334,6 +32342,18 @@
       "node": "VALUE-103",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1835000001-1835000255 via wider predeclared scan band), activa"
+    },
+    {
+      "at": "2026-12-30T07:54:45+00:00",
+      "node": "VALUE-104",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T10:26:20+00:00",
+      "node": "VALUE-104",
+      "action": "update",
+      "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +6.090625 CI [-5.221875,+17.39375] FAIL lower>0 (primary gate); delta MP +"
     }
   ]
 }
