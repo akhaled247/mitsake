@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:03:15+00:00",
+  "updated_at": "2026-12-30T07:14:35+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2900,22 +2900,26 @@
       "kind": "experiment",
       "title": "Diminishing suffix inventory",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/klv2_reader.py — Model competition among retained inflections for the same future stem resources.",
       "branch_reason": "E04 retained the leave baseline. Test explicit tile opportunity costs within the baseline, independent of access bonuses.",
       "gate": "Fresh disjoint local development vs frozen control, better redundant-suffix outcomes and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Suffix inventory penalty on 60 fresh roots/16 eval worlds: 17 redundant-suffix roots, candidate spread -3.221 vs control -1.960 (FAIL); overall spread -7.416 vs control -7.058 (-.357 CI [-2.216,+1.279]) and native -8.059; MP .45417/.45781/.45729; switches 7/60 vs control. All gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1805000001-1805000242), activation 100%, switches 50/120=41.7%, select 0.03ms mean/max 0.11ms (deterministic selector), 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +0.048 CI [-2.863,+2.842] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control -1.590 CI [-4.341,+0.980], delta MP -0.00417, suffix-count delta -0.267 CI [-0.383,-0.167] PASS (mechanism leg works), Q25 delta 0.000, redundant roots 50 with redundant spread delta -3.816 descriptive. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way. (Two pre-outcome tool defects caught and fixed; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A185_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A185_SUFFIX_2026-12-28.md",
         "docs/research/discovery/A185_SUFFIX_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a185_suffix.py"
+        "docs/research/discovery/A185_TIER01_2026-12-29.md",
+        "docs/research/discovery/A185_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A185_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a185_suffix.py",
+        "docs/research/discovery/tools/a185_tier01.py"
       ],
       "children": [
         "PRICE-185"
       ],
       "created_at": "2026-12-28T13:33:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:14:35+00:00"
     },
     "A186": {
       "id": "A186",
@@ -32206,6 +32210,18 @@
       "node": "A184",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1800000005-1800000260), activation 100%, switches 62/120=51.7%"
+    },
+    {
+      "at": "2026-12-30T07:03:27+00:00",
+      "node": "A185",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:14:35+00:00",
+      "node": "A185",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1805000001-1805000242), activation 100%, switches 50/120=41.7%"
     }
   ]
 }
