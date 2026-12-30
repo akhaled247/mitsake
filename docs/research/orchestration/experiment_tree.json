@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:28:07+00:00",
+  "updated_at": "2026-12-30T07:30:06+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2983,23 +2983,27 @@
       "kind": "experiment",
       "title": "S scarcity shadow price",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/klv2_reader.py — Value a retained S from projected competition for finite hook opportunities and public remaining copies.",
       "branch_reason": "E04 retained the leave baseline. Test explicit tile opportunity costs within the baseline, independent of access bonuses.",
       "gate": "Fresh disjoint local development vs frozen control, higher net S use surplus and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: S-tile scarcity shadow bonus on 60 fresh roots/16 eval worlds: candidate identical to static control (S-use 23.248 vs 23.248, MP .49635 vs .49635, spread -5.976 vs -5.976; switches 0 vs control, 20 vs native). Native spread -8.503, MP .48281. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1815000001-1815000242), activation 100%, switches 39/120=32.5%, select 0.72ms mean/max 2.12ms (deterministic selector), 0 slow roots. Tier1 (16 eval worlds/root): candidate identical to static control on every root (spread-vs-control delta 0.000 CI [0.000,0.000], S-use delta 0.000 CI [0.000,0.000]); delta spread cand-native +0.161 CI [-2.173,+2.559] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta MP +0.01068. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A188_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A188_SHADOW_2026-12-28.md",
         "docs/research/discovery/A188_SHADOW_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a188_shadow.py"
+        "docs/research/discovery/A188_TIER01_2026-12-29.md",
+        "docs/research/discovery/A188_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A188_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a188_shadow.py",
+        "docs/research/discovery/tools/a188_tier01.py"
       ],
       "children": [
         "PRICE-188",
         "KEEPCHOICE"
       ],
       "created_at": "2026-12-28T13:33:40+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:30:06+00:00"
     },
     "A189": {
       "id": "A189",
@@ -32254,6 +32258,18 @@
       "node": "A187",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1810000001-1810000245), activation 100%, switches 44/120=36.7%"
+    },
+    {
+      "at": "2026-12-30T07:28:20+00:00",
+      "node": "A188",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:30:06+00:00",
+      "node": "A188",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1815000001-1815000242), activation 100%, switches 39/120=32.5%"
     }
   ]
 }
