@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:41:46+00:00",
+  "updated_at": "2026-12-30T03:44:37+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1717,11 +1717,11 @@
       "kind": "experiment",
       "title": "Bingo lane redundancy",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Estimate loss if one shared square blocks many nominally distinct bingo continuations.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, better realized conversion calibration and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000 games: 39 redundancy opportunities (>=20). Bingo-conversion ridge on 300 fresh games: calib Brier .21092 vs .22047 (PASS). 39 roots/16 eval worlds: spread +29.229 vs native +27.010 (+2.220 CI [-1.130,+5.651], CI fail) and static +27.282; MP .6258/.6066/.6234. CI gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: fresh census 45/1000 redundancy opportunities (trigger >=20; prior 39), policy roots 60 (1602300100-1602301555), activation 100%, switches 35/60=58.3%, select 327ms mean/max 1012ms, 0 slow roots. Calibration Brier delta -0.00676 CI [-0.01140,-0.00215]. Tier1 (16 eval worlds/root): delta spread cand-native +1.619 CI [-2.005,+5.273] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.082 CI [-4.689,+4.598], delta MP +0.00729, next2 delta -0.257 CI [-1.701,+1.183], Q25 delta -0.844. Decision inconclusive_stop per frozen rule: no promotion (MEME + next2 legs fail), no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A143_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A143_MODEL_FREEZE_2026-12-28.json",
@@ -1729,14 +1729,18 @@
         "docs/research/discovery/A143_REDUNDANCY_CENSUS_2026-12-28.json",
         "docs/research/discovery/A143_REDUNDANCY_CENSUS_PREREG_2026-12-28.md",
         "docs/research/discovery/A143_REDUNDANCY_FOLLOWUP_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a143_redundancy.py"
+        "docs/research/discovery/A143_TIER01_2026-12-29.md",
+        "docs/research/discovery/A143_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A143_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a143_redundancy.py",
+        "docs/research/discovery/tools/a143_tier01.py"
       ],
       "children": [
         "CONVERT-143",
         "Q-BINGO"
       ],
       "created_at": "2026-12-28T13:32:41+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:44:37+00:00"
     },
     "A144": {
       "id": "A144",
@@ -31534,6 +31538,18 @@
       "node": "A142",
       "action": "update",
       "detail": "status=blocked; Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1595000001-1595001000 (stream 1595100001+i): unreached 0, bag<20 2, no_long 9"
+    },
+    {
+      "at": "2026-12-30T03:41:58+00:00",
+      "node": "A143",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:44:37+00:00",
+      "node": "A143",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: fresh census 45/1000 redundancy opportunities (trigger >=20; prior 39), policy root"
     }
   ]
 }
