@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-29T21:46:21+00:00",
+  "updated_at": "2026-12-30T00:40:05+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1421,16 +1421,23 @@
       "kind": "experiment",
       "title": "Edge migration",
       "area": "early_midgame_eval",
-      "status": "running",
+      "status": "fail",
       "hypothesis": "mitsake/scrabble_native/src/board.rs + scrabble_native/src/evaluate.rs — Forecast when growth along a flank will release outer premium rows.",
       "branch_reason": "E02 isolated a one-reply board change. Model persistent geometric constraints on both players without a same-rack residual.",
       "gate": "Fresh disjoint local development vs frozen control, better outer-row score forecasts and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Outer-flank ridge on 300 fresh games; calib MAE 29.897 vs 30.152 (marginal PASS). 60 roots/16 eval worlds: candidate spread -24.864 vs native -24.555 (-.308 CI [-3.468,+2.941]) and static -23.184 (-1.679 CI [-3.927,-.070]); spread gates failed. MP .4099/.4151/.4042. No integration/panel; closed.",
+      "summary": "Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +2.941 CI [-7.847,+13.375] FAIL lower>0 (primary gate); delta MP +0.015625 PASS mean>0; activation 622/2525=24.6%; all clusters valid, clocks clean, arms differ only in flag. Node closed fail; candidate stays default-off.",
       "artifacts": [
+        "docs/research/discovery/A133_CLOSEOUT_2026-12-30.md",
         "docs/research/discovery/A133_EDGE_2026-12-28.md",
         "docs/research/discovery/A133_EDGE_PREREG_2026-12-28.md",
         "docs/research/discovery/A133_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A133_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A133_RESULT_2026-12-30.json",
+        "docs/research/discovery/A133_TIER01_2026-12-29.md",
+        "docs/research/discovery/A133_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A133_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/A133_TIER2_PREREG_2026-12-29.md",
+        "docs/research/discovery/A133_TIER2_RESULTS_2026-12-29.json",
         "docs/research/discovery/A133_TRAINING_EVIDENCE_2026-12-28.json",
         "docs/research/discovery/tools/a133_edge.py"
       ],
@@ -1438,7 +1445,8 @@
         "SPACE-133"
       ],
       "created_at": "2026-12-28T13:32:39+00:00",
-      "updated_at": "2026-12-29T21:46:21+00:00"
+      "updated_at": "2026-12-30T00:40:05+00:00",
+      "tier": 2
     },
     "A134": {
       "id": "A134",
@@ -31372,6 +31380,12 @@
       "node": "A133",
       "action": "update",
       "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T00:40:05+00:00",
+      "node": "A133",
+      "action": "update",
+      "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +2.941 CI [-7.847,+13.375] FAIL lower>0 (primary gate); delta MP +0.015625"
     }
   ]
 }
