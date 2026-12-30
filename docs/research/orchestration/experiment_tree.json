@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:40:39+00:00",
+  "updated_at": "2026-12-30T03:41:46+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1691,21 +1691,25 @@
       "kind": "experiment",
       "title": "Nine-plus extensions",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "blocked",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Detect full-rack conversions spanning multiple existing letters across separated islands.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, higher long conversion points and nonnegative MP, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000 fresh static prefixes: 2 nine-plus full-rack extension opportunities (0.2%) vs >=20 trigger; 990 no long, 7 bag<20, 1 no two feasible. Closed opportunity-infeasible; no conversion test/integration/panel.",
+      "summary": "Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1595000001-1595001000 (stream 1595100001+i): unreached 0, bag<20 2, no_long 983, no_two_feasible 9, opportunities 6 (0.6%) vs >=20 trigger (prior census 2/1000). Decision blocked_tier0_opportunity_infeasible per frozen trigger; contingent Tier 1 not written; no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A142_LONG_2026-12-28.md",
         "docs/research/discovery/A142_LONG_CENSUS_2026-12-28.json",
-        "docs/research/discovery/A142_LONG_CENSUS_PREREG_2026-12-28.md"
+        "docs/research/discovery/A142_LONG_CENSUS_PREREG_2026-12-28.md",
+        "docs/research/discovery/A142_TIER01_2026-12-29.md",
+        "docs/research/discovery/A142_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A142_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a142_tier01.py"
       ],
       "children": [
         "CONVERT-142"
       ],
       "created_at": "2026-12-28T13:32:41+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:41:46+00:00"
     },
     "A143": {
       "id": "A143",
@@ -31518,6 +31522,18 @@
       "node": "A141",
       "action": "update",
       "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +1.4625 CI [-11.3875,+14.41875] FAIL lower>0 (primary gate); delta MP +0.0"
+    },
+    {
+      "at": "2026-12-30T03:40:52+00:00",
+      "node": "A142",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:41:46+00:00",
+      "node": "A142",
+      "action": "update",
+      "detail": "status=blocked; Tier 0 only (tiered protocol; no Tier 1/2, no integration). Fresh 1000-game census 1595000001-1595001000 (stream 1595100001+i): unreached 0, bag<20 2, no_long 9"
     }
   ]
 }
