@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:17:55+00:00",
+  "updated_at": "2026-12-30T05:20:13+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2334,22 +2334,26 @@
       "kind": "experiment",
       "title": "Anchor reservation",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/search.rs + scrabble_engine/evaluate.py — Measure future gain from leaving an existing scarce premium entry unused while recycling surplus letters elsewhere.",
       "branch_reason": "E01 measured realized refill score. Test deliberate multi-move commitments with public opponent interference and an abandonment option.",
       "gate": "Fresh disjoint local development vs frozen control, higher eventual anchor surplus and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Premium-anchor reservation selector on 60 fresh roots/16 eval worlds: anchor surplus 43.892 vs control 45.556 (-1.665 CI [-3.065,-.409], FAIL); spread -25.449 vs native -23.085 and control -24.689; MP .42708/.43438/.42865. All gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1720000001-1720000256), activation 100%, switches 65/120=54.2%, select 1.2ms mean/max 3.0ms (deterministic selector), 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -3.134 CI [-6.540,+0.298] (CI upper below +2.0 MEME: prune trigger fired), delta vs control -3.139 CI [-6.370,+0.054], delta MP -0.01328, anchor-surplus delta -2.578 CI [-3.963,-1.341] (entirely negative: prune trigger fired), Q25 delta -1.734. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A165_ANCHOR_2026-12-28.md",
         "docs/research/discovery/A165_ANCHOR_PREREG_2026-12-28.md",
         "docs/research/discovery/A165_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a165_anchor.py"
+        "docs/research/discovery/A165_TIER01_2026-12-29.md",
+        "docs/research/discovery/A165_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A165_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a165_anchor.py",
+        "docs/research/discovery/tools/a165_tier01.py"
       ],
       "children": [
         "PLAN-165"
       ],
       "created_at": "2026-12-28T13:33:34+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:20:13+00:00"
     },
     "A166": {
       "id": "A166",
@@ -31886,6 +31890,18 @@
       "node": "A164",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1715000001-1715000228), activation 100%, switches 65/120=54.2%"
+    },
+    {
+      "at": "2026-12-30T05:18:12+00:00",
+      "node": "A165",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:20:13+00:00",
+      "node": "A165",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1720000001-1720000256), activation 100%, switches 65/120=54.2%"
     }
   ]
 }
