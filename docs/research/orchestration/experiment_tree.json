@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:56:32+00:00",
+  "updated_at": "2026-12-30T04:08:37+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1892,24 +1892,28 @@
       "kind": "experiment",
       "title": "Bingo score dispersion",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Choose between safe moderate and rare premium bingos by integrating score mass across the game win curve.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, lower win calibration error and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Win/tie ridge on 300 fresh games; calib Brier .16641 vs .18356 (PASS). 60 roots/16 eval worlds: MP .4979 vs native .5115 (-.0135 CI [-.0391,+.0115]) and control .5172; spread .941 vs native 3.642. MP gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1630000003-1630000225), activation 100%, switches 66/120=55.0%, select 381ms mean/max 1211ms, 0 slow roots. Calibration win/tie Brier delta -0.02084 CI [-0.02439,-0.01738] PASS. Tier1 (16 eval worlds/root): delta spread cand-native -0.326 CI [-3.544,+2.936] (below +2.0 MEME leg), delta vs control -0.894 CI [-3.545,+1.698], delta MP -0.00208, next2 delta -2.010 CI [-3.345,-0.716] (entirely negative: prune trigger fired), Q25 delta -2.781. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1. (First launch discarded pre-outcome on undefined control-weights variable; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A149_DISPERSION_2026-12-28.md",
         "docs/research/discovery/A149_DISPERSION_PREREG_2026-12-28.md",
         "docs/research/discovery/A149_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A149_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A149_TIER01_2026-12-29.md",
+        "docs/research/discovery/A149_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A149_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A149_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a149_dispersion.py"
+        "docs/research/discovery/tools/a149_dispersion.py",
+        "docs/research/discovery/tools/a149_tier01.py"
       ],
       "children": [
         "CONVERT-149"
       ],
       "created_at": "2026-12-28T13:32:43+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:08:37+00:00"
     },
     "A150": {
       "id": "A150",
@@ -31630,6 +31634,18 @@
       "node": "A148",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1625000002-1625000235), activation 100%, switches 63/120=52.5%"
+    },
+    {
+      "at": "2026-12-30T03:56:45+00:00",
+      "node": "A149",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:08:37+00:00",
+      "node": "A149",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1630000003-1630000225), activation 100%, switches 66/120=55.0%"
     }
   ]
 }
