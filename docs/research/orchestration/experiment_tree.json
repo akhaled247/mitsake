@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:06:11+00:00",
+  "updated_at": "2026-12-30T06:17:36+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2671,24 +2671,28 @@
       "kind": "experiment",
       "title": "Draw shock covariance",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Account for anticorrelation between own and rival scoring from competition for finite scarce tiles.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, better differential variance estimates and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Phase-conditioned own/rival future scoring covariance (300 train games) on 120 calib games: Gaussian NLL 5.75537 vs independent-variance control 5.77920 (PASS); mean var 5672 vs 7139. 60 roots/16 eval worlds: MP .46875 vs native .48073 (-.01198 CI [-.04271,+.01667]) and control .47500; spread -6.755 vs native -3.567. MP gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1775000001-1775000250), activation 100%, switches 70/120=58.3%, select 149ms mean/max 560ms, 0 slow roots. Calibration Gaussian NLL delta -0.01943 CI [-0.04338,+0.00625] (passes on points per preregistered leg; CI crosses zero). Tier1 (16 eval worlds/root): delta spread cand-native -1.108 CI [-4.742,+2.420] (below +2.0 MEME leg), delta vs control -3.145 CI [-6.781,+0.529], delta MP 0.00000 (fails strict >0 promotion leg), next2 delta -5.234 CI [-7.074,-3.390] (entirely negative: prune trigger fired), Q25 delta -4.719. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1. (Two pre-outcome tool defects caught and fixed; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A177_COVARIANCE_2026-12-28.md",
         "docs/research/discovery/A177_COVARIANCE_PREREG_2026-12-28.md",
         "docs/research/discovery/A177_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A177_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A177_TIER01_2026-12-29.md",
+        "docs/research/discovery/A177_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A177_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A177_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a177_covariance.py"
+        "docs/research/discovery/tools/a177_covariance.py",
+        "docs/research/discovery/tools/a177_tier01.py"
       ],
       "children": [
         "RISK-177"
       ],
       "created_at": "2026-12-28T13:33:37+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:17:36+00:00"
     },
     "A178": {
       "id": "A178",
@@ -32078,6 +32082,18 @@
       "node": "A176",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1770000003-1770000257), activation 100%, switches 74/120=61.7%"
+    },
+    {
+      "at": "2026-12-30T06:06:24+00:00",
+      "node": "A177",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:17:36+00:00",
+      "node": "A177",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1775000001-1775000250), activation 100%, switches 70/120=58.3%"
     }
   ]
 }
