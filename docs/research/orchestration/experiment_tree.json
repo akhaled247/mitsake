@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:34:12+00:00",
+  "updated_at": "2026-12-30T05:37:10+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2526,24 +2526,28 @@
       "kind": "experiment",
       "title": "State-dependent volatility",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Predict remaining score variance from open premiums and tile distribution instead of bag size alone.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, better interval coverage and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: State-dependent volatility model (300 train games) on 120 calib games: 80% coverage .86918 vs control .86373, coverage error .06918 vs .06373 (FAIL); mean width 210.18 vs 207.77. 60 roots/16 eval worlds: MP .39740 vs native .43438 (-.03698 CI [-.06823,-.00677]) and control .42969; spread -19.601 vs native -12.295. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1755000002-1755000273), activation 100%, switches 72/120=60.0%, select 180ms mean/max 581ms, 0 slow roots. Calibration: per-game coverage-error delta -0.00270 CI [-0.01086,+0.00511] (passes on points per preregistered leg; overall coverage error candidate 0.01225 vs control 0.00466 worse). Tier1 (16 eval worlds/root): delta spread cand-native -0.345 CI [-3.578,+2.830] (below +2.0 MEME leg), delta vs control -0.784 CI [-4.323,+2.729], delta MP +0.00339, next2 delta -4.702 CI [-6.738,-2.805] (entirely negative: prune trigger fired), Q25 delta -4.672. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A172_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A172_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A172_TIER01_2026-12-29.md",
+        "docs/research/discovery/A172_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A172_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A172_TRAINING_EVIDENCE_2026-12-28.json",
         "docs/research/discovery/A172_VOLATILITY_2026-12-28.md",
         "docs/research/discovery/A172_VOLATILITY_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/a172_tier01.py",
         "docs/research/discovery/tools/a172_volatility.py"
       ],
       "children": [
         "RISK-172"
       ],
       "created_at": "2026-12-28T13:33:35+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:37:10+00:00"
     },
     "A173": {
       "id": "A173",
@@ -31998,6 +32002,18 @@
       "node": "A171",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1750000003-1750000276), activation 100%, switches 85/120=70.8%"
+    },
+    {
+      "at": "2026-12-30T05:34:24+00:00",
+      "node": "A172",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:37:10+00:00",
+      "node": "A172",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1755000002-1755000273), activation 100%, switches 72/120=60.0%"
     }
   ]
 }
