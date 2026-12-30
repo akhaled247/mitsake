@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T06:17:36+00:00",
+  "updated_at": "2026-12-30T06:38:58+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2700,24 +2700,28 @@
       "kind": "experiment",
       "title": "Risk of reply collapse",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_engine/winprob_calibration.py + scrabble_native/src/search.rs — Model large adverse swing followed by poor recovery as a joint event when leading.",
       "branch_reason": "E03 targeted a guard boundary. Optimize full action utilities for outcome under score and phase uncertainty with frozen guard.",
       "gate": "Fresh disjoint local development vs frozen control, fewer lost leads and positive MP, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Reply-collapse risk model (300 train games, 1863 leading states) on 120 calib games Brier .16373. 60 fresh leading roots/16 eval worlds: lost-lead rate .23958 vs control .24583 (PASS) and native .23438; MP .76250 vs native .76719 (-.00469 CI [-.02292,+.01146]) and control .75625; spread +59.086 vs native +59.603. Lost-lead gate passed; MP gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh leading roots (1785000009-1785001211), activation 100%, switches 44/120=36.7%, select 177ms mean/max 857ms, 0 slow roots. Calibration collapse Brier delta -0.01625 CI [-0.02504,-0.00765] PASS. Tier1 (16 eval worlds/root): delta spread cand-native +0.434 CI [-2.752,+3.681] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.802 CI [-0.617,+2.511], delta MP +0.00443, lost-lead delta -0.00573 CI [-0.01302,+0.00104], Q25 delta 0.000. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way. (Two pre-outcome tool defects caught and fixed; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A178_COLLAPSE_2026-12-28.md",
         "docs/research/discovery/A178_COLLAPSE_PREREG_2026-12-28.md",
         "docs/research/discovery/A178_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A178_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A178_TIER01_2026-12-29.md",
+        "docs/research/discovery/A178_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A178_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A178_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a178_collapse.py"
+        "docs/research/discovery/tools/a178_collapse.py",
+        "docs/research/discovery/tools/a178_tier01.py"
       ],
       "children": [
         "RISK-178"
       ],
       "created_at": "2026-12-28T13:33:38+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T06:38:58+00:00"
     },
     "A179": {
       "id": "A179",
@@ -32094,6 +32098,18 @@
       "node": "A177",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1775000001-1775000250), activation 100%, switches 70/120=58.3%"
+    },
+    {
+      "at": "2026-12-30T06:17:48+00:00",
+      "node": "A178",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T06:38:58+00:00",
+      "node": "A178",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh leading roots (1785000009-1785001211), activation 100%, switches 44/1"
     }
   ]
 }
