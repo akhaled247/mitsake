@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:39:44+00:00",
+  "updated_at": "2026-12-30T07:54:33+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5114,23 +5114,27 @@
       "kind": "experiment",
       "title": "Recover downside and upside separately from score quantiles",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when similar predicted means but unequal room for a comeback. Fit monotone remaining-margin quantiles conditional on leave and lane count. Integrate across the actual winning threshold with half tie credit.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that crossing quantiles or sparse tails can manufacture reversals.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Reduce ranked distribution loss 3% vs a common shape shifted by mean. Require F for transfer. Retain A103 gate. Fresh disjoint local development vs frozen control, lower held-out CRPS and positive MP delta, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Remaining-margin monotone quantile model (300 randomized games) on 120 fresh calib games: CRPS .52144 vs control .49934 (+.02210 CI [-.01429,+.06030], FAIL lower); vs common-shape .43901 relative -0.209% (FAIL 3%); transfer F -0.845 (FAIL >0). Frozen root band 1230200001-1230200080 yielded 44/80 valid roots so policy stage not evaluated; band not extended. Closed fail.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1835000001-1835000255 via wider predeclared scan band), activation 100%, switches 69/120=57.5% vs native (1/120 vs baseline control), select 338ms mean/max 2393ms (12-world quantile selection, 4 workers), 0 slow roots. Calibration: per-game CRPS delta +0.00641 CI [-0.03395,+0.04799] (fails promotion leg on points; pooled CRPS candidate 42.51487 vs baseline 42.50847, common-shape 42.32689; rel vs common -0.444%, transfer F +0.275 descriptive). Tier1 (16 eval worlds/root): delta spread cand-native -1.149 CI [-4.583,+2.336] (below +2.0 MEME leg, CI upper above MEME so not futile), delta vs baseline +0.235, delta MP -0.00130, regret delta -0.00104 CI [-0.00313,0.000], Q25 delta 0.000. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way. (Pre-outcome timing + inherited baseline-feature dimension defects fixed; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/VALUE103_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/VALUE103_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/VALUE103_QUANTILE_2026-12-28.md",
         "docs/research/discovery/VALUE103_QUANTILE_PREREG_2026-12-28.md",
         "docs/research/discovery/VALUE103_QUANTILE_WEIGHTS_2026-12-28.json",
+        "docs/research/discovery/VALUE103_TIER01_2026-12-29.md",
+        "docs/research/discovery/VALUE103_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE103_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/VALUE103_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/value103_quantile.py"
+        "docs/research/discovery/tools/value103_quantile.py",
+        "docs/research/discovery/tools/value103_tier01.py"
       ],
       "children": [],
       "created_at": "2026-12-28T14:04:55+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:54:33+00:00"
     },
     "VALUE-104": {
       "id": "VALUE-104",
@@ -32318,6 +32322,18 @@
       "node": "VALUE-102",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1830000001-1830000123), activation 100%, switches 31/120=25.8%"
+    },
+    {
+      "at": "2026-12-30T07:39:55+00:00",
+      "node": "VALUE-103",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:54:33+00:00",
+      "node": "VALUE-103",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1835000001-1835000255 via wider predeclared scan band), activa"
     }
   ]
 }
