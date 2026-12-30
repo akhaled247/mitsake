@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T03:47:28+00:00",
+  "updated_at": "2026-12-30T03:50:47+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1777,11 +1777,11 @@
       "kind": "experiment",
       "title": "Stem incubation",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/movegen.rs + scrabble_native/src/search.rs — Use optimal stopping for retaining a six-tile stem across failed one-tile fishing attempts.",
       "branch_reason": "E04 counted a binary bingo minus rack prior. Test conversion economics and contested routes on coherent without-replacement deals.",
       "gate": "Fresh disjoint local development vs frozen control, higher net fishing return and spread up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Census 1000: 22 one-tile fishing opportunities (>=20). Ridge on 300 fresh games/calib: MAE 17.473 vs 18.080 (PASS). 22 roots/16 eval worlds: spread -8.213 vs native -18.872 (+10.659 CI [+.455,+22.480]) and static -11.906 passed, but fishing return 90.591 vs 92.375 (FAIL >=control); MP .4517/.4347/.4148. Fishing-return gate failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: fresh census 23/1000 fishing opportunities (trigger >=20; prior 22), policy roots 60 (1610300022-1610304347), activation 100%, switches 27/60=45.0%, select 500ms mean/max 1395ms, 0 slow roots. Calibration next-score MAE delta -0.756 CI [-1.097,-0.414] PASS. Tier1 (16 eval worlds/root): delta spread cand-native +0.338 CI [-3.833,+4.501] (below +2.0 MEME leg), delta vs control -0.964 CI [-3.991,+2.096], delta MP +0.00365, fishing return (next2) delta -2.841 CI [-5.016,-1.001] (entirely negative: prune trigger fired), Q25 delta -0.594. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A145_FISH_2026-12-28.md",
         "docs/research/discovery/A145_FISH_CENSUS_2026-12-28.json",
@@ -1789,13 +1789,17 @@
         "docs/research/discovery/A145_FISH_FOLLOWUP_PREREG_2026-12-28.md",
         "docs/research/discovery/A145_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A145_MODEL_FREEZE_2026-12-28.json",
-        "docs/research/discovery/tools/a145_fish.py"
+        "docs/research/discovery/A145_TIER01_2026-12-29.md",
+        "docs/research/discovery/A145_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A145_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a145_fish.py",
+        "docs/research/discovery/tools/a145_tier01.py"
       ],
       "children": [
         "CONVERT-145"
       ],
       "created_at": "2026-12-28T13:32:41+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T03:50:47+00:00"
     },
     "A146": {
       "id": "A146",
@@ -31566,6 +31570,18 @@
       "node": "A144",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1608000003-1608000250), activation 100%, switches 70/120=58.3%"
+    },
+    {
+      "at": "2026-12-30T03:47:41+00:00",
+      "node": "A145",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T03:50:47+00:00",
+      "node": "A145",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: fresh census 23/1000 fishing opportunities (trigger >=20; prior 22), policy roots 6"
     }
   ]
 }
