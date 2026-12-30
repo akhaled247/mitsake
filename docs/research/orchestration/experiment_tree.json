@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T00:42:22+00:00",
+  "updated_at": "2026-12-30T00:44:34+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -1483,24 +1483,28 @@
       "kind": "experiment",
       "title": "Isolated pocket reopening",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/board.rs + scrabble_native/src/evaluate.rs — Value placements bridging enclosed holes to live anchors for short cross plays.",
       "branch_reason": "E02 isolated a one-reply board change. Model persistent geometric constraints on both players without a same-rack residual.",
       "gate": "Fresh disjoint local development vs frozen control, higher pocket points and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Pocket proxy ridge on 300 fresh games; calib MAE 17.307 vs control 17.277 (FAIL). 60 roots/16 eval worlds: spread -13.606 vs native -15.249 (+1.643 CI [-3.079,+6.397]) and static -11.700 (-1.906 CI [-4.183,-.201]); next2 points 83.690 vs 84.993 (FAIL); MP .4458/.4484/.4339. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1562000003-1562000243), activation 100%, switches 54/120=45.0%, select 412ms mean/max 1369ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +2.282 CI [-0.386,+4.943] (passes MEME point leg), delta vs control -0.567 CI [-2.196,+1.004], delta MP -0.00182, next2 delta -0.743 CI [-1.501,-0.075] (CI upper <0 futility/harm trigger; Q25 delta -0.516). Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A135_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A135_MODEL_FREEZE_2026-12-28.json",
         "docs/research/discovery/A135_POCKET_2026-12-28.md",
         "docs/research/discovery/A135_POCKET_PREREG_2026-12-28.md",
+        "docs/research/discovery/A135_TIER01_2026-12-29.md",
+        "docs/research/discovery/A135_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A135_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A135_TRAINING_EVIDENCE_2026-12-28.json",
-        "docs/research/discovery/tools/a135_pocket.py"
+        "docs/research/discovery/tools/a135_pocket.py",
+        "docs/research/discovery/tools/a135_tier01.py"
       ],
       "children": [
         "SPACE-135"
       ],
       "created_at": "2026-12-28T13:32:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T00:44:34+00:00"
     },
     "A136": {
       "id": "A136",
@@ -31402,6 +31406,18 @@
       "node": "A134",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1555000003-1555000241), activation 100%, switches 77/120=64.2%"
+    },
+    {
+      "at": "2026-12-30T00:42:36+00:00",
+      "node": "A135",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T00:44:34+00:00",
+      "node": "A135",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1562000003-1562000243), activation 100%, switches 54/120=45.0%"
     }
   ]
 }
