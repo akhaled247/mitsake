@@ -1,0 +1,68 @@
+{
+  "schema": "mitsake-a189-tier01/v1",
+  "experiment": "A189",
+  "tier": "Tier 0 + Tier 1",
+  "decision": "inconclusive_stop",
+  "tier0": {
+    "valid_roots": 120,
+    "required_roots": 120,
+    "root_seed_min": 1820000002,
+    "root_seed_max": 1820000209,
+    "activation_rate": 1.0,
+    "switches_vs_native": 38,
+    "switch_rate_vs_native": 0.31666666666666665,
+    "select_ms_mean": 0.13413828952858844,
+    "select_ms_max": 0.3019999712705612,
+    "slow_roots_gt_4500ms": 0,
+    "slow_fraction": 0.0,
+    "pass": true
+  },
+  "calibration": {
+    "games": 120,
+    "rows": 1204,
+    "brier_candidate": 0.0747047691916612,
+    "brier_control": 0.07447394539376677,
+    "brier_delta_per_game_mean": 0.00024477362481884575,
+    "brier_delta_ci95": [
+      -0.00017289129083541548,
+      0.0006609951729890775
+    ]
+  },
+  "policy_roots": 120,
+  "eval_spread_candidate": -9.127604166666666,
+  "eval_spread_control": -9.394791666666666,
+  "eval_spread_native": -10.729166666666666,
+  "delta_spread_candidate_minus_native": 1.6015625,
+  "delta_spread_native_ci95": [
+    -1.330234375,
+    4.644374999999991
+  ],
+  "delta_spread_candidate_minus_control": 0.2671875,
+  "delta_spread_control_ci95": [
+    0.0,
+    0.8015625
+  ],
+  "eval_mp_candidate": 0.465625,
+  "eval_mp_control": 0.465625,
+  "eval_mp_native": 0.45,
+  "delta_mp_candidate_minus_native": 0.015625,
+  "delta_mp_ci95": [
+    -0.0010416666666666667,
+    0.03411458333333333
+  ],
+  "correction_candidate": -0.00505231793773089,
+  "correction_control": -0.00518095839961265,
+  "correction_delta_candidate_minus_control": 0.0001286404618817606,
+  "correction_delta_ci95": [
+    0.0,
+    0.0003859213856452819
+  ],
+  "correction_q25_candidate": -0.009987422199941408,
+  "correction_q25_control": -0.010260947557917177,
+  "correction_q25_delta": 0.000273525357975769,
+  "switches_vs_control": 1,
+  "meme_spread": 2.0,
+  "promote_rule": "Tier0 pass AND brier_delta mean < 0 AND delta_spread_native mean >= +2.0 AND delta_spread_control mean > 0 AND delta_mp_native mean > 0 AND correction_delta mean >= 0 AND lower_quartile_correction delta >= 0",
+  "prune_rule": "Tier0 fail OR brier_delta CI lower > 0 OR delta_spread_native CI upper < +2.0 OR delta_spread_control CI upper < 0 OR delta_mp_native CI upper < 0 OR correction_delta CI upper < 0",
+  "elapsed_seconds": 51.66
+}

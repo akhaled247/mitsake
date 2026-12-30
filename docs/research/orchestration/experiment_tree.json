@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:30:06+00:00",
+  "updated_at": "2026-12-30T07:32:20+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -3011,22 +3011,26 @@
       "kind": "experiment",
       "title": "Complementary draw covariance",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/klv2_reader.py — Reprice leave interactions under exact joint draw probabilities for multiple needed letter types.",
       "branch_reason": "E04 retained the leave baseline. Test explicit tile opportunity costs within the baseline, independent of access bonuses.",
       "gate": "Fresh disjoint local development vs frozen control, lower joint completion value error and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Joint draw-probability correction on 120 calib games (1212 joint rows): exact Brier .08457 vs independent .08434 (FAIL lower). 60 roots/16 eval worlds: spread -22.116 vs native -25.915 (+3.799 CI [-.114,+7.831], CI fail) and control -21.797; MP .39635/.39479/.38438; switches 1 vs control, 22 vs native. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1820000002-1820000209), activation 100%, switches 38/120=31.7% vs native (1/120 vs control), select 0.13ms mean/max 0.30ms (deterministic correction loop), 0 slow roots. Calibration: per-game Brier delta +0.000245 CI [-0.000173,+0.000661] (fails promotion leg on points; pooled Brier exact 0.074705 vs independent 0.074474 worse). Tier1 (16 eval worlds/root): delta spread cand-native +1.602 CI [-1.330,+4.644] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.267 CI [0.000,+0.802], delta MP +0.01563, correction delta +0.000129 CI [0.000,+0.000386], Q25 delta +0.000274. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way. (Pre-outcome logging defect caught and fixed; corrected rerun committed.)",
       "artifacts": [
         "docs/research/discovery/A189_COVDRAW_2026-12-28.md",
         "docs/research/discovery/A189_COVDRAW_PREREG_2026-12-28.md",
         "docs/research/discovery/A189_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a189_covdraw.py"
+        "docs/research/discovery/A189_TIER01_2026-12-29.md",
+        "docs/research/discovery/A189_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A189_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a189_covdraw.py",
+        "docs/research/discovery/tools/a189_tier01.py"
       ],
       "children": [
         "PRICE-189"
       ],
       "created_at": "2026-12-28T13:33:40+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:32:20+00:00"
     },
     "A190": {
       "id": "A190",
@@ -32270,6 +32274,18 @@
       "node": "A188",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1815000001-1815000242), activation 100%, switches 39/120=32.5%"
+    },
+    {
+      "at": "2026-12-30T07:30:19+00:00",
+      "node": "A189",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:32:20+00:00",
+      "node": "A189",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1820000002-1820000209), activation 100%, switches 38/120=31.7%"
     }
   ]
 }
