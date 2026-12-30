@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T10:37:59+00:00",
+  "updated_at": "2026-12-30T10:45:22+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5234,22 +5234,26 @@
       "kind": "experiment",
       "title": "Teach rankings only where two continuation policies agree",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when shallow and high-budget rankings disagree. Collect public teacher pair orders under guarded and reply-aware policies. Distill only agreeing pairs, abstain elsewhere and compare to indiscriminate imitation.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that easy agreements can inflate accuracy without changing close decisions.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Gain 5 percentage points in held-out pair accuracy at >=30% coverage. Require F for transfer. Retain A107 gate. Fresh disjoint local development vs frozen control, held-out pair accuracy up and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Agreeing-teacher pair distillation on 40 fresh roots (20 train/20 transfer, 8 worlds): held-out coverage .730 (PASS >=.30); candidate pair accuracy .5662 vs control .5616 (gain +0.46pp, FAIL >=5pp); transfer F 1.0187 (PASS); accuracy >.5 (PASS). Only accuracy-gain gate failed; no policy stage/integration; closed fail.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh policy roots (1855000001-1855000260), activation 100%, switches 49/120=40.8% vs native (9/120 vs indiscriminate control), select 3.48ms mean/max 8.97ms (deterministic feature argmax), 0 slow roots. Calibration (120 roots, 60 train/60 test): per-root pair-accuracy delta +0.00251 CI [-0.02925,+0.03068] (pooled gain -0.157pp; coverage 0.7078, transfer F 0.9935 descriptive). Tier1 (16 eval worlds/root): delta spread cand-native +0.419 CI [-2.086,+2.864] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +0.527, delta MP +0.00469, regret delta 0.000 CI [-0.00781,+0.00703]. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/VALUE107_DISTILL_2026-12-28.md",
         "docs/research/discovery/VALUE107_DISTILL_PREREG_2026-12-28.md",
         "docs/research/discovery/VALUE107_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/value107_distill.py"
+        "docs/research/discovery/VALUE107_TIER01_2026-12-29.md",
+        "docs/research/discovery/VALUE107_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE107_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/value107_distill.py",
+        "docs/research/discovery/tools/value107_tier01.py"
       ],
       "children": [
         "PANELIST"
       ],
       "created_at": "2026-12-28T14:04:56+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T10:45:22+00:00"
     },
     "VALUE-108": {
       "id": "VALUE-108",
@@ -32386,6 +32390,18 @@
       "node": "VALUE-106",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1850000002-1850000245), activation 100%, switches 51/120=42.5%"
+    },
+    {
+      "at": "2026-12-30T10:38:12+00:00",
+      "node": "VALUE-107",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T10:45:22+00:00",
+      "node": "VALUE-107",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh policy roots (1855000001-1855000260), activation 100%, switches 49/12"
     }
   ]
 }
