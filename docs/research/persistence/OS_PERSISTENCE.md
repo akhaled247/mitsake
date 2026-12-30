@@ -1,7 +1,7 @@
 # Operating-system persistence plan (Windows 11 Pro)
 
 Inspection 2026-12-26: OS Windows 11 Pro (10.0.26200). OpenCode v2.6.7 background
-service runs at `http://127.0.0.1:28894` (localhost only; do not expose publicly).
+service runs at `http://127.0.0.1:28895` (localhost only; do not expose publicly).
 No scheduled task matches `*opencode*`; OpenCode service did not auto-start after
 machine restart in current setup. Sleep/power settings were not inspected/modified;
 do not change them without user authorization.
@@ -26,7 +26,7 @@ do not change them without user authorization.
 
 1. Ensure Node/OpenCode background service starts at logon via Task Scheduler:
    `opencode service start` (use full path
-   `C:\GitHub\opencode-free-setup\opencode.cmd`). Do not expose server publicly;
+   `C:\Users\abdul\AppData\Roaming\npm\opencode.cmd`). Do not expose server publicly;
    keep localhost.
 2. Create a Windows Task Scheduler task running the supervisor periodically
    (every 1 minute; lock prevents overlap) or persistent loop. Example (prepared,
@@ -81,8 +81,8 @@ Authorized activation performed:
   - Wrapper runs venv Python `supervisor.py` with:
     `--session ses_d4ffcf811ffexxDHtXQbn6hjwu --project-dir C:\GitHub\scrabble
     --action tick --act --resume-goal --allow-goal-resume --renew-goal-limits
-    --ensure-service --opencode-cmd C:\GitHub\opencode-free-setup\opencode.cmd
-    --opencode-config-dir C:\GitHub\opencode-free-setup\config`, then hourly
+    --ensure-service --opencode-cmd C:\Users\abdul\AppData\Roaming\npm\opencode.cmd
+    --opencode-config-dir C:\Users\abdul\.config\opencode`, then hourly
     `operations_report.py --write --min-interval-seconds 3600`; output appended to
     `docs/research/persistence/scheduler.log`. No secrets in task args.
   - Triggers: minute repetition (one-time start 2026-12-26 09:20, interval PT1M,

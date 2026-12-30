@@ -27,8 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_STATE_DIR = Path(__file__).resolve().parent
-DEFAULT_SERVICE = Path(os.environ.get("OPENCODE_SERVICE_JSON", r"C:\GitHub\opencode-free-setup\state\opencode\service.json"))
-DEFAULT_DB = Path(os.environ.get("OPENCODE_DB", r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db"))
+DEFAULT_SERVICE = Path(os.environ.get("OPENCODE_SERVICE_JSON", str(Path.home() / ".local" / "state" / "opencode" / "service.json")))
+DEFAULT_DB = Path(os.environ.get("OPENCODE_DB", str(Path.home() / ".local" / "share" / "opencode" / "opencode.db")))
 DEFAULT_CHECKPOINT = ROOT / "docs" / "research" / "SESSION_CHECKPOINT.md"
 CONTROL_FILE = "USER_CONTROL.json"
 STATE_FILE = "EXECUTION_STATE.json"
@@ -695,8 +695,8 @@ def main():
     ap.add_argument("--allow-goal-resume", action="store_true", help="second explicit gate for goal resume command")
     ap.add_argument("--renew-goal-limits", action="store_true", help="allow safe /goal resume renewal for paused round-limit goals")
     ap.add_argument("--ensure-service", action="store_true", help="start OpenCode background service if local API unavailable")
-    ap.add_argument("--opencode-cmd", default=r"C:\GitHub\opencode-free-setup\opencode.cmd")
-    ap.add_argument("--opencode-config-dir", default=r"C:\GitHub\opencode-free-setup\config")
+    ap.add_argument("--opencode-cmd", default=str(Path(os.environ.get("APPDATA", str(Path.home() / "AppData" / "Roaming"))) / "npm" / "opencode.cmd"))
+    ap.add_argument("--opencode-config-dir", default=str(Path.home() / ".config" / "opencode"))
     ap.add_argument("--service-wait-seconds", type=int, default=30)
     ap.add_argument("--interval", type=int, default=45)
     ap.add_argument("--max-ticks", type=int, default=0)

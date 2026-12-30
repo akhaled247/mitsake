@@ -26,7 +26,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT_DEFAULT = HERE.parents[2]
-DEFAULT_DB = Path(os.environ.get("OPENCODE_DB", r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db"))
+DEFAULT_DB = Path(os.environ.get("OPENCODE_DB", str(Path.home() / ".local" / "share" / "opencode" / "opencode.db")))
 DEFAULT_TREE = ROOT_DEFAULT / "docs/research/orchestration/experiment_tree.json"
 
 TOKEN_FIELDS = ("input", "output", "reasoning", "cache_read", "cache_write", "attended")

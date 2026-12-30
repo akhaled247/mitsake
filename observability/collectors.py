@@ -41,8 +41,8 @@ CHECKPOINT = RESEARCH_DIR / "SESSION_CHECKPOINT.md"
 HISTORY_BACKLOG = VAULT / "HYPOTHESIS_BACKLOG.md"
 NEGATIVE_RESULTS = RESEARCH_DIR / "NEGATIVE_RESULTS.md"
 CHAMPION_REGISTRY = VAULT / "CHAMPION_REGISTRY.md"
-OPENCODE_SERVICE = Path(os.environ.get("OBSERVABILITY_SERVICE_JSON", r"C:\GitHub\opencode-free-setup\state\opencode\service.json"))
-OPENCODE_DB = Path(os.environ.get("OBSERVABILITY_DB", r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db"))
+OPENCODE_SERVICE = Path(os.environ.get("OBSERVABILITY_SERVICE_JSON", str(Path.home() / ".local" / "state" / "opencode" / "service.json")))
+OPENCODE_DB = Path(os.environ.get("OBSERVABILITY_DB", str(Path.home() / ".local" / "share" / "opencode" / "opencode.db")))
 RUNTIME_DIR = Path(__file__).resolve().parent / "runtime"
 ALLOWANCE_HISTORY = RUNTIME_DIR / "allowance_history.jsonl"
 

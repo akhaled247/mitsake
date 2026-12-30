@@ -129,7 +129,10 @@ def apply_control_action(config, snap, action, control_path=None):
 
     if sid:
         if action == "all_go":
-            if goal_status == "paused" and prev_status in ("stopped", "finish_current", "paused"):
+            # "All go" is an explicit user instruction to resume a paused goal
+            # regardless of the previous USER_CONTROL status (e.g. after service
+            # migration when the control file was already active).
+            if goal_status == "paused":
                 st, resp = api("POST", f"/api/session/{sid}/command", {"name": "goal", "text": "resume"})
                 effects["goal_command"] = {"action": "resume", "status": st, "response": resp if st not in (200, 204, 205) else None}
         elif action == "finish_current":

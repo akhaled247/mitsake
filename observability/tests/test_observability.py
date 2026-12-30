@@ -1130,6 +1130,13 @@ class ControlActionTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertIn(("POST", "/api/session/ses_ctrl/command", {"name": "goal", "text": "resume"}), cfg.calls)
 
+    def test_all_go_resumes_paused_goal_even_when_control_was_active(self):
+        control, cfg, snap = self._setup("paused")
+        control.write_text(json.dumps({"status": "active", "reason": "previous migration"}), encoding="utf-8")
+        result = dash_server.apply_control_action(cfg, snap, "all_go", control_path=control)
+        self.assertEqual(json.loads(control.read_text())["status"], "active")
+        self.assertIn(("POST", "/api/session/ses_ctrl/command", {"name": "goal", "text": "resume"}), cfg.calls)
+
     def test_finish_current_pauses_active_goal_without_cancel(self):
         control, cfg, snap = self._setup("active")
         result = dash_server.apply_control_action(cfg, snap, "finish_current", control_path=control)

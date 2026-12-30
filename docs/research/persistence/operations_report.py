@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-DEFAULT_DB = Path(r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db")
+DEFAULT_DB = Path.home() / ".local" / "share" / "opencode" / "opencode.db"
 STATES = [
     "ACTIVE_RESEARCH", "WAITING_FOR_COMPUTATION", "READY_TO_CONTINUE", "COMPACTING",
     "RECOVERING", "WAITING_FOR_PROVIDER", "WAITING_FOR_QUOTA_RESET",

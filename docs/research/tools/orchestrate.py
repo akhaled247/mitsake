@@ -25,7 +25,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 ROOT_DEFAULT = HERE.parents[2]
 RESEARCH = HERE.parent
-DEFAULT_SERVICE = Path(os.environ.get("OPENCODE_SERVICE_JSON", r"C:\GitHub\opencode-free-setup\state\opencode\service.json"))
+DEFAULT_SERVICE = Path(os.environ.get("OPENCODE_SERVICE_JSON", str(Path.home() / ".local" / "state" / "opencode" / "service.json")))
 LOG_REL = "docs/research/orchestration/messages.jsonl"
 ROLES_REL = "docs/research/orchestration/roles.json"
 VALID_STATUSES = ("ack", "completed", "blocked", "failed")

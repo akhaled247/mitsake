@@ -1630,7 +1630,7 @@ def collect_resources(root: Path) -> dict[str, Any]:
 
 def collect_allowance_audit(root: Path, db_path: str | None = None, current_session: str | None = None,
                             context_json: dict[str, Any] | None = None) -> dict[str, Any]:
-    db = Path(db_path or os.environ.get("OBSERVABILITY_DB", r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db"))
+    db = Path(db_path or os.environ.get("OBSERVABILITY_DB", str(Path.home() / ".local" / "share" / "opencode" / "opencode.db")))
     current = current_session or os.environ.get("OPENCODE_SESSION_ID")
     main_id = None
     try:

@@ -9,7 +9,7 @@ and questions; DeepSeek records concise replies with artifact pointers.
 - Append-only audit log: `docs/research/orchestration/messages.jsonl`
 - CLI: `docs/research/tools/orchestrate.py`
 - Default developer session: `ses_d47d01ddfffeEXHWg4vEEtkNag` (rev2)
-- Local OpenCode service config: `C:\GitHub\opencode-free-setup\state\opencode\service.json` (override with `--service-json` or `OPENCODE_SERVICE_JSON`)
+- Local OpenCode service config: `C:\Users\abdul\.local\state\opencode\service.json` (override with `--service-json` or `OPENCODE_SERVICE_JSON`)
 - No LLM/network calls outside localhost; no extra dependencies.
 
 ## Astra: send and follow up
