@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:53:50+00:00",
+  "updated_at": "2026-12-30T04:55:39+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2253,22 +2253,26 @@
       "kind": "experiment",
       "title": "Two-stage premium ladder",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs + scrabble_engine/evaluate.py — Value building a cheap intermediate anchor to reach a currently inaccessible triple word.",
       "branch_reason": "E01 measured realized refill score. Test deliberate multi-move commitments with public opponent interference and an abandonment option.",
       "gate": "Fresh disjoint local development vs frozen control, higher ladder surplus net of concessions and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: TW-adjacency ladder selector on 60 fresh roots/16 eval worlds: net through reply -14.540 vs control -14.015 (delta -.525 CI [-1.042,-.122], FAIL); spread -35.999 vs native -30.235 and control -33.732; MP .35521 vs native .37969 (-.02448 CI [-.04792,-.00260]). Both gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1705000004-1705000241), activation 100%, switches 47/120=39.2%, select 0.04ms mean/max 0.42ms (deterministic selector), 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +1.089 CI [-1.452,+3.609] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control -0.567 CI [-1.655,+0.386], delta MP +0.00078, net-through-reply delta +0.095 CI [-0.234,+0.445], Q25 net delta +0.094. Decision inconclusive_stop per frozen rule: no promotion, no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A162_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A162_LADDER_2026-12-28.md",
         "docs/research/discovery/A162_LADDER_PREREG_2026-12-28.md",
-        "docs/research/discovery/tools/a162_ladder.py"
+        "docs/research/discovery/A162_TIER01_2026-12-29.md",
+        "docs/research/discovery/A162_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A162_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a162_ladder.py",
+        "docs/research/discovery/tools/a162_tier01.py"
       ],
       "children": [
         "PLAN-162"
       ],
       "created_at": "2026-12-28T13:33:34+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:55:39+00:00"
     },
     "A163": {
       "id": "A163",
@@ -31838,6 +31842,18 @@
       "node": "A161",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1700000004-1700000251), activation 100%, switches 78/120=65.0%"
+    },
+    {
+      "at": "2026-12-30T04:54:02+00:00",
+      "node": "A162",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:55:39+00:00",
+      "node": "A162",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1705000004-1705000241), activation 100%, switches 47/120=39.2%"
     }
   ]
 }
