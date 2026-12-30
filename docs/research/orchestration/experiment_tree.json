@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T07:14:35+00:00",
+  "updated_at": "2026-12-30T07:16:55+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2927,24 +2927,28 @@
       "kind": "experiment",
       "title": "Vowel substitution classes",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/evaluate.rs + scrabble_engine/klv2_reader.py — Treat interchangeable vowel roles as substitutes conditional on retained consonant structure.",
       "branch_reason": "E04 retained the leave baseline. Test explicit tile opportunity costs within the baseline, independent of access bonuses.",
       "gate": "Fresh disjoint local development vs frozen control, lower held-out ranking error and margin up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Vowel-class ridge vs full 28-letter control (300 train games) on 120 calib games: ranking error .47099 vs .47559 (PASS); MAE 17.765 vs 17.768. 60 roots/16 eval worlds: spread -4.466 vs native -6.720 (+2.254 CI [-.646,+5.478], CI fail) and control -3.140; MP .51198/.51094/.49635; switches 25/60. Ranking/native spread passed; CI failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1808000001-1808000259), activation 100%, switches 50/120=41.7%, select 180ms mean/max 915ms, 0 slow roots. Calibration: per-game ranking-error delta -0.00312 CI [-0.01671,+0.01064] (passes on points per preregistered leg; pooled ranking error candidate 0.45668 vs control 0.45381 worse). Tier1 (16 eval worlds/root): delta spread cand-native -2.914 CI [-6.233,+0.368] (CI upper below +2.0 MEME: prune trigger fired), delta vs control -0.098 CI [-2.207,+1.808], delta MP -0.00938, next2 delta -0.081 CI [-0.696,+0.492], Q25 delta 0.000. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A186_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/A186_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/A186_TIER01_2026-12-29.md",
+        "docs/research/discovery/A186_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A186_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/A186_TRAINING_EVIDENCE_2026-12-28.json",
         "docs/research/discovery/A186_VOWELS_2026-12-28.md",
         "docs/research/discovery/A186_VOWELS_PREREG_2026-12-28.md",
+        "docs/research/discovery/tools/a186_tier01.py",
         "docs/research/discovery/tools/a186_vowels.py"
       ],
       "children": [
         "PRICE-186"
       ],
       "created_at": "2026-12-28T13:33:39+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T07:16:55+00:00"
     },
     "A187": {
       "id": "A187",
@@ -32222,6 +32226,18 @@
       "node": "A185",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1805000001-1805000242), activation 100%, switches 50/120=41.7%"
+    },
+    {
+      "at": "2026-12-30T07:14:47+00:00",
+      "node": "A186",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T07:16:55+00:00",
+      "node": "A186",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1808000001-1808000259), activation 100%, switches 50/120=41.7%"
     }
   ]
 }
