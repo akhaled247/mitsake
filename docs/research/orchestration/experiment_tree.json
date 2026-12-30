@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T04:38:02+00:00",
+  "updated_at": "2026-12-30T04:40:43+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2088,22 +2088,26 @@
       "kind": "experiment",
       "title": "Board freeze exchange",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_engine/exchange_simulation.py + scrabble_engine/agents.py — Value passing board initiative without adding any anchors when ahead on a tight board.",
       "branch_reason": "E03 learned a guard on placements. Compare legal exchanges to actual play continuations with returned tiles handled under game rules.",
       "gate": "Fresh disjoint local development vs frozen control, smaller reply scores and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Board-freeze reset selector on 60 fresh roots (15 switched): reply candidate 41.318 vs control 41.182 (FAIL lower); MP candidate .42865 vs native .46927 (-.04063 CI [-.07656,-.00469]) and control .45208 (FAIL); spread -14.834 vs native -5.041. Gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1670000001-1670000239), activation 100%, switches 54/120=45.0%, freeze switches 20, select 2.6ms mean/max 4.3ms (deterministic rule), 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native -7.027 CI [-10.701,-3.493] (entirely negative: prune trigger fired), delta vs control -5.161 CI [-8.161,-2.593] (entirely negative), delta MP -0.02682 CI [-0.04766,-0.00703] (entirely negative), reply-score delta +0.224 CI [-0.065,+0.517] (wrong direction), Q25 reply delta +0.609, switched margin (n=20) -30.969. Decision prune_tier1_futility per frozen rule (multiple triggers); branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/A156_FREEZE_2026-12-28.md",
         "docs/research/discovery/A156_FREEZE_PREREG_2026-12-28.md",
         "docs/research/discovery/A156_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a156_freeze.py"
+        "docs/research/discovery/A156_TIER01_2026-12-29.md",
+        "docs/research/discovery/A156_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A156_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a156_freeze.py",
+        "docs/research/discovery/tools/a156_tier01.py"
       ],
       "children": [
         "EXCHANGE-156"
       ],
       "created_at": "2026-12-28T13:32:44+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T04:40:43+00:00"
     },
     "A157": {
       "id": "A157",
@@ -31742,6 +31746,18 @@
       "node": "A155",
       "action": "update",
       "detail": "status=blocked; Tier 0+Tier 1 measured (tiered protocol; no Tier 2, no integration). Tier0 FAIL cost gates: 120/120 fresh roots (1665000006-1665000237), activation 100%, switch"
+    },
+    {
+      "at": "2026-12-30T04:38:15+00:00",
+      "node": "A156",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T04:40:43+00:00",
+      "node": "A156",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1670000001-1670000239), activation 100%, switches 54/120=45.0%"
     }
   ]
 }
