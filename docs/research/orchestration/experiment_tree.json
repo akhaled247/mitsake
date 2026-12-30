@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T05:04:12+00:00",
+  "updated_at": "2026-12-30T05:17:55+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -2307,22 +2307,26 @@
       "kind": "experiment",
       "title": "Decoy opening",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "inconclusive",
       "hypothesis": "mitsake/scrabble_native/src/search.rs + scrabble_engine/evaluate.py — Expose a tempting low-net reply that leaves a separate stronger follow-up available.",
       "branch_reason": "E01 measured realized refill score. Test deliberate multi-move commitments with public opponent interference and an abandonment option.",
       "gate": "Fresh disjoint local development vs frozen control, higher realized three-ply net and MP up, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Three-ply net selector on 60 fresh roots/16 eval worlds: net 35.602 vs control 35.861 (-.259 CI [-1.284,+.691], FAIL); MP .37760 vs native .36667 (+.01094 CI [-.01563,+.03854]) and control .37917; spread -29.327 vs native -30.286. Net/MP-CI gates failed; no integration/panel; closed.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1715000001-1715000228), activation 100%, switches 65/120=54.2%, select 382ms mean/max 1345ms, 0 slow roots. Tier1 (16 eval worlds/root): delta spread cand-native +0.451 CI [-2.721,+3.580] (below +2.0 MEME promotion leg, CI upper above MEME so not futile), delta vs control +1.283 CI [-1.785,+4.421], delta MP +0.00651, three-ply net delta +1.161 CI [+0.124,+2.279] PASS, Q25 delta +1.797. Decision inconclusive_stop per frozen rule: no promotion (MEME leg fails), no clear futility; branch stopped without Tier 2, no strength claim either way.",
       "artifacts": [
         "docs/research/discovery/A164_DECOY_2026-12-28.md",
         "docs/research/discovery/A164_DECOY_PREREG_2026-12-28.md",
         "docs/research/discovery/A164_HOLDOUT_RESULTS_2026-12-28.json",
-        "docs/research/discovery/tools/a164_decoy.py"
+        "docs/research/discovery/A164_TIER01_2026-12-29.md",
+        "docs/research/discovery/A164_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/A164_TIER01_RESULTS_2026-12-29.json",
+        "docs/research/discovery/tools/a164_decoy.py",
+        "docs/research/discovery/tools/a164_tier01.py"
       ],
       "children": [
         "PLAN-164"
       ],
       "created_at": "2026-12-28T13:33:34+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-30T05:17:55+00:00"
     },
     "A165": {
       "id": "A165",
@@ -31870,6 +31874,18 @@
       "node": "A163",
       "action": "update",
       "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1710000003-1710000217), activation 100%, switches 45/120=37.5%"
+    },
+    {
+      "at": "2026-12-30T05:04:26+00:00",
+      "node": "A164",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-30T05:17:55+00:00",
+      "node": "A164",
+      "action": "update",
+      "detail": "status=inconclusive; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1715000001-1715000228), activation 100%, switches 65/120=54.2%"
     }
   ]
 }
