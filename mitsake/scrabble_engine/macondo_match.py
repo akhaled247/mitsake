@@ -153,6 +153,7 @@ def _search_agent(
     a141_bingo_cost: bool = False,
     value104_option_value: bool = False,
     recovery111_price: bool = False,
+    value109_event_hazards: bool = False,
 ) -> SearchAgent:
     return SearchAgent(
         seed=game_seed,
@@ -262,6 +263,7 @@ def _search_agent(
         a141_bingo_cost=a141_bingo_cost,
         value104_option_value=value104_option_value,
         recovery111_price=recovery111_price,
+        value109_event_hazards=value109_event_hazards,
         total_decision_deadline_ms=total_decision_deadline_ms,
         search_cooperative_movegen_deadline=cooperative_movegen_deadline,
         search_decision_deadline_reserve_ms=decision_deadline_reserve_ms,
@@ -388,6 +390,7 @@ def play_search_vs_macondo(
     search_a141_bingo_cost: bool = False,
     search_value104_option_value: bool = False,
     search_recovery111_price: bool = False,
+    search_value109_event_hazards: bool = False,
     search_decision_diagnostics: bool = False,
     collect_decision_wall: bool = False,
     collect_macondo_bestplay_wall: bool = False,
@@ -564,6 +567,7 @@ def play_search_vs_macondo(
         a141_bingo_cost=search_a141_bingo_cost,
         value104_option_value=search_value104_option_value,
         recovery111_price=search_recovery111_price,
+        value109_event_hazards=search_value109_event_hazards,
         cooperative_movegen_deadline=search_cooperative_movegen_deadline,
         decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
         total_decision_deadline_ms=total_decision_deadline_ms,

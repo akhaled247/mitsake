@@ -521,6 +521,7 @@ class SearchAgent:
         a141_bingo_cost: bool = False,
         value104_option_value: bool = False,
         recovery111_price: bool = False,
+        value109_event_hazards: bool = False,
         g01_same_score_geometry: bool = False,
         a103_quantile_forecast: bool = False,
     ) -> None:
@@ -2155,6 +2156,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or value109_event_hazards
             or recovery111_price
             or value104_option_value
             or g01_same_score_geometry
@@ -2202,6 +2204,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or value109_event_hazards
             or recovery111_price
             or a141_bingo_cost
             or g01_same_score_geometry
@@ -2249,6 +2252,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or value109_event_hazards
             or value104_option_value
             or a141_bingo_cost
             or g01_same_score_geometry
@@ -2257,6 +2261,54 @@ class SearchAgent:
         ):
             raise ValueError(
                 "recovery111_price requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
+        if value109_event_hazards and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or reply_counter_exposure
+            or bingo_access_residual
+            or mlmc_turn_pair
+            or a101_paired_advantage
+            or a102_direct_match_equity
+            or a104_td_afterstate
+            or a105_sparse_pairs
+            or a106_future_points
+            or a107_policy_distill
+            or a133_edge_migration
+            or recovery111_price
+            or value104_option_value
+            or a141_bingo_cost
+            or g01_same_score_geometry
+            or a103_quantile_forecast
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "value109_event_hazards requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
         if g01_same_score_geometry and (
@@ -2410,6 +2462,7 @@ class SearchAgent:
         self.a141_bingo_cost = bool(a141_bingo_cost)
         self.value104_option_value = bool(value104_option_value)
         self.recovery111_price = bool(recovery111_price)
+        self.value109_event_hazards = bool(value109_event_hazards)
         self.g01_same_score_geometry = bool(g01_same_score_geometry)
         self.a103_quantile_forecast = bool(a103_quantile_forecast)
         self.candidates = candidates
@@ -2767,6 +2820,15 @@ class SearchAgent:
         self.cumulative_recovery111_score_guard_overrides = 0
         self.cumulative_recovery111_selected_model_score_sum = 0.0
         self.cumulative_recovery111_elapsed_ms = 0.0
+        self.cumulative_value109_eligible = 0
+        self.cumulative_value109_active = 0
+        self.cumulative_value109_fallbacks = 0
+        self.cumulative_value109_candidates = 0
+        self.cumulative_value109_changed_vs_native = 0
+        self.cumulative_value109_selected_not_equity_top = 0
+        self.cumulative_value109_score_guard_overrides = 0
+        self.cumulative_value109_selected_model_score_sum = 0.0
+        self.cumulative_value109_elapsed_ms = 0.0
         self.cumulative_g01_eligible = 0
         self.cumulative_g01_active = 0
         self.cumulative_g01_fallbacks = 0
@@ -3392,6 +3454,24 @@ class SearchAgent:
                 stats.recovery111_selected_model_score
             )
         self.cumulative_recovery111_elapsed_ms += stats.recovery111_elapsed_ms
+        self.cumulative_value109_eligible += int(stats.value109_eligible)
+        self.cumulative_value109_active += int(stats.value109_active)
+        self.cumulative_value109_fallbacks += int(stats.value109_fallback)
+        self.cumulative_value109_candidates += int(stats.value109_candidates)
+        if stats.value109_active:
+            self.cumulative_value109_changed_vs_native += int(
+                stats.value109_changed_vs_native
+            )
+            self.cumulative_value109_selected_not_equity_top += int(
+                stats.value109_selected_not_equity_top
+            )
+            self.cumulative_value109_score_guard_overrides += int(
+                stats.value109_score_guard_overrides
+            )
+            self.cumulative_value109_selected_model_score_sum += float(
+                stats.value109_selected_model_score
+            )
+        self.cumulative_value109_elapsed_ms += stats.value109_elapsed_ms
         self.cumulative_g01_eligible += int(stats.g01_eligible)
         self.cumulative_g01_active += int(stats.g01_active)
         self.cumulative_g01_fallbacks += int(stats.g01_fallback)
@@ -5644,6 +5724,129 @@ class SearchAgent:
         except Exception:
             return abort()
 
+    def _apply_value109_event_hazards(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        import hashlib
+
+        from .native_bridge import native_best_play, native_rank_search_candidates
+        from .terminal_rollout import make_public_world, static_equity_continuation
+        from .tiles import rack_token
+        from .value109_event_model import (
+            SELECTION_WORLDS,
+            WORLD_SEED_BASE,
+            ev2,
+            load_models,
+        )
+        from .value_conversion_model import post_reply_features
+
+        stats.value109_eligible = True
+        t0 = time.perf_counter()
+
+        def abort() -> Move:
+            stats.value109_fallback = True
+            stats.value109_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+
+        def low_on_time() -> bool:
+            deadline = getattr(self, "total_decision_deadline_ms", None)
+            if deadline is None:
+                return False
+            reserve = float(
+                getattr(self, "search_decision_deadline_reserve_ms", 250.0) or 250.0
+            )
+            elapsed_ms = (time.perf_counter() - started) * 1000.0
+            return elapsed_ms > float(deadline) - max(reserve, 350.0)
+
+        try:
+            models, prices = load_models()
+            support = [
+                m
+                for m in native_rank_search_candidates(
+                    view,
+                    candidates=self.candidates,
+                    candidate_pool=self.candidate_pool,
+                )
+                if m.kind == "play"
+            ]
+            if not support:
+                return abort()
+            floor = int(support[0].score)
+            eligible = [i for i, m in enumerate(support) if int(m.score) >= floor]
+            if len(eligible) < 2:
+                stats.value109_active = True
+                stats.value109_candidates = len(eligible)
+                stats.value109_changed_vs_native = False
+                stats.value109_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+                return native_move
+            actor = int(view.player)
+            fp_src = "|".join(
+                [
+                    str(view.board.fingerprint()),
+                    ",".join(str(int(s)) for s in view.scores),
+                    rack_token(view.rack),
+                    str(int(view.bag_count)),
+                ]
+            )
+            base_int = (
+                int.from_bytes(hashlib.sha256(fp_src.encode("ascii")).digest()[:8], "little")
+                % 100_000_000
+            )
+            world_seeds = [
+                WORLD_SEED_BASE + base_int * SELECTION_WORLDS + w
+                for w in range(SELECTION_WORLDS)
+            ]
+            values: dict[int, float] = {}
+            for i in eligible:
+                total = 0.0
+                for ws in world_seeds:
+                    if low_on_time():
+                        return abort()
+                    game = make_public_world(view, ws)
+                    s0 = int(support[i].score) if support[i].kind == "play" else 0
+                    game.apply(support[i])
+                    if game.over:
+                        total += float(int(game.scores[actor]) - int(game.scores[1 - actor]))
+                        continue
+                    opp_view = game.public_view()
+                    reply = native_best_play(
+                        opp_view.board, opp_view.rack, opp_view.lexicon
+                    ).best
+                    if reply is None:
+                        reply = static_equity_continuation(game)
+                    o0 = int(reply.score) if reply.kind == "play" else 0
+                    game.apply(reply)
+                    if game.over:
+                        total += float(int(game.scores[actor]) - int(game.scores[1 - actor]))
+                        continue
+                    pv = game.public_view()
+                    cand_features, _base_features = post_reply_features(
+                        pv, game.history
+                    )
+                    total += float(s0 - o0) + ev2(models, prices, cand_features)
+                values[i] = total / float(SELECTION_WORLDS)
+            best_index = max(eligible, key=lambda i: (values[i], -i))
+            chosen = support[best_index]
+
+            def same_move(left: Move, right: Move) -> bool:
+                return (
+                    left.kind == right.kind
+                    and left.placements == right.placements
+                    and tuple(sorted(left.exchange))
+                    == tuple(sorted(right.exchange))
+                )
+
+            stats.value109_active = True
+            stats.value109_candidates = len(support)
+            stats.value109_changed_vs_native = not same_move(chosen, native_move)
+            stats.value109_selected_not_equity_top = not same_move(chosen, support[0])
+            stats.value109_score_guard_overrides = 0
+            stats.value109_selected_model_score = float(values[best_index])
+            stats.value109_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return chosen
+        except Exception:
+            return abort()
+
     def _apply_a103_quantile_forecast(
         self, view: PublicView, native_move: Move, stats: SearchStats, started: float
     ) -> Move:
@@ -6570,6 +6773,15 @@ class SearchAgent:
                 and move is not None
             ):
                 move = self._apply_recovery111_price(
+                    view, move, stats, started
+                )
+            if (
+                self.value109_event_hazards
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+                and move is not None
+            ):
+                move = self._apply_value109_event_hazards(
                     view, move, stats, started
                 )
             if (

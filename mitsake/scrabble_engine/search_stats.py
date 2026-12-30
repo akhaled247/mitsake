@@ -342,6 +342,15 @@ class SearchStats:
     recovery111_score_guard_overrides: int = 0
     recovery111_selected_model_score: float = 0.0
     recovery111_elapsed_ms: float = 0.0
+    value109_eligible: bool = False
+    value109_active: bool = False
+    value109_fallback: bool = False
+    value109_candidates: int = 0
+    value109_changed_vs_native: bool = False
+    value109_selected_not_equity_top: bool = False
+    value109_score_guard_overrides: int = 0
+    value109_selected_model_score: float = 0.0
+    value109_elapsed_ms: float = 0.0
     g01_eligible: bool = False
     g01_active: bool = False
     g01_fallback: bool = False
@@ -711,6 +720,15 @@ class SearchStats:
             "recovery111_score_guard_overrides": self.recovery111_score_guard_overrides,
             "recovery111_selected_model_score": round(self.recovery111_selected_model_score, 6),
             "recovery111_elapsed_ms": round(self.recovery111_elapsed_ms, 3),
+            "value109_eligible": self.value109_eligible,
+            "value109_active": self.value109_active,
+            "value109_fallback": self.value109_fallback,
+            "value109_candidates": self.value109_candidates,
+            "value109_changed_vs_native": self.value109_changed_vs_native,
+            "value109_selected_not_equity_top": self.value109_selected_not_equity_top,
+            "value109_score_guard_overrides": self.value109_score_guard_overrides,
+            "value109_selected_model_score": round(self.value109_selected_model_score, 6),
+            "value109_elapsed_ms": round(self.value109_elapsed_ms, 3),
             "g01_eligible": self.g01_eligible,
             "g01_active": self.g01_active,
             "g01_fallback": self.g01_fallback,
