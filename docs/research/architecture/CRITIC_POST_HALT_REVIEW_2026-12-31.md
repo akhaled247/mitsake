@@ -171,3 +171,19 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
   `--smoke` capped <=4 and rejects overlap with reserved block. Reserved
   block untouched; exact frozen invocation authorized. Results/report
   require Critic PASS before any promotion/default or O1 execution.
+
+## O0 panel results gate (Development commit c1af1bfe)
+
+- **O0 gate verdict: FAIL (confirmed). Report accuracy: PASS.** Independently
+  recomputed from O0_RESULTS.json rows: 250/250 valid, seeds contiguous
+  20304557-20304806, max overrun 0.0 ms, stopped_reason null; paired spread
+  B-A mean +3.532, SD 55.168, clustered 20,000-resample CI [-3.352, +10.460]
+  (reproduced exactly with seed 1881100001); MP mean +0.070, SD 0.6417,
+  CI [-0.010, +0.150]; CPU worker sum 3881.59 s = 1.078 core-h (<2 cap);
+  wall 563.25 s (<60 min). Primary promotion rule CI-lower>0 fails;
+  no promotion/default/strength claim. Ledger row 20304557-20304806
+  transitioned to INVOKED_RETIRED; next official seed 20304807.
+- Deeper-classical direction closes per O0 prereg. O1 allocation screen
+  prereg was already PASSed (material difference accepted); next permitted
+  step is O1 runner implementation gate (<=1 core-h screen; no panel until
+  screen promotes and a separate panel prereg/signed budget earns PASS).
