@@ -3,11 +3,12 @@
 **Authority:** M2b Plan Revision 2 (`NEURAL_RESET_M2B_PLAN_2026-12-31.md`),
 Step 0 only (D1–D3, ≤1 core-hour, train/val + small probe, test split
 untouched, no new games). Artifacts: `M2B_D12.json` (tools/m2b_d12.py),
-`M2B_D3.json` (tools/m2b_d3.py). Measured cost: D1+D2 process_time 9.5
-CPU-s (wall 7.0 s); D3 wall 142.4 s at 8 workers ≈0.32 core-h modeled
-(parent process_time 0.3 s understates worker CPU on this host; modeled
-from wall×workers and probe rollout rates). **Total Step 0 ≈0.35
-core-hours ≤ 1 core-hour cap.** No test-split access occurred in D2/D3
+`M2B_D3.json` (tools/m2b_d3.py). Measured cost (per artifacts): D1+D2
+process_time **10.625 CPU-s** (wall 6.465 s); D3 wall 142.4 s at
+8 workers ≈0.32 core-h modeled (parent process_time 0.3 s understates
+worker CPU on this host; modeled from wall×workers and probe rollout
+rates). **Total Step 0 ≈0.32 core-hours ≤ 1 core-hour cap.** No
+test-split access occurred in D2/D3
 (D1 reports already-published M2 test aggregates only).
 
 ## D1 — Forensic / baseline / schema audit
@@ -93,5 +94,7 @@ rollouts ≈ 2× the W=8 volume at K=8, still far from reliability) — and
 are not pursued under this plan.
 
 Remaining budget state: M1 modeled ≈31–32 core-h (wall×8 upper bound
-42.1), M2 0.114 core-h, Step 0 ≈0.35 core-h — all inside whitepaper caps.
+42.1), M2 0.114 core-h, Step 0 ≈0.32 core-h — all inside whitepaper caps.
+D3 reliability was measured on the spread objective only; win-rate
+(split-half) reliability was not measured in this probe.
 Track B (ENABLE1) remains unstarted and conditional as recorded at M-1.
