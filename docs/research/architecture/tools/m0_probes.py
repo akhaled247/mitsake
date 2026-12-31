@@ -87,6 +87,38 @@ def main() -> None:
     for v, h in states:
         t0 = time.perf_counter(); post_reply_features(v, h); lat.append((time.perf_counter() - t0) * 1000.0)
 
+    # Leakage invariance assertions (implemented, not just inspection):
+    # (a) post_reply_features depends on history only through its last two
+    # plies (last_reply/last_own derivation) -- truncating older history
+    # must not change features.
+    # (b) unseen-Counter insertion order must not change features.
+    # PublicView carries no opponent rack tiles at all (only the public
+    # opponent_rack_size count, a legitimate input), so no opponent-tile
+    # invariance test is constructible -- that absence is itself the check
+    # (test_game.test_public_view_has_no_opponent_rack_field).
+    import copy as _copy
+    from collections import Counter as _Counter
+
+    hist_ok = True
+    unseen_ok = True
+    checked_hist = 0
+    for v, h in states[:50]:
+        f_full = post_reply_features(v, h)
+        if len(h) >= 2:
+            f_trunc = post_reply_features(v, h[-2:])
+            hist_ok = hist_ok and (f_full == f_trunc)
+            checked_hist += 1
+        v2 = _copy.copy(v)
+        v2.unseen = _Counter(reversed(list(v.unseen.items())))
+        f_perm = post_reply_features(v2, h)
+        unseen_ok = unseen_ok and (f_full == f_perm)
+    leakage_checks = {
+        "history_truncation_invariance": bool(hist_ok and checked_hist > 0),
+        "history_states_checked": checked_hist,
+        "unseen_order_invariance": bool(unseen_ok),
+        "public_view_has_no_opponent_rack_field": "opponent_rack" not in type(states[0][0]).__dataclass_fields__,
+    }
+
     py = str(ROOT / "mitsake" / ".venv" / "Scripts" / "python.exe")
     threads = {}
     for label, extra in (("default_threads", {}), ("rayon_1_thread", {"RAYON_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})):
@@ -98,6 +130,7 @@ def main() -> None:
         "schema": "mitsake-m0-probes/v1",
         "feature_probe": {**_stats(lat), "note": "post_reply_features incl. leave_value(KLV2) + native_max_play_score per call; M2 target <=0.005-0.010 ms mean not expected to be met by Python path"},
         "leakage_surface": "post_reply_features reads public board/scores/history, own rack tokens, leave_value(own rack), native_max_play_score(own rack on public board); no opponent rack/bag/future reads (code inspection of value_conversion_model.py)",
+        "leakage_checks": leakage_checks,
         "champion_depth1_choose_mean_ms_thread_compare": threads,
     }
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

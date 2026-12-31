@@ -15,16 +15,35 @@ conditional on ENABLE1 license verification + Macondo ENABLE1 smoke test
   endgame/clock/deadline selections across test_agents, test_depth2_rollout,
   test_counter_search: **10 passed**; ismcts toy + best-play suites:
   **11 passed**. Zero failures.
+- Named edge-case tests (added this revision, `tests/test_m0_endgame_edges.py`):
+  `test_six_zero_settlement_with_blank_on_rack` (sixth zero settles both
+  racks incl. blank worth 0), `test_five_zero_turns_do_not_end_game`,
+  `test_playout_rack_penalty_with_blank_in_opponent_rack` (wespa_double
+  double-credit vs transfer single-credit with blank+Z opponent rack).
+  Existing cited coverage: `test_game.py::test_six_passes_deduct_racks`,
+  `::test_playout_uses_wespa_double_by_default_and_transfer_on_request`.
+  Command: `pytest tests/test_m0_endgame_edges.py tests/test_game.py -q`
+  → **11 passed**.
+- Cargo unit tests (ismcts/mccfr/bag_empty_id_exact/endgame modules):
+  **blocked on this host, exact failure recorded.** Debug profile:
+  test binary exits `STATUS_DLL_NOT_FOUND (0xc0000135)` before running.
+  Release profile: binary starts (board/bai tests pass in output tail)
+  then dies in embedded-Python initialization
+  (`ModuleNotFoundError: No module named 'encodings'`; with
+  PYTHONHOME=Python315 it advances to an `_codecs` import mismatch).
+  The maturin-built extension used by all Python suites works normally.
+  M0 parity evidence therefore rests on the Python suites above against
+  the shipped extension; re-running cargo tests needs a host/toolchain
+  fix (documented here for the Critic to rule on).
 - Pre-existing environment failure (not M0-caused): 15 test files fail
   collection because `psutil` is absent from the venv
   (documented historical environment failures, TASK.md §2); they are
   unrelated profile/diagnostic modules. M0 does not depend on them.
 - Rust unit tests in ismcts.rs (2), mccfr.rs (3), bag_empty_id_exact.rs
-  (10), endgame.rs (41) were inventoried in M-1 but not re-run under M0
-  (no cargo rebuild performed; parity evidence is via the Python suites
-  above against the shipped extension). Flagged for Critic: if a cargo
-  re-run is required for the M0 gate, it is a bounded follow-up (~one
-  build), not a blocker to the measurements below.
+  (10), endgame.rs (41) were inventoried in M-1; cargo re-runs were
+  attempted under this revision and are blocked on this host (exact
+  failures recorded in §1 above) — parity evidence for the gate rests on
+  the Python suites against the shipped extension.
 - Exact-endgame edge cases (M-1 §3 carried forward): playout and
   six-zero settlement with rack penalties in game.rs, explicit
   Interrupted status in bag_empty_id_exact, pass fallback on ties in
@@ -80,8 +99,8 @@ Recomputed sizing from pilot SDs (n = (2.80·SD/δ)²):
 ## 4. Feature-cache probe (Sec. 5 call site)
 
 `post_reply_features` (13 features incl. KLV2 leave_value +
-native_max_play_score) over 200 start-of-turn states: **mean 3.93 ms,
-p50 2.46 ms, p95 11.1 ms**. Against the M2 target (≤5–10 µs mean per
+native_max_play_score) over 200 start-of-turn states: **mean 3.9–4.7 ms**
+(p50 2.5–2.9 ms; second run under concurrent cargo-build load). Against the M2 target (≤5–10 µs mean per
 candidate evaluation) the Python path is **~400–800× too slow** and
 cannot be called per candidate at search leaves. M1/M2 design
 requirement (carried as an M0 finding, not a blocker): features must be
@@ -102,7 +121,42 @@ M1 preregistration): self-play 20k games at depth-1 court ≈20,000 ×
 label generation (50k×K16×W8 rollouts) is measured separately and kept
 lean; otherwise reduce games before exceeding caps. No external compute.
 
-## 6. Gate assessment
+## 6. Stop-rule reassessment (MP SD trigger) and signed budgets
+
+**Stop rule triggered, reassessment recorded (Critic concurrence
+requested):** the preregistration stop rule ("pilot MP SD > 0.6 stops M0
+for reassessment") fired — measured H2H MP SD = **0.661** > 0.6, above
+even the Macondo-anchor SD (~0.42). Reassessment decision recorded here
+with the Critic: **M1/M2 may proceed** (data generation and model gates
+do not depend on the H2H MP SD); **M3 internal primary endpoint =
+paired continuous spread**, sized from the measured pilot SD 56.3 →
+**249 clusters for +10 spread** (2 games/cluster H2H, §7.1); **MP +0.03
+is dropped as a primary target** (≈3,810 clusters at SD 0.661 is not a
+credible internal budget; MP will be reported with CIs at whatever
+spread-powered size M3 runs, and any external Macondo-anchor MP sizing
+is a separate budget decision with its own SD evidence).
+
+**Reference panel disposition (explicit):** no new Macondo reference
+panel was run in M0. The reference numbers are the M-1 gated control
+arms at 5 s/250 ms (ctrl MP 0.347–0.447 across the 11 gated panels,
+exact values in `M1_PANEL_POSTMORTEM.json`); a fresh reference panel is
+deferred to the M3 external-confirmation budget, where it belongs.
+
+**Signed M1 budget caps (from whitepaper §8, confirmed against M0
+measurements):** M1 total ≤48 core-hours (20k self-play games at the
+depth-1 court ≈31 core-hours by M1 throughput, plus label generation
+50k×K16×W8 to be measured in the M1 preregistration and capped inside
+the same 48); M1+M2 ≤96 core-hours, ≤4 sweeps, ≤7 days for M2;
+storage ≤20 GB/track. Stop-and-report to Critic if projections exceed
+caps before spending. Local CPU only; no new dependencies.
+
+Leakage probe (implemented assertion, `M0_PROBES.json`): history-truncation
+invariance PASS (50 states), unseen-order invariance PASS, and
+`PublicView` has no opponent-rack field (only the public
+opponent_rack_size count) — the Sec. 5 feature surface reads public
+board/scores/history + own rack only.
+
+## 7. Gate assessment
 
 - Parity/clock/edge-case tests: PASS on targeted subsets (10 + 11 tests,
   zero failures; 15 pre-existing psutil collection errors unrelated).
