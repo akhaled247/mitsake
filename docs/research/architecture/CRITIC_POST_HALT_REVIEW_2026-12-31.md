@@ -118,3 +118,22 @@ Required fixes:
 no M2b/M3/Phase 2/RL/old-tree execution was observed. O1 arms A/B/C instantiate
 successfully (spot check: both A and B used 96 simulations on one root; skip
 halving saved wall time). O1 prereg execution remains blocked pending REVISE.
+
+## Final disposition (after Development commit beb019f6)
+
+- **Phase 1 manuscript + reproducibility package: PASS.** All 15 README
+  SHA-256 hashes verified; README now explicitly discloses that
+  `m1_labels.npz` contains KLV2-derived leave/equity features (Track A
+  local-only, not cleared for public release); `M1_PANEL_POSTMORTEM.json`
+  regenerates byte-identically from the clean repo with
+  `M1_PANEL_TEMP_ROOT` unset (chunk counts null; original temp counts
+  preserved only in an unhashed README provenance note); all 18 panel
+  summaries match committed discovery copies; all previous numeric,
+  CI, budget, leakage, seed, and claim checks remain verified.
+  Non-blocking doc note: README still says repo copies exist for the 11
+  gated panels only; update later to say all 18 use committed discovery
+  copies (no temp dependence for summary data).
+- **Options memo + O1 allocation prereg: PASS** (O0 deeper-classical
+  confirmation ranked first; O1 held behind O0; material difference and
+  power/false-promotion rule verified). O1/O0 execution remains held:
+  O0 preregistration has not yet been submitted for Critic PASS.
