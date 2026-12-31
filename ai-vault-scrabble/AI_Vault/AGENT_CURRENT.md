@@ -41,9 +41,11 @@ research diary.
   INVOKED_RETIRED): spread +3.532 CI [-3.352,+10.460], promotion gate
   FAIL confirmed by Critic (c1af1bfe/44f50498); deeper-classical
   direction closed, no default change. O1 allocation screen runner
-  (`tools/o1_screen.py`) submitted for Critic implementation verification
-  before invoking screen seeds 1880000001+; O1 prereg PASSed, execution
-  gated on runner PASS. Peer messages default `--delivery steer` on
+  (`tools/o1_screen.py`) Critic implementation PASS; first frozen
+  invocation halted pre-run (154/240 roots valid in preregistered
+  300-seed band, ~50% yield) with no chooses/results — band-extension
+  amendment proposed, awaiting Critic PASS
+  (`NEURAL_RESET_O1_SCREEN_ATTEMPT1_REPORT_2026-12-31.md`). Peer messages default `--delivery steer` on
   thread neural-reset-dev-critic.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
