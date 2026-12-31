@@ -1,0 +1,94 @@
+{
+  "schema": "mitsake-premove-afterstate-and-pairwise-value/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "development_action_probes_no_official_seeds_no_strength_claim",
+  "afterstate_model": {
+    "model": "docs/research/discovery/premove_model/premove_afterstate_mlp32.pt",
+    "training": "188,346 M1373 post-action rows; actor-perspective outcome model with both post-action racks and public board/score/bag features",
+    "internal_validation": {
+      "baseline": {
+        "n": 23425,
+        "brier": 0.3208513812563531,
+        "logloss": 0.4961182136002039,
+        "accuracy": 0.7559871931696905
+      },
+      "model": {
+        "n": 23425,
+        "brier": 0.28421229298572537,
+        "logloss": 0.43629543353768363,
+        "accuracy": 0.7891568836712913
+      }
+    },
+    "internal_heldout": {
+      "baseline": {
+        "n": 23562,
+        "brier": 0.3118273258025668,
+        "logloss": 0.48658141610513683,
+        "accuracy": 0.7627111450640862
+      },
+      "model": {
+        "n": 23562,
+        "brier": 0.28197557977970583,
+        "logloss": 0.4394670498914522,
+        "accuracy": 0.7910618792971734
+      }
+    }
+  },
+  "action_probes": {
+    "afterstate_ours_48": {
+      "roots": 48,
+      "worlds": 16,
+      "proxy_worlds": 8,
+      "elapsed_s": 47.1,
+      "changed_guard": 13,
+      "changed_unguard": 31,
+      "proxy_mp_guard_mean": -0.005208333333333333,
+      "proxy_mp_guard_ci95": [
+        -0.018229166666666668,
+        0.005208333333333333
+      ],
+      "proxy_mp_unguard_mean": 0.01953125,
+      "proxy_mp_unguard_ci95": [
+        -0.010416666666666666,
+        0.055989583333333336
+      ],
+      "select_wall_ms_mean": 264.223125,
+      "select_wall_ms_p95": 794.64,
+      "select_wall_ms_max": 1493.03,
+      "official_seeds_used": false,
+      "strength_inference_permitted": false
+    },
+    "pairwise_proxy_48": {
+      "train_states_requested": 300,
+      "training_states_used": 159,
+      "training_pairs": 645,
+      "roots": 48,
+      "changed_guard": 12,
+      "changed_unguard": 33,
+      "proxy_mp_guard_mean": 0.0026041666666666665,
+      "proxy_mp_guard_ci95": [
+        -0.005208333333333333,
+        0.013020833333333334
+      ],
+      "proxy_mp_unguard_mean": -0.01171875,
+      "proxy_mp_unguard_ci95": [
+        -0.045572916666666664,
+        0.016927083333333332
+      ],
+      "mean_spearman_model_vs_proxy": 0.2285487209703796,
+      "pairwise_accuracy": 0.6359223300970874,
+      "pairwise_total": 206,
+      "select_wall_ms_mean": 9.258958333333334,
+      "select_wall_ms_p95": 20.74,
+      "select_wall_ms_max": 49.89,
+      "elapsed_s": 353.1,
+      "official_seeds_used": false,
+      "strength_inference_permitted": false
+    }
+  },
+  "artifacts": [
+    "PREMOVE_AFTERSTATE_ACTION_48_2026-12-27.json",
+    "PREMOVE_PAIRWISE_ACTION_48_2026-12-27.json",
+    "premove_model/premove_afterstate_mlp32.pt"
+  ]
+}

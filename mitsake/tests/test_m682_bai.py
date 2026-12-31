@@ -11,11 +11,12 @@ from scrabble_engine.m682_oracle import multiset_partition_value, physical_index
 from scrabble_engine.m682_rollout import one_response_reward, scenario_seed
 from scrabble_engine.moves import generate_plays, pass_move
 from scrabble_engine.tiles import Tile
+from tests.abstract_inventory import repeated_a_game
 
 
 def _tiny_template(bag_tokens=("B",)):
     lex = Lexicon(["A" * n for n in range(2, 16)])
-    game = Game(lex, seed=682)
+    game = repeated_a_game(lex, seed=682, other="".join(bag_tokens))
     game.board.grid = [[None for _ in range(15)] for _ in range(15)]
     for row in range(6):
         game.board.grid[row] = [Tile("A") for _ in range(15)]

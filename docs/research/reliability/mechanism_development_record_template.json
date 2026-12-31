@@ -1,0 +1,28 @@
+{
+  "schema": "mitsake-mechanism-development-record/v1",
+  "research_stage": "mechanism_development",
+  "experiment_id": "DEV-001",
+  "date": "YYYY-MM-DD",
+  "claim_scope": "mechanism_development_only",
+  "hypothesis": "Testable mechanism hypothesis from exploration evidence.",
+  "mechanism": "Concrete mechanism/change and expected causal path.",
+  "assumptions": [
+    "Working assumption that may be invalidated by the probe."
+  ],
+  "investigation": "Adaptive probes, ablations, parameter/activation studies, interactions, or alternative representation tested.",
+  "observations": "Iterative observations including failures, changes, timing/cost observations, and what remains unexplained.",
+  "uncertainty": "Unresolved uncertainties, confounds, and feasibility/optimization-path caveats.",
+  "prior_experiment_ids": [],
+  "material_differences": "Required when prior failed candidate/direction IDs are referenced: representation, objective, evaluator, activation, foundation fix, complement, or distribution change.",
+  "privileged_information": false,
+  "isolation": "public-only OR privileged_diagnostic_only; required when privileged_information is true",
+  "artifacts": [
+    "path/to/original/evidence"
+  ],
+  "provenance": {
+    "revision": "git-sha or working-tree snapshot fingerprint",
+    "environment": "interpreter/hardware/lexicon/opponent if relevant",
+    "method": "command or script identifier"
+  },
+  "next_step": "Next mechanism probe or decision to prepare a prospective confirmation design."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "mitsake-foundation-verification/v1",
+  "check_id": "exact_search_integrity",
+  "status": "pass",
+  "method": "cargo_release_oracle_and_regression_suite",
+  "item_ids": [
+    "FOUND-EXACT-04"
+  ],
+  "depends_on": [
+    "source",
+    "config"
+  ],
+  "dependency_hashes": {
+    "source": "0e48dc88358b2dd0079536453d5dd223bfc52edcc5eede17e28a1b453ce4a969",
+    "config": "bd187dc9a0c567183a4319b89b27f35b5c885035e6df54265134190fc9391bc6"
+  },
+  "timestamp": "2026-12-27T02:41:10Z",
+  "duration_seconds": 0.0,
+  "description": "Exact/DFPN/root failure propagation, perspective/score validation and cache integrity verified by independent oracle fixtures plus regression tests.",
+  "evidence": {
+    "cargo_command": "cargo test --release --manifest-path mitsake/scrabble_native/Cargo.toml --lib -- --test-threads=1",
+    "cargo_result": "198 passed; 0 failed; 4 ignored",
+    "regression_tests": [
+      "exact_alphabeta_propagates_legal_action_failure_without_caching",
+      "exact_entry_eligibility_requires_empty_bag_and_rack_limit",
+      "public_exact_entry_points_propagate_application_failure",
+      "m849_spread_and_win_loss_exact_solvers_match_exhaustive_oracle",
+      "bounded_exact_timeout_does_not_memoize_an_incomplete_node",
+      "boundary_invalid_perspective_is_an_error_even_without_time",
+      "boundary_dfpn_invalid_and_interrupted_have_distinct_results",
+      "boundary_invalid_generated_action_cannot_complete_iteration",
+      "boundary_deterministic_bag_preserves_draw_order",
+      "boundary_peg_horizon_reversal_is_not_a_value_hit"
+    ],
+    "python_tests": [
+      "tests/test_independent_rules_oracle.py",
+      "tests/test_state_boundaries.py::test_exact_rejects_invalid_perspective_then_reuses_native_trie",
+      "tests/test_search_boundaries.py::test_interrupted_memo_contains_only_completed_subgames",
+      "tests/test_search_boundaries.py::test_failed_generated_action_has_no_ancestor_proof"
+    ]
+  },
+  "worktree_status": "dirty",
+  "git_head": "51e5c7cd4d710bb511f80fbc7608d96b4066ab40",
+  "native_source_newer_than_binary": false,
+  "caveat": "Recorded focused verification evidence from the integrated remediation review; not a full-suite or strength claim."
+}

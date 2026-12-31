@@ -1,0 +1,106 @@
+{
+  "exploration_id": "EXPL-1488",
+  "research_stage": "exploration",
+  "claim_scope": "exploratory_only",
+  "privileged_information": false,
+  "question": "Does M1373 candidate zero-shot decision-state signal replicate on untouched released M1474/M1475 controls?",
+  "model_sha256": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31",
+  "experiments": {
+    "M1474": {
+      "turns_sha256": "6b737ed0ca5e0ae783040189999b3a6f021018a91b09c53afe134356e89cf3c7",
+      "rows": 1461,
+      "games": 120,
+      "mean_wdl_logloss": 0.49878180027008057,
+      "wdl_accuracy": 0.7535934291581109,
+      "mean_brier": 0.3232986573590834,
+      "constant_prior_logloss": 0.6911198286641242,
+      "constant_prior_brier": 0.4979740185268731,
+      "class_counts_loss_draw_win": [
+        777,
+        0,
+        684
+      ],
+      "by_phase": {
+        "0": {
+          "rows": 191,
+          "logloss": 0.16942626237869263,
+          "accuracy": 0.93717277486911,
+          "brier": 0.08909006271410559
+        },
+        "1-6": {
+          "rows": 111,
+          "logloss": 0.3080129325389862,
+          "accuracy": 0.8558558558558559,
+          "brier": 0.1910379338346563
+        },
+        "7-14": {
+          "rows": 129,
+          "logloss": 0.4239000380039215,
+          "accuracy": 0.8604651162790697,
+          "brier": 0.23506219395785585
+        },
+        "15-30": {
+          "rows": 224,
+          "logloss": 0.5139018297195435,
+          "accuracy": 0.8125,
+          "brier": 0.3057618633396308
+        },
+        "31+": {
+          "rows": 806,
+          "logloss": 0.610884964466095,
+          "accuracy": 0.6625310173697271,
+          "brier": 0.41601022997386994
+        }
+      }
+    },
+    "M1475": {
+      "turns_sha256": "a873877470d9fa64dd1ae777ad217995d522f4a18897f30dc4f6e8371d5d4773",
+      "rows": 1458,
+      "games": 120,
+      "mean_wdl_logloss": 0.5030981302261353,
+      "wdl_accuracy": 0.7517146776406035,
+      "mean_brier": 0.3212353332812214,
+      "constant_prior_logloss": 0.6745916958152357,
+      "constant_prior_brier": 0.4815595710530426,
+      "class_counts_loss_draw_win": [
+        869,
+        0,
+        589
+      ],
+      "by_phase": {
+        "0": {
+          "rows": 178,
+          "logloss": 0.25539231300354004,
+          "accuracy": 0.9044943820224719,
+          "brier": 0.14226803475933625
+        },
+        "1-6": {
+          "rows": 103,
+          "logloss": 0.41645297408103943,
+          "accuracy": 0.8640776699029126,
+          "brier": 0.21039111161891438
+        },
+        "7-14": {
+          "rows": 129,
+          "logloss": 0.4333665370941162,
+          "accuracy": 0.8294573643410853,
+          "brier": 0.24495743200278652
+        },
+        "15-30": {
+          "rows": 236,
+          "logloss": 0.49313652515411377,
+          "accuracy": 0.7627118644067796,
+          "brier": 0.29857879395429426
+        },
+        "31+": {
+          "rows": 812,
+          "logloss": 0.5823621153831482,
+          "accuracy": 0.6884236453201971,
+          "brier": 0.39323031667307623
+        }
+      }
+    }
+  },
+  "official_seeds_used": false,
+  "strength_inference_permitted": false
+}

@@ -24,8 +24,8 @@ from pathlib import Path
 from parsers import (
     attribution_for_process, classify_outcome, config_signature_key, excerpt,
     extract_experiment_ids_from_command, extract_experiment_record, extract_metrics,
-    eta_from_completion_times, first_heading, iso_from_ms, iso_from_ns,
-    outcome_tone, parse_closeout_markdown, parse_job_command_features,
+    estimate_axxx_completion, eta_from_completion_times, first_heading, iso_from_ms, iso_from_ns,
+    outcome_tone, parse_active_project, parse_chunked_panel_run, parse_closeout_markdown, parse_job_command_features,
     parse_jsonl_objects, parse_preregistration, process_category, redact,
     split_markdown_sections,
 )
@@ -37,16 +37,53 @@ PERSISTENCE_DIR = RESEARCH_DIR / "persistence"
 VAULT = ROOT / "ai-vault-scrabble" / "AI_Vault"
 EXPERIMENTS_DIR = VAULT / "experiments"
 EXPERIMENTS_JSONL = RESEARCH_DIR / "EXPERIMENTS.jsonl"
+EXPERIMENT_TREE_PATH = RESEARCH_DIR / "orchestration" / "experiment_tree.json"
+TASK_MD = ROOT / "TASK.md"
 CHECKPOINT = RESEARCH_DIR / "SESSION_CHECKPOINT.md"
 HISTORY_BACKLOG = VAULT / "HYPOTHESIS_BACKLOG.md"
 NEGATIVE_RESULTS = RESEARCH_DIR / "NEGATIVE_RESULTS.md"
 CHAMPION_REGISTRY = VAULT / "CHAMPION_REGISTRY.md"
-OPENCODE_SERVICE = Path(os.environ.get("OBSERVABILITY_SERVICE_JSON", r"C:\GitHub\opencode-free-setup\state\opencode\service.json"))
-OPENCODE_DB = Path(os.environ.get("OBSERVABILITY_DB", r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db"))
+OPENCODE_SERVICE = Path(os.environ.get("OBSERVABILITY_SERVICE_JSON", str(Path.home() / ".local" / "state" / "opencode" / "service.json")))
+OPENCODE_DB = Path(os.environ.get("OBSERVABILITY_DB", str(Path.home() / ".local" / "share" / "opencode" / "opencode.db")))
 RUNTIME_DIR = Path(__file__).resolve().parent / "runtime"
 ALLOWANCE_HISTORY = RUNTIME_DIR / "allowance_history.jsonl"
 
 ACTIVE_JOB_STATUSES = {"running", "pending", "queued", "starting", "in_progress"}
+
+
+def _experiment_number(value):
+    m = re.search(r"(\d+)", str(value or ""))
+    return int(m.group(1)) if m else -1
+
+
+def audit_failure_reasons(audit):
+    s = (audit or {}).get("summary") or {}
+    reasons = []
+    for k in ("ok", "pass", "passed"):
+        if s.get(k) is False:
+            reasons.append(f"{k}=false")
+    for k in ("status", "stage", "verdict", "result"):
+        val = str(s.get(k) or "").lower()
+        if any(tok in val for tok in ("fail", "error", "abort", "integrity_stop", "reject")):
+            reasons.append(f"{k}={s.get(k)}")
+    cnt = s.get("integrity_errors_count")
+    if isinstance(cnt, (int, float)) and cnt > 0:
+        reasons.append(f"integrity_errors={int(cnt)}")
+    return reasons
+
+
+def exit_failure_reasons(exit_item):
+    s = (exit_item or {}).get("summary") or {}
+    code = s.get("exit_code")
+    if isinstance(code, (int, float)) and code != 0:
+        return [f"exit_code={code}"]
+    if isinstance(code, str) and code.strip() not in ("", "0"):
+        return [f"exit_code={code}"]
+    for k in ("status", "verdict"):
+        val = str(s.get(k) or "").lower()
+        if any(tok in val for tok in ("fail", "error", "abort")):
+            return [f"{k}={s.get(k)}"]
+    return []
 
 
 def now_ms():
@@ -174,7 +211,7 @@ class JsonFileCache:
 
     def read(self, path: Path | str, max_bytes=2_000_000):
         p = Path(path)
-        key = str(p)
+        key = (str(p), int(max_bytes))
         with self._lock:
             t = time.monotonic()
             try:
@@ -446,7 +483,16 @@ class AllowanceCollector(BaseCollector):
         try:
             if not ALLOWANCE_HISTORY.exists():
                 return out
-            rows = [json.loads(x) for x in ALLOWANCE_HISTORY.read_text(encoding="utf-8", errors="replace").splitlines()[-3000:] if x.strip()]
+            rows = []
+            for line in ALLOWANCE_HISTORY.read_text(encoding="utf-8", errors="replace").splitlines()[-3000:]:
+                if not line.strip():
+                    continue
+                try:
+                    obj = json.loads(line)
+                    if isinstance(obj, dict):
+                        rows.append(obj)
+                except Exception:
+                    continue
             cutoff = now_ms() - 24 * 3600 * 1000
             rows = [r for r in rows if (r.get("timestamp_ms") or 0) >= cutoff]
             if len(rows) < 2:
@@ -524,7 +570,19 @@ class ProcessCollector(BaseCollector):
         txt = (r.stdout or "").strip()
         if not txt:
             return []
-        obj = json.loads(txt)
+        # Windows PowerShell 5.1 ConvertTo-Json can emit raw C0 control
+        # characters inside CommandLine strings (for example from process
+        # arguments containing control bytes). Strict JSON rejects these even
+        # though PowerShell produced a single valid object; tolerate raw
+        # control characters inside strings rather than failing the collector.
+        try:
+            obj = json.loads(txt, strict=False)
+        except json.JSONDecodeError:
+            cleaned = "".join(
+                (f"\\u{ord(c):04x}" if ord(c) < 32 and c not in "\t\n\r" else c)
+                for c in txt
+            )
+            obj = json.loads(cleaned, strict=False)
         return obj if isinstance(obj, list) else [obj]
 
     @staticmethod
@@ -585,8 +643,25 @@ class ProcessCollector(BaseCollector):
             item["elapsed_seconds"] = round(max(0.0, t - (item["creation_ms"] or now_ms()) / 1000.0), 1) if item.get("creation_ms") else None
             procs.append(item)
         procs.sort(key=lambda x: (x.get("cpu_percent") or -1, x.get("working_set_bytes") or 0), reverse=True)
+        tier2_chunks = None
+        for item in procs:
+            run = parse_chunked_panel_run(item.get("command_full") or item.get("command"))
+            if not run:
+                continue
+            out = Path(run["out_dir"])
+            try:
+                completed = sum(1 for _ in out.glob("*_panel.json")) if out.is_dir() else 0
+            except OSError:
+                completed = None
+            tier2_chunks = {
+                "pid": item.get("pid"), "clusters": run["clusters"],
+                "chunk_clusters": run["chunk_clusters"], "chunks_per_arm": run["chunks_per_arm"],
+                "total_chunks": run["total_chunks"], "completed_chunks": completed,
+                "running": completed is not None and completed < run["total_chunks"],
+            }
+            break
         return {
-            "processes": procs, "recent_ended": list(self._recent_ended),
+            "processes": procs, "recent_ended": list(self._recent_ended), "tier2_chunks": tier2_chunks,
             "collected_at": iso_from_ms(now_ms()), "sample_time_s": t,
             "gpu": {"available": False, "reason": "no supported local GPU telemetry configured"},
             "source": "Win32_Process read-only query (PowerShell/CIM), sampled CPU delta",
@@ -603,6 +678,7 @@ class ProgressTracker:
         self.size = None
         self.mtime_ms = None
         self.missing = False
+        self.file_identity = None
         self.reset_stats()
 
     def reset_stats(self):
@@ -672,12 +748,25 @@ class ProgressTracker:
             return self
         except Exception as exc:
             self.missing = True
-            self.issues.append({"path": str(path), "error": str(exc)})
+            if len(self.issues) < 8:
+                self.issues.append({"path": str(path), "error": str(exc)})
             return self
         self.missing = False
         size = st.st_size
         mtime_ms = int(st.st_mtime * 1000)
-        # rotation / truncation detection
+        # Replace/rename rotation can produce a larger file at the same path;
+        # detect it by filesystem identity so we do not resume at a stale byte
+        # offset and undercount the new run.
+        identity = (getattr(st, "st_dev", 0), getattr(st, "st_ino", 0))
+        if not identity[1]:
+            identity = None
+        if identity is not None:
+            if self.file_identity is not None and identity != self.file_identity:
+                self.offset = 0
+                self.pending = b""
+                self.reset_stats()
+            self.file_identity = identity
+        # size / mtime rotation / truncation detection
         if self.size is not None and (size < self.size or (self.mtime_ms and mtime_ms < self.mtime_ms - 5000)):
             self.offset = 0
             self.pending = b""
@@ -692,7 +781,8 @@ class ProgressTracker:
             self.size = size
             self.mtime_ms = mtime_ms
         except Exception as exc:
-            self.issues.append({"path": str(path), "error": str(exc)})
+            if len(self.issues) < 8:
+                self.issues.append({"path": str(path), "error": str(exc)})
             return self
         buf = self.pending + chunk
         lines = buf.split(b"\n")
@@ -775,6 +865,40 @@ class ExperimentCollector(BaseCollector):
         recs = [extract_experiment_record(o, i) for i, o in enumerate(objs) if o.get("experiment") or o.get("id") or o.get("experiment_id")]
         return recs, issues
 
+    def _axxx_completion(self):
+        txt, err, _ = self.json_cache.read(EXPERIMENT_TREE_PATH, max_bytes=8_000_000)
+        if err or txt is None:
+            return {"total_axxx": 0, "terminal_axxx": 0, "remaining_axxx": 0,
+                    "predicted_at_ms": None, "eta_hours": None, "rate_per_day": None,
+                    "window_days": None, "window_terminal": None,
+                    "method": f"experiment tree unavailable: {err}"}
+        try:
+            tree = json.loads(txt)
+        except Exception as exc:
+            return {"total_axxx": 0, "terminal_axxx": 0, "remaining_axxx": 0,
+                    "predicted_at_ms": None, "eta_hours": None, "rate_per_day": None,
+                    "window_days": None, "window_terminal": None,
+                    "method": f"experiment tree malformed: {exc}"}
+        nodes = list((tree.get("nodes") or {}).values()) if isinstance(tree, dict) else []
+        return estimate_axxx_completion(nodes, now_ms())
+
+    def _active_project(self):
+        txt, err, _ = self.json_cache.read(TASK_MD, max_bytes=100_000)
+        if err or txt is None:
+            out = parse_active_project("")
+            out["available"] = False
+            out["error"] = str(err)[:200]
+            return out
+        meta = parse_active_project(txt)
+        whitepaper_text = ""
+        if meta.get("whitepaper_path"):
+            wtxt, werr, _ = self.json_cache.read(ROOT / meta["whitepaper_path"], max_bytes=4096)
+            if not werr and wtxt:
+                whitepaper_text = wtxt
+        out = parse_active_project(txt, whitepaper_text)
+        out["available"] = bool(out.get("name") or out.get("label"))
+        return out
+
     def _checkpoint_text(self):
         txt, err, _ = self.json_cache.read(CHECKPOINT, max_bytes=500_000)
         return txt or ""
@@ -813,21 +937,46 @@ class ExperimentCollector(BaseCollector):
             vals = {}
             v = parsed.get("value")
             if isinstance(v, dict):
-                for k in ("ok", "pass", "passed", "status", "verdict", "result"):
+                for k in ("ok", "pass", "passed", "status", "stage", "verdict", "result",
+                          "games_expected", "games_completed", "exit_code"):
                     if k in v and isinstance(v[k], (str, bool, int, float)):
-                        vals[k] = v[k]
+                        vals[k] = v[k] if not isinstance(v[k], str) else v[k][:300]
+                ie = v.get("integrity_errors")
+                if isinstance(ie, list):
+                    vals["integrity_errors_count"] = len(ie)
+                    if ie:
+                        vals["integrity_errors_preview"] = [
+                            redact(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False), 240)
+                            for x in ie[:3]
+                        ]
             out.append({"file": e["name"], "mtime_ms": e["mtime_ms"], "mtime": iso_from_ms(e["mtime_ms"]),
                         "summary": vals, "error": parsed.get("error")})
         return out
 
     def _exit_artifacts(self, arm_ids, entries):
         out = []
-        names = set()
+        by_name = {e["name"]: e for e in entries}
         for arm in arm_ids:
-            p = f"{arm}_exit.json"
-            names.add(p)
-            if any(e["name"] == p for e in entries):
-                out.append(self._parse_json_artifact(p))
+            name = f"{arm}_exit.json"
+            e = by_name.get(name)
+            if not e:
+                continue
+            parsed = self._parse_json_artifact(name)
+            summary = {}
+            v = parsed.get("value")
+            if isinstance(v, dict):
+                for k in ("experiment", "exit_code", "returncode", "completed_utc", "status", "stage"):
+                    if k in v and isinstance(v[k], (str, bool, int, float)):
+                        summary[k] = v[k] if not isinstance(v[k], str) else v[k][:300]
+                if summary.get("exit_code") is None and isinstance(v.get("returncode"), int):
+                    summary["exit_code"] = v["returncode"]
+            item = {
+                "file": name, "path": f"ai-vault-scrabble/AI_Vault/experiments/{name}",
+                "mtime_ms": e["mtime_ms"], "mtime": iso_from_ms(e["mtime_ms"]), "summary": summary,
+            }
+            if parsed.get("error"):
+                item["error"] = parsed.get("error")
+            out.append(item)
         return out
 
     def collect(self):
@@ -835,6 +984,10 @@ class ExperimentCollector(BaseCollector):
         if not sid:
             raise RuntimeError("main session id unavailable")
         jobs, jerr = self._jobs(sid)
+        if jerr:
+            # Do not overwrite a previously valid active-experiment snapshot
+            # with an empty one when SQLite is briefly locked/unavailable.
+            raise RuntimeError(f"opencode job table unavailable: {jerr}")
         active_jobs = [j for j in jobs if str(j.get("status") or "").lower() in ACTIVE_JOB_STATUSES]
         entries, derr = self.dir_cache.entries()
         records, rec_issues = self._recent_records()
@@ -844,15 +997,25 @@ class ExperimentCollector(BaseCollector):
         active_groups = {}
         for j in active_jobs:
             features = parse_job_command_features(j["command_full"])
-            base_ids = features.get("experiment_ids", {}).get("base_ids") or []
-            arms = features.get("experiment_ids", {}).get("arms") or []
-            arm_ids = features.get("experiment_ids", {}).get("arm_ids") or []
-            base_id = base_ids[0] if base_ids else None
+            id_features = features.get("experiment_ids", {})
+            base_ids = id_features.get("base_ids") or []
+            script_ids = id_features.get("script_base_ids") or []
+            arms = id_features.get("arms") or []
+            arm_ids = id_features.get("arm_ids") or []
+            if len(script_ids) == 1:
+                base_id = script_ids[0]
+            elif base_ids:
+                base_id = max(base_ids, key=_experiment_number)
+            else:
+                base_id = None
             gkey = base_id or f"job:{j['id']}"
-            g = active_groups.setdefault(gkey, {"base_id": base_id, "jobs": [], "arms": arms, "arm_ids": arm_ids, "features": features})
+            g = active_groups.setdefault(gkey, {"base_id": base_id, "jobs": [], "arms": [], "arm_ids": arm_ids, "features": features})
             g["jobs"].append(j)
-            if not g["arms"] and arms:
-                g["arms"] = arms
+            existing_arms = {str(a).lower() for a in g["arms"]}
+            for a in arms:
+                if str(a).lower() not in existing_arms:
+                    g["arms"].append(a)
+                    existing_arms.add(str(a).lower())
             g["arm_ids"] = sorted(set(g["arm_ids"]) | set(arm_ids))
             for k, v in features.items():
                 if k not in ("experiment_ids",) and k not in g["features"]:
@@ -876,27 +1039,33 @@ class ExperimentCollector(BaseCollector):
             progress_files = []
             if base:
                 for e in entries:
-                    if not e["name"].startswith(base + "_") or not e["name"].endswith("_progress.jsonl"):
+                    en_low = e["name"].lower()
+                    if not e["name"].startswith(base + "_") or not en_low.endswith("_progress.jsonl"):
                         continue
-                    if "smoke" in e["name"].lower() or "collision_duplicate" in e["name"].lower():
+                    if "smoke" in en_low or "collision_duplicate" in en_low:
                         continue
-                    if arms and not any(f"_main_{a}_" in e["name"] or f"_{a}_" in e["name"] for a in arms):
+                    if arms and not any(f"_{str(a).lower()}_" in en_low for a in arms):
                         # include only main-style present arms; if no arm naming matched, allow later fallback
-                        if "_main_" in e["name"]:
+                        if "_main_" in en_low:
                             continue
                     progress_files.append(e)
             if not progress_files and base:
                 for e in entries:
                     if e["name"].startswith(base + "_") and e["name"].endswith("_progress.jsonl") and "smoke" not in e["name"].lower():
                         progress_files.append(e)
+            # Prefer the newest artifact when reruns leave multiple progress files
+            # for the same arm; keep tie-breaking deterministic by filename.
+            progress_files.sort(key=lambda e: (e.get("mtime_ms") or 0, e["name"]), reverse=True)
             arm_rows = []
             # map expected arms
             expected_arms = arms[:] if arms else []
             matched_names = set()
             for arm in expected_arms:
                 cand = None
+                arm_low = str(arm).lower()
                 for e in progress_files:
-                    if f"_{arm}_" in e["name"] or e["name"].endswith(f"_{arm}_progress.jsonl"):
+                    en_low = e["name"].lower()
+                    if f"_{arm_low}_" in en_low or en_low.endswith(f"_{arm_low}_progress.jsonl"):
                         cand = e
                         break
                 if cand:
@@ -987,7 +1156,33 @@ class ExperimentCollector(BaseCollector):
                     freeze = {"path": f"ai-vault-scrabble/AI_Vault/experiments/{e['name']}", "mtime": iso_from_ms(e["mtime_ms"])}
                     break
             audits = self._audit_summary(base, entries) if base else []
-            exits = self._exit_artifacts(arm_ids, entries) if base else []
+            detected_arm_ids = set(arm_ids)
+            for r in arm_rows:
+                panel_eid = (r.get("progress", {}).get("panel") or {}).get("experiment_id")
+                if panel_eid:
+                    detected_arm_ids.add(str(panel_eid))
+                if base and r.get("arm"):
+                    detected_arm_ids.add(f"{base}_main_{r['arm']}")
+            exits = self._exit_artifacts(sorted(detected_arm_ids), entries) if base else []
+            audit_failures = []
+            for a in audits:
+                rs = audit_failure_reasons(a)
+                if rs:
+                    a["failure_reasons"] = rs
+                    audit_failures.append({"file": a.get("file"), "reasons": rs})
+            exit_failures = []
+            for x in exits:
+                rs = exit_failure_reasons(x)
+                if rs:
+                    x["failure_reasons"] = rs
+                    exit_failures.append({"file": x.get("file"), "reasons": rs})
+            failures = audit_failures + exit_failures
+            if failures:
+                correctness_status = "verification failure detected in audit/exit artifact(s); inspect before trusting run"
+            elif audits or exits:
+                correctness_status = f"audit/exit artifacts detected ({len(audits)} audit(s), {len(exits)} exit(s)); post-run acceptance not inferred"
+            else:
+                correctness_status = "no audit artifact detected for this experiment yet"
             stages = []
             for r in arm_rows:
                 stages.append(f"{r['arm']}: {r['progress'].get('completed', 0)}/{r['progress'].get('expected') or '?'} ({r['status']})")
@@ -1026,8 +1221,8 @@ class ExperimentCollector(BaseCollector):
                     "stale": any(r["progress"].get("missing") and r["status"] != "pending" for r in arm_rows),
                 },
                 "eta": eta_pool,
-                "correctness": {"audits": audits, "exits": exits,
-                                "status": "audit artifacts detected (see items); post-run acceptance not inferred" if audits else "no audit artifact detected for this experiment yet",
+                "correctness": {"audits": audits, "exits": exits, "failures": failures,
+                                "status": correctness_status,
                                 "source": "audit/exit JSON files in vault experiments directory"},
                 "links": links,
                 "source_metadata": {"preregistration": prereg_data.get("path"), "checkpoint_excerpt": excerpt(checkpoint, 800) if checkpoint else None},
@@ -1059,6 +1254,8 @@ class ExperimentCollector(BaseCollector):
             "recent_jobs": jobs[:8],
             "checkpoint": cp_fields,
             "between_experiments": len(active) == 0,
+            "axxx_completion": self._axxx_completion(),
+            "active_project": self._active_project(),
             "known_jobs_error": jerr,
             "records_issues": rec_issues,
             "collected_at": iso_from_ms(now_ms()),
@@ -1121,7 +1318,7 @@ class HistoryCollector(BaseCollector):
         objs, issues = parse_jsonl_objects(txt)
         recs = []
         for i, o in enumerate(objs):
-            if o.get("experiment") or o.get("id"):
+            if o.get("experiment") or o.get("id") or o.get("experiment_id"):
                 recs.append(extract_experiment_record(o, i))
         return recs, issues
 
@@ -1344,9 +1541,11 @@ class FoundationHealthCollector(BaseCollector):
 class GitSyncCollector(BaseCollector):
     """Read-only view of local Git sync state written outside the repository."""
 
-    def __init__(self, state_path=None):
+    def __init__(self, state_path=None, repo_root=None, git_runner=None):
         super().__init__("git_sync", interval=30, stale_after_s=120)
         self.state_path = Path(state_path) if state_path else self._default_state_path()
+        self.repo_root = Path(repo_root) if repo_root else ROOT
+        self.git_runner = git_runner
 
     @staticmethod
     def _default_state_path() -> Path:
@@ -1357,6 +1556,22 @@ class GitSyncCollector(BaseCollector):
         if local:
             return Path(local) / "Mitsake" / "git_sync" / "state.json"
         return Path.home() / ".local" / "share" / "mitsake" / "git_sync" / "state.json"
+
+    def _git(self, args):
+        if self.git_runner is not None:
+            try:
+                return self.git_runner(args)
+            except Exception:
+                return 1, "", "runner failed"
+        try:
+            r = subprocess.run(
+                ["git", "-C", str(self.repo_root), *args],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5,
+                check=False,
+            )
+            return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
+        except Exception as exc:
+            return 1, "", str(exc)
 
     def collect(self):
         collected = iso_from_ms(now_ms())
@@ -1384,6 +1599,38 @@ class GitSyncCollector(BaseCollector):
             overdue = age_s > 4500.0  # 75 min: 2.5x the 30-min interval
         data["last_attempt_age_seconds"] = round(age_s, 1) if age_s is not None else None
         data["overdue"] = overdue
+        # Read-only live repo identity so rapid commits between 30-minute sync
+        # windows do not make the dashboard falsely claim the old state is current.
+        br_rc, br_out, _ = self._git(["rev-parse", "--abbrev-ref", "HEAD"])
+        hd_rc, hd_out, _ = self._git(["rev-parse", "HEAD"])
+        current_branch = br_out if br_rc == 0 and br_out else None
+        current_head = hd_out if hd_rc == 0 and len(hd_out) == 40 else None
+        data["current_branch"] = current_branch
+        data["current_local_head"] = current_head
+        head_changed = bool(current_head and data.get("local_head") and current_head != data.get("local_head"))
+        branch_changed = bool(current_branch and data.get("branch") and current_branch != data.get("branch"))
+        data["local_head_changed_since_sync"] = head_changed
+        data["branch_changed_since_sync"] = branch_changed
+        unpushed = None
+        remote_head = data.get("remote_head")
+        if head_changed and current_head and isinstance(remote_head, str) and len(remote_head) == 40:
+            cnt_rc, cnt_out, _ = self._git(["rev-list", "--count", f"{remote_head}..{current_head}"])
+            if cnt_rc == 0:
+                try:
+                    unpushed = int(cnt_out)
+                except ValueError:
+                    unpushed = None
+        data["unpushed_since_last_sync"] = unpushed
+        status = str(data.get("status") or "unknown")
+        if not data.get("halted") and status in ("up_to_date", "pushed"):
+            if head_changed:
+                data["effective_status"] = "pending_next_sync"
+            elif branch_changed:
+                data["effective_status"] = "branch_changed_since_sync"
+            else:
+                data["effective_status"] = status
+        else:
+            data["effective_status"] = status
         return data
 
 
@@ -1406,30 +1653,35 @@ class DashboardService:
         }
         self.started_at = time.time()
         self._stop = threading.Event()
-        self._thread = None
+        self._workers = []
         self._health_alert_state = {}
         self.last_snapshot_ms = None
 
     def start(self):
-        if self._thread and self._thread.is_alive():
+        if any(t.is_alive() for t in self._workers):
             return
         # initial synchronous collection so first request has data
         for c in self.collectors.values():
             c.run_collect()
-        self._thread = threading.Thread(target=self._loop, name="dashboard-collectors", daemon=True)
-        self._thread.start()
+        # Independent per-collector workers prevent a slow localhost API or
+        # subprocess query from stalling unrelated local file/state collectors.
+        self._workers = []
+        for name, c in self.collectors.items():
+            t = threading.Thread(target=self._collector_loop, args=(c,),
+                                 name=f"dashboard-collector-{name}", daemon=True)
+            self._workers.append(t)
+        for t in self._workers:
+            t.start()
 
     def stop(self):
         self._stop.set()
 
-    def _loop(self):
-        interval = 0.5
+    def _collector_loop(self, collector):
         while not self._stop.is_set():
-            t = time.monotonic()
-            for c in self.collectors.values():
-                if c.due(t):
-                    c.run_collect()
-            self._stop.wait(interval)
+            if collector.due():
+                collector.run_collect()
+            delay = max(0.05, min(1.0, collector.next_due - time.monotonic()))
+            self._stop.wait(delay)
 
     def collector_health(self):
         return {name: c.health() for name, c in self.collectors.items()}
@@ -1459,7 +1711,7 @@ class DashboardService:
             active_for_attr.append({"base_id": e.get("id"), "id": e.get("id"), "arm_ids": arm_ids})
         raw_procs = procs.get("processes") or []
         by_pid = {p["pid"]: p for p in raw_procs}
-        proc_out = {"main_research": [], "harness": [], "opencode_service": [], "uncertain": [], "other": [], "recent_ended": procs.get("recent_ended") or []}
+        proc_out = {"main_research": [], "harness": [], "opencode_service": [], "uncertain": [], "other": [], "recent_ended": procs.get("recent_ended") or [], "tier2_chunks": procs.get("tier2_chunks")}
         for p in raw_procs:
             p_full = dict(p)
             p_full["command"] = p.get("command_full") or p.get("command") or ""
@@ -1484,7 +1736,7 @@ class DashboardService:
             base = e.get("id") or ""
             for p in proc_out["main_research"]:
                 pexp = str(p.get("associated_experiment") or "")
-                if pexp.startswith(base) or (base and base in (p.get("command") or "")):
+                if base and (pexp.lower().startswith(base.lower()) or base.lower() in (p.get("command") or "").lower()):
                     assoc.append({"pid": p.get("pid"), "name": p.get("name"), "category": p.get("category"),
                                   "cpu_percent": p.get("cpu_percent"), "memory_bytes": p.get("working_set_bytes")})
             e["processes"] = assoc
@@ -1556,7 +1808,7 @@ class DashboardService:
                 "activity": "session_message recent rows",
             },
         }
-        between = expdata.get("between_experiments", True) and len(active) == 0
+        between = bool(expdata) and bool(expdata.get("between_experiments")) and len(active) == 0
         # latest completed
         latest = history.get("latest_completed")
         # alerts
@@ -1579,10 +1831,28 @@ class DashboardService:
                                    "message": f"Active job for {e.get('id')} has no currently matched OS process (may be between arm stages, stale job row, or launch latency)", "source": "job table/Win32_Process"})
                 if e["progress"].get("stale"):
                     alerts.append({"severity": "warn", "kind": "progress", "message": f"Progress data stale/missing for {e.get('id')}", "source": "progress files"})
-        else:
+                malformed = sum(int((r.get("progress") or {}).get("malformed_lines") or 0) for r in (e.get("arms") or []))
+                if malformed:
+                    alerts.append({"severity": "warn", "kind": "progress_parse_issue",
+                                   "message": f"Progress JSONL for {e.get('id') or 'background job'} has {malformed} malformed line(s); completed counts may be understated",
+                                   "source": "progress files"})
+                failures = (e.get("correctness") or {}).get("failures") or []
+                if failures:
+                    detail = "; ".join(f"{f.get('file')}: {', '.join(f.get('reasons') or [])}" for f in failures[:3])
+                    alerts.append({"severity": "bad", "kind": "experiment_integrity",
+                                   "message": f"Experiment {e.get('id') or 'background job'} audit/exit failure detected: {detail}",
+                                   "source": "audit/exit JSON artifacts"})
+        elif between:
             alerts.append({"severity": "info", "kind": "between_experiments", "message": "No active benchmark job detected; agent may be reasoning/implementing/analyzing between experiments"})
         if runtime.get("api", {}).get("error"):
             alerts.append({"severity": "bad", "kind": "opencode_api", "message": f"OpenCode API unavailable: {runtime['api']['error']}", "source": "localhost API"})
+        runtime_db_err = (runtime.get("db") or {}).get("error")
+        runtime_goal_err = (runtime.get("goal") or {}).get("error")
+        if runtime_db_err or runtime_goal_err:
+            errs = "; ".join(x for x in (runtime_db_err, runtime_goal_err) if x)
+            alerts.append({"severity": "bad", "kind": "opencode_db",
+                           "message": f"OpenCode local database read failed: {errs}",
+                           "source": str(self.cfg.db)})
         if foundation and foundation.get("available"):
             blockers = foundation.get("production_release_blockers") or []
             if blockers:
@@ -1606,7 +1876,7 @@ class DashboardService:
                                "message": f"Git sync state unavailable: {git_sync.get('reason', 'missing')}",
                                "source": gs_source})
             else:
-                gs_status = str(git_sync.get("status") or "unknown")
+                gs_status = str(git_sync.get("effective_status") or git_sync.get("status") or "unknown")
                 gs_reason = git_sync.get("stop_reason")
                 gs_error = git_sync.get("last_error")
                 if git_sync.get("halted") or gs_status == "blocked":
@@ -1621,6 +1891,10 @@ class DashboardService:
                     alerts.append({"severity": "warn", "kind": "git_sync_stale",
                                    "message": f"Git sync state overdue/stale (last attempt age {git_sync.get('last_attempt_age_seconds')}s; expected every 30 min)",
                                    "source": gs_source})
+                if git_sync.get("branch_changed_since_sync"):
+                    alerts.append({"severity": "warn", "kind": "git_sync_branch_changed",
+                                   "message": f"Git branch changed since last sync state ({git_sync.get('branch')} -> {git_sync.get('current_branch')}); next scheduled sync will refresh state",
+                                   "source": gs_source})
         snapshot = {
             "schema": "mitsake-observability-snapshot/v1",
             "generated_at": iso_from_ms(now_ms()), "generated_ms": now_ms(),
@@ -1631,6 +1905,8 @@ class DashboardService:
             "current_experiments": active,
             "current_experiment": active[0] if active else None,
             "between_experiments": between,
+            "axxx_completion": expdata.get("axxx_completion"),
+            "active_project": expdata.get("active_project"),
             "current_checkpoint": expdata.get("checkpoint") or {},
             "latest_completed": latest,
             "latest_validated_improvements": history.get("latest_validated_improvements") or [],

@@ -1,0 +1,9694 @@
+{
+  "schema": "mitsake-terminal-rollout-action-probe/v1",
+  "config": {
+    "roots": 128,
+    "selection_worlds": 2,
+    "eval_worlds": 2,
+    "candidate_count": 6,
+    "min_bag": 0,
+    "max_bag": 0,
+    "seed_start": 935000000,
+    "sel_base": 935100000,
+    "eval_base": 935200000,
+    "agent_seed_base": 935300000,
+    "deadline_ms": 5000.0
+  },
+  "summary": {
+    "roots": 128,
+    "min_bag": 0,
+    "max_bag": 0,
+    "min_total_tiles": 7,
+    "max_total_tiles": 14,
+    "root_prefix_policy": "native_static_equity_prefix",
+    "selection_worlds_requested": 2,
+    "eval_worlds": 2,
+    "mean_selection_worlds_completed": 2.0,
+    "selection_worlds_min": 2,
+    "selection_worlds_max": 2,
+    "control_wall_ms_mean": 38.09828125,
+    "control_wall_ms_max": 354.75,
+    "selection_wall_ms_mean": 84.203359375,
+    "selection_wall_ms_p95": 186.33,
+    "selection_wall_ms_max": 360.55,
+    "eval_wall_ms_mean": 59.56703125,
+    "over_2000ms": 0,
+    "root_collect_s": 12.1,
+    "elapsed_s": 35.4,
+    "official_seeds_used": false,
+    "strength_inference_permitted": false,
+    "spread_guard": {
+      "changed": 36,
+      "mp_mean": 0.01171875,
+      "mp_ci95": [
+        0.0,
+        0.03125
+      ],
+      "spread_mean": 3.6953125,
+      "spread_ci95": [
+        2.2578125,
+        5.28125
+      ]
+    },
+    "spread_unguard": {
+      "changed": 74,
+      "mp_mean": 0.05859375,
+      "mp_ci95": [
+        0.0234375,
+        0.1015625
+      ],
+      "spread_mean": 10.0078125,
+      "spread_ci95": [
+        7.5234375,
+        12.6953125
+      ]
+    },
+    "mp_guard": {
+      "changed": 10,
+      "mp_mean": 0.01171875,
+      "mp_ci95": [
+        0.0,
+        0.03125
+      ],
+      "spread_mean": -0.8359375,
+      "spread_ci95": [
+        -2.7578125,
+        0.5703125
+      ]
+    },
+    "mp_unguard": {
+      "changed": 15,
+      "mp_mean": 0.05859375,
+      "mp_ci95": [
+        0.0234375,
+        0.1015625
+      ],
+      "spread_mean": 0.7890625,
+      "spread_ci95": [
+        -1.4453125,
+        2.84375
+      ]
+    }
+  },
+  "rows": [
+    {
+      "root_index": 0,
+      "seed": 935000000,
+      "bag": 0,
+      "margin": -117,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 46,
+      "control_wall_ms": 354.75,
+      "selection_wall_ms": 360.55,
+      "eval_wall_ms": 309.08,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        196.11,
+        162.54
+      ],
+      "selection_spread_means": [
+        -75.0,
+        -101.0,
+        -109.0,
+        -121.0,
+        -100.0,
+        -108.0
+      ],
+      "candidate_scores": [
+        46,
+        43,
+        35,
+        35,
+        24,
+        26
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -75.0,
+        -101.0,
+        -109.0,
+        -121.0,
+        -100.0,
+        -108.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 1,
+      "seed": 935000001,
+      "bag": 0,
+      "margin": -31,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 33,
+      "control_wall_ms": 15.15,
+      "selection_wall_ms": 68.57,
+      "eval_wall_ms": 47.96,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        43.86,
+        22.19
+      ],
+      "selection_spread_means": [
+        -11.0,
+        -10.0,
+        -11.0,
+        -13.0,
+        -36.0,
+        -11.0
+      ],
+      "candidate_scores": [
+        33,
+        39,
+        25,
+        12,
+        28,
+        21
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -11.0,
+        -10.0,
+        -11.0,
+        -13.0,
+        -36.0,
+        -11.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 1.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 1.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 2,
+      "seed": 935000002,
+      "bag": 0,
+      "margin": 34,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 33,
+      "control_wall_ms": 11.02,
+      "selection_wall_ms": 57.17,
+      "eval_wall_ms": 37.37,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        34.67,
+        19.59
+      ],
+      "selection_spread_means": [
+        59.0,
+        61.0,
+        70.0,
+        57.0,
+        70.0,
+        58.0
+      ],
+      "candidate_scores": [
+        33,
+        35,
+        28,
+        41,
+        27,
+        26
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        59.0,
+        61.0,
+        70.0,
+        57.0,
+        70.0,
+        58.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 2.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 11.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 3,
+      "seed": 935000003,
+      "bag": 0,
+      "margin": -43,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 38,
+      "control_wall_ms": 47.45,
+      "selection_wall_ms": 112.41,
+      "eval_wall_ms": 80.96,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        69.14,
+        41.6
+      ],
+      "selection_spread_means": [
+        -7.0,
+        -17.0,
+        2.0,
+        -25.0,
+        12.0,
+        -14.0
+      ],
+      "candidate_scores": [
+        38,
+        20,
+        28,
+        16,
+        24,
+        17
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -7.0,
+        -17.0,
+        2.0,
+        -25.0,
+        12.0,
+        -14.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 19.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 9.0
+        }
+      }
+    },
+    {
+      "root_index": 4,
+      "seed": 935000004,
+      "bag": 0,
+      "margin": 216,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 14.61,
+      "selection_wall_ms": 76.86,
+      "eval_wall_ms": 48.39,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        50.57,
+        23.73
+      ],
+      "selection_spread_means": [
+        251.0,
+        250.0,
+        230.0,
+        229.0,
+        236.0,
+        240.0
+      ],
+      "candidate_scores": [
+        28,
+        27,
+        31,
+        20,
+        31,
+        25
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        251.0,
+        250.0,
+        230.0,
+        229.0,
+        236.0,
+        240.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 5,
+      "seed": 935000005,
+      "bag": 0,
+      "margin": 37,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 80,
+      "control_wall_ms": 169.56,
+      "selection_wall_ms": 138.09,
+      "eval_wall_ms": 121.87,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        67.26,
+        58.28
+      ],
+      "selection_spread_means": [
+        139.0,
+        -24.0,
+        -32.0,
+        24.0,
+        56.0,
+        -54.0
+      ],
+      "candidate_scores": [
+        80,
+        42,
+        36,
+        21,
+        48,
+        14
+      ],
+      "eval_mp_means": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        139.0,
+        -24.0,
+        -32.0,
+        24.0,
+        56.0,
+        -54.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 6,
+      "seed": 935000006,
+      "bag": 0,
+      "margin": -84,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 21,
+      "control_wall_ms": 8.36,
+      "selection_wall_ms": 44.61,
+      "eval_wall_ms": 28.17,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        29.1,
+        13.74
+      ],
+      "selection_spread_means": [
+        -96.0,
+        -54.0,
+        -82.0,
+        -63.0,
+        -75.0,
+        -63.0
+      ],
+      "candidate_scores": [
+        21,
+        18,
+        22,
+        20,
+        18,
+        26
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -96.0,
+        -54.0,
+        -82.0,
+        -63.0,
+        -75.0,
+        -63.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 33.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 42.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 7,
+      "seed": 935000007,
+      "bag": 0,
+      "margin": -121,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 55,
+      "control_wall_ms": 13.04,
+      "selection_wall_ms": 53.79,
+      "eval_wall_ms": 32.82,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        32.98,
+        17.95
+      ],
+      "selection_spread_means": [
+        -84.0,
+        -90.0,
+        -84.0,
+        -88.0,
+        -97.0,
+        -89.0
+      ],
+      "candidate_scores": [
+        55,
+        55,
+        55,
+        52,
+        47,
+        46
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -84.0,
+        -90.0,
+        -84.0,
+        -88.0,
+        -97.0,
+        -89.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 8,
+      "seed": 935000008,
+      "bag": 0,
+      "margin": 33,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 26,
+      "control_wall_ms": 22.07,
+      "selection_wall_ms": 57.88,
+      "eval_wall_ms": 39.69,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        35.43,
+        20.07
+      ],
+      "selection_spread_means": [
+        53.0,
+        50.0,
+        50.0,
+        35.0,
+        23.0,
+        55.0
+      ],
+      "candidate_scores": [
+        26,
+        15,
+        14,
+        20,
+        19,
+        20
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        53.0,
+        50.0,
+        50.0,
+        35.0,
+        23.0,
+        55.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 2.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 9,
+      "seed": 935000009,
+      "bag": 0,
+      "margin": -77,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 18,
+      "control_wall_ms": 17.57,
+      "selection_wall_ms": 67.12,
+      "eval_wall_ms": 45.04,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        44.66,
+        21.33
+      ],
+      "selection_spread_means": [
+        -63.0,
+        -51.0,
+        -89.0,
+        -94.0,
+        -104.0,
+        -55.0
+      ],
+      "candidate_scores": [
+        18,
+        14,
+        13,
+        25,
+        13,
+        13
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -63.0,
+        -51.0,
+        -89.0,
+        -94.0,
+        -104.0,
+        -55.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 12.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 10,
+      "seed": 935000010,
+      "bag": 0,
+      "margin": -34,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 32,
+      "control_wall_ms": 307.61,
+      "selection_wall_ms": 227.74,
+      "eval_wall_ms": 218.52,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        114.46,
+        111.59
+      ],
+      "selection_spread_means": [
+        -92.0,
+        -108.0,
+        -105.0,
+        -112.0,
+        -123.0,
+        -107.0
+      ],
+      "candidate_scores": [
+        32,
+        24,
+        24,
+        26,
+        11,
+        28
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -92.0,
+        -108.0,
+        -105.0,
+        -112.0,
+        -123.0,
+        -107.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 11,
+      "seed": 935000011,
+      "bag": 0,
+      "margin": -62,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 38,
+      "control_wall_ms": 34.92,
+      "selection_wall_ms": 72.33,
+      "eval_wall_ms": 52.01,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        41.95,
+        27.17
+      ],
+      "selection_spread_means": [
+        -67.0,
+        -91.0,
+        -58.0,
+        -69.0,
+        -71.0,
+        -60.0
+      ],
+      "candidate_scores": [
+        38,
+        36,
+        24,
+        30,
+        25,
+        27
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -67.0,
+        -91.0,
+        -58.0,
+        -69.0,
+        -71.0,
+        -60.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 12,
+      "seed": 935000012,
+      "bag": 0,
+      "margin": 129,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 26,
+      "control_wall_ms": 19.61,
+      "selection_wall_ms": 54.27,
+      "eval_wall_ms": 38.48,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        33.56,
+        17.98
+      ],
+      "selection_spread_means": [
+        150.0,
+        162.0,
+        162.0,
+        146.0,
+        129.0,
+        135.0
+      ],
+      "candidate_scores": [
+        26,
+        20,
+        20,
+        22,
+        11,
+        30
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        150.0,
+        162.0,
+        162.0,
+        146.0,
+        129.0,
+        135.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 12.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 13,
+      "seed": 935000013,
+      "bag": 0,
+      "margin": 126,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 25,
+      "control_wall_ms": 62.3,
+      "selection_wall_ms": 143.22,
+      "eval_wall_ms": 106.03,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        87.78,
+        54.47
+      ],
+      "selection_spread_means": [
+        115.0,
+        114.0,
+        141.0,
+        134.0,
+        141.0,
+        127.0
+      ],
+      "candidate_scores": [
+        25,
+        24,
+        24,
+        16,
+        10,
+        14
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        115.0,
+        114.0,
+        141.0,
+        134.0,
+        141.0,
+        127.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 26.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 14,
+      "seed": 935000014,
+      "bag": 0,
+      "margin": 79,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 7.78,
+      "selection_wall_ms": 35.79,
+      "eval_wall_ms": 20.51,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        23.72,
+        10.42
+      ],
+      "selection_spread_means": [
+        86.0,
+        78.0,
+        74.0,
+        78.0,
+        99.0,
+        74.0
+      ],
+      "candidate_scores": [
+        22,
+        14,
+        8,
+        5,
+        12,
+        12
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        86.0,
+        78.0,
+        74.0,
+        78.0,
+        99.0,
+        74.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 13.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 15,
+      "seed": 935000015,
+      "bag": 0,
+      "margin": -33,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 20,
+      "control_wall_ms": 9.84,
+      "selection_wall_ms": 62.0,
+      "eval_wall_ms": 41.12,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        38.32,
+        20.75
+      ],
+      "selection_spread_means": [
+        -11.0,
+        -36.0,
+        -24.0,
+        -18.0,
+        -36.0,
+        26.0
+      ],
+      "candidate_scores": [
+        20,
+        9,
+        19,
+        21,
+        7,
+        17
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        -11.0,
+        -36.0,
+        -24.0,
+        -18.0,
+        -36.0,
+        26.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 37.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 37.0
+        }
+      }
+    },
+    {
+      "root_index": 16,
+      "seed": 935000016,
+      "bag": 0,
+      "margin": -40,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 10,
+      "control_wall_ms": 19.51,
+      "selection_wall_ms": 56.17,
+      "eval_wall_ms": 40.39,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        35.42,
+        18.96
+      ],
+      "selection_spread_means": [
+        -51.0,
+        -23.0,
+        -48.0,
+        -53.0,
+        -29.0,
+        -27.0
+      ],
+      "candidate_scores": [
+        10,
+        18,
+        8,
+        18,
+        14,
+        4
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -51.0,
+        -23.0,
+        -48.0,
+        -53.0,
+        -29.0,
+        -27.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 28.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 28.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 17,
+      "seed": 935000017,
+      "bag": 0,
+      "margin": 55,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 50.39,
+      "selection_wall_ms": 166.99,
+      "eval_wall_ms": 110.12,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        79.31,
+        56.28
+      ],
+      "selection_spread_means": [
+        89.0,
+        66.0,
+        62.0,
+        85.0,
+        59.0,
+        86.0
+      ],
+      "candidate_scores": [
+        24,
+        24,
+        26,
+        26,
+        24,
+        24
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        89.0,
+        66.0,
+        62.0,
+        85.0,
+        59.0,
+        86.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 18,
+      "seed": 935000018,
+      "bag": 0,
+      "margin": -143,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 51.88,
+      "selection_wall_ms": 115.68,
+      "eval_wall_ms": 102.44,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        69.46,
+        44.38
+      ],
+      "selection_spread_means": [
+        -152.0,
+        -164.0,
+        -123.0,
+        -151.0,
+        -148.0,
+        -157.0
+      ],
+      "candidate_scores": [
+        24,
+        18,
+        20,
+        24,
+        22,
+        18
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -152.0,
+        -164.0,
+        -123.0,
+        -151.0,
+        -148.0,
+        -157.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 1.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 29.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 19,
+      "seed": 935000019,
+      "bag": 0,
+      "margin": -23,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 45,
+      "control_wall_ms": 41.13,
+      "selection_wall_ms": 74.23,
+      "eval_wall_ms": 51.79,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        45.49,
+        27.12
+      ],
+      "selection_spread_means": [
+        -13.0,
+        -32.0,
+        34.0,
+        -24.0,
+        -52.0,
+        28.0
+      ],
+      "candidate_scores": [
+        45,
+        30,
+        27,
+        33,
+        26,
+        23
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        -13.0,
+        -32.0,
+        34.0,
+        -24.0,
+        -52.0,
+        28.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 47.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 47.0
+        }
+      }
+    },
+    {
+      "root_index": 20,
+      "seed": 935000020,
+      "bag": 0,
+      "margin": -194,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 34,
+      "control_wall_ms": 78.37,
+      "selection_wall_ms": 132.19,
+      "eval_wall_ms": 105.63,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        74.67,
+        55.51
+      ],
+      "selection_spread_means": [
+        -171.0,
+        -172.0,
+        -179.0,
+        -184.0,
+        -157.0,
+        -178.0
+      ],
+      "candidate_scores": [
+        34,
+        28,
+        24,
+        24,
+        20,
+        24
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -171.0,
+        -172.0,
+        -179.0,
+        -184.0,
+        -157.0,
+        -178.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 14.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 21,
+      "seed": 935000021,
+      "bag": 0,
+      "margin": 47,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 17,
+      "control_wall_ms": 11.6,
+      "selection_wall_ms": 20.59,
+      "eval_wall_ms": 13.7,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        11.95,
+        6.33
+      ],
+      "selection_spread_means": [
+        37.0,
+        32.0,
+        31.0,
+        36.0,
+        30.0,
+        39.0
+      ],
+      "candidate_scores": [
+        17,
+        14,
+        13,
+        20,
+        12,
+        21
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        37.0,
+        32.0,
+        31.0,
+        36.0,
+        30.0,
+        39.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 2.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 2.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 22,
+      "seed": 935000022,
+      "bag": 0,
+      "margin": 89,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 10,
+      "control_wall_ms": 112.21,
+      "selection_wall_ms": 176.07,
+      "eval_wall_ms": 153.5,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        98.64,
+        75.94
+      ],
+      "selection_spread_means": [
+        95.0,
+        89.0,
+        82.0,
+        100.0,
+        75.0,
+        102.0
+      ],
+      "candidate_scores": [
+        10,
+        11,
+        12,
+        9,
+        10,
+        10
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        95.0,
+        89.0,
+        82.0,
+        100.0,
+        75.0,
+        102.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 7.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 7.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 23,
+      "seed": 935000023,
+      "bag": 0,
+      "margin": -28,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 23,
+      "control_wall_ms": 20.12,
+      "selection_wall_ms": 74.56,
+      "eval_wall_ms": 42.08,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        49.97,
+        22.29
+      ],
+      "selection_spread_means": [
+        -6.0,
+        -38.0,
+        -27.0,
+        -35.0,
+        -25.0,
+        -39.0
+      ],
+      "candidate_scores": [
+        23,
+        15,
+        23,
+        18,
+        15,
+        15
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -6.0,
+        -38.0,
+        -27.0,
+        -35.0,
+        -25.0,
+        -39.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 24,
+      "seed": 935000024,
+      "bag": 0,
+      "margin": -3,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 23,
+      "control_wall_ms": 204.75,
+      "selection_wall_ms": 260.49,
+      "eval_wall_ms": 210.23,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        158.29,
+        100.18
+      ],
+      "selection_spread_means": [
+        28.0,
+        -1.0,
+        31.0,
+        -53.0,
+        9.0,
+        24.0
+      ],
+      "candidate_scores": [
+        23,
+        23,
+        18,
+        22,
+        21,
+        19
+      ],
+      "eval_mp_means": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        28.0,
+        -1.0,
+        31.0,
+        -53.0,
+        9.0,
+        24.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 3.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 25,
+      "seed": 935000025,
+      "bag": 0,
+      "margin": -34,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 43,
+      "control_wall_ms": 8.21,
+      "selection_wall_ms": 19.58,
+      "eval_wall_ms": 12.81,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        10.99,
+        5.99
+      ],
+      "selection_spread_means": [
+        -15.0,
+        -21.0,
+        -22.0,
+        -32.0,
+        -33.0,
+        -43.0
+      ],
+      "candidate_scores": [
+        43,
+        39,
+        38,
+        24,
+        27,
+        28
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -15.0,
+        -21.0,
+        -22.0,
+        -32.0,
+        -33.0,
+        -43.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 26,
+      "seed": 935000026,
+      "bag": 0,
+      "margin": 187,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 41,
+      "control_wall_ms": 26.38,
+      "selection_wall_ms": 61.12,
+      "eval_wall_ms": 47.96,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        40.33,
+        17.41
+      ],
+      "selection_spread_means": [
+        193.0,
+        186.0,
+        207.0,
+        231.0,
+        232.0,
+        194.0
+      ],
+      "candidate_scores": [
+        41,
+        39,
+        38,
+        52,
+        52,
+        36
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        193.0,
+        186.0,
+        207.0,
+        231.0,
+        232.0,
+        194.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 39.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 39.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 27,
+      "seed": 935000027,
+      "bag": 0,
+      "margin": -39,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 39,
+      "control_wall_ms": 152.17,
+      "selection_wall_ms": 290.55,
+      "eval_wall_ms": 273.07,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        194.35,
+        92.47
+      ],
+      "selection_spread_means": [
+        -3.0,
+        11.0,
+        5.0,
+        9.0,
+        20.0,
+        3.0
+      ],
+      "candidate_scores": [
+        39,
+        39,
+        39,
+        32,
+        32,
+        31
+      ],
+      "eval_mp_means": [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        -3.0,
+        11.0,
+        5.0,
+        9.0,
+        20.0,
+        3.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 14.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 23.0
+        },
+        "mp_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 14.0
+        },
+        "mp_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 14.0
+        }
+      }
+    },
+    {
+      "root_index": 28,
+      "seed": 935000028,
+      "bag": 0,
+      "margin": -19,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 44,
+      "control_wall_ms": 39.34,
+      "selection_wall_ms": 95.1,
+      "eval_wall_ms": 60.2,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        63.72,
+        28.92
+      ],
+      "selection_spread_means": [
+        46.0,
+        17.0,
+        22.0,
+        32.0,
+        13.0,
+        35.0
+      ],
+      "candidate_scores": [
+        44,
+        36,
+        41,
+        41,
+        36,
+        31
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        46.0,
+        17.0,
+        22.0,
+        32.0,
+        13.0,
+        35.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 29,
+      "seed": 935000029,
+      "bag": 0,
+      "margin": -128,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 27,
+      "control_wall_ms": 40.49,
+      "selection_wall_ms": 135.47,
+      "eval_wall_ms": 76.23,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        67.31,
+        39.78
+      ],
+      "selection_spread_means": [
+        -127.0,
+        -155.0,
+        -155.0,
+        -155.0,
+        -154.0,
+        -155.0
+      ],
+      "candidate_scores": [
+        27,
+        27,
+        27,
+        27,
+        23,
+        23
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -127.0,
+        -155.0,
+        -155.0,
+        -155.0,
+        -154.0,
+        -155.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 30,
+      "seed": 935000030,
+      "bag": 0,
+      "margin": -11,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 102,
+      "control_wall_ms": 48.46,
+      "selection_wall_ms": 70.68,
+      "eval_wall_ms": 26.45,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        23.15,
+        14.47
+      ],
+      "selection_spread_means": [
+        115.0,
+        101.0,
+        101.0,
+        91.0,
+        6.0,
+        19.0
+      ],
+      "candidate_scores": [
+        102,
+        88,
+        88,
+        78,
+        37,
+        42
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        115.0,
+        101.0,
+        101.0,
+        91.0,
+        6.0,
+        19.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 31,
+      "seed": 935000031,
+      "bag": 0,
+      "margin": -69,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 33,
+      "control_wall_ms": 9.45,
+      "selection_wall_ms": 18.88,
+      "eval_wall_ms": 10.58,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        10.71,
+        4.91
+      ],
+      "selection_spread_means": [
+        -69.0,
+        -69.0,
+        -76.0,
+        -74.0,
+        -64.0,
+        -85.0
+      ],
+      "candidate_scores": [
+        33,
+        33,
+        20,
+        30,
+        36,
+        13
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -69.0,
+        -69.0,
+        -76.0,
+        -74.0,
+        -64.0,
+        -85.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 32,
+      "seed": 935000032,
+      "bag": 0,
+      "margin": 95,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 31.03,
+      "selection_wall_ms": 139.62,
+      "eval_wall_ms": 101.45,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        91.49,
+        46.34
+      ],
+      "selection_spread_means": [
+        147.0,
+        98.0,
+        143.0,
+        131.0,
+        96.0,
+        130.0
+      ],
+      "candidate_scores": [
+        28,
+        31,
+        12,
+        21,
+        9,
+        24
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        147.0,
+        98.0,
+        143.0,
+        131.0,
+        96.0,
+        130.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 33,
+      "seed": 935000033,
+      "bag": 0,
+      "margin": -46,
+      "n_candidates": 6,
+      "control_idx": 2,
+      "static_top_score": 16,
+      "control_wall_ms": 16.25,
+      "selection_wall_ms": 74.85,
+      "eval_wall_ms": 44.78,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        48.25,
+        24.07
+      ],
+      "selection_spread_means": [
+        -59.0,
+        -54.0,
+        -40.0,
+        -55.0,
+        -44.0,
+        -61.0
+      ],
+      "candidate_scores": [
+        16,
+        14,
+        16,
+        8,
+        9,
+        6
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -59.0,
+        -54.0,
+        -40.0,
+        -55.0,
+        -44.0,
+        -61.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 2,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -19.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -19.0
+        }
+      }
+    },
+    {
+      "root_index": 34,
+      "seed": 935000034,
+      "bag": 0,
+      "margin": -123,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 14,
+      "control_wall_ms": 30.04,
+      "selection_wall_ms": 38.67,
+      "eval_wall_ms": 16.48,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        15.16,
+        9.67
+      ],
+      "selection_spread_means": [
+        -141.0,
+        -137.0,
+        -141.0,
+        -141.0,
+        -141.0,
+        -141.0
+      ],
+      "candidate_scores": [
+        14,
+        16,
+        12,
+        12,
+        12,
+        12
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -141.0,
+        -137.0,
+        -141.0,
+        -141.0,
+        -141.0,
+        -141.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 4.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 4.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 35,
+      "seed": 935000035,
+      "bag": 0,
+      "margin": 28,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 30,
+      "control_wall_ms": 11.7,
+      "selection_wall_ms": 93.8,
+      "eval_wall_ms": 56.44,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        59.83,
+        28.99
+      ],
+      "selection_spread_means": [
+        77.0,
+        47.0,
+        46.0,
+        36.0,
+        47.0,
+        68.0
+      ],
+      "candidate_scores": [
+        30,
+        26,
+        21,
+        21,
+        12,
+        33
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        77.0,
+        47.0,
+        46.0,
+        36.0,
+        47.0,
+        68.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 36,
+      "seed": 935000036,
+      "bag": 0,
+      "margin": 123,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 16,
+      "control_wall_ms": 180.51,
+      "selection_wall_ms": 158.55,
+      "eval_wall_ms": 150.22,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        86.36,
+        68.43
+      ],
+      "selection_spread_means": [
+        57.0,
+        59.0,
+        43.0,
+        44.0,
+        44.0,
+        53.0
+      ],
+      "candidate_scores": [
+        16,
+        14,
+        6,
+        5,
+        5,
+        14
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        57.0,
+        59.0,
+        43.0,
+        44.0,
+        44.0,
+        53.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 2.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 37,
+      "seed": 935000037,
+      "bag": 0,
+      "margin": -221,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 34,
+      "control_wall_ms": 11.98,
+      "selection_wall_ms": 61.09,
+      "eval_wall_ms": 29.99,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        42.51,
+        15.91
+      ],
+      "selection_spread_means": [
+        -192.0,
+        -186.0,
+        -188.0,
+        -207.0,
+        -210.0,
+        -194.0
+      ],
+      "candidate_scores": [
+        34,
+        39,
+        36,
+        32,
+        33,
+        33
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -192.0,
+        -186.0,
+        -188.0,
+        -207.0,
+        -210.0,
+        -194.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 38,
+      "seed": 935000038,
+      "bag": 0,
+      "margin": 41,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 59,
+      "control_wall_ms": 10.05,
+      "selection_wall_ms": 17.98,
+      "eval_wall_ms": 7.16,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        9.12,
+        3.79
+      ],
+      "selection_spread_means": [
+        102.0,
+        102.0,
+        35.0,
+        43.0,
+        30.0,
+        33.0
+      ],
+      "candidate_scores": [
+        59,
+        59,
+        11,
+        15,
+        5,
+        7
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        102.0,
+        102.0,
+        35.0,
+        43.0,
+        30.0,
+        33.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 39,
+      "seed": 935000039,
+      "bag": 0,
+      "margin": 109,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 90,
+      "control_wall_ms": 34.99,
+      "selection_wall_ms": 37.88,
+      "eval_wall_ms": 24.66,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        18.85,
+        14.08
+      ],
+      "selection_spread_means": [
+        217.0,
+        217.0,
+        197.0,
+        197.0,
+        117.0,
+        117.0
+      ],
+      "candidate_scores": [
+        90,
+        90,
+        70,
+        70,
+        18,
+        24
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        217.0,
+        217.0,
+        197.0,
+        197.0,
+        117.0,
+        117.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 40,
+      "seed": 935000040,
+      "bag": 0,
+      "margin": 17,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 39,
+      "control_wall_ms": 80.94,
+      "selection_wall_ms": 118.16,
+      "eval_wall_ms": 83.03,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        72.42,
+        43.21
+      ],
+      "selection_spread_means": [
+        -4.0,
+        15.0,
+        25.0,
+        7.0,
+        12.0,
+        0.0
+      ],
+      "candidate_scores": [
+        39,
+        34,
+        27,
+        28,
+        23,
+        17
+      ],
+      "eval_mp_means": [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5
+      ],
+      "eval_spread_means": [
+        -4.0,
+        15.0,
+        25.0,
+        7.0,
+        12.0,
+        0.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 29.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 19.0
+        }
+      }
+    },
+    {
+      "root_index": 41,
+      "seed": 935000041,
+      "bag": 0,
+      "margin": 21,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 10.14,
+      "selection_wall_ms": 54.87,
+      "eval_wall_ms": 33.95,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        36.4,
+        16.73
+      ],
+      "selection_spread_means": [
+        49.0,
+        65.0,
+        56.0,
+        27.0,
+        32.0,
+        57.0
+      ],
+      "candidate_scores": [
+        22,
+        22,
+        22,
+        22,
+        19,
+        22
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        49.0,
+        65.0,
+        56.0,
+        27.0,
+        32.0,
+        57.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 16.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 16.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 42,
+      "seed": 935000042,
+      "bag": 0,
+      "margin": -113,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 32,
+      "control_wall_ms": 22.41,
+      "selection_wall_ms": 86.13,
+      "eval_wall_ms": 56.79,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        55.62,
+        28.54
+      ],
+      "selection_spread_means": [
+        -99.0,
+        -104.0,
+        -119.0,
+        -129.0,
+        -124.0,
+        -134.0
+      ],
+      "candidate_scores": [
+        32,
+        27,
+        9,
+        8,
+        19,
+        11
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -99.0,
+        -104.0,
+        -119.0,
+        -129.0,
+        -124.0,
+        -134.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 43,
+      "seed": 935000043,
+      "bag": 0,
+      "margin": 166,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 25,
+      "control_wall_ms": 21.81,
+      "selection_wall_ms": 84.89,
+      "eval_wall_ms": 67.45,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        40.54,
+        42.77
+      ],
+      "selection_spread_means": [
+        191.0,
+        178.0,
+        186.0,
+        173.0,
+        179.0,
+        179.0
+      ],
+      "candidate_scores": [
+        25,
+        25,
+        22,
+        20,
+        18,
+        18
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        191.0,
+        178.0,
+        186.0,
+        173.0,
+        179.0,
+        179.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 44,
+      "seed": 935000044,
+      "bag": 0,
+      "margin": 45,
+      "n_candidates": 6,
+      "control_idx": 1,
+      "static_top_score": 22,
+      "control_wall_ms": 13.38,
+      "selection_wall_ms": 74.15,
+      "eval_wall_ms": 36.11,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        48.42,
+        20.78
+      ],
+      "selection_spread_means": [
+        57.0,
+        86.0,
+        56.0,
+        62.0,
+        61.0,
+        49.0
+      ],
+      "candidate_scores": [
+        22,
+        31,
+        18,
+        17,
+        21,
+        12
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        57.0,
+        86.0,
+        56.0,
+        62.0,
+        61.0,
+        49.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -29.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -29.0
+        }
+      }
+    },
+    {
+      "root_index": 45,
+      "seed": 935000045,
+      "bag": 0,
+      "margin": -119,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 26,
+      "control_wall_ms": 23.61,
+      "selection_wall_ms": 35.29,
+      "eval_wall_ms": 21.73,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        20.29,
+        12.98
+      ],
+      "selection_spread_means": [
+        -198.0,
+        -198.0,
+        -207.0,
+        -212.0,
+        -202.0,
+        -210.0
+      ],
+      "candidate_scores": [
+        26,
+        32,
+        29,
+        26,
+        24,
+        22
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -198.0,
+        -198.0,
+        -207.0,
+        -212.0,
+        -202.0,
+        -210.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 46,
+      "seed": 935000046,
+      "bag": 0,
+      "margin": 10,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 36,
+      "control_wall_ms": 25.66,
+      "selection_wall_ms": 97.6,
+      "eval_wall_ms": 70.22,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        61.18,
+        34.42
+      ],
+      "selection_spread_means": [
+        44.0,
+        37.0,
+        30.0,
+        27.0,
+        16.0,
+        32.0
+      ],
+      "candidate_scores": [
+        36,
+        33,
+        19,
+        16,
+        18,
+        25
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        44.0,
+        37.0,
+        30.0,
+        27.0,
+        16.0,
+        32.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 47,
+      "seed": 935000047,
+      "bag": 0,
+      "margin": -207,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 33,
+      "control_wall_ms": 18.14,
+      "selection_wall_ms": 79.91,
+      "eval_wall_ms": 49.43,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        51.83,
+        26.65
+      ],
+      "selection_spread_means": [
+        -195.0,
+        -229.0,
+        -229.0,
+        -226.0,
+        -198.0,
+        -231.0
+      ],
+      "candidate_scores": [
+        33,
+        14,
+        11,
+        10,
+        10,
+        9
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -195.0,
+        -229.0,
+        -229.0,
+        -226.0,
+        -198.0,
+        -231.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 48,
+      "seed": 935000048,
+      "bag": 0,
+      "margin": 4,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 14,
+      "control_wall_ms": 33.67,
+      "selection_wall_ms": 80.52,
+      "eval_wall_ms": 54.59,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        53.05,
+        26.08
+      ],
+      "selection_spread_means": [
+        28.0,
+        22.0,
+        22.0,
+        18.0,
+        -5.0,
+        22.0
+      ],
+      "candidate_scores": [
+        14,
+        11,
+        13,
+        22,
+        8,
+        8
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        28.0,
+        22.0,
+        22.0,
+        18.0,
+        -5.0,
+        22.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 49,
+      "seed": 935000049,
+      "bag": 0,
+      "margin": 19,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 44,
+      "control_wall_ms": 14.42,
+      "selection_wall_ms": 89.43,
+      "eval_wall_ms": 58.86,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        54.57,
+        32.48
+      ],
+      "selection_spread_means": [
+        6.0,
+        31.0,
+        32.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "candidate_scores": [
+        44,
+        27,
+        27,
+        27,
+        27,
+        20
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        6.0,
+        31.0,
+        32.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 26.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 50,
+      "seed": 935000050,
+      "bag": 0,
+      "margin": 162,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 39,
+      "control_wall_ms": 23.47,
+      "selection_wall_ms": 88.7,
+      "eval_wall_ms": 58.93,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        56.43,
+        30.39
+      ],
+      "selection_spread_means": [
+        191.0,
+        164.0,
+        200.0,
+        200.0,
+        200.0,
+        172.0
+      ],
+      "candidate_scores": [
+        39,
+        44,
+        33,
+        33,
+        39,
+        20
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        191.0,
+        164.0,
+        200.0,
+        200.0,
+        200.0,
+        172.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 51,
+      "seed": 935000051,
+      "bag": 0,
+      "margin": -120,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 36,
+      "control_wall_ms": 17.28,
+      "selection_wall_ms": 67.7,
+      "eval_wall_ms": 42.11,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        40.98,
+        23.34
+      ],
+      "selection_spread_means": [
+        -89.0,
+        -86.0,
+        -76.0,
+        -72.0,
+        -92.0,
+        -98.0
+      ],
+      "candidate_scores": [
+        36,
+        30,
+        31,
+        34,
+        30,
+        29
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -89.0,
+        -86.0,
+        -76.0,
+        -72.0,
+        -92.0,
+        -98.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 17.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 52,
+      "seed": 935000052,
+      "bag": 0,
+      "margin": 190,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 26,
+      "control_wall_ms": 76.44,
+      "selection_wall_ms": 157.56,
+      "eval_wall_ms": 122.84,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        91.9,
+        62.9
+      ],
+      "selection_spread_means": [
+        216.0,
+        208.0,
+        224.0,
+        197.0,
+        236.0,
+        223.0
+      ],
+      "candidate_scores": [
+        26,
+        13,
+        29,
+        10,
+        29,
+        29
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        216.0,
+        208.0,
+        224.0,
+        197.0,
+        236.0,
+        223.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 20.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 20.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 53,
+      "seed": 935000053,
+      "bag": 0,
+      "margin": 127,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 51,
+      "control_wall_ms": 27.96,
+      "selection_wall_ms": 67.06,
+      "eval_wall_ms": 46.76,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        41.39,
+        23.05
+      ],
+      "selection_spread_means": [
+        144.0,
+        129.0,
+        132.0,
+        125.0,
+        117.0,
+        108.0
+      ],
+      "candidate_scores": [
+        51,
+        36,
+        31,
+        32,
+        24,
+        23
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        144.0,
+        129.0,
+        132.0,
+        125.0,
+        117.0,
+        108.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 54,
+      "seed": 935000054,
+      "bag": 0,
+      "margin": -82,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 20,
+      "control_wall_ms": 11.54,
+      "selection_wall_ms": 85.86,
+      "eval_wall_ms": 54.77,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        54.72,
+        28.03
+      ],
+      "selection_spread_means": [
+        -107.0,
+        -102.0,
+        -103.0,
+        -107.0,
+        -106.0,
+        -117.0
+      ],
+      "candidate_scores": [
+        20,
+        27,
+        12,
+        23,
+        21,
+        12
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -107.0,
+        -102.0,
+        -103.0,
+        -107.0,
+        -106.0,
+        -117.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 55,
+      "seed": 935000055,
+      "bag": 0,
+      "margin": -16,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 23,
+      "control_wall_ms": 17.97,
+      "selection_wall_ms": 60.58,
+      "eval_wall_ms": 42.56,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        36.36,
+        20.53
+      ],
+      "selection_spread_means": [
+        -32.0,
+        -26.0,
+        -38.0,
+        -45.0,
+        -26.0,
+        -38.0
+      ],
+      "candidate_scores": [
+        23,
+        35,
+        11,
+        24,
+        17,
+        27
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -32.0,
+        -26.0,
+        -38.0,
+        -45.0,
+        -26.0,
+        -38.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 56,
+      "seed": 935000056,
+      "bag": 0,
+      "margin": -96,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 74,
+      "control_wall_ms": 14.57,
+      "selection_wall_ms": 54.85,
+      "eval_wall_ms": 35.22,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        32.58,
+        18.46
+      ],
+      "selection_spread_means": [
+        -12.0,
+        -62.0,
+        -65.0,
+        -75.0,
+        -75.0,
+        -62.0
+      ],
+      "candidate_scores": [
+        74,
+        30,
+        30,
+        17,
+        17,
+        30
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -12.0,
+        -62.0,
+        -65.0,
+        -75.0,
+        -75.0,
+        -62.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 57,
+      "seed": 935000057,
+      "bag": 0,
+      "margin": -3,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 26,
+      "control_wall_ms": 30.58,
+      "selection_wall_ms": 128.21,
+      "eval_wall_ms": 85.57,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        69.66,
+        43.25
+      ],
+      "selection_spread_means": [
+        0.0,
+        -8.0,
+        14.0,
+        -13.0,
+        -22.0,
+        7.0
+      ],
+      "candidate_scores": [
+        26,
+        22,
+        26,
+        26,
+        18,
+        15
+      ],
+      "eval_mp_means": [
+        0.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        0.0,
+        -8.0,
+        14.0,
+        -13.0,
+        -22.0,
+        7.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.5,
+          "spread": 14.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.5,
+          "spread": 14.0
+        },
+        "mp_guard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.5,
+          "spread": 14.0
+        },
+        "mp_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.5,
+          "spread": 14.0
+        }
+      }
+    },
+    {
+      "root_index": 58,
+      "seed": 935000058,
+      "bag": 0,
+      "margin": 15,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 50,
+      "control_wall_ms": 39.22,
+      "selection_wall_ms": 70.71,
+      "eval_wall_ms": 50.46,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        42.72,
+        24.92
+      ],
+      "selection_spread_means": [
+        70.0,
+        71.0,
+        49.0,
+        39.0,
+        36.0,
+        34.0
+      ],
+      "candidate_scores": [
+        50,
+        50,
+        39,
+        34,
+        26,
+        29
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        70.0,
+        71.0,
+        49.0,
+        39.0,
+        36.0,
+        34.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 1.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 1.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 59,
+      "seed": 935000059,
+      "bag": 0,
+      "margin": -122,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 12.88,
+      "selection_wall_ms": 61.2,
+      "eval_wall_ms": 39.42,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        37.1,
+        21.09
+      ],
+      "selection_spread_means": [
+        -124.0,
+        -99.0,
+        -119.0,
+        -144.0,
+        -135.0,
+        -111.0
+      ],
+      "candidate_scores": [
+        28,
+        39,
+        29,
+        22,
+        15,
+        20
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -124.0,
+        -99.0,
+        -119.0,
+        -144.0,
+        -135.0,
+        -111.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 25.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 25.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 60,
+      "seed": 935000060,
+      "bag": 0,
+      "margin": -102,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 18,
+      "control_wall_ms": 17.73,
+      "selection_wall_ms": 90.68,
+      "eval_wall_ms": 59.11,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        48.89,
+        30.27
+      ],
+      "selection_spread_means": [
+        -103.0,
+        -99.0,
+        -100.0,
+        -108.0,
+        -103.0,
+        -97.0
+      ],
+      "candidate_scores": [
+        18,
+        12,
+        11,
+        14,
+        10,
+        16
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -103.0,
+        -99.0,
+        -100.0,
+        -108.0,
+        -103.0,
+        -97.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 61,
+      "seed": 935000061,
+      "bag": 0,
+      "margin": 16,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 45,
+      "control_wall_ms": 15.4,
+      "selection_wall_ms": 79.28,
+      "eval_wall_ms": 52.17,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        51.23,
+        26.22
+      ],
+      "selection_spread_means": [
+        61.0,
+        11.0,
+        36.0,
+        25.0,
+        23.0,
+        27.0
+      ],
+      "candidate_scores": [
+        45,
+        27,
+        35,
+        20,
+        22,
+        21
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        61.0,
+        11.0,
+        36.0,
+        25.0,
+        23.0,
+        27.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 62,
+      "seed": 935000062,
+      "bag": 0,
+      "margin": -93,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 46,
+      "control_wall_ms": 15.3,
+      "selection_wall_ms": 76.08,
+      "eval_wall_ms": 67.0,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        48.91,
+        25.96
+      ],
+      "selection_spread_means": [
+        -123.0,
+        -109.0,
+        -113.0,
+        -110.0,
+        -103.0,
+        -103.0
+      ],
+      "candidate_scores": [
+        46,
+        22,
+        40,
+        40,
+        18,
+        28
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -123.0,
+        -109.0,
+        -113.0,
+        -110.0,
+        -103.0,
+        -103.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 20.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 63,
+      "seed": 935000063,
+      "bag": 0,
+      "margin": 88,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 8.18,
+      "selection_wall_ms": 48.89,
+      "eval_wall_ms": 28.82,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        33.62,
+        13.57
+      ],
+      "selection_spread_means": [
+        120.0,
+        99.0,
+        116.0,
+        124.0,
+        100.0,
+        91.0
+      ],
+      "candidate_scores": [
+        22,
+        18,
+        20,
+        14,
+        14,
+        13
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        120.0,
+        99.0,
+        116.0,
+        124.0,
+        100.0,
+        91.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 4.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 64,
+      "seed": 935000064,
+      "bag": 0,
+      "margin": 0,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 7.13,
+      "selection_wall_ms": 37.59,
+      "eval_wall_ms": 24.18,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        23.82,
+        11.81
+      ],
+      "selection_spread_means": [
+        -1.0,
+        -9.0,
+        -9.0,
+        59.0,
+        -6.0,
+        60.0
+      ],
+      "candidate_scores": [
+        22,
+        12,
+        12,
+        19,
+        13,
+        19
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        -1.0,
+        -9.0,
+        -9.0,
+        59.0,
+        -6.0,
+        60.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 61.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 60.0
+        }
+      }
+    },
+    {
+      "root_index": 65,
+      "seed": 935000065,
+      "bag": 0,
+      "margin": 74,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 19,
+      "control_wall_ms": 15.53,
+      "selection_wall_ms": 66.28,
+      "eval_wall_ms": 45.65,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        31.58,
+        27.1
+      ],
+      "selection_spread_means": [
+        72.0,
+        70.0,
+        53.0,
+        68.0,
+        60.0,
+        71.0
+      ],
+      "candidate_scores": [
+        19,
+        18,
+        13,
+        16,
+        19,
+        10
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        72.0,
+        70.0,
+        53.0,
+        68.0,
+        60.0,
+        71.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 66,
+      "seed": 935000066,
+      "bag": 0,
+      "margin": 17,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 82,
+      "control_wall_ms": 9.17,
+      "selection_wall_ms": 40.28,
+      "eval_wall_ms": 23.51,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        26.44,
+        11.67
+      ],
+      "selection_spread_means": [
+        127.0,
+        26.0,
+        14.0,
+        21.0,
+        18.0,
+        5.0
+      ],
+      "candidate_scores": [
+        82,
+        30,
+        27,
+        30,
+        27,
+        23
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        127.0,
+        26.0,
+        14.0,
+        21.0,
+        18.0,
+        5.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 67,
+      "seed": 935000067,
+      "bag": 0,
+      "margin": -100,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 13,
+      "control_wall_ms": 14.11,
+      "selection_wall_ms": 74.66,
+      "eval_wall_ms": 52.48,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        47.15,
+        26.11
+      ],
+      "selection_spread_means": [
+        -106.0,
+        -142.0,
+        -106.0,
+        -126.0,
+        -114.0,
+        -130.0
+      ],
+      "candidate_scores": [
+        13,
+        6,
+        6,
+        5,
+        5,
+        4
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -106.0,
+        -142.0,
+        -106.0,
+        -126.0,
+        -114.0,
+        -130.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 68,
+      "seed": 935000068,
+      "bag": 0,
+      "margin": 170,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 23.81,
+      "selection_wall_ms": 78.95,
+      "eval_wall_ms": 54.91,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        50.33,
+        27.4
+      ],
+      "selection_spread_means": [
+        191.0,
+        168.0,
+        181.0,
+        189.0,
+        159.0,
+        184.0
+      ],
+      "candidate_scores": [
+        24,
+        19,
+        22,
+        16,
+        25,
+        14
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        191.0,
+        168.0,
+        181.0,
+        189.0,
+        159.0,
+        184.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 69,
+      "seed": 935000069,
+      "bag": 0,
+      "margin": -18,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 46,
+      "control_wall_ms": 6.67,
+      "selection_wall_ms": 39.68,
+      "eval_wall_ms": 24.74,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        25.88,
+        11.62
+      ],
+      "selection_spread_means": [
+        23.0,
+        34.0,
+        41.0,
+        35.0,
+        41.0,
+        37.0
+      ],
+      "candidate_scores": [
+        46,
+        33,
+        28,
+        43,
+        38,
+        34
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        23.0,
+        34.0,
+        41.0,
+        35.0,
+        41.0,
+        37.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 18.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 70,
+      "seed": 935000070,
+      "bag": 0,
+      "margin": -86,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 11,
+      "control_wall_ms": 70.24,
+      "selection_wall_ms": 206.19,
+      "eval_wall_ms": 160.92,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        109.78,
+        93.56
+      ],
+      "selection_spread_means": [
+        -100.0,
+        -100.0,
+        -100.0,
+        -100.0,
+        -91.0,
+        -101.0
+      ],
+      "candidate_scores": [
+        11,
+        11,
+        5,
+        5,
+        8,
+        8
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -100.0,
+        -100.0,
+        -100.0,
+        -100.0,
+        -91.0,
+        -101.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 71,
+      "seed": 935000071,
+      "bag": 0,
+      "margin": 29,
+      "n_candidates": 6,
+      "control_idx": 4,
+      "static_top_score": 66,
+      "control_wall_ms": 40.92,
+      "selection_wall_ms": 26.1,
+      "eval_wall_ms": 1.71,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        1.13,
+        0.9
+      ],
+      "selection_spread_means": [
+        129.0,
+        129.0,
+        129.0,
+        129.0,
+        129.0,
+        125.0
+      ],
+      "candidate_scores": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        62
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        129.0,
+        129.0,
+        129.0,
+        129.0,
+        129.0,
+        125.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 72,
+      "seed": 935000072,
+      "bag": 0,
+      "margin": -126,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 9.38,
+      "selection_wall_ms": 61.6,
+      "eval_wall_ms": 37.3,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        42.5,
+        16.14
+      ],
+      "selection_spread_means": [
+        -107.0,
+        -101.0,
+        -101.0,
+        -106.0,
+        -103.0,
+        -103.0
+      ],
+      "candidate_scores": [
+        28,
+        27,
+        36,
+        39,
+        25,
+        27
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -107.0,
+        -101.0,
+        -101.0,
+        -106.0,
+        -103.0,
+        -103.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 73,
+      "seed": 935000073,
+      "bag": 0,
+      "margin": 148,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 23,
+      "control_wall_ms": 21.16,
+      "selection_wall_ms": 97.84,
+      "eval_wall_ms": 53.01,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        63.86,
+        30.94
+      ],
+      "selection_spread_means": [
+        153.0,
+        130.0,
+        163.0,
+        178.0,
+        142.0,
+        154.0
+      ],
+      "candidate_scores": [
+        23,
+        20,
+        18,
+        22,
+        23,
+        13
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        153.0,
+        130.0,
+        163.0,
+        178.0,
+        142.0,
+        154.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 25.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 74,
+      "seed": 935000074,
+      "bag": 0,
+      "margin": -74,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 57.58,
+      "selection_wall_ms": 123.01,
+      "eval_wall_ms": 100.8,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        72.6,
+        47.68
+      ],
+      "selection_spread_means": [
+        -64.0,
+        -71.0,
+        -53.0,
+        -67.0,
+        -61.0,
+        -65.0
+      ],
+      "candidate_scores": [
+        22,
+        22,
+        18,
+        23,
+        22,
+        23
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -64.0,
+        -71.0,
+        -53.0,
+        -67.0,
+        -61.0,
+        -65.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 3.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 11.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 75,
+      "seed": 935000075,
+      "bag": 0,
+      "margin": 18,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 68,
+      "control_wall_ms": 13.47,
+      "selection_wall_ms": 33.15,
+      "eval_wall_ms": 18.92,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        16.23,
+        11.39
+      ],
+      "selection_spread_means": [
+        92.0,
+        32.0,
+        57.0,
+        56.0,
+        15.0,
+        25.0
+      ],
+      "candidate_scores": [
+        68,
+        38,
+        28,
+        28,
+        25,
+        33
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        92.0,
+        32.0,
+        57.0,
+        56.0,
+        15.0,
+        25.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 76,
+      "seed": 935000076,
+      "bag": 0,
+      "margin": 78,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 25,
+      "control_wall_ms": 16.42,
+      "selection_wall_ms": 86.77,
+      "eval_wall_ms": 57.02,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        51.97,
+        33.6
+      ],
+      "selection_spread_means": [
+        108.0,
+        103.0,
+        121.0,
+        71.0,
+        74.0,
+        100.0
+      ],
+      "candidate_scores": [
+        25,
+        25,
+        18,
+        14,
+        16,
+        18
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        108.0,
+        103.0,
+        121.0,
+        71.0,
+        74.0,
+        100.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 13.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 77,
+      "seed": 935000077,
+      "bag": 0,
+      "margin": -65,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 14,
+      "control_wall_ms": 12.24,
+      "selection_wall_ms": 58.17,
+      "eval_wall_ms": 36.12,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        35.38,
+        17.59
+      ],
+      "selection_spread_means": [
+        -74.0,
+        -67.0,
+        -67.0,
+        -81.0,
+        -64.0,
+        -80.0
+      ],
+      "candidate_scores": [
+        14,
+        23,
+        23,
+        9,
+        20,
+        8
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -74.0,
+        -67.0,
+        -67.0,
+        -81.0,
+        -64.0,
+        -80.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 10.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 10.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 78,
+      "seed": 935000078,
+      "bag": 0,
+      "margin": -72,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 17,
+      "control_wall_ms": 10.32,
+      "selection_wall_ms": 79.28,
+      "eval_wall_ms": 49.75,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        51.74,
+        23.73
+      ],
+      "selection_spread_means": [
+        -79.0,
+        -70.0,
+        -52.0,
+        -37.0,
+        -69.0,
+        -47.0
+      ],
+      "candidate_scores": [
+        17,
+        18,
+        11,
+        24,
+        22,
+        10
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -79.0,
+        -70.0,
+        -52.0,
+        -37.0,
+        -69.0,
+        -47.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 42.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 42.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 79,
+      "seed": 935000079,
+      "bag": 0,
+      "margin": -2,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 37,
+      "control_wall_ms": 14.21,
+      "selection_wall_ms": 72.49,
+      "eval_wall_ms": 48.3,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        45.41,
+        25.1
+      ],
+      "selection_spread_means": [
+        40.0,
+        40.0,
+        25.0,
+        45.0,
+        54.0,
+        25.0
+      ],
+      "candidate_scores": [
+        37,
+        37,
+        25,
+        28,
+        31,
+        30
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        40.0,
+        40.0,
+        25.0,
+        45.0,
+        54.0,
+        25.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 14.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 80,
+      "seed": 935000080,
+      "bag": 0,
+      "margin": 66,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 77.39,
+      "selection_wall_ms": 126.02,
+      "eval_wall_ms": 97.85,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        75.95,
+        48.8
+      ],
+      "selection_spread_means": [
+        94.0,
+        59.0,
+        49.0,
+        47.0,
+        44.0,
+        55.0
+      ],
+      "candidate_scores": [
+        22,
+        19,
+        20,
+        19,
+        18,
+        20
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        94.0,
+        59.0,
+        49.0,
+        47.0,
+        44.0,
+        55.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 81,
+      "seed": 935000081,
+      "bag": 0,
+      "margin": 14,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 23,
+      "control_wall_ms": 10.82,
+      "selection_wall_ms": 67.72,
+      "eval_wall_ms": 43.48,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        43.7,
+        22.54
+      ],
+      "selection_spread_means": [
+        48.0,
+        31.0,
+        44.0,
+        54.0,
+        47.0,
+        19.0
+      ],
+      "candidate_scores": [
+        23,
+        24,
+        23,
+        22,
+        26,
+        21
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        48.0,
+        31.0,
+        44.0,
+        54.0,
+        47.0,
+        19.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 82,
+      "seed": 935000082,
+      "bag": 0,
+      "margin": -129,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 34,
+      "control_wall_ms": 12.2,
+      "selection_wall_ms": 62.55,
+      "eval_wall_ms": 43.01,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        38.0,
+        22.59
+      ],
+      "selection_spread_means": [
+        -84.0,
+        -95.0,
+        -96.0,
+        -99.0,
+        -93.0,
+        -94.0
+      ],
+      "candidate_scores": [
+        34,
+        28,
+        31,
+        31,
+        31,
+        28
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -84.0,
+        -95.0,
+        -96.0,
+        -99.0,
+        -93.0,
+        -94.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 83,
+      "seed": 935000083,
+      "bag": 0,
+      "margin": -54,
+      "n_candidates": 6,
+      "control_idx": 3,
+      "static_top_score": 18,
+      "control_wall_ms": 19.75,
+      "selection_wall_ms": 102.03,
+      "eval_wall_ms": 57.9,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        71.32,
+        28.09
+      ],
+      "selection_spread_means": [
+        -23.0,
+        -50.0,
+        -29.0,
+        -38.0,
+        -36.0,
+        -30.0
+      ],
+      "candidate_scores": [
+        18,
+        29,
+        20,
+        18,
+        20,
+        20
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -23.0,
+        -50.0,
+        -29.0,
+        -38.0,
+        -36.0,
+        -30.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 15.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 15.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 15.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 15.0
+        }
+      }
+    },
+    {
+      "root_index": 84,
+      "seed": 935000084,
+      "bag": 0,
+      "margin": 32,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 70,
+      "control_wall_ms": 7.92,
+      "selection_wall_ms": 38.81,
+      "eval_wall_ms": 21.49,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        22.71,
+        13.51
+      ],
+      "selection_spread_means": [
+        114.0,
+        68.0,
+        59.0,
+        56.0,
+        43.0,
+        63.0
+      ],
+      "candidate_scores": [
+        70,
+        44,
+        30,
+        24,
+        19,
+        16
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        114.0,
+        68.0,
+        59.0,
+        56.0,
+        43.0,
+        63.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 85,
+      "seed": 935000085,
+      "bag": 0,
+      "margin": 25,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 50,
+      "control_wall_ms": 18.39,
+      "selection_wall_ms": 73.99,
+      "eval_wall_ms": 62.26,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        46.18,
+        24.86
+      ],
+      "selection_spread_means": [
+        49.0,
+        65.0,
+        39.0,
+        35.0,
+        37.0,
+        45.0
+      ],
+      "candidate_scores": [
+        50,
+        48,
+        34,
+        36,
+        24,
+        36
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        49.0,
+        65.0,
+        39.0,
+        35.0,
+        37.0,
+        45.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 16.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 86,
+      "seed": 935000086,
+      "bag": 0,
+      "margin": 31,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 35,
+      "control_wall_ms": 15.52,
+      "selection_wall_ms": 75.24,
+      "eval_wall_ms": 47.13,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        49.13,
+        24.09
+      ],
+      "selection_spread_means": [
+        57.0,
+        57.0,
+        52.0,
+        38.0,
+        55.0,
+        58.0
+      ],
+      "candidate_scores": [
+        35,
+        33,
+        30,
+        32,
+        31,
+        24
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        57.0,
+        57.0,
+        52.0,
+        38.0,
+        55.0,
+        58.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 1.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 87,
+      "seed": 935000087,
+      "bag": 0,
+      "margin": 47,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 8.56,
+      "selection_wall_ms": 47.21,
+      "eval_wall_ms": 28.85,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        30.46,
+        13.63
+      ],
+      "selection_spread_means": [
+        68.0,
+        62.0,
+        62.0,
+        71.0,
+        61.0,
+        57.0
+      ],
+      "candidate_scores": [
+        24,
+        15,
+        15,
+        21,
+        18,
+        16
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        68.0,
+        62.0,
+        62.0,
+        71.0,
+        61.0,
+        57.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 3.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 88,
+      "seed": 935000088,
+      "bag": 0,
+      "margin": -112,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 15.94,
+      "selection_wall_ms": 54.64,
+      "eval_wall_ms": 36.82,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        34.12,
+        17.55
+      ],
+      "selection_spread_means": [
+        -79.0,
+        -67.0,
+        -72.0,
+        -105.0,
+        -95.0,
+        -83.0
+      ],
+      "candidate_scores": [
+        28,
+        26,
+        28,
+        26,
+        28,
+        14
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -79.0,
+        -67.0,
+        -72.0,
+        -105.0,
+        -95.0,
+        -83.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 7.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 12.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 89,
+      "seed": 935000089,
+      "bag": 0,
+      "margin": -30,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 84,
+      "control_wall_ms": 44.1,
+      "selection_wall_ms": 36.79,
+      "eval_wall_ms": 1.76,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        1.51,
+        0.92
+      ],
+      "selection_spread_means": [
+        90.0,
+        89.0,
+        89.0,
+        89.0,
+        89.0,
+        89.0
+      ],
+      "candidate_scores": [
+        84,
+        83,
+        83,
+        83,
+        83,
+        83
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        90.0,
+        89.0,
+        89.0,
+        89.0,
+        89.0,
+        89.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 90,
+      "seed": 935000090,
+      "bag": 0,
+      "margin": -1,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 92,
+      "control_wall_ms": 73.58,
+      "selection_wall_ms": 79.97,
+      "eval_wall_ms": 36.58,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        19.64,
+        14.75
+      ],
+      "selection_spread_means": [
+        103.0,
+        103.0,
+        97.0,
+        93.0,
+        18.0,
+        83.0
+      ],
+      "candidate_scores": [
+        92,
+        92,
+        86,
+        82,
+        29,
+        72
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        103.0,
+        103.0,
+        97.0,
+        93.0,
+        18.0,
+        83.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 91,
+      "seed": 935000091,
+      "bag": 0,
+      "margin": -1,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 29,
+      "control_wall_ms": 73.48,
+      "selection_wall_ms": 107.0,
+      "eval_wall_ms": 86.52,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        62.18,
+        43.3
+      ],
+      "selection_spread_means": [
+        42.0,
+        19.0,
+        16.0,
+        16.0,
+        22.0,
+        22.0
+      ],
+      "candidate_scores": [
+        29,
+        21,
+        17,
+        17,
+        21,
+        18
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        42.0,
+        19.0,
+        16.0,
+        16.0,
+        22.0,
+        22.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 92,
+      "seed": 935000092,
+      "bag": 0,
+      "margin": 229,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 196.91,
+      "selection_wall_ms": 197.36,
+      "eval_wall_ms": 179.57,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        105.87,
+        89.35
+      ],
+      "selection_spread_means": [
+        234.0,
+        221.0,
+        224.0,
+        167.0,
+        229.0,
+        163.0
+      ],
+      "candidate_scores": [
+        24,
+        25,
+        16,
+        16,
+        14,
+        14
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        234.0,
+        221.0,
+        224.0,
+        167.0,
+        229.0,
+        163.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 93,
+      "seed": 935000093,
+      "bag": 0,
+      "margin": -66,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 15.12,
+      "selection_wall_ms": 51.64,
+      "eval_wall_ms": 33.67,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        31.83,
+        17.33
+      ],
+      "selection_spread_means": [
+        -50.0,
+        -44.0,
+        -50.0,
+        -54.0,
+        -22.0,
+        -50.0
+      ],
+      "candidate_scores": [
+        28,
+        34,
+        28,
+        24,
+        30,
+        26
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -50.0,
+        -44.0,
+        -50.0,
+        -54.0,
+        -22.0,
+        -50.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 28.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 28.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 94,
+      "seed": 935000094,
+      "bag": 0,
+      "margin": -144,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 80,
+      "control_wall_ms": 6.87,
+      "selection_wall_ms": 16.47,
+      "eval_wall_ms": 9.87,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        9.82,
+        4.44
+      ],
+      "selection_spread_means": [
+        -62.0,
+        -124.0,
+        -130.0,
+        -128.0,
+        -130.0,
+        -140.0
+      ],
+      "candidate_scores": [
+        80,
+        30,
+        26,
+        26,
+        26,
+        18
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -62.0,
+        -124.0,
+        -130.0,
+        -128.0,
+        -130.0,
+        -140.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 95,
+      "seed": 935000095,
+      "bag": 0,
+      "margin": -15,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 28,
+      "control_wall_ms": 16.49,
+      "selection_wall_ms": 52.7,
+      "eval_wall_ms": 34.35,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        33.25,
+        17.3
+      ],
+      "selection_spread_means": [
+        16.0,
+        -9.0,
+        -18.0,
+        -25.0,
+        7.0,
+        3.0
+      ],
+      "candidate_scores": [
+        28,
+        35,
+        35,
+        22,
+        22,
+        18
+      ],
+      "eval_mp_means": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        16.0,
+        -9.0,
+        -18.0,
+        -25.0,
+        7.0,
+        3.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 96,
+      "seed": 935000096,
+      "bag": 0,
+      "margin": -56,
+      "n_candidates": 6,
+      "control_idx": 1,
+      "static_top_score": 30,
+      "control_wall_ms": 8.98,
+      "selection_wall_ms": 53.87,
+      "eval_wall_ms": 34.53,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        34.63,
+        16.9
+      ],
+      "selection_spread_means": [
+        -32.0,
+        -16.0,
+        -5.0,
+        -14.0,
+        -42.0,
+        -36.0
+      ],
+      "candidate_scores": [
+        30,
+        41,
+        32,
+        42,
+        26,
+        26
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -32.0,
+        -16.0,
+        -5.0,
+        -14.0,
+        -42.0,
+        -36.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 11.0
+        },
+        "spread_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 11.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -16.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -16.0
+        }
+      }
+    },
+    {
+      "root_index": 97,
+      "seed": 935000097,
+      "bag": 0,
+      "margin": -78,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 33,
+      "control_wall_ms": 15.86,
+      "selection_wall_ms": 65.67,
+      "eval_wall_ms": 42.28,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        39.86,
+        20.51
+      ],
+      "selection_spread_means": [
+        -54.0,
+        -82.0,
+        -90.0,
+        -57.0,
+        -88.0,
+        -87.0
+      ],
+      "candidate_scores": [
+        33,
+        10,
+        15,
+        14,
+        7,
+        7
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -54.0,
+        -82.0,
+        -90.0,
+        -57.0,
+        -88.0,
+        -87.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 98,
+      "seed": 935000098,
+      "bag": 0,
+      "margin": -196,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 77,
+      "control_wall_ms": 25.48,
+      "selection_wall_ms": 94.17,
+      "eval_wall_ms": 66.66,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        52.67,
+        31.16
+      ],
+      "selection_spread_means": [
+        -79.0,
+        -87.0,
+        -215.0,
+        -228.0,
+        -206.0,
+        -220.0
+      ],
+      "candidate_scores": [
+        77,
+        69,
+        23,
+        23,
+        25,
+        17
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -79.0,
+        -87.0,
+        -215.0,
+        -228.0,
+        -206.0,
+        -220.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 99,
+      "seed": 935000099,
+      "bag": 0,
+      "margin": 110,
+      "n_candidates": 6,
+      "control_idx": 1,
+      "static_top_score": 36,
+      "control_wall_ms": 48.52,
+      "selection_wall_ms": 108.17,
+      "eval_wall_ms": 70.28,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        51.93,
+        35.45
+      ],
+      "selection_spread_means": [
+        106.0,
+        200.0,
+        199.0,
+        91.0,
+        91.0,
+        111.0
+      ],
+      "candidate_scores": [
+        36,
+        64,
+        63,
+        13,
+        13,
+        10
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        106.0,
+        200.0,
+        199.0,
+        91.0,
+        91.0,
+        111.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -94.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -94.0
+        }
+      }
+    },
+    {
+      "root_index": 100,
+      "seed": 935000100,
+      "bag": 0,
+      "margin": 13,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 21,
+      "control_wall_ms": 12.07,
+      "selection_wall_ms": 51.47,
+      "eval_wall_ms": 33.63,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        31.43,
+        18.74
+      ],
+      "selection_spread_means": [
+        16.0,
+        11.0,
+        3.0,
+        11.0,
+        24.0,
+        25.0
+      ],
+      "candidate_scores": [
+        21,
+        18,
+        12,
+        18,
+        12,
+        16
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        16.0,
+        11.0,
+        3.0,
+        11.0,
+        24.0,
+        25.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 101,
+      "seed": 935000101,
+      "bag": 0,
+      "margin": -58,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 82,
+      "control_wall_ms": 10.22,
+      "selection_wall_ms": 43.19,
+      "eval_wall_ms": 28.78,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        26.24,
+        13.73
+      ],
+      "selection_spread_means": [
+        48.0,
+        -44.0,
+        -8.0,
+        -52.0,
+        -47.0,
+        -49.0
+      ],
+      "candidate_scores": [
+        82,
+        27,
+        18,
+        13,
+        19,
+        14
+      ],
+      "eval_mp_means": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        48.0,
+        -44.0,
+        -8.0,
+        -52.0,
+        -47.0,
+        -49.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 102,
+      "seed": 935000102,
+      "bag": 0,
+      "margin": -51,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 69,
+      "control_wall_ms": 7.74,
+      "selection_wall_ms": 17.9,
+      "eval_wall_ms": 9.34,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        10.19,
+        5.85
+      ],
+      "selection_spread_means": [
+        6.0,
+        6.0,
+        -20.0,
+        -24.0,
+        -29.0,
+        -40.0
+      ],
+      "candidate_scores": [
+        69,
+        69,
+        45,
+        42,
+        48,
+        29
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        6.0,
+        6.0,
+        -20.0,
+        -24.0,
+        -29.0,
+        -40.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 103,
+      "seed": 935000103,
+      "bag": 0,
+      "margin": 80,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 10.24,
+      "selection_wall_ms": 68.57,
+      "eval_wall_ms": 62.98,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        45.69,
+        21.61
+      ],
+      "selection_spread_means": [
+        88.0,
+        154.0,
+        91.0,
+        77.0,
+        50.0,
+        73.0
+      ],
+      "candidate_scores": [
+        24,
+        15,
+        19,
+        19,
+        10,
+        11
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        88.0,
+        154.0,
+        91.0,
+        77.0,
+        50.0,
+        73.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 66.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 104,
+      "seed": 935000104,
+      "bag": 0,
+      "margin": -23,
+      "n_candidates": 6,
+      "control_idx": 1,
+      "static_top_score": 18,
+      "control_wall_ms": 8.29,
+      "selection_wall_ms": 50.16,
+      "eval_wall_ms": 29.65,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        31.45,
+        16.45
+      ],
+      "selection_spread_means": [
+        -25.0,
+        -3.0,
+        11.0,
+        18.0,
+        18.0,
+        16.0
+      ],
+      "candidate_scores": [
+        18,
+        21,
+        13,
+        11,
+        11,
+        15
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        -25.0,
+        -3.0,
+        11.0,
+        18.0,
+        18.0,
+        16.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 21.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": -22.0
+        },
+        "mp_unguard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 1.0,
+          "spread": 14.0
+        }
+      }
+    },
+    {
+      "root_index": 105,
+      "seed": 935000105,
+      "bag": 0,
+      "margin": -88,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 30,
+      "control_wall_ms": 13.52,
+      "selection_wall_ms": 38.96,
+      "eval_wall_ms": 23.45,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        23.31,
+        12.82
+      ],
+      "selection_spread_means": [
+        -61.0,
+        -90.0,
+        -61.0,
+        -76.0,
+        -75.0,
+        -74.0
+      ],
+      "candidate_scores": [
+        30,
+        30,
+        30,
+        26,
+        26,
+        28
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -61.0,
+        -90.0,
+        -61.0,
+        -76.0,
+        -75.0,
+        -74.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 106,
+      "seed": 935000106,
+      "bag": 0,
+      "margin": -153,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 33,
+      "control_wall_ms": 7.39,
+      "selection_wall_ms": 17.49,
+      "eval_wall_ms": 10.38,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        9.97,
+        5.07
+      ],
+      "selection_spread_means": [
+        -135.0,
+        -135.0,
+        -135.0,
+        -150.0,
+        -143.0,
+        -139.0
+      ],
+      "candidate_scores": [
+        33,
+        33,
+        33,
+        16,
+        23,
+        24
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -135.0,
+        -135.0,
+        -135.0,
+        -150.0,
+        -143.0,
+        -139.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 107,
+      "seed": 935000107,
+      "bag": 0,
+      "margin": -80,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 76,
+      "control_wall_ms": 19.45,
+      "selection_wall_ms": 5.96,
+      "eval_wall_ms": 1.77,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        1.13,
+        0.91
+      ],
+      "selection_spread_means": [
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        23.0
+      ],
+      "candidate_scores": [
+        76,
+        76,
+        76,
+        76,
+        76,
+        71
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        23.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 108,
+      "seed": 935000108,
+      "bag": 0,
+      "margin": 121,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 26,
+      "control_wall_ms": 14.14,
+      "selection_wall_ms": 24.87,
+      "eval_wall_ms": 15.79,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        15.1,
+        8.28
+      ],
+      "selection_spread_means": [
+        111.0,
+        116.0,
+        112.0,
+        106.0,
+        111.0,
+        99.0
+      ],
+      "candidate_scores": [
+        26,
+        29,
+        27,
+        23,
+        26,
+        18
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        111.0,
+        116.0,
+        112.0,
+        106.0,
+        111.0,
+        99.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 109,
+      "seed": 935000109,
+      "bag": 0,
+      "margin": -228,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 14,
+      "control_wall_ms": 6.85,
+      "selection_wall_ms": 76.18,
+      "eval_wall_ms": 49.58,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        48.53,
+        26.56
+      ],
+      "selection_spread_means": [
+        -205.0,
+        -210.0,
+        -199.0,
+        -197.0,
+        -210.0,
+        -249.0
+      ],
+      "candidate_scores": [
+        14,
+        7,
+        14,
+        13,
+        4,
+        5
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -205.0,
+        -210.0,
+        -199.0,
+        -197.0,
+        -210.0,
+        -249.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 2,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 8.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 110,
+      "seed": 935000110,
+      "bag": 0,
+      "margin": 10,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 63,
+      "control_wall_ms": 21.58,
+      "selection_wall_ms": 72.25,
+      "eval_wall_ms": 49.26,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        44.3,
+        24.54
+      ],
+      "selection_spread_means": [
+        91.0,
+        29.0,
+        -3.0,
+        18.0,
+        14.0,
+        2.0
+      ],
+      "candidate_scores": [
+        63,
+        21,
+        14,
+        21,
+        16,
+        12
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        91.0,
+        29.0,
+        -3.0,
+        18.0,
+        14.0,
+        2.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 111,
+      "seed": 935000111,
+      "bag": 0,
+      "margin": 7,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 40,
+      "control_wall_ms": 11.02,
+      "selection_wall_ms": 65.86,
+      "eval_wall_ms": 42.68,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        40.92,
+        20.87
+      ],
+      "selection_spread_means": [
+        22.0,
+        14.0,
+        -7.0,
+        14.0,
+        -9.0,
+        7.0
+      ],
+      "candidate_scores": [
+        40,
+        34,
+        25,
+        25,
+        27,
+        25
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        22.0,
+        14.0,
+        -7.0,
+        14.0,
+        -9.0,
+        7.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 112,
+      "seed": 935000112,
+      "bag": 0,
+      "margin": 17,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 36,
+      "control_wall_ms": 106.16,
+      "selection_wall_ms": 116.68,
+      "eval_wall_ms": 84.82,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        60.82,
+        52.62
+      ],
+      "selection_spread_means": [
+        -43.0,
+        -65.0,
+        -69.0,
+        -73.0,
+        -65.0,
+        -63.0
+      ],
+      "candidate_scores": [
+        36,
+        36,
+        34,
+        32,
+        36,
+        26
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -43.0,
+        -65.0,
+        -69.0,
+        -73.0,
+        -65.0,
+        -63.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 113,
+      "seed": 935000113,
+      "bag": 0,
+      "margin": 154,
+      "n_candidates": 6,
+      "control_idx": 2,
+      "static_top_score": 15,
+      "control_wall_ms": 22.45,
+      "selection_wall_ms": 106.34,
+      "eval_wall_ms": 73.39,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        67.24,
+        37.58
+      ],
+      "selection_spread_means": [
+        160.0,
+        155.0,
+        130.0,
+        139.0,
+        112.0,
+        155.0
+      ],
+      "candidate_scores": [
+        15,
+        22,
+        22,
+        20,
+        9,
+        22
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        160.0,
+        155.0,
+        130.0,
+        139.0,
+        112.0,
+        155.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 30.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 30.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 30.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 30.0
+        }
+      }
+    },
+    {
+      "root_index": 114,
+      "seed": 935000114,
+      "bag": 0,
+      "margin": -47,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 31,
+      "control_wall_ms": 17.01,
+      "selection_wall_ms": 113.42,
+      "eval_wall_ms": 62.17,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        73.07,
+        37.26
+      ],
+      "selection_spread_means": [
+        -42.0,
+        -68.0,
+        -51.0,
+        -49.0,
+        -35.0,
+        -55.0
+      ],
+      "candidate_scores": [
+        31,
+        18,
+        15,
+        26,
+        26,
+        14
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -42.0,
+        -68.0,
+        -51.0,
+        -49.0,
+        -35.0,
+        -55.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 7.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 115,
+      "seed": 935000115,
+      "bag": 0,
+      "margin": 106,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 29,
+      "control_wall_ms": 206.01,
+      "selection_wall_ms": 189.13,
+      "eval_wall_ms": 150.42,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        102.0,
+        84.33
+      ],
+      "selection_spread_means": [
+        39.0,
+        43.0,
+        115.0,
+        46.0,
+        123.0,
+        48.0
+      ],
+      "candidate_scores": [
+        29,
+        27,
+        26,
+        22,
+        24,
+        24
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        39.0,
+        43.0,
+        115.0,
+        46.0,
+        123.0,
+        48.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 84.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 116,
+      "seed": 935000116,
+      "bag": 0,
+      "margin": -70,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 30,
+      "control_wall_ms": 10.76,
+      "selection_wall_ms": 83.0,
+      "eval_wall_ms": 51.5,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        53.28,
+        26.06
+      ],
+      "selection_spread_means": [
+        -52.0,
+        -88.0,
+        -77.0,
+        -73.0,
+        -95.0,
+        -46.0
+      ],
+      "candidate_scores": [
+        30,
+        33,
+        27,
+        30,
+        24,
+        21
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -52.0,
+        -88.0,
+        -77.0,
+        -73.0,
+        -95.0,
+        -46.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 5,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 117,
+      "seed": 935000117,
+      "bag": 0,
+      "margin": -49,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 11,
+      "control_wall_ms": 13.56,
+      "selection_wall_ms": 71.97,
+      "eval_wall_ms": 41.86,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        46.77,
+        21.93
+      ],
+      "selection_spread_means": [
+        -56.0,
+        -59.0,
+        -49.0,
+        -20.0,
+        -62.0,
+        -62.0
+      ],
+      "candidate_scores": [
+        11,
+        12,
+        14,
+        25,
+        9,
+        11
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -56.0,
+        -59.0,
+        -49.0,
+        -20.0,
+        -62.0,
+        -62.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 36.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 36.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 118,
+      "seed": 935000118,
+      "bag": 0,
+      "margin": 30,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 78,
+      "control_wall_ms": 14.56,
+      "selection_wall_ms": 41.47,
+      "eval_wall_ms": 27.44,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        26.61,
+        12.24
+      ],
+      "selection_spread_means": [
+        132.0,
+        59.0,
+        60.0,
+        59.0,
+        58.0,
+        61.0
+      ],
+      "candidate_scores": [
+        78,
+        33,
+        34,
+        33,
+        29,
+        37
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        132.0,
+        59.0,
+        60.0,
+        59.0,
+        58.0,
+        61.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 119,
+      "seed": 935000119,
+      "bag": 0,
+      "margin": 7,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 42,
+      "control_wall_ms": 8.5,
+      "selection_wall_ms": 45.58,
+      "eval_wall_ms": 31.35,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        28.6,
+        13.71
+      ],
+      "selection_spread_means": [
+        25.0,
+        30.0,
+        12.0,
+        19.0,
+        12.0,
+        -14.0
+      ],
+      "candidate_scores": [
+        42,
+        42,
+        25,
+        26,
+        27,
+        28
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        25.0,
+        30.0,
+        12.0,
+        19.0,
+        12.0,
+        -14.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 5.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 120,
+      "seed": 935000120,
+      "bag": 0,
+      "margin": -99,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 122,
+      "control_wall_ms": 64.0,
+      "selection_wall_ms": 53.28,
+      "eval_wall_ms": 1.64,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        1.11,
+        0.85
+      ],
+      "selection_spread_means": [
+        25.0,
+        25.0,
+        25.0,
+        -23.0,
+        -23.0,
+        -23.0
+      ],
+      "candidate_scores": [
+        122,
+        122,
+        122,
+        74,
+        74,
+        74
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        25.0,
+        25.0,
+        25.0,
+        -23.0,
+        -23.0,
+        -23.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 121,
+      "seed": 935000121,
+      "bag": 0,
+      "margin": -241,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 21,
+      "control_wall_ms": 37.56,
+      "selection_wall_ms": 186.33,
+      "eval_wall_ms": 140.29,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        97.18,
+        71.94
+      ],
+      "selection_spread_means": [
+        -225.0,
+        -266.0,
+        -225.0,
+        -263.0,
+        -251.0,
+        -260.0
+      ],
+      "candidate_scores": [
+        21,
+        7,
+        12,
+        4,
+        3,
+        8
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -225.0,
+        -266.0,
+        -225.0,
+        -263.0,
+        -251.0,
+        -260.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 122,
+      "seed": 935000122,
+      "bag": 0,
+      "margin": -131,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 22,
+      "control_wall_ms": 12.13,
+      "selection_wall_ms": 65.0,
+      "eval_wall_ms": 43.02,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        41.87,
+        20.92
+      ],
+      "selection_spread_means": [
+        -128.0,
+        -134.0,
+        -128.0,
+        -134.0,
+        -122.0,
+        -132.0
+      ],
+      "candidate_scores": [
+        22,
+        23,
+        27,
+        18,
+        16,
+        18
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -128.0,
+        -134.0,
+        -128.0,
+        -134.0,
+        -122.0,
+        -132.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 6.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 123,
+      "seed": 935000123,
+      "bag": 0,
+      "margin": -92,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 21,
+      "control_wall_ms": 10.04,
+      "selection_wall_ms": 21.79,
+      "eval_wall_ms": 11.95,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        12.89,
+        6.2
+      ],
+      "selection_spread_means": [
+        -107.0,
+        -98.0,
+        -107.0,
+        -98.0,
+        -98.0,
+        -107.0
+      ],
+      "candidate_scores": [
+        21,
+        24,
+        21,
+        22,
+        24,
+        21
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -107.0,
+        -98.0,
+        -107.0,
+        -98.0,
+        -98.0,
+        -107.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 9.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 124,
+      "seed": 935000124,
+      "bag": 0,
+      "margin": 80,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 20,
+      "control_wall_ms": 60.53,
+      "selection_wall_ms": 139.35,
+      "eval_wall_ms": 106.53,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        77.0,
+        51.93
+      ],
+      "selection_spread_means": [
+        108.0,
+        62.0,
+        59.0,
+        6.0,
+        110.0,
+        90.0
+      ],
+      "candidate_scores": [
+        20,
+        10,
+        4,
+        11,
+        13,
+        9
+      ],
+      "eval_mp_means": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eval_spread_means": [
+        108.0,
+        62.0,
+        59.0,
+        6.0,
+        110.0,
+        90.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 4,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 2.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 125,
+      "seed": 935000125,
+      "bag": 0,
+      "margin": -110,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 14,
+      "control_wall_ms": 39.22,
+      "selection_wall_ms": 144.58,
+      "eval_wall_ms": 103.7,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        79.46,
+        51.31
+      ],
+      "selection_spread_means": [
+        -117.0,
+        -95.0,
+        -103.0,
+        -101.0,
+        -114.0,
+        -122.0
+      ],
+      "candidate_scores": [
+        14,
+        28,
+        12,
+        30,
+        22,
+        15
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -117.0,
+        -95.0,
+        -103.0,
+        -101.0,
+        -114.0,
+        -122.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 22.0
+        },
+        "spread_unguard": {
+          "idx": 1,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 22.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 126,
+      "seed": 935000126,
+      "bag": 0,
+      "margin": -79,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 24,
+      "control_wall_ms": 14.11,
+      "selection_wall_ms": 50.25,
+      "eval_wall_ms": 32.77,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        32.3,
+        15.99
+      ],
+      "selection_spread_means": [
+        -88.0,
+        -95.0,
+        -90.0,
+        -51.0,
+        -95.0,
+        -84.0
+      ],
+      "candidate_scores": [
+        24,
+        27,
+        27,
+        22,
+        27,
+        22
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -88.0,
+        -95.0,
+        -90.0,
+        -51.0,
+        -95.0,
+        -84.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 37.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    },
+    {
+      "root_index": 127,
+      "seed": 935000127,
+      "bag": 0,
+      "margin": -65,
+      "n_candidates": 6,
+      "control_idx": 0,
+      "static_top_score": 12,
+      "control_wall_ms": 93.88,
+      "selection_wall_ms": 161.44,
+      "eval_wall_ms": 125.98,
+      "selection_worlds_completed": 2,
+      "selection_world_times_ms": [
+        83.44,
+        66.04
+      ],
+      "selection_spread_means": [
+        -106.0,
+        -114.0,
+        -111.0,
+        -70.0,
+        -106.0,
+        -111.0
+      ],
+      "candidate_scores": [
+        12,
+        9,
+        12,
+        11,
+        11,
+        8
+      ],
+      "eval_mp_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "eval_spread_means": [
+        -106.0,
+        -114.0,
+        -111.0,
+        -70.0,
+        -106.0,
+        -111.0
+      ],
+      "arms": {
+        "spread_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "spread_unguard": {
+          "idx": 3,
+          "changed": true,
+          "mp": 0.0,
+          "spread": 36.0
+        },
+        "mp_guard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        },
+        "mp_unguard": {
+          "idx": 0,
+          "changed": false,
+          "mp": 0.0,
+          "spread": 0.0
+        }
+      }
+    }
+  ]
+}

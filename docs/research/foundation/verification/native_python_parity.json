@@ -1,0 +1,42 @@
+{
+  "schema": "mitsake-foundation-verification/v1",
+  "check_id": "native_python_parity",
+  "status": "pass",
+  "method": "cross_backend_fixture_suites",
+  "item_ids": [
+    "FOUND-PARITY-08"
+  ],
+  "depends_on": [
+    "source",
+    "config"
+  ],
+  "dependency_hashes": {
+    "source": "0e48dc88358b2dd0079536453d5dd223bfc52edcc5eede17e28a1b453ce4a969",
+    "config": "bd187dc9a0c567183a4319b89b27f35b5c885035e6df54265134190fc9391bc6"
+  },
+  "timestamp": "2026-12-27T02:41:10Z",
+  "duration_seconds": 0.0,
+  "description": "Python/native parity for game transitions, malformed inputs, blanks, settlement, KLV2, scoring and search boundaries.",
+  "evidence": {
+    "pytest_suites": [
+      "tests/test_state_boundaries.py",
+      "tests/test_rust_game_parity.py",
+      "tests/test_klv2_reader.py",
+      "tests/test_rust_depth2_parity.py",
+      "tests/test_rust_depth2_telemetry.py",
+      "tests/test_rust_search_parity.py",
+      "tests/test_rust_movegen_parity.py",
+      "tests/test_rust_lexicon_parity.py",
+      "tests/test_rust_endgame_parity.py",
+      "tests/test_rust_full_game_parity.py",
+      "tests/test_bag_empty_id_exact_bridge.py",
+      "tests/test_search_boundaries.py"
+    ],
+    "result": "selected focused and extra parity suites passed against rebuilt native extension",
+    "cargo_result": "198 passed; 0 failed; 4 ignored"
+  },
+  "worktree_status": "dirty",
+  "git_head": "51e5c7cd4d710bb511f80fbc7608d96b4066ab40",
+  "native_source_newer_than_binary": false,
+  "caveat": "Recorded focused verification evidence from the integrated remediation review; not a full-suite or strength claim."
+}

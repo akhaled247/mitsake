@@ -17,14 +17,17 @@ SENSITIVE_RE = re.compile(
 ENV_SECRET_RE = re.compile(r"(?i)\b([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*)\s*=\s*([^\s]+)")
 
 
-def redact(text, limit=500):
+def redact(text, limit=500, collapse=True):
     if text is None:
         return None
     s = str(text)
     s = SENSITIVE_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}<redacted>", s)
     s = ENV_SECRET_RE.sub(lambda m: f"{m.group(1)}=<redacted>", s)
-    s = s.replace("\r", " ")
-    s = re.sub(r"\s+", " ", s).strip()
+    if collapse:
+        s = s.replace("\r", " ")
+        s = re.sub(r"\s+", " ", s).strip()
+    else:
+        s = s.replace("\r\n", "\n").replace("\r", "\n").rstrip()
     if limit and len(s) > limit:
         s = s[: max(0, limit - 1)] + "…"
     return s
@@ -343,17 +346,131 @@ def eta_from_completion_times(intervals_s, remaining_units, wall_times_s=None, c
     }
 
 
+AXXX_TERMINAL_STATUSES = {"success", "fail", "inconclusive", "stopped", "blocked", "excluded"}
+
+
+def _iso_to_ms(value):
+    s = str(value or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return int(dt.timestamp() * 1000)
+
+
+def estimate_axxx_completion(nodes, now_ms):
+    """Estimate when all A### tree nodes reach a terminal status.
+
+    Rate is terminal nodes updated in the trailing 7 days (when at least 5),
+    else all terminal nodes over their observed updated_at span (>= 1 day).
+    Deterministic and labeled an estimate: tree updated_at can reflect
+    bulk seeding/backfill, so the prediction is approximate.
+    """
+    axxx = [n for n in (nodes or []) if isinstance(n, dict) and re.fullmatch(r"A\d+", str(n.get("id") or ""))]
+    terminal = [n for n in axxx if str(n.get("status") or "") in AXXX_TERMINAL_STATUSES]
+    remaining = len(axxx) - len(terminal)
+    times = sorted(t for t in (_iso_to_ms(n.get("updated_at")) for n in terminal) if t is not None)
+    out = {
+        "total_axxx": len(axxx), "terminal_axxx": len(terminal), "remaining_axxx": remaining,
+        "predicted_at_ms": None, "eta_hours": None, "rate_per_day": None,
+        "window_days": None, "window_terminal": None,
+        "method": "terminal A### nodes updated in trailing 7d / 7",
+    }
+    if remaining <= 0:
+        out["predicted_at_ms"] = max(times) if times else None
+        out["eta_hours"] = 0 if times else None
+        return out
+    now_ms = int(now_ms)
+    trailing = [t for t in times if t >= now_ms - 7 * 86_400_000]
+    rate = None
+    if len(trailing) >= 5:
+        rate = len(trailing) / 7.0
+        out["window_days"] = 7.0
+        out["window_terminal"] = len(trailing)
+    elif len(times) >= 2:
+        span_days = (times[-1] - times[0]) / 86_400_000.0
+        if span_days >= 1.0:
+            rate = len(times) / span_days
+            out["window_days"] = round(span_days, 3)
+            out["window_terminal"] = len(times)
+            out["method"] = "all terminal A### nodes over observed updated_at span"
+    if rate and rate > 0:
+        eta_hours = remaining / rate * 24.0
+        out["rate_per_day"] = round(rate, 3)
+        out["eta_hours"] = round(eta_hours, 1)
+        out["predicted_at_ms"] = int(now_ms + eta_hours * 3_600_000)
+    return out
+
+
+def parse_active_project(task_text, whitepaper_text=""):
+    """Parse active-project fields from TASK.md (+ whitepaper H1 subtitle).
+
+    Read-only derivation from repo text; missing fields stay None so the
+    dashboard can label them unavailable instead of inventing claims.
+    """
+    s = str(task_text or "")
+    m = re.search(r"primary project is now the \*\*([^*]+)\*\*", s, re.I)
+    name = m.group(1).strip() if m else None
+    m = (re.search(r"\*\*Branch:\*\*[^`\n]*`([^`]+)`", s)
+         or re.search(r"\*\*Branch/worktree:\*\*\s*`([^`]+)`", s))
+    branch = m.group(1).strip() if m else None
+    m = re.search(r"Current authorized stage:\*\*\s*\*\*([^*]+)\*\*", s)
+    stage = m.group(1).strip() if m else None
+    m = re.search(r"\*\*(M0-M5 remain held)\*\*", s, re.I)
+    held = m.group(1).strip() if m else None
+    if not held:
+        m = re.search(r"(M0[-\u2013]M5 remain[s]? HELD)", str(whitepaper_text or ""), re.I)
+        held = re.sub(r"[\u2013]", "-", m.group(1).strip()) if m else None
+    m = re.search(r"`(docs/research/architecture/[^`\s]+\.md)`", s)
+    whitepaper_path = m.group(1) if m else None
+    subtitle = None
+    for line in str(whitepaper_text or "").splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            if ": " in title:
+                subtitle = re.sub(r"\s*\(Revision[^)]*\)\s*$", "", title.rsplit(": ", 1)[-1]).strip() or None
+            break
+    label = None
+    if name and subtitle:
+        label = f"{name[:1].upper() + name[1:]} / {subtitle}"
+    elif subtitle:
+        label = subtitle
+    elif name:
+        label = name[:1].upper() + name[1:]
+    return {"name": name, "label": label, "subtitle": subtitle, "branch": branch,
+            "authorized_stage": stage, "held": held, "whitepaper_path": whitepaper_path,
+            "source": "TASK.md"}
+
+
 def extract_experiment_ids_from_command(command):
     if not command:
-        return {"base_ids": [], "arm_ids": [], "arms": []}
+        return {"base_ids": [], "arm_ids": [], "arms": [], "script_base_ids": []}
     s = str(command)
     raw = re.findall(r"\bM\d{3,4}[A-Za-z0-9_]*", s)
     arms = []
     m = re.search(r"foreach\s*\(\s*\$arm\s+in\s+@\(([^)]*)\)", s, re.I)
     if m:
         arms = re.findall(r"['\"]([^'\"]+)['\"]", m.group(1))
-    base_ids = sorted(set(re.findall(r"(?<![A-Za-z0-9])(M\d{3,4})(?![0-9])", s)))
-    return {"base_ids": base_ids, "arm_ids": sorted(set(raw)), "arms": arms}
+    # Direct panel-tool invocations use one arm per call rather than a foreach
+    # loop, e.g. `m1473_panel_tools.py run main control` followed by candidate.
+    for rm in re.finditer(r"(?i)\brun\s+main\s+([A-Za-z0-9][A-Za-z0-9_-]*)", s):
+        arm = rm.group(1)
+        if arm.lower() not in {str(a).lower() for a in arms}:
+            arms.append(arm)
+    base_ids = set(re.findall(r"(?<![A-Za-z0-9])(M\d{3,4})(?![0-9])", s))
+    # Newer panel wrappers launch lowercase script names such as
+    # scripts\m1473_panel_tools.py without an uppercase --experiment-id flag.
+    # Recognize those filenames as the same base experiment id.
+    lower_scripts = re.findall(r"(?i)(?<![A-Za-z0-9])m(\d{3,4})_[A-Za-z0-9_.-]+\.py\b", s)
+    script_base_ids = sorted({"M" + digits for digits in lower_scripts})
+    for base_id in script_base_ids:
+        base_ids.add(base_id)
+    return {"base_ids": sorted(base_ids), "arm_ids": sorted(set(raw)), "arms": arms,
+            "script_base_ids": script_base_ids}
 
 
 def parse_job_command_features(command):
@@ -374,6 +491,32 @@ def parse_job_command_features(command):
         if name.lower() in s.lower():
             out.setdefault("workload_hints", []).append(name)
     return out
+
+
+def parse_chunked_panel_run(command):
+    """Parse a chunked panel-dev parent command (both arms per chunk).
+
+    Chunked panel runners schedule ceil(clusters / chunk_clusters) chunks
+    for each arm (control + candidate) and write one *_panel.json per
+    completed chunk into --out. Returns None for non-parent commands.
+    """
+    s = str(command or "")
+    if "_panel_dev.py" not in s:
+        return None
+
+    def _int(flag):
+        m = re.search(re.escape(flag) + r"\s+(\d+)", s)
+        return int(m.group(1)) if m else None
+
+    clusters = _int("--clusters")
+    chunk_clusters = _int("--chunk-clusters")
+    m = re.search(r"--out\s+(?:\"([^\"]+)\"|'([^']+)'|(\S+))", s)
+    if not clusters or not chunk_clusters or not m:
+        return None
+    out_dir = next(g for g in m.groups() if g)
+    chunks_per_arm = -(-clusters // chunk_clusters)
+    return {"clusters": clusters, "chunk_clusters": chunk_clusters, "out_dir": out_dir,
+            "chunks_per_arm": chunks_per_arm, "total_chunks": chunks_per_arm * 2}
 
 
 def process_category(name, command):
@@ -418,18 +561,19 @@ def attribution_for_process(proc, active_experiments, ancestor_map):
         return {"group": "harness", "experiment_id": None, "confidence": "direct", "reason": "harness/infrastructure command path"}
     if "mitsake/dev support" in low or "luna" in low and "opencode" in low:
         return {"group": "harness", "experiment_id": None, "confidence": "low", "reason": "support-session heuristic"}
+    cmd_low = cmd.lower()
     for exp in active_experiments:
         base = exp.get("base_id") or exp.get("id")
-        if base and base in cmd:
+        if base and str(base).lower() in cmd_low:
             arm = None
             for a in exp.get("arm_tokens") or []:
-                if a and a in cmd:
+                if a and str(a).lower() in cmd_low:
                     arm = a
                     break
             # exact full arm id match if available
             expid = None
             for aid in exp.get("arm_ids") or []:
-                if aid and aid in cmd:
+                if aid and str(aid).lower() in cmd_low:
                     expid = aid
                     break
             return {"group": "main_job", "experiment_id": expid or base, "base_id": base, "arm": arm,

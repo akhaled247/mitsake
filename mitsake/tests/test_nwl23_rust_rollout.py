@@ -60,6 +60,7 @@ def test_rust_klv2_leave_matches_python_samples():
         py_val = klv2_leave(rack, lexicon_name="nwl23")
         assert py_val is not None
         rust_val = scrabble_native.nwl23_macondo_leave(rack)
+        assert rust_val is not None
         assert rust_val == pytest.approx(py_val, rel=0, abs=1e-4)
 
 

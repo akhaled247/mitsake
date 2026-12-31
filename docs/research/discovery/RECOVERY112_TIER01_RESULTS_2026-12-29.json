@@ -1,0 +1,81 @@
+{
+  "schema": "mitsake-recovery112-tier01/v1",
+  "experiment": "RECOVERY-112",
+  "tier": "Tier 0 + Tier 1",
+  "decision": "promote_tier2",
+  "tier0": {
+    "valid_roots": 120,
+    "required_roots": 120,
+    "root_seed_min": 1870000003,
+    "root_seed_max": 1870001273,
+    "activation_rate": 1.0,
+    "switches_vs_native": 38,
+    "switch_rate_vs_native": 0.31666666666666665,
+    "select_ms_mean": 1576.017145831914,
+    "select_ms_max": 4486.155200283974,
+    "slow_roots_gt_4500ms": 0,
+    "slow_fraction": 0.0,
+    "pass": true
+  },
+  "calibration": {
+    "transfer": {
+      "states": 120,
+      "games": 40,
+      "mse_mechanistic": 1.2514467592592595,
+      "mse_static_penalty": 2.8833333333333333,
+      "mae_mechanistic": 0.8729166666666667,
+      "mae_static_penalty": 1.3666666666666667,
+      "transfer_f": 2.3039999999999994,
+      "gate_transfer_f_gt_1": true
+    },
+    "consecutive_candidate": 1.9265625,
+    "consecutive_control": 1.9604166666666667,
+    "retained_reduction": 0.017268862911796,
+    "retained_delta_mean": -0.033854166666666664,
+    "retained_delta_ci95": [
+      -0.08072916666666667,
+      0.003125
+    ],
+    "retained_q25_delta": 0.0,
+    "penalty_retained": 1.9333333333333333,
+    "native_retained": 2.128125,
+    "sub20_note": "retained duplicate-turns over three own turns (screen-tool metric)"
+  },
+  "policy_roots": 120,
+  "eval_spread_candidate": -25.704166666666666,
+  "eval_spread_control": -26.486979166666668,
+  "eval_spread_native": -27.906770833333333,
+  "delta_spread_candidate_minus_native": 2.2026041666666667,
+  "delta_spread_native_ci95": [
+    -0.10679687499999997,
+    4.720833333333333
+  ],
+  "delta_spread_candidate_minus_control": 0.7828125,
+  "delta_spread_control_ci95": [
+    -0.23645833333333333,
+    1.9661718749999977
+  ],
+  "eval_mp_candidate": 0.40546875,
+  "eval_mp_control": 0.40572916666666664,
+  "eval_mp_native": 0.3971354166666667,
+  "delta_mp_candidate_minus_native": 0.008333333333333333,
+  "delta_mp_ci95": [
+    -0.004166666666666667,
+    0.021354166666666667
+  ],
+  "retained_candidate": 1.9265625,
+  "retained_control": 1.9604166666666667,
+  "retained_delta_candidate_minus_control": -0.033854166666666664,
+  "retained_delta_ci95": [
+    -0.08072916666666667,
+    0.003125
+  ],
+  "retained_q25_candidate": 1.5625,
+  "retained_q25_control": 1.5625,
+  "retained_q25_delta": 0.0,
+  "switches_vs_control": 14,
+  "meme_spread": 2.0,
+  "promote_rule": "Tier0 pass AND retained_delta mean < 0 AND delta_spread_native mean >= +2.0 AND delta_spread_control mean > 0 AND delta_mp_native mean > 0 AND lower_quartile_retained delta <= 0",
+  "prune_rule": "Tier0 fail OR retained_delta CI lower > 0 OR delta_spread_native CI upper < +2.0 OR delta_spread_control CI upper < 0 OR delta_mp_native CI upper < 0",
+  "elapsed_seconds": 219.15
+}

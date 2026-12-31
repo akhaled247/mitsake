@@ -1,0 +1,30 @@
+{
+  "schema": "mitsake-a107-model-freeze/v1",
+  "experiment": "A107",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "mitsake/scrabble_engine/a107_distill_weights.json",
+  "weights_sha256": "f1e15ecfe0e3c9d275b663d5267b1f30c7a08a945dba72a50481849d71d0b18e",
+  "ridge_alpha": 10.0,
+  "seed_bands": {
+    "train_root_start": 9230000001,
+    "train_root_max": 9230000120,
+    "train_roots": 60,
+    "train_world_start": 9230100001,
+    "train_world_pairs": 2,
+    "holdout_root_start": 9230200001,
+    "holdout_root_max": 9230200120,
+    "holdout_roots": 60,
+    "holdout_world_start": 9230300001,
+    "eval_world_start": 9230400001,
+    "eval_worlds": 16,
+    "agent_start": 9230500001,
+    "bootstrap_seed": 9230600001
+  },
+  "training": {
+    "roots": 60,
+    "total_pair_rows": 240,
+    "agreed_pairs": 148,
+    "abstained_pairs": 92
+  }
+}

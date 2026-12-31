@@ -307,3 +307,68 @@ persists, and H-010 dependency requests only with concrete mathematical need.
   ls-remote + unpushed commit validation + push when ahead.
 - **Rollback:** remove git_sync call from `scheduled_tick.cmd`/workflow/dashboard
   additions; clear local state/latch; no history rewrite.
+
+
+## H-017 - Protected main and corrected sync branch allowlist
+
+- **Correction:** `main` is protected integration; automatic sync NEVER pushes
+  main (rejected as `protected_branch` even for compliant commits; policy
+  patterns matching main are invalid). Allowlist is `develop`, `harness/*`, and
+  exact `explicit_research_branches` entries for `research/*`.
+- **Migration:** inspect preflight found `main == origin/main == 30732d74`, no
+  unpushed commits, 36 dirty/untracked main-agent files and 0 active jobs; created
+  `develop` at the same commit and switched shared worktree preserving all dirty
+  work; detached worktrees untouched; no history rewrite/push to main.
+- **Verification:** 12 workflow tests (incl. compliant-main rejection and
+  explicit research designation), 29 observability tests, context hygiene ok;
+  dashboard shows branch role/protected main/auto-push policy.
+- **Remaining:** remote commits already on main stay as published history; main
+  advances only by reviewed PR + explicit owner approval; owner controls merge.
+
+## H-018 - Scientific support evidence bundle and bounded retrieval
+
+- **Mechanism:** stdlib `scientific_support.py` builds a rebuildable
+  `docs/research/support/` cache from authoritative artifacts: 1,466-ID census
+  (incl. data directories), provenance/confidence evidence matrix, family
+  summaries, linked screen-confirmation transfer pairs, unit-level power
+  recalculation, conservative 11-item foundational-contamination triage,
+  trajectory/decision-loss indexes, 20 pivotal cards, compact briefing, bounded
+  retrieval and file-based handoff queue. Reuses existing `research_evidence.py`
+  FTS search/related/ledger/status.
+- **Telemetry:** `allowance-audit` reads local OpenCode DB/context telemetry
+  read-only; separates measured token/tool/compaction facts, chars/4 estimates,
+  aggregate allowance meters and unavailable provider billing internals.
+- **Verification:** 9 isolated known-answer/adversarial tests pass; live build
+  indexes 1,466 IDs, 27 power rows, 14 transfer pairs, 20 cards; `verify` reports
+  0 errors/0 warnings; existing FTS index refreshed (5,237 docs/189 seed rows).
+- **Measured sample retrieval:** briefing ~2.2k tokens; M1474 card ~477 tokens
+  vs 12,652 B primary docs (~85% smaller at chars/4); M1485 card ~404 tokens vs
+  20,806 B (~92% smaller); M1479 card ~325 tokens vs 10,952 B (~88% smaller).
+- **Boundaries:** no engine/default/seed edits, no network/LLM calls, no new
+  dependencies/daemons, no direct session delivery claim (handoff is
+  owner-mediated unless channel explicitly authorized); no Astra-specific
+  efficiency benchmark claimed.
+
+## H-019 - Stage-aware research methodology and enforcement reform
+
+- **Authorization:** owner directive 2026-12-27 (scientific exploration and harness reform).
+- **Mechanism:** `docs/research/METHODOLOGY.md` defines exploration, mechanism development, confirmation, promotion; `reliability_gate.py check-record` validates lightweight stage records and rejects confirmation/promotion bypass/contamination; `discovery_tools.py validate-proposal --stage` is stage-proportional (strict default confirmation); `foundation_guard.py admission` permits diagnostic exploration/development manifests but blocks production/external evidence; `research_evidence.py` / `scientific_support.py reconsider` expose candidate/cohort-scoped historical closure and material-difference reconsideration; active docs/skills reconciled; transition note provided.
+- **Verification:** 11/11 matched before/after behavioral cases; tools 43 tests, discovery 37, foundation 13 pass; context hygiene ok; existing M1474 strict verification record still passes; no engine/seed/default/session changes.
+- **Context overhead:** bootstrap always-loaded docs +5.4 KB (~1.4k approx tokens); METHODOLOGY 13.4 KB loaded at boundaries; selective skill/protocol bytes +31 KB only when loaded.
+- **Remaining:** deterministic fixture evaluation only; no competitive-strength/allowance claim; historical evidence preserved and strict confirmation/promotion gates retained.
+
+## H-020 - Autonomy-first operating model, support manifest, and deterministic bookkeeping
+
+- **Authorization:** owner autonomy-first transition directive 2026-12-27; between-experiments boundary.
+- **Instructions:** rewrote `AGENTS.md`/`CONSTRAINTS.md`/`TASK.md`/`AGENT_CURRENT.md`/`AGENT_LOAD_RULES.md`; condensed `METHODOLOGY.md` and overlapping project skills; marked old handoffs/directives historical. Bootstrap -42.7% (44,658 -> 25,594 B); seven project skills -57.9% (74,004 -> 31,149 B).
+- **Support/automation:** `SUPPORT_MANIFEST.md` (25 operations, 15 paths verified); `harness_support.py` brief/capabilities/snapshot/capture/seed-next/seed-reserve/seed-transition; `scientific_support.py capabilities` points to it; `SCI-INTERFACE-01` completed.
+- **Enforcement:** context-hygiene tighter active-doc limits (TASK <=10 KB, current <=5 KB, AGENTS <=12 KB, load rules <=5 KB, combined <=14 KB) and required methodology/support references; existing stage-aware record/proposal/admission and strict confirmation/contamination/seed gates preserved.
+- **Verification:** autonomy-first eval 8/8; tools 50, discovery 37, foundation 13, context 6, workflow 12 tests pass; manifest verify OK; context check ok=true. Strict confirmation accepted; overlapping validation seeds rejected; real seeds/engine/session untouched.
+- **Remaining:** fixture evaluation only (no strength/allowance claim); five support intents are honestly PARTIAL; persistent scheduler/old session not retargeted/terminated; launch awaits owner authorization.
+
+## H-021 - Astra inference-leverage retrieval and coordination support
+
+- **Trace evidence:** snapshot `evaluation/astra_trace_audit_2026-12-27.json`: 100 exec calls, 723,029 output chars, mean 7,230/call, 10 >15k; overlapping orchestration 15 calls/131.6k, source search 37/345.3k, Git 39/325.1k, file reads 62/664.6k, inline Python 46/348.2k, Codex usage 3/44.6k, support requests 8/63.3k.
+- **Changes:** `orchestrate.py` incremental `events --after-seq` / `wait --after-seq` with bounded summaries; `code_nav.py` branch/rev-aware lightweight symbol graph (`index/symbol/refs/context/changed`); `harness_support.py changes` Git briefing + changed-symbol map, `artifacts` auto-refreshed metadata search, `agent-usage` compact rollout usage; `research_evidence.py` source-signature auto-refresh; `scientific_support.py request-next --claim`; manifest/README exposure.
+- **Verification:** 132 tests pass (tools 64, discovery 37, foundation 13, context 6, workflow 12); `harness_eval all_ok=true`; autonomy eval 8/8; manifest 32 operations/17 paths; support verify 0/0; context hygiene ok. Indexes: code_nav 193 files/2,772 symbols; artifacts 18,454 files; FTS 5,245 docs/189 seed rows.
+- **Preserved:** original source lines/diffs/evidence links remain available; no engine/default/seed/session/restricted-asset changes; no network/deps/subagents. Heuristic Rust scanner and metadata-only artifact cache limitations documented.

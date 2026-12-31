@@ -1,0 +1,904 @@
+{
+  "schema": "mitsake-foundational-remediation-register/v1",
+  "created": "2026-12-26",
+  "authority": "External foundational integrity directive + mandatory remediation tracking protocol",
+  "status_vocabulary": [
+    "PENDING",
+    "INVESTIGATING",
+    "CONFIRMED",
+    "IN_PROGRESS",
+    "AWAITING_VERIFICATION",
+    "RESOLVED_VERIFIED",
+    "ALREADY_SATISFIED_VERIFIED",
+    "NOT_APPLICABLE_VERIFIED",
+    "DEFERRED_WITH_JUSTIFICATION",
+    "BLOCKED",
+    "REGRESSION_DETECTED"
+  ],
+  "production_release_blockers": [],
+  "active_experiment_restrictions": [],
+  "reconciliation": {
+    "original_findings_accounted_for": [
+      "F-001",
+      "F-002",
+      "F-004",
+      "F-006",
+      "F-015",
+      "F-016",
+      "F-017",
+      "F-018",
+      "F-021",
+      "F-022",
+      "F-025",
+      "F-026",
+      "F-027",
+      "F-028",
+      "F-029",
+      "F-030",
+      "F-031"
+    ],
+    "completion_claimed": true,
+    "reconciled_on": "2026-12-27",
+    "summary": "Reopened review reconciled with integrated isolated corrections. Prior closeout evidence was superseded by concrete regression counterexamples; those counterexamples are corrected, verified by focused suites, independent oracles, rebuilt-native cargo tests and fresh harness probes, and all 11 items are closed with no open release blockers or active experiment restrictions. No strength claim or default change."
+  },
+  "items": [
+    {
+      "id": "FOUND-INFO-01",
+      "title": "Canonical public-information ordering (F-004/F-015/F-021)",
+      "requirement": "Equivalent public observations must yield identical public representation, hypothetical worlds, candidate evaluations and actions under identical deterministic work/seed/config.",
+      "source_evidence": "M1461 diagnostic; current Game.public_view constructed unseen from hidden opponent rack+bag; PHP/native sampling iterated insertion order.",
+      "affected_subsystem": "game.py; agents.py; native_bridge.py; m692_public_data.py; native search",
+      "production_reachability": "production",
+      "severity": "critical",
+      "owner": "development",
+      "dependencies": [],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Game.public_view derives unseen from physical inventory minus public board/acting rack with sorted keys; Python/native boundaries canonicalize; hidden-world permutation and PublicView insertion-order invariance tests pass.",
+      "verification_procedure": "pytest focused foundation info-set tests; M1461-order equivalence fixture; action equality for same seed/config on permuted hidden worlds/Counter order.",
+      "implementation_evidence": [
+        "mitsake/scrabble_engine/game.py: public_unseen derives sorted unseen from physical inventory minus public board and acting rack; Game.public_view validates player and conservation; serialized _synthetic_tile_state override removed",
+        "mitsake/scrabble_engine/agents.py: sorted unseen pools in _sample_tiles/_sample_tiles_leave_weighted and canonical sorted refill bag in _depth2_trial_value",
+        "mitsake/scrabble_engine/m692_public_data.py: strict public-view schema/types; canonical sorted rack and unseen; unseen cross-checked against public tile complement",
+        "mitsake/scrabble_engine/lexicon.py: cache token invalidated on actual word-set changes and traversal edges updated for add()",
+        "mitsake/scrabble_engine/native_bridge.py: sorted unseen packing at depth1/depth2 native boundaries; asset generation and lock checks",
+        "mitsake/scrabble_native/src/lib.rs: primary search_choose/search_choose_depth2 wrappers canonicalize unseen order; asset_generations tracks asset reloads",
+        "mitsake/scrabble_native/src/search.rs: ISMCTS pool sorting retained; primary paths consume canonical order",
+        "mitsake/scrabble_native/src/game.rs: snapshot parsing rejects malformed cells/racks/blank roles and enforces the physical tile multiset"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/info_set_canonical.json: fresh harness-owned live probe passed (27 sorted unseen keys; hidden-order permutation identical serialization)",
+        "tests/test_foundational_integrity.py: canonical public view, hidden allocation permutation, sampling insertion-order invariance and M692 deserialization tests passed",
+        "tests/test_m1462_canonical_unseen.py, tests/test_state_boundaries.py::test_public_load_cannot_opt_out_of_inventory_checks, tests/test_m692_public_data.py and tests/test_rust_depth2_parity.py passed against integrated source/rebuilt native extension",
+        "tests/test_state_boundaries.py::test_lexical_revision_invalidates_caches_and_traversal passed"
+      ],
+      "remaining_uncertainty": "Diagnostic-only native helpers outside the primary search wrappers may require callers to supply canonical unseen order; production Game.public_view, Python bridge and primary native wrappers canonicalize. Hidden-information invariance is verified on bounded fixtures and deterministic seeds, not by a formal information-flow proof.",
+      "regression_protection": "Retained tests/test_m1462_canonical_unseen.py, tests/test_foundational_integrity.py, tests/test_rust_depth2_parity.py, tests/test_rust_depth2_telemetry.py, tests/test_m692_public_data.py, tests/test_state_boundaries.py and the foundation info_set_canonical live probe.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: public-view inventory bypass and noncanonical public-information paths are closed with retained tests and a fresh independent harness probe.",
+      "previous_verification_evidence": [
+        "docs/research/foundation/verification/info_set_canonical.json: harness-owned independent live probe passed",
+        "tests/test_m1462_canonical_unseen.py: sorted unseen keys and hidden rack/bag permutation equal actions passed",
+        "tests/test_rust_depth2_parity.py and tests/test_foundational_integrity.py: hidden/order permutation sampling and action parity passed"
+      ]
+    },
+    {
+      "id": "FOUND-ATOM-02",
+      "title": "Transactional exchange/play/pass state transitions (F-016/F-017)",
+      "requirement": "Every rejected or malformed action leaves complete Game/Rust snapshot state unchanged, including board/racks/bag/scores/turn/history/RNG; all tile removal validated before mutation.",
+      "source_evidence": "Reproduced Python Game.apply exchange (first valid, second absent) mutated rack; native game.rs take_letters pops incrementally; apply_exchange mutates before shuffle/finish.",
+      "affected_subsystem": "game.py; game.rs; lib.rs game_apply",
+      "production_reachability": "production",
+      "severity": "critical",
+      "owner": "development",
+      "dependencies": [],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Python and native rejected exchange/play/pass leave full state unchanged; native API commits only after successful working copy; regression tests cover missing tile, insufficient bag, empty exchange, occupied square, over/malformed input, invalid endgame mode.",
+      "verification_procedure": "pytest foundation atomicity tests and cargo tests on game snapshots; compare state/RNG before/after each failure.",
+      "implementation_evidence": [
+        "mitsake/scrabble_engine/game.py: Game.apply validates live state, move kind/payload and supported endgame mode; performs actions on copy-on-write pending state (racks, bag, board, scores, history, RNG), verifies the tile invariant, and commits only after success; _take_letters validates all selected indices before mutation",
+        "mitsake/scrabble_native/src/game.rs: snapshot_from_python validates board length/cells, turn, mode, score bounds, live/terminal consistency, rack cardinality and physical tile multiset; apply_pass/apply_exchange/apply_play operate on local working state, validate geometry/payload and commit only after transition conservation",
+        "mitsake/scrabble_native/src/lib.rs: game_apply rejects unknown modes, payload/kind mismatches and malformed inputs before returning a new snapshot; no mutation escapes on error",
+        "mitsake/scrabble_engine/native_bridge.py: _pack_action validates coordinates, letters, blank flags and axis before PyO3 narrowing; native errors map to IllegalMove",
+        "mitsake/tests/test_state_boundaries.py: rejected/malformed actions, unknown mode pass/exchange/play, blank encoding, third rack, empty board, postcondition alias rollback and snapshot reuse tests"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/atomic_exchange.json: fresh harness-owned live probe passed",
+        "tests/test_state_boundaries.py, tests/test_foundational_integrity.py, tests/test_game.py, tests/test_rust_game_parity.py and tests/test_bag_empty_id_exact_bridge.py passed in the integrated focused run",
+        "cargo test --release --manifest-path mitsake/scrabble_native/Cargo.toml --lib -- --test-threads=1: 198 passed, 0 failed, 4 ignored (game transition/invariant regressions included)"
+      ],
+      "remaining_uncertainty": "Direct in-memory mutation or custom Python fixtures outside the documented abstract-inventory fixture pattern are outside the public boundary. Transactions are synchronous; no asynchronous cancellation occurs inside a Python or native transition. Native/Python boundaries reject malformed inputs without mutating caller state.",
+      "regression_protection": "Retained tests/test_state_boundaries.py, tests/test_foundational_integrity.py, tests/test_rust_game_parity.py, tests/test_game.py, cargo game tests and the foundation atomic_exchange live probe.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: mode-specific pass, missing-tile validation order, native malformed snapshot handling and alias leakage counterexamples are closed by integrated code and retained tests.",
+      "previous_verification_evidence": [
+        "docs/research/foundation/verification/atomic_exchange.json: harness-owned independent live probe passed",
+        "tests/test_foundational_integrity.py and tests/test_rust_game_parity.py: rejected exchange/empty/short-bag/occupied/over/unknown/malformed actions leave state unchanged and snapshot reusable",
+        "cargo release lib tests: game tests pass (192 passed, 4 ignored in full release run)"
+      ]
+    },
+    {
+      "id": "FOUND-INV-03",
+      "title": "Complete physical tile multiplicity invariant",
+      "requirement": "Authoritative state boundaries verify exact standard Scrabble physical tile multiplicities, not only total count and blank count.",
+      "source_evidence": "Game.assert_tile_invariant and native game.rs assert_invariant check only total=100 and blanks=2; swapping a tile letter passed Python invariant.",
+      "affected_subsystem": "game.py; tiles.py; game.rs; rules.rs",
+      "production_reachability": "production",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-ATOM-02"
+      ],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Python/native invariants compare exact per-letter + blank multiset against DISTRIBUTION; mutation test swapping letter fails; all state construction/deserialization/apply tests pass.",
+      "verification_procedure": "pytest and cargo unit tests for every state boundary and corrupted snapshots.",
+      "implementation_evidence": [
+        "mitsake/scrabble_engine/game.py: assert_tile_invariant compares complete per-letter plus blank counts against the rules inventory, requires two racks of at most 7 tiles, and rejects designated blanks off-board or undesignated blanks on-board; no serialized synthetic-state flag exists",
+        "mitsake/scrabble_engine/game.py: from_dict rejects malformed version, board, racks, turn, scores, live/terminal status, blank roles and tile totals; Game.apply commits only after invariant validation",
+        "mitsake/scrabble_native/src/rules.rs and game.rs: TILE_DISTRIBUTION table; tile_counts validates board cell index/blank encoding and rack/bag tile roles; assert_invariant compares exact per-letter + blank counts; snapshot_from_python and transitions enforce conservation",
+        "mitsake/scrabble_native/src/score.rs and lib.rs: board cell parsing rejects malformed blank/index bytes before scoring",
+        "tests/physical_fixtures.py and tests/abstract_inventory.py: small oracle fixtures conserve explicit 100-tile inventories through Game subclasses rather than bypassing validation; tests/test_state_boundaries.py covers serialized substitution/extra-rack/blank-role rejection"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/tile_conservation.json: fresh harness-owned live probe passed (100 exact physical tiles)",
+        "tests/test_state_boundaries.py::test_public_load_cannot_opt_out_of_inventory_checks and ::test_corrupt_blank_encoding_and_rack_cardinality, tests/test_foundational_integrity.py exact-distribution/substitution tests, and tests/test_game.py passed",
+        "cargo release suite (198 passed, 0 failed, 4 ignored) includes exact_physical_invariant_rejects_letter_substitution and transition_invariant_rejects_multiset_change",
+        "docs/research/foundation/audit_leave_domain.py --lookups verified 914,624 retained leaves across independent Python and native readers"
+      ],
+      "remaining_uncertainty": "Historical small-alphabet solver tests intentionally use explicit abstract 100-tile Game subclasses to keep oracle search small; those abstract states are not production serialization boundaries. Exact physical multiplicity applies to authoritative Game and native snapshot boundaries and is conserved on validated transitions.",
+      "regression_protection": "Retained tests/test_state_boundaries.py, tests/test_foundational_integrity.py, tests/test_game.py, cargo invariant tests and the foundation tile_conservation live probe.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: serialized flag bypass, wrong rack cardinality, malformed board and blank-role counterexamples are closed.",
+      "previous_verification_evidence": [
+        "docs/research/foundation/verification/tile_conservation.json: harness-owned independent live probe passed",
+        "tests/test_foundational_integrity.py: letter substitution and corrupted deserialization rejected; tests/test_game.py conservation passed",
+        "cargo test exact_physical_invariant_rejects_letter_substitution and transition_invariant_rejects_multiset_change passed"
+      ]
+    },
+    {
+      "id": "FOUND-EXACT-04",
+      "title": "Exact-search/proof failure propagation and cache integrity (F-022/F-027/F-028)",
+      "requirement": "Exact solver must never silently skip a generated legal action whose application fails; failures propagate as errors/incomplete and never enter exact caches; ordered-bag key semantics audited.",
+      "source_evidence": "endgame.rs alphabeta_with_key and visit_action_until/root loops use `is_err() { continue; }`; state_key sorts bag, but public exact entry points gate bag_empty; audit all diagnostic/proof paths.",
+      "affected_subsystem": "scrabble_native/src/endgame.rs; lib.rs",
+      "production_reachability": "production",
+      "severity": "critical",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-ATOM-02"
+      ],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "All production exact solvers propagate application failures; no silent continue on generated legal actions; caches/TT not polluted by failures; bagless ordering limitation documented/tested; existing oracle tests pass.",
+      "verification_procedure": "cargo tests for exact/outcome/DFPN paths on valid and malformed snapshots; Python endgame oracle parity checks.",
+      "implementation_evidence": [
+        "mitsake/scrabble_native/src/endgame.rs: validate_perspective rejects root_player/turn > 1 and out-of-range scores before indexing or sentinel arithmetic; all exact/outcome/DFPN/root entry points call it",
+        "mitsake/scrabble_native/src/endgame.rs: alphabeta/alphabeta_with_key/alphabeta_until_mode/visit_action_until and root/outcome/DFPN paths propagate apply_action errors as Err or explicit incomplete; DFPN returns Result and never inserts partial/failed TT nodes; streaming callback records error",
+        "mitsake/scrabble_native/src/endgame.rs: state_key preserves deterministic bag draw order; PEG transposition values are reused only at equal depth; failure propagation is tested for failed child application and horizon reversal",
+        "mitsake/scrabble_native/src/bag_empty_id_exact.rs: IterationStop distinguishes deadline interruption from invalid generated action; failed transitions propagate Err instead of being skipped or converted to pass/sentinel; invalid perspective rejected",
+        "mitsake/scrabble_engine/endgame.py: cooperative finite deadlines for root/subsearch; incomplete results carry exact=False and zero placeholder; failed actions propagate without memo insertion; game_from_public_view validates player/racks",
+        "mitsake/scrabble_engine/agents.py: exact deadline accounts for preparation work; exact_solves counts only exact completions and fallback is explicit"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/exact_search_integrity.json: refreshed with cargo release result 198 passed, 0 failed, 4 ignored",
+        "tests/test_independent_rules_oracle.py: independent exhaustive fits, scores, W/D/L categories, spread shifts, action certificates and pass/exchange rules passed against Python/native solvers",
+        "tests/test_state_boundaries.py::test_exact_rejects_invalid_perspective_then_reuses_native_trie passed (root_player=2 and 1.1e9 score rejected, valid subsequent solve succeeds without poisoned trie)",
+        "tests/test_search_boundaries.py::test_interrupted_memo_contains_only_completed_subgames and ::test_failed_generated_action_has_no_ancestor_proof passed",
+        "cargo boundary tests boundary_invalid_perspective_is_an_error_even_without_time, boundary_dfpn_invalid_and_interrupted_have_distinct_results, boundary_invalid_generated_action_cannot_complete_iteration, boundary_deterministic_bag_preserves_draw_order and boundary_peg_horizon_reversal_is_not_a_value_hit passed"
+      ],
+      "remaining_uncertainty": "Exact search remains computationally bounded and is verified on eligible empty-bag positions and independent oracle fixtures, not all reachable game states. Diagnostic bag-empty iterative-deepening uses heuristic stopping semantics and is not a minimax certificate. Cooperative deadlines bound work between action boundaries, not hard real-time preemption.",
+      "regression_protection": "Retained Rust oracle/timeout/cache/failure-propagation/boundary tests, tests/test_independent_rules_oracle.py, tests/test_state_boundaries.py exact tests, tests/test_search_boundaries.py proof/deadline tests and the foundation exact_search_integrity record.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: invalid-root panic/trie poisoning, nonphysical score sentinels, diagnostic skipped child failures, horizon TT mismatch and partial TT publication counterexamples are closed.",
+      "previous_verification_evidence": [
+        "cargo release lib suite: 192 passed, 4 ignored including existing exhaustive/oracle, DFPN, MTDf, narrow-window, bounded-timeout and cache tests plus new failure-propagation tests",
+        "Test exact_alphabeta_propagates_legal_action_failure_without_caching asserts Err and unchanged empty TT; public exact/outcome/DFPN entry points reject malformed application",
+        "Empty-bag eligibility and sorted-key limitation are explicitly tested/documented; no confirming exact results use non-empty-bag ordered keys"
+      ]
+    },
+    {
+      "id": "FOUND-EVAL-05",
+      "title": "Evaluation mathematical semantics, KLV2 missing vs zero, inert terms (F-002/F-018/F-025/F-026/F-031)",
+      "requirement": "Document quantity/units/perspective/horizon for production evaluators; distinguish KLV2 missing vs genuine zero and unsupported rack sizes; prove or eliminate candidate-independent additive terms; verify fallback/adaptive quantities compatible.",
+      "source_evidence": "klv2_reader.py returns 0.0 for missing/out-of-range keys; native klv2.rs leave_for_sorted_machine returns 0.0; match_margin_weight adds same margin_bias to every candidate trial and cancels in argmax; evaluate.equity skips exposure when KLV2 loaded.",
+      "affected_subsystem": "evaluate.py; klv2_reader.py; klv2.rs; agents.py; search.rs",
+      "production_reachability": "production/opt-in",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Missing KLV2 entries return None/distinct sentinel and use portable fallback; genuine zero preserved; inert parameters rejected or explicitly scoped/documented with proof; evaluator semantics documented and verified by tests.",
+      "verification_procedure": "unit tests for missing/genuine-zero/unsupported KV; proof/test for additive cancellation; evaluator consistency tests.",
+      "implementation_evidence": [
+        "mitsake/scrabble_engine/klv2_reader.py and mitsake/scrabble_native/src/klv2.rs: strict graph, edge-label ordering/uniqueness, six-tile path, finite-value and leave-count validation; missing/out-of-range leaves return None while genuine zero is preserved; cache keys include inode and native asset generations",
+        "mitsake/scrabble_engine/evaluate.py and mitsake/scrabble_native/src/evaluate.rs: shared heuristic fallback; exposure applies exactly when KLV2 leave lookup did not supply a value; single lookup on fallback path",
+        "mitsake/scrabble_native/src/lib.rs: invalid KLV2 tables are rejected before replacing loaded state; leave lookup returns Optional; generation counter invalidates Python cache",
+        "mitsake/scrabble_engine/agents.py: KLV2 missing fallback to heuristic leave; match_margin_weight scoped to linear spread depth-2 legacy max_score court and rejected for non-linear objectives/depth-1",
+        "docs/research/foundation/EVALUATOR_SEMANTICS.md: documents units, perspective, horizon and margin invariance proof"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/blank_scoring.json: fresh harness-owned live probe passed (blank scores 0 while word premium applies)",
+        "docs/research/foundation/audit_leave_domain.py --lookups: 914,624 retained leaves cross-checked between independent Python and native readers; zero values preserved",
+        "tests/test_klv2_reader.py (missing vs genuine zero, fallback exposure, Python/native parity, asset reload), tests/test_search_boundaries.py::test_invalid_tables_cannot_replace_or_poison_a_good_one and ::test_intervening_direct_asset_load_is_detected passed",
+        "tests/test_foundational_integrity.py::test_match_margin_weight_is_scoped_to_linear_spread_depth2 passed; cargo release evaluate/klv2 tests passed in the 198-test suite"
+      ],
+      "remaining_uncertainty": "Handcrafted fallback heuristic leave/exposure values remain baseline placeholders and are not a strength claim. Archival opt-in evaluator modes outside the scoped margin check retain historical behavior and are not promoted. Restricted local KLV2 assets are not redistributed.",
+      "regression_protection": "Retained tests/test_klv2_reader.py, tests/test_search_boundaries.py invalid-table/asset tests, tests/test_foundational_integrity.py margin-scope test, cargo evaluate/klv2 tests, EVALUATOR_SEMANTICS.md and the foundation blank_scoring probe.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: KLV2 malformed-table/caching and zero/missing semantics verified across both readers; margin scope documented and tested.",
+      "previous_verification_evidence": [
+        "docs/research/foundation/verification/blank_scoring.json: harness-owned independent live probe passed",
+        "tests/test_klv2_reader.py: missing vs genuine-zero, heuristic exposure fallback, Python/native equity parity and Optional binding pass",
+        "tests/test_foundational_integrity.py: margin-weight scoping/rejection; cargo evaluate/klv2 tests pass"
+      ]
+    },
+    {
+      "id": "FOUND-BUDGET-06",
+      "title": "Decision-budget and interruption contract (F-006/F-022/F-029/F-030)",
+      "requirement": "Outer decision deadlines remain enforced under nested guards; timeout/fallback never masquerades as completed proof; legal fallback or explicit failure; clocks consistent with harness.",
+      "source_evidence": "search.rs/endgame.rs use nested MovegenDeadlineGuard/MovegenContextCacheGuard and thread-local flags; depth1/depth2 native loops; Python/OS timing invariants.",
+      "affected_subsystem": "search.rs; endgame.rs; movegen.rs; agents.py; native_bridge.py",
+      "production_reachability": "production",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Audit and test nested deadline propagation, partial movegen interruption, fallback accounting, and clock maxima on representative paths.",
+      "verification_procedure": "focused clock/interruption tests and native counters; cross-check harness audit.",
+      "implementation_evidence": [
+        "mitsake/scrabble_native/src/movegen.rs: MovegenDeadlineGuard finite nested deadlines intersect with outer (never extend/clear); explicit no-deadline helper scopes still disable and restore; MovegenContextCacheGuard saves/restores cache entries/enabled flag/counters",
+        "mitsake/scrabble_engine/native_bridge.py: _native_call serializes asset selection/use under RLock; ContextVar deadline clamps nested time_budget_ms/budget_ms, rejects non-finite budgets, and charges lock wait, initialization and packing against remaining allowance",
+        "mitsake/scrabble_engine/agents.py: non-finite caps/deadlines rejected; posterior inference budgets derive from remaining decision time; allocation/posterior/debit failures restore rollout cap, trials, deadline and decision start; game-time-bank cap intersects rollout deadline; exact solver receives remaining deadline",
+        "mitsake/scrabble_engine/endgame.py: cooperative finite exact deadline; incomplete result marks exact=False and explicit fallback",
+        "mitsake/scrabble_native/src/search.rs/endgame.rs: deadline checks and incomplete fallback flags remain explicit; bounded exact/outcome/DFPN tests verify incomplete results/fallback; GameSearchBudget tests verify conserved clocks"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/deadline_isolation.json: refreshed nested-deadline/budget evidence",
+        "tests/test_search_boundaries.py: test_bridge_clamps_nested_budgets_charges_packing_and_restores, test_nonfinite_clock_is_never_accepted and test_failure_before_or_after_choose_restores_configuration passed",
+        "tests/test_game_search_budget.py, tests/test_game_time_bank.py and tests/test_depth2_rollout.py passed in the integrated full run (environment-permitting)",
+        "cargo release suite (198 passed, 0 failed, 4 ignored) includes nested_finite_movegen_deadline_never_extends_or_clears_outer_deadline and bounded-timeout/incomplete regressions",
+        "docs/research/foundation/tests harness validator tests passed 12/12 including deadline_compliance pure validator"
+      ],
+      "remaining_uncertainty": "Hard wall-clock maxima remain subject to OS scheduling and cooperative checks between actions; no new timed panel was run. Game-time budgets conserve assigned time in tests, not real-time preemption guarantees.",
+      "regression_protection": "Retained Rust nested-deadline/interruption/cache-guard tests, Python budget/time-bank/depth2/endgame tests, tests/test_search_boundaries.py and deadline_isolation verification.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: nested deadline/cache restoration, native budget lock/packing accounting, non-finite clock rejection and failure restoration are closed with focused tests.",
+      "previous_verification_evidence": [
+        "cargo release lib suite: movegen nested-deadline test and deadline/interruption/fallback/clock tests passed (192 passed, 4 ignored)",
+        "tests/test_game_search_budget.py, tests/test_game_time_bank.py, tests/test_depth2_rollout.py passed",
+        "docs/research/foundation/tests harness validator tests (12 passed) include deadline_compliance pure validator; no new timing panel was run"
+      ]
+    },
+    {
+      "id": "FOUND-CONFIG-07",
+      "title": "Per-agent configuration and mutable global/thread-local isolation (F-001)",
+      "requirement": "Constructing/running/destroying one experimental agent cannot alter another agent's behavior; thread-local flags/RNG/context caches restored on success and error.",
+      "source_evidence": "search.rs has many thread_local flags and set_parallel_inner_best_movegen; search_choose_depth2 sets flags before later validation returns; Python installers mutate module globals; shared native static trie/KLV2.",
+      "affected_subsystem": "search.rs; movegen.rs; agents.py; native_bridge.py; game.rs",
+      "production_reachability": "production/opt-in",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Interleaved/nested agents with conflicting configurations and exception recovery produce identical actions to isolated runs; mutable flags restored via RAII or explicit safe handling.",
+      "verification_procedure": "pytest interleaved config tests and cargo tests for nested guards/flags.",
+      "implementation_evidence": [
+        "mitsake/scrabble_native/src/search.rs: Depth2ConfigGuard RAII captures and restores all depth-2 thread-local configuration flags on normal exit or validation/error return",
+        "mitsake/scrabble_native/src/movegen.rs: nested MovegenContextCacheGuard preserves prior cache entries, enabled flag and built/reused counters; worker scope obtains fresh cache; parallel_inner_best_movegen_enabled getter supports restoration",
+        "mitsake/scrabble_engine/klv2_reader.py and native_bridge.py: NATIVE_STATE_LOCK RLock guards asset selection/use/diagnostics; asset_generations detects direct native reinitialization of trie/KLV2/KWG/GADDAG and invalidates Python caches",
+        "mitsake/scrabble_engine/native_bridge.py: primary search wrappers always recheck trie/asset state under lock instead of trusting stale trie_ensured hints",
+        "mitsake/scrabble_engine/m1462_canonical_unseen.py: opt-in canonical installer remains idempotent and restores original module functions; validation rejects incompatible margin configurations",
+        "mitsake/scrabble_engine/lexicon.py: cache token changes only on actual word-set mutations and add() updates traversal edges"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/config_isolation.json: refreshed configuration-isolation evidence",
+        "tests/test_foundational_integrity.py::test_invalid_depth2_config_does_not_leak_thread_config_to_later_agent and tests/test_m1462_canonical_unseen.py passed",
+        "tests/test_search_boundaries.py::test_two_callers_cannot_swap_lexicons_during_packing and ::test_intervening_direct_asset_load_is_detected passed; cargo tests depth2_config_guard_restores_previous_thread_configuration and boundary_nested_movegen_cache_restores_entries_and_counters passed in the 198-test release suite",
+        "tests/test_state_boundaries.py::test_lexical_revision_invalidates_caches_and_traversal passed; docs/research/foundation/tests passed 12/12"
+      ],
+      "remaining_uncertainty": "Diagnostic profile arming and test-only forced-interrupt hooks remain process-local development controls. Shared native assets are deliberately serialized by a reentrant Python lock; direct native calls outside the Python bridge remain the callers' synchronization responsibility. All production depth-2 configuration flags are guarded.",
+      "regression_protection": "Retained Rust config-guard/nested-cache tests, Python invalid-config/canonical installer tests, tests/test_search_boundaries.py lock/asset-generation tests and config_isolation verification.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: inner disabled cache loss, stale trie_ensured hints, lexical cache staleness and unguarded asset reload races are closed with retained tests.",
+      "previous_verification_evidence": [
+        "cargo test depth2_config_guard_restores_previous_thread_configuration passed; full cargo release suite 192 passed/4 ignored",
+        "tests/test_foundational_integrity.py::test_invalid_depth2_config_does_not_leak_thread_config_to_later_agent passed",
+        "tests/test_m1462_canonical_unseen.py installer restore/idempotency passed"
+      ]
+    },
+    {
+      "id": "FOUND-PARITY-08",
+      "title": "Native/Python semantic parity at authoritative boundary",
+      "requirement": "Same valid state/rules/lexicon produces equivalent legality, scoring, blanks, rack/bag multiplicity, errors, actions, terminal settlement, and fallback semantics across backends.",
+      "source_evidence": "Existing tests cover partial parity; external directive asks formal interface audit; Python/native exact/transition differences possible.",
+      "affected_subsystem": "game.py vs game.rs; moves.py vs movegen.rs; agents.py vs search.rs; endgame.py vs endgame.rs",
+      "production_reachability": "production",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-ATOM-02",
+        "FOUND-INV-03"
+      ],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Shared conformance fixtures pass both backends including malformed inputs, blanks, exchanges, terminal modes, deadlines; no silent coercion/default substitution.",
+      "verification_procedure": "cross-backend fixture suite and differential tests.",
+      "implementation_evidence": [
+        "mitsake/scrabble_native/src/game.rs/lib.rs: shared snapshot parsing validates board length/cells, blank roles, turn, mode, scores, live/terminal status, rack cardinality and physical distribution; moves are transactional; KLV2 returns Optional matching Python",
+        "mitsake/scrabble_engine/native_bridge.py and scrabble_native/src/lib.rs: canonical unseen packing, asset lock/generation checks, validated placement wire types/axes, enforce_connection flag parity and board-cell validation",
+        "mitsake/scrabble_native/src/score.rs/lib.rs: valid_placement rejects malformed coordinates, duplicate/occupied squares, invalid letters, axis/connection errors and empty placements before scoring/apply",
+        "mitsake/scrabble_engine/rules.py/game.py/m692_public_data.py: strict placement/type/letter validation, transactional game state, deep-copied serialization and strict public-view schema/inventory checks",
+        "tests/test_rust_game_parity.py, tests/test_state_boundaries.py, tests/test_search_boundaries.py, tests/test_independent_rules_oracle.py expanded with shared malformed/blank/exchange/terminal/placement/KLV2 fixtures"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/native_python_parity.json: refreshed cross-backend evidence",
+        "tests/test_state_boundaries.py, tests/test_rust_game_parity.py, tests/test_klv2_reader.py, tests/test_rust_depth2_parity.py, tests/test_rust_depth2_telemetry.py, tests/test_rust_search_parity.py, tests/test_rust_movegen_parity.py, tests/test_rust_lexicon_parity.py, tests/test_rust_endgame_parity.py, tests/test_rust_full_game_parity.py, tests/test_bag_empty_id_exact_bridge.py and tests/test_search_boundaries.py passed against rebuilt native extension",
+        "cargo release suite: 198 passed, 0 failed, 4 ignored"
+      ],
+      "remaining_uncertainty": "Research-only diagnostic native entry points are not all wrapped in Python; parity is verified at production authoritative game/search/evaluation boundaries and shared fixtures. Historical archive scripts are not revalidated as production boundaries.",
+      "regression_protection": "Retained Python state/search/rust parity suites, cargo game/evaluate/search/KLV2 tests and native_python_parity verification.",
+      "closure_or_deferral_justification": "Re-verified after reopened review: malformed board/blank/rack and mode/terminal parity differences are closed across both backends with shared tests.",
+      "previous_verification_evidence": [
+        "tests/test_rust_game_parity.py (blank, exchange, terminal, illegal, malformed, snapshot reuse), test_rust_depth2_parity.py, test_klv2_reader.py and targeted cross-backend suites passed",
+        "cargo full release suite passed parity and evaluation tests; Python/native game and search action parity verified on fixed fixtures"
+      ]
+    },
+    {
+      "id": "FOUND-MOVEGEN-09",
+      "title": "Trustworthy move generation completeness/soundness",
+      "requirement": "Legal move generation is complete/sound for blanks, duplicates, cross words, anchors, premiums, opening/connectivity, rack multiplicity; independent reference and interrupted-vs-exhaustive distinction verified.",
+      "source_evidence": "Prior parity checks exist; directive requires independent reference/reduced lexicon/exhaustive small-state testing and cache identity audit.",
+      "affected_subsystem": "movegen.rs; moves.py; search.rs",
+      "production_reachability": "production",
+      "severity": "high",
+      "owner": "development",
+      "dependencies": [],
+      "status": "ALREADY_SATISFIED_VERIFIED",
+      "acceptance_criteria": "Independent oracle tests (naive placement/lexicon checker) and exhaustive small lexicons match generated moves/scores; interrupted generation never treated as complete.",
+      "verification_procedure": "cargo/pytest differential oracle and exhaustive fixtures.",
+      "implementation_evidence": [
+        "No production move-generation defect was found; existing movegen/scoring implementation was audited against independent placement/scoring oracles",
+        "mitsake/scrabble_native/src/score.rs and lib.rs: valid_placement guards caller-supplied placement geometry/connection/occupancy before scoring; native score_placements exposes enforce_connection default true; Python bridge validates implicit single-tile axis and placement types",
+        "tests/reference_scrabble.py and tests/test_independent_rules_oracle.py: independent English-rules reference enumerates fits, premiums, cross-words, blanks, duplicate letters, exchanges, pass and action certificates; compares Python and native generators and solvers",
+        "Existing exhaustive small-lexicon/small-board oracles, premium/cross-word tests, blank/duplicate handling, incremental-context parity and interrupted-vs-exhaustive deadline tests retained"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/blank_scoring.json and small_movegen_reference.json: fresh harness-owned live probes passed",
+        "tests/test_independent_rules_oracle.py exhaustive fit/score/transpose/rack-combination tests and tests/test_state_boundaries.py connection/implicit-axis/invalid-placement tests passed",
+        "tests/test_rust_movegen_parity.py, tests/test_rust_game_parity.py and other extra parity suites passed against rebuilt native extension",
+        "cargo release suite (198 passed, 0 failed, 4 ignored) includes movegen/score/softmax/incremental-context/deadline tests"
+      ],
+      "remaining_uncertainty": "Independent movegen oracles use small lexicons/fixtures rather than exhaustive NWL23 enumeration; full-lexicon confidence relies on existing differential/parity suites and deterministic fixtures.",
+      "regression_protection": "Retained independent harness probes, tests/test_independent_rules_oracle.py, tests/test_state_boundaries.py movegen/scoring cases and cargo movegen/score suite.",
+      "closure_or_deferral_justification": "Re-verified after reopened review with a new engine-independent rules oracle and validator tests; no production movegen defect was found.",
+      "previous_verification_evidence": [
+        "docs/research/foundation/verification/small_movegen_reference.json: harness-owned independent live probe passed",
+        "docs/research/foundation/verification/blank_scoring.json passed; tests/test_rust_game_parity.py blank/openings passed",
+        "cargo release movegen/score/softmax/incremental-context/deadline tests passed (192 passed, 4 ignored)"
+      ]
+    },
+    {
+      "id": "FOUND-SUBSYSTEMS-10",
+      "title": "Repository-wide subsystem coverage and deferred-risk register",
+      "requirement": "Register critical invariants, dependencies, coverage, unresolved risks and production relevance for all audited subsystems listed in remediation protocol.",
+      "source_evidence": "Mandatory remediation protocol section 4.",
+      "affected_subsystem": "all subsystems",
+      "production_reachability": "documentation/governance",
+      "severity": "medium",
+      "owner": "development",
+      "dependencies": [],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "All 24 subsystem coverage rows have invariants/dependencies/coverage/risks/production relevance and owner/status disposition.",
+      "verification_procedure": "remediation_gate.py coverage check.",
+      "implementation_evidence": [
+        "docs/research/foundation/REMEDIATION_REGISTER.json: all 24 subsystem rows contain specific critical invariants, principal dependencies, verification coverage, unresolved risks, production relevance, owner and status dispositions, updated for integrated review evidence",
+        "docs/research/foundation/remediation_gate.py: deterministic gate requires owner/status on every subsystem, validates release blocker IDs, restriction fields and forbids completion claims with open items"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/subsystem_coverage.json: refreshed after remediation_gate.py passed with 24 subsystems, no errors, zero open items",
+        "docs/research/foundation/tests/test_foundation_guard.py passed 12/12 and foundation_checks.py run --write-records passed all five live probes",
+        "Register reconciliation reviewed against original findings and current integrated source/test evidence"
+      ],
+      "remaining_uncertainty": "Subsystem rows state honest residual risks (archival/opt-in paths, small-fixture oracle scope, host timing variance) and are not claims of exhaustive formal verification. Dirty worktree is not a validated production identity or promotion.",
+      "regression_protection": "Deterministic remediation_gate.py enforces required disposition/evidence fields on future updates; subsystem rows preserve residual risk ownership.",
+      "closure_or_deferral_justification": "All 24 subsystem rows contain required fields and honest coverage/risk dispositions and pass the deterministic gate after reopened-review updates.",
+      "previous_verification_evidence": [
+        "docs/research/foundation/remediation_gate.py passed after updates with 24 subsystem rows and required fields",
+        "Harness foundation tests (12 passed) and foundation_checks run_live probes passed",
+        "Register reconciliation reviewed against original findings and current source/test evidence"
+      ]
+    },
+    {
+      "id": "FOUND-INTEGRATION-11",
+      "title": "Research experiment prerequisite restrictions and reconciliation",
+      "requirement": "Confirmed foundational defects block affected experiments only; unrelated work continues; restrictions specific/automatable; reconciliation of directives/findings before closure.",
+      "source_evidence": "Mandatory remediation protocol sections 6-8.",
+      "affected_subsystem": "research harness/run scripts",
+      "production_reachability": "governance",
+      "severity": "medium",
+      "owner": "development",
+      "dependencies": [
+        "FOUND-INFO-01",
+        "FOUND-ATOM-02",
+        "FOUND-EXACT-04"
+      ],
+      "status": "RESOLVED_VERIFIED",
+      "acceptance_criteria": "Deterministic gate checks all items dispositions/evidence and active restrictions; experiment routing documents affected mechanism dependencies.",
+      "verification_procedure": "remediation_gate.py check; review of experiment manifests.",
+      "implementation_evidence": [
+        "docs/research/foundation/REMEDIATION_REGISTER.json: all original findings accounted for; reopened counterexamples closed; release blockers cleared and active experiment restrictions lifted with retained restriction history",
+        "docs/research/foundation/REMEDIATION_CLOSEOUT.md: records refreshed counterexample dispositions, integration verification commands/results, baseline environment failures and residual limitations without altering historical records",
+        "docs/research/foundation/verification/*.json: fresh harness live probes plus refreshed manual evidence records with current source/config hashes and rebuilt native binary",
+        "docs/research/foundation/remediation_gate.py: checks item dispositions, dependency references, restriction structure and blocks completion claim with open items",
+        "Unrelated M1472/persistence/harness artifacts and seed dispositions preserved; no new games, seed reservations, defaults or promotion performed",
+        "Integrated full-suite review aligned four test fixtures invalidated by stricter physical boundaries (test_blank_movegen second-rack population, test_ex043_replay_positions consistent public view, test_m731_information_set and test_search_endgame designated board blanks) without deleting or skipping tests"
+      ],
+      "independent_verification_evidence": [
+        "docs/research/foundation/verification/integration_reconciliation.json: refreshed; remediation_gate.py returns ok=true, errors=[], open_items=[], 24 subsystems, release_blockers=[], completion_claimed=true",
+        "Integrated full pytest excluding 15 modules that fail collection on unavailable optional scipy/psutil: 40 failed, 1984 passed, 10 skipped in 1337.46s; after aligning 4 candidate-caused test fixtures, rerun of all 40 previously failed nodes: 36 failed, 4 passed; effective 36 failed (all disclosed baseline environment/archive categories), 1988 passed, 10 skipped; no engine-source failure",
+        "cargo release suite 198 passed, 0 failed, 4 ignored; foundation_checks 5/5 live probes; docs/research/foundation/tests 12/12; audit_leave_domain.py --lookups cross-checked 914,624 retained leaves",
+        "m1026 borderline timing test re-checked in isolation after rebuild: 4 passed"
+      ],
+      "remaining_uncertainty": "No strength panel or champion-default change was run; foundational integrity remediation does not imply a strength gain. Baseline environment failures (missing optional scipy/psutil packages, local packaging/CLI path, stale historical native symbol/docs assertions) are disclosed and not repaired by this engine change. Worktree remains dirty and is not a validated production identity.",
+      "regression_protection": "Register/gate enforce evidence and restriction discipline for future changes; historical M1460-M1472 evidence and seed dispositions remain preserved unchanged; verification records are dependency-hash keyed.",
+      "closure_or_deferral_justification": "Reopened review reconciled after integrating isolated corrections, rebuilding native extension, re-running focused/native/harness independent checks and refreshing evidence; all 11 items closed with no open blockers or active restrictions.",
+      "previous_verification_evidence": [
+        "remediation_gate.py output reports ok=true, zero open items and zero active release blockers after final verification",
+        "cargo release suite, focused Python suites, harness foundation tests and independent live probes all pass; known pre-existing environment failures documented in closeout",
+        "Register restrictions now specific/empty for verified findings; no unrelated research evidence was altered"
+      ]
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "rules_scoring",
+      "name": "Board/rack/bag/game-state representation and scoring",
+      "critical_invariants": "Exact 100-tile physical multiset (per-letter counts plus 2 blanks) at Game/snapshot boundaries; move scoring preserves WESPA premiums, cross words, blanks and rack conservation; transactional state changes preserve full multiset.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/game.py",
+        "mitsake/scrabble_engine/tiles.py",
+        "mitsake/scrabble_engine/rules.py",
+        "mitsake/scrabble_native/src/game.rs",
+        "mitsake/scrabble_native/src/rules.rs"
+      ],
+      "verification_coverage": "test_foundational_integrity, test_game, test_rust_game_parity, cargo game/score/evaluate tests, harness independent tile_conservation and blank_scoring live checks.",
+      "unresolved_risks": "No exhaustive independent scoring oracle for every board topology; focused scoring/crossing/premium tests and randomized parity remain the evidence.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "lexicon_assets",
+      "name": "Lexicon and asset integrity",
+      "critical_invariants": "Lexicon loading is read-only and deterministic; NWL23 assets stay local and are never transferred; KLV2 lookup distinguishes missing entry from genuine 0.0; restricted lexicon/asset paths are excluded from commits.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/lexicon.py",
+        "mitsake/scrabble_engine/klv2_reader.py",
+        "mitsake/scrabble_native/src/klv2.rs",
+        "version-control policy staged-content validator"
+      ],
+      "verification_coverage": "test_klv2_reader, cargo klv2 tests, foundation verification records; version_control_policy staged-path tests; NWL23 attribution notes.",
+      "unresolved_risks": "Local KLV2 path is machine-specific and may be absent in some runs; full NWL23 semantic review depends on authorized local asset availability.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent + harness_engineer",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "move_generation",
+      "name": "Legal move generation",
+      "critical_invariants": "Generated plays are legal and complete for the supplied rack/board/lexicon; blanks and duplicate tiles respect multiplicity; crossing words, anchors, connectivity and premiums are scored; interrupted generation is marked partial and never silently treated as exhaustive.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/moves.py",
+        "mitsake/scrabble_native/src/movegen.rs",
+        "mitsake/scrabble_native/src/score.rs"
+      ],
+      "verification_coverage": "cargo movegen/score/softmax/deadline/incremental-context tests; tests/test_rust_game_parity.py; harness independent small_movegen_reference live probe.",
+      "unresolved_risks": "Exhaustive independent movegen comparisons use small fixtures rather than the full NWL23 lexicon; broad lexicon edge cases rely on existing differential/parity suites.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "state_transitions",
+      "name": "State transitions and atomicity",
+      "critical_invariants": "Rejected/malformed Play/Exchange/Pass/unknown actions leave complete board, racks, bag, scores, turn, counters, history and RNG unchanged in Python and native boundaries; exchange validates all requested tiles before mutation; native API commits only a fully validated working state.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/game.py",
+        "mitsake/scrabble_native/src/game.rs",
+        "mitsake/scrabble_native/src/lib.rs"
+      ],
+      "verification_coverage": "tests/test_foundational_integrity.py, tests/test_game.py, tests/test_rust_game_parity.py (including rejected exchange/play/over/malformed inputs), cargo game tests, harness atomic_exchange live probe.",
+      "unresolved_risks": "Authoritative Python/native boundaries reject malformed snapshots and preserve full state on error; small-alphabet oracle fixtures use explicit 100-tile Game subclasses rather than non-conserving production states.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "public_information",
+      "name": "Public-information isolation and deterministic information sets",
+      "critical_invariants": "PublicView.unseen is derived from known physical inventory minus public board and acting rack, with sorted keys; hidden opponent rack/bag allocation cannot change representation; Python sampling, m692 deserialization, native_bridge packing and primary native search boundaries canonicalize unseen order.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/game.py",
+        "mitsake/scrabble_engine/agents.py",
+        "mitsake/scrabble_engine/native_bridge.py",
+        "mitsake/scrabble_engine/m692_public_data.py",
+        "mitsake/scrabble_native/src/lib.rs",
+        "mitsake/scrabble_native/src/search.rs"
+      ],
+      "verification_coverage": "tests/test_m1462_canonical_unseen.py, tests/test_foundational_integrity.py public-info/sampling tests, tests/test_state_boundaries.py public-load/lexical-revision tests, tests/test_rust_depth2_parity.py, tests/test_m692_public_data.py and fresh harness info_set_canonical live probe.",
+      "unresolved_risks": "Diagnostic-only native entry points outside the primary search wrappers may still expect callers to provide canonical unseen order; production native_bridge boundary canonicalizes.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "randomness_worlds",
+      "name": "Randomness and hypothetical-world construction",
+      "critical_invariants": "Hypothetical worlds conserve unseen multiplicities and seed/RNG state deterministically; canonical order removes hidden-allocation dependence; fallback draws neither consume nor corrupt caller RNG unexpectedly.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/agents.py",
+        "mitsake/scrabble_engine/native_bridge.py",
+        "mitsake/scrabble_native/src/search.rs"
+      ],
+      "verification_coverage": "tests/test_foundational_integrity.py sampling order invariant test, tests/test_rust_depth2_parity.py, cargo search sampling/antithetic/paired-world tests, foundation info_set probes.",
+      "unresolved_risks": "Statistical distribution checks use bounded fixtures and fixed seeds; rare RNG path interactions require continued differential coverage.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "static_eval",
+      "name": "Static evaluation and KLV2 semantics",
+      "critical_invariants": "KLV2 missing/unsupported returns None and uses portable heuristic fallback; genuine zero preserved; exposure penalty applies exactly when KLV2 leave lookup does not supply a value; match_margin_weight additive term is scoped to linear spread depth-2 and rejected elsewhere.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/evaluate.py",
+        "mitsake/scrabble_engine/klv2_reader.py",
+        "mitsake/scrabble_native/src/evaluate.rs",
+        "mitsake/scrabble_native/src/klv2.rs",
+        "mitsake/scrabble_engine/agents.py"
+      ],
+      "verification_coverage": "tests/test_klv2_reader.py missing/zero/fallback/backend-parity tests, tests/test_foundational_integrity.py margin-scope test, cargo evaluate/klv2 tests, docs/research/foundation/EVALUATOR_SEMANTICS.md, harness blank_scoring probe.",
+      "unresolved_risks": "Handcrafted TILE_LEAVE/exposure values are baseline heuristics, not a strength claim; archival opt-in evaluator configs remain separately registered.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "search_rollouts",
+      "name": "Search and rollout semantics",
+      "critical_invariants": "Depth-1/depth-2 utilities preserve acting-player perspective and declared horizon; fallback trials are counted separately and never masquerade as completed depth-2 trials; candidate-independent linear bias cannot alter spread argmax; non-linear objective bias combinations are rejected.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/agents.py",
+        "mitsake/scrabble_engine/native_bridge.py",
+        "mitsake/scrabble_native/src/search.rs",
+        "mitsake/scrabble_engine/evaluate.py"
+      ],
+      "verification_coverage": "tests/test_rust_depth2_parity.py, test_depth2_rollout.py, test_m630_margin_conditioned_cvar.py, test_m158_tier_b_search.py, cargo search rollout tests.",
+      "unresolved_risks": "Many opt-in legacy research modes exist; remediation verified default/active depth-1/depth-2 paths and guarded margin usage, not every archival experimental combination.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "exact_endgame",
+      "name": "Exact endgame solving and proof semantics",
+      "critical_invariants": "Exact solvers gate empty-bag eligible states; legal action application failures propagate as errors/incomplete rather than being skipped; failed searches do not publish TT entries; outcome/DFPN fallback is explicitly incomplete; bagless key ordering limitation is documented.",
+      "principal_dependencies": [
+        "mitsake/scrabble_native/src/endgame.rs",
+        "mitsake/scrabble_native/src/lib.rs",
+        "mitsake/scrabble_engine/endgame.py"
+      ],
+      "verification_coverage": "cargo endgame oracle/DFPN/MTDf/bounded-timeout/cache-integrity and boundary failure-propagation tests (full release suite 198 passed, 0 failed, 4 ignored); tests/test_independent_rules_oracle.py, tests/test_state_boundaries.py exact tests, tests/test_search_boundaries.py proof/deadline tests and endgame-aware parity tests.",
+      "unresolved_risks": "Exact search remains computationally bounded; proof/cache arguments verified on ELIGIBLE bag-empty paths and oracle fixtures, not exhaustive real-game state space.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "opponent_inference",
+      "name": "Opponent inference",
+      "critical_invariants": "Inference consumes public views and observed actions only; no hidden rack/bag fields may enter public serialization or decision input; belief updates conserve physical multiplicities where defined.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/opponent_belief.py",
+        "mitsake/scrabble_engine/m675_information_set.py",
+        "mitsake/scrabble_engine/m692_public_data.py"
+      ],
+      "verification_coverage": "tests/test_m675_information_set.py, tests/test_observed_play_posterior.py, m692 public-data tests, canonical info-set tests.",
+      "unresolved_risks": "Inference approximations are heuristic/opt-in; full calibration and every opponent-model variant are outside this remediation pass.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "native_interop",
+      "name": "Native/Python interoperability",
+      "critical_invariants": "Python/native boundaries agree on legality, scoring, blanks, exchanges, settlement modes, malformed-input rejection and KLV2 missing/zero semantics; primary native search wrappers canonicalize unseen ordering; native snapshot errors map to Python exceptions without mutating caller state.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/native_bridge.py",
+        "mitsake/scrabble_native/src/lib.rs",
+        "mitsake/scrabble_native/src/game.rs"
+      ],
+      "verification_coverage": "tests/test_state_boundaries.py, tests/test_rust_game_parity.py, tests/test_klv2_reader.py, tests/test_search_boundaries.py, tests/test_bag_empty_id_exact_bridge.py, rust parity suites and cargo parity/invariant tests.",
+      "unresolved_risks": "Research-only diagnostic native entry points are not all cross-backend wrappers; production game/search boundary coverage is the verified scope.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "caching_tt",
+      "name": "Caching and transposition tables",
+      "critical_invariants": "TT keys include required state fields; failed exact searches do not pollute TT; narrow-window bounds are classified safely and do not poison full-window searches; sorted-bag keys are not used for ordered-bag exact values (empty-bag eligibility documented/tested).",
+      "principal_dependencies": [
+        "mitsake/scrabble_native/src/endgame.rs",
+        "mitsake/scrabble_native/src/search.rs"
+      ],
+      "verification_coverage": "cargo endgame bound/cache/transposition/depth-horizon tests including narrow-window, timeout, cache and key-sufficiency cases, plus boundary_peg_horizon_reversal_is_not_a_value_hit and failed-action TT non-publication tests.",
+      "unresolved_risks": "Cache memory growth/eviction strategies are performance concerns; correctness verified for tested exact and PEG paths.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "concurrency_global",
+      "name": "Concurrency, thread-local state and mutable global flags",
+      "critical_invariants": "Per-decision depth-2 thread-local configuration flags are captured and restored on success and error via RAII; nested scopes preserve prior configuration; shared native trie/KLV2 state is accessed under locks; Python opt-in installers restore globals.",
+      "principal_dependencies": [
+        "mitsake/scrabble_native/src/search.rs",
+        "mitsake/scrabble_native/src/movegen.rs",
+        "mitsake/scrabble_engine/m1462_canonical_unseen.py"
+      ],
+      "verification_coverage": "cargo Depth2ConfigGuard and nested movegen-cache guard tests, tests/test_foundational_integrity.py invalid-depth2-config isolation test, tests/test_m1462_canonical_unseen.py restore test, tests/test_search_boundaries.py asset lock/generation tests and tests/test_state_boundaries.py lexical cache test.",
+      "unresolved_risks": "Diagnostic profile arming/test-only M793 hooks remain process-local development controls; all production depth-2 config flags are guarded.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "deadlines",
+      "name": "Decision-budget and deadline enforcement",
+      "critical_invariants": "Inner finite movegen deadlines intersect (never extend) outer deadlines; expired interruption state remains visible; no-deadline exhaustive helper scopes explicitly disable and restore interruption; deadline expiry returns legal fallback or incomplete status, and game-time budgets conserve time.",
+      "principal_dependencies": [
+        "mitsake/scrabble_native/src/movegen.rs",
+        "mitsake/scrabble_native/src/search.rs",
+        "mitsake/scrabble_native/src/endgame.rs",
+        "mitsake/scrabble_engine/game_search_budget.py"
+      ],
+      "verification_coverage": "cargo nested-finite-deadline/cache/deadline-restoration tests, movegen partial/interrupted tests, cargo timeout/fallback tests, tests/test_search_boundaries.py native budget/packing/restoration and nonfinite rejection tests, tests/test_game_search_budget.py, tests/test_game_time_bank.py, tests/test_depth2_rollout.py and tests/test_m967_depth2_deadline_package.py.",
+      "unresolved_risks": "Absolute wall-clock maxima depend on OS scheduling and harness clocks; correctness tests cover contract and bounded overrun, not hard real-time guarantees.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "verified_in_current_remediation"
+    },
+    {
+      "id": "production_config",
+      "name": "Production configuration and defaults",
+      "critical_invariants": "Historical champion defaults remain unchanged by foundational remediation; experimental flags require explicit validation; invalid combinations fail closed before search; production identities are captured separately.",
+      "principal_dependencies": [
+        "mitsake/scrabble_engine/agents.py",
+        "mitsake/scrabble_engine/champion.py",
+        "docs/research/foundation/PRODUCTION_IDENTITIES.json"
+      ],
+      "verification_coverage": "tests/test_agents.py, tests/test_depth2_rollout.py validation tests, tests/test_m158_tier_b_search.py, tests/test_m1462_canonical_unseen.py, foundation identity snapshot check.",
+      "unresolved_risks": "Dirty worktree is not a validated production identity; no default/champion promotion is implied by foundational fixes.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "external_opponents",
+      "name": "External opponent integration",
+      "critical_invariants": "External panels pin opponent/lexicon/rules/clock configuration and record game-total thinking time; no external contact; seed blocks and audit artifacts preserved.",
+      "principal_dependencies": [
+        "mitsake/scripts/ex043_macondo_panel.py",
+        "mitsake/scripts/run_strength_panel.py",
+        "docs/plan/benchmark-seeds.md"
+      ],
+      "verification_coverage": "tests/test_bench_external.py, tests/test_macondo_opponents.py, panel audit tests and closed M1472 integrity records.",
+      "unresolved_risks": "External process timing and host load can trigger clock audits; no new external panel was run in this remediation pass.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "experiment_execution",
+      "name": "Experiment execution and seed lifecycle",
+      "critical_invariants": "Fresh seed blocks are reserved before invocation; seed lifecycle transitions are explicit and never reused; failed arms remain INVOKED_RETIRED; frozen source/config/asset provenance captured for consequential results.",
+      "principal_dependencies": [
+        "docs/plan/benchmark-seeds.md",
+        "mitsake/scripts/run_strength_panel.py",
+        "docs/research/foundation/remediation_gate.py"
+      ],
+      "verification_coverage": "seed ledger tests, panel preflight/audit tests, M1460-M1472 closeout records, remediation_gate checks.",
+      "unresolved_risks": "Concurrent writers can collide on seeds; pre-invocation ledger inspection is mandatory. Foundational restrictions remain active until gate closure.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "statistical_analysis",
+      "name": "Statistical analysis and integrity gates",
+      "critical_invariants": "Strength inference uses matched opponents/clocks, paired clusters, confidence intervals and predeclared gates; exploratory screens are not confirmatory; missing metrics never count as success; no post-result criterion changes.",
+      "principal_dependencies": [
+        "mitsake/scripts/m650_paired_stats.py",
+        "docs/research/foundation/contracts.py",
+        "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md"
+      ],
+      "verification_coverage": "harness contracts/pure validators and foundation tests, reliability records and closed experiment audits.",
+      "unresolved_risks": "Statistical assumptions depend on independence of reserved clusters and correct pairing; host scheduling noise still affects clock audits.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "training_data",
+      "name": "Training and dataset provenance",
+      "critical_invariants": "Training/evaluation datasets retain provenance and split separation; hidden-state labels must not leak into public-info models; generated artifacts are stored appropriately.",
+      "principal_dependencies": [
+        "training/",
+        "docs/research/context_hygiene/README.md",
+        "mitsake/scrabble_engine/m692_public_data.py"
+      ],
+      "verification_coverage": "public-data schema tests, dataset/audit tests, context hygiene validators and foundation provenance checks.",
+      "unresolved_risks": "Historical datasets and offline training artifacts are broad/archival; this pass did not re-audit every stored dataset.",
+      "production_relevance": "governance/provenance",
+      "owner": "main_research_agent + harness_engineer",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "research_memory",
+      "name": "Research memory and checkpointing",
+      "critical_invariants": "Active objective, canonical pointers, commit/worktree provenance and experiment records remain distinguishable from historical/archive content; checkpoints are concise and refreshable.",
+      "principal_dependencies": [
+        "AGENTS.md",
+        "docs/research/SESSION_CHECKPOINT.md",
+        "docs/research/context_hygiene/README.md",
+        "docs/context/README.md"
+      ],
+      "verification_coverage": "harness context-hygiene tests and foundation scan/health checks; session checkpoint updates; policy audit.",
+      "unresolved_risks": "Concurrent harness edits and historical records can make prose stale; canonical machine-readable pointers and fresh reads are required.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent + harness_engineer",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "agent_persistence",
+      "name": "Agent persistence and continuation",
+      "critical_invariants": "Continuation state is durable; no duplicate active jobs/controllers; no plugin/OS task installation without authorization; supervisor dry-run by default and explicit act/resume flags.",
+      "principal_dependencies": [
+        ".opencode/skills/persistent-research-execution/SKILL.md",
+        "docs/research/persistence/supervisor.py",
+        "docs/research/persistence/EXECUTION_STATE.json"
+      ],
+      "verification_coverage": "persistence supervisor tests and dry-run state checks; active process inspection before experiments.",
+      "unresolved_risks": "Server restarts pause native goals; host scheduling and provider availability remain external.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "harness_engineer",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "observability",
+      "name": "Operational observability",
+      "critical_invariants": "Observability endpoints are read-only localhost and make no LLM calls; metrics are derived transparently and distinguish stale/verified/unknown status.",
+      "principal_dependencies": [
+        "observability/",
+        "docs/research/foundation/FOUNDATION_HEALTH.json",
+        "docs/research/foundation/foundation_guard.py"
+      ],
+      "verification_coverage": "harness dashboard/foundation tests and health/scan commands.",
+      "unresolved_risks": "Displayed health is only as fresh as identity/verification records and register; dirty worktree status is explicitly unverified.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "harness_engineer",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "resource_efficiency",
+      "name": "Resource efficiency",
+      "critical_invariants": "Search budgets account for movegen/search/opponent time; performance changes require paired measurement and do not substitute throughput for competitive strength; expensive runs avoid interfering with active timing panels.",
+      "principal_dependencies": [
+        "mitsake/scripts/",
+        "benchmarks/",
+        "docs/research/persistence/",
+        "mitsake/scrabble_engine/game_search_budget.py"
+      ],
+      "verification_coverage": "paired benchmark tests, timing/profiling scripts, cargo release tests and experiment closeouts.",
+      "unresolved_risks": "Shared-host CPU contention can vary wall-clock measurements; this remediation did not run a new strength or throughput panel.",
+      "production_relevance": "affects or constrains production search/evaluation/benchmarking",
+      "owner": "main_research_agent + harness_engineer",
+      "status": "reviewed_open_risk"
+    },
+    {
+      "id": "licensing",
+      "name": "Licensing and restricted-asset restrictions",
+      "critical_invariants": "NWL23 and Macondo restricted assets remain local and are not committed/transferred to cloud; attribution files preserved; staged-content validator blocks sensitive/restricted paths.",
+      "principal_dependencies": [
+        "mitsake/lexicons/NWL23_ATTRIBUTION.txt",
+        "mitsake/lexicons/ENABLE_ATTRIBUTION.txt",
+        "docs/research/tools/version_control_policy.py",
+        ".githooks/"
+      ],
+      "verification_coverage": "validator regression tests for restricted paths; git status/LFS inspection; no restricted asset transfer performed.",
+      "unresolved_risks": "Local authorized KLV2 files exist outside git; operators must respect asset licenses and local path configuration.",
+      "production_relevance": "governance/provenance",
+      "owner": "harness_engineer + main_research_agent",
+      "status": "reviewed_open_risk"
+    }
+  ],
+  "lifted_experiment_restrictions": [
+    {
+      "restriction": "Do not claim strength confirmation from panels whose frozen source predates verified canonical public-information/distribution fixes when interpretation depends on employee ordering or sampling equivalence.",
+      "affected_experiments": [
+        "M1461",
+        "M1463"
+      ],
+      "why": "public unseen ordering defect",
+      "removal_condition": "FOUND-INFO-01 RESOLVED_VERIFIED",
+      "lifted_on": "2026-12-26",
+      "lifted_by": [
+        "FOUND-INFO-01"
+      ],
+      "lifting_reason": "Responsible findings verified with retained regression tests and foundation probes; see item closure evidence."
+    },
+    {
+      "restriction": "Do not use exact-search proof outcomes or caches as confirmatory evidence until failure propagation and cache-integrity audit closes.",
+      "affected_mechanisms": [
+        "endgame exact solver",
+        "DFPN/outcome proofs"
+      ],
+      "why": "silent skip of failed generated actions",
+      "removal_condition": "FOUND-EXACT-04 RESOLVED_VERIFIED",
+      "lifted_on": "2026-12-26",
+      "lifted_by": [
+        "FOUND-EXACT-04"
+      ],
+      "lifting_reason": "Responsible findings verified with retained regression tests and foundation probes; see item closure evidence."
+    },
+    {
+      "restriction": "Do not launch new timed panels that mutate source or rely on unverified deadline/global-state behavior until budget/config audit dispositions are verified for the specific path.",
+      "affected_mechanisms": [
+        "nested deadline scopes",
+        "thread-local feature flags"
+      ],
+      "why": "budget/config isolation not yet independently verified",
+      "removal_condition": "FOUND-BUDGET-06/FOUND-CONFIG-07 verified for path",
+      "lifted_on": "2026-12-26",
+      "lifted_by": [
+        "FOUND-BUDGET-06",
+        "FOUND-CONFIG-07"
+      ],
+      "lifting_reason": "Responsible findings verified with retained regression tests and foundation probes; see item closure evidence."
+    },
+    {
+      "restriction": "Do not claim strength confirmation from panels whose frozen source predates verified canonical public-information/distribution fixes when interpretation depends on employee ordering or sampling equivalence.",
+      "affected_experiments": [
+        "M1461",
+        "M1463"
+      ],
+      "why": "public unseen ordering defect",
+      "removal_condition": "FOUND-INFO-01 RESOLVED_VERIFIED",
+      "lifted_on": "2026-12-27",
+      "lifted_by": [
+        "FOUND-INFO-01"
+      ],
+      "lifting_reason": "Re-verified after reopened review with integrated corrections, retained tests and refreshed independent probes/verification records."
+    },
+    {
+      "restriction": "Do not use exact-search proof outcomes or caches as confirmatory evidence until failure propagation and cache-integrity audit closes.",
+      "affected_mechanisms": [
+        "endgame exact solver",
+        "DFPN/outcome proofs"
+      ],
+      "why": "silent skip of failed generated actions",
+      "removal_condition": "FOUND-EXACT-04 RESOLVED_VERIFIED",
+      "lifted_on": "2026-12-27",
+      "lifted_by": [
+        "FOUND-EXACT-04"
+      ],
+      "lifting_reason": "Re-verified after reopened review with integrated corrections, retained tests and refreshed independent probes/verification records."
+    },
+    {
+      "restriction": "Do not launch new timed panels that mutate source or rely on unverified deadline/global-state behavior until budget/config audit dispositions are verified for the specific path.",
+      "affected_mechanisms": [
+        "nested deadline scopes",
+        "thread-local feature flags"
+      ],
+      "why": "budget/config isolation not yet independently verified",
+      "removal_condition": "FOUND-BUDGET-06/FOUND-CONFIG-07 verified for path",
+      "lifted_on": "2026-12-27",
+      "lifted_by": [
+        "FOUND-BUDGET-06",
+        "FOUND-CONFIG-07"
+      ],
+      "lifting_reason": "Re-verified after reopened review with integrated corrections, retained tests and refreshed independent probes/verification records."
+    }
+  ]
+}

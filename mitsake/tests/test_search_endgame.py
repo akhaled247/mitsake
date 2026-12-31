@@ -31,8 +31,15 @@ def test_search_agent_uses_exact_endgame_on_empty_bag():
 
 def test_exact_endgame_threshold_blocks_large_racks():
     game = Game.new(WORDS, seed=1)
+    position = 0
     while game.bag:
-        game.bag.pop()
+        row, col = divmod(position, 15)
+        position += 1
+        if game.board.grid[row][col] is None:
+            tile = game.bag.pop()
+            game.board.grid[row][col] = Tile("E", True) if tile.is_blank else tile
+    game.board.sync_placed_count()
+    game.assert_tile_invariant()
     assert len(game.racks[0]) + len(game.racks[1]) > EXACT_ENDGAME_TILE_THRESHOLD
     view = game.public_view()
     assert not public_view_exact_eligible(view)

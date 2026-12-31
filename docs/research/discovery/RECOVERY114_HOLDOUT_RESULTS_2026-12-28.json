@@ -1,0 +1,5900 @@
+{
+  "schema": "mitsake-recovery114-results/v1",
+  "experiment": "RECOVERY-114",
+  "status": "failed",
+  "policy_evaluated": true,
+  "gates": {
+    "stranded_reduction_ge_10pct": true,
+    "transfer_f_gt_1": true,
+    "sale_proceeds_not_lower_than_control": true,
+    "stranded_not_greater_than_static_penalty": false,
+    "spread_gt_static_control": false,
+    "spread_gt_native": false,
+    "paired_spread_ci_lower_gt_0": false,
+    "mp_gt_static_control": false,
+    "all_roots_complete": true
+  },
+  "holdout_roots": 60,
+  "root_seed_min": 1379834062,
+  "root_seed_max": 1379835582,
+  "carry": 0.3,
+  "transfer": {
+    "states": 114,
+    "games": 40,
+    "mse_mechanistic": 30.567738791423,
+    "mse_static": 233.96491228070175,
+    "mae_mechanistic": 4.307017543859649,
+    "mae_static": 13.649122807017545,
+    "transfer_f": 7.653981666002392,
+    "gate_transfer_f_gt_1": true
+  },
+  "candidate_stranded": 8.020833333333334,
+  "control_stranded": 12.620833333333334,
+  "penalty_stranded": 5.477083333333334,
+  "native_stranded": 12.452083333333333,
+  "stranded_reduction": 0.36447672499174644,
+  "stranded_vs_penalty_delta": 2.54375,
+  "candidate_sale": 12.283333333333333,
+  "control_sale": 12.020833333333334,
+  "penalty_sale": 12.316666666666666,
+  "native_sale": 11.916666666666666,
+  "candidate_forced": 0.0,
+  "control_forced": 0.0,
+  "penalty_forced": 0.0,
+  "native_forced": 0.0,
+  "candidate_root_sale": 6.933333333333334,
+  "control_root_sale": 3.8333333333333335,
+  "eval_spread_candidate": 1.0864583333333333,
+  "eval_spread_control": 1.88125,
+  "eval_spread_penalty": -4.369791666666667,
+  "eval_spread_native": 1.8177083333333333,
+  "spread_candidate_minus_native": -0.73125,
+  "spread_candidate_minus_native_ci95": [
+    -4.726119791666666,
+    3.1709114583333267
+  ],
+  "spread_candidate_minus_control": -0.7947916666666667,
+  "spread_candidate_minus_penalty": 5.456250000000001,
+  "eval_mp_candidate": 0.496875,
+  "eval_mp_control": 0.5005208333333333,
+  "eval_mp_penalty": 0.4734375,
+  "eval_mp_native": 0.5020833333333333,
+  "sel_stranded_candidate_mean": 7.75,
+  "sel_stranded_control_mean": 12.238888888888889,
+  "switches_vs_native": 27,
+  "switches_vs_control": 19,
+  "switches_vs_penalty": 14,
+  "leave_bands": {
+    "low_lt0": {
+      "roots": 28,
+      "candidate_stranded": 7.995535714285714,
+      "control_stranded": 12.147321428571429,
+      "candidate_spread": -12.633928571428571,
+      "control_spread": -13.785714285714286,
+      "native_spread": -14.261160714285714
+    },
+    "mid_0_15": {
+      "roots": 24,
+      "candidate_stranded": 8.880208333333334,
+      "control_stranded": 13.130208333333334,
+      "candidate_spread": -4.776041666666667,
+      "control_spread": -0.9947916666666666,
+      "native_spread": 0.1796875
+    },
+    "high_ge15": {
+      "roots": 8,
+      "candidate_stranded": 5.53125,
+      "control_stranded": 12.75,
+      "candidate_spread": 66.6953125,
+      "control_spread": 65.34375,
+      "native_spread": 63.0078125
+    }
+  },
+  "select_ms_mean": 4992.000963313815,
+  "select_ms_max": 11209.588299971074,
+  "rows": [
+    {
+      "root_index": 0,
+      "game_seed": 1379834062,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 76,
+      "actor_margin": -20,
+      "initial_leave_value": -6.9,
+      "initial_exp_face": 8,
+      "support_scores": [
+        8,
+        10,
+        12,
+        7,
+        7,
+        8
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "kept_face": [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 18.0,
+      "sel_stranded_control": 18.0,
+      "sel_stranded_penalty": 5.833333333333333,
+      "cand": {
+        "spread": -37.75,
+        "mp": 0.40625,
+        "stranded": 17.25,
+        "sale": 8.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -37.75,
+        "mp": 0.40625,
+        "stranded": 17.25,
+        "sale": 8.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -27.9375,
+        "mp": 0.375,
+        "stranded": 4.0,
+        "sale": 10.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -37.75,
+        "mp": 0.40625,
+        "stranded": 17.25,
+        "sale": 8.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 13.25,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6117.395999841392
+    },
+    {
+      "root_index": 1,
+      "game_seed": 1379834121,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 66,
+      "actor_margin": 36,
+      "initial_leave_value": 15.6,
+      "initial_exp_face": 10,
+      "support_scores": [
+        37,
+        21,
+        14,
+        42,
+        20,
+        12
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 5.666666666666667,
+      "sel_stranded_control": 5.666666666666667,
+      "sel_stranded_penalty": 5.666666666666667,
+      "cand": {
+        "spread": 82.0625,
+        "mp": 0.875,
+        "stranded": 2.625,
+        "sale": 11.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 82.0625,
+        "mp": 0.875,
+        "stranded": 2.625,
+        "sale": 11.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": 82.0625,
+        "mp": 0.875,
+        "stranded": 2.625,
+        "sale": 11.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 82.0625,
+        "mp": 0.875,
+        "stranded": 2.625,
+        "sale": 11.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3520.661000162363
+    },
+    {
+      "root_index": 2,
+      "game_seed": 1379834196,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 55,
+      "actor_margin": -94,
+      "initial_leave_value": 13.399999999999999,
+      "initial_exp_face": 10,
+      "support_scores": [
+        21,
+        13,
+        34,
+        14,
+        35,
+        9
+      ],
+      "eligible": [
+        0,
+        2,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        0,
+        10,
+        0,
+        10
+      ],
+      "candidate_index": 2,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 0,
+      "sel_stranded_candidate": 9.333333333333334,
+      "sel_stranded_control": 25.666666666666668,
+      "sel_stranded_penalty": 9.333333333333334,
+      "cand": {
+        "spread": -56.375,
+        "mp": 0.1875,
+        "stranded": 5.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -69.9375,
+        "mp": 0.1875,
+        "stranded": 22.75,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -56.375,
+        "mp": 0.1875,
+        "stranded": 5.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -69.9375,
+        "mp": 0.1875,
+        "stranded": 22.75,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 13.5625,
+      "spread_candidate_minus_control": 13.5625,
+      "stranded_delta_candidate_minus_control": -17.75,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 3.25,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 5794.887399766594
+    },
+    {
+      "root_index": 3,
+      "game_seed": 1379834248,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 56,
+      "actor_margin": -29,
+      "initial_leave_value": 1.4,
+      "initial_exp_face": 10,
+      "support_scores": [
+        10,
+        30,
+        12,
+        8,
+        8,
+        8
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 2,
+      "sel_stranded_candidate": 0.0,
+      "sel_stranded_control": 18.0,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": -80.625,
+        "mp": 0.3125,
+        "stranded": 1.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -22.75,
+        "mp": 0.375,
+        "stranded": 11.125,
+        "sale": 10.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -80.625,
+        "mp": 0.3125,
+        "stranded": 1.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -29.625,
+        "mp": 0.5,
+        "stranded": 18.75,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -51.0,
+      "spread_candidate_minus_control": -57.875,
+      "stranded_delta_candidate_minus_control": -10.125,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": -0.5,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 6837.338600307703
+    },
+    {
+      "root_index": 4,
+      "game_seed": 1379834263,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 37,
+      "actor_margin": -96,
+      "initial_leave_value": 0.8,
+      "initial_exp_face": 8,
+      "support_scores": [
+        30,
+        38,
+        30,
+        30,
+        30,
+        30
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        8,
+        0,
+        8,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 2,
+      "sel_stranded_candidate": 4.166666666666667,
+      "sel_stranded_control": 4.166666666666667,
+      "sel_stranded_penalty": 4.166666666666667,
+      "cand": {
+        "spread": -102.0625,
+        "mp": 0.1875,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": -102.0625,
+        "mp": 0.1875,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": -102.0625,
+        "mp": 0.1875,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -76.25,
+        "mp": 0.125,
+        "stranded": 1.25,
+        "sale": 9.25,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": -25.8125,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 11209.588299971074
+    },
+    {
+      "root_index": 5,
+      "game_seed": 1379834264,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 35,
+      "actor_margin": -81,
+      "initial_leave_value": 2.7,
+      "initial_exp_face": 10,
+      "support_scores": [
+        32,
+        40,
+        44,
+        32,
+        19,
+        32
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "kept_face": [
+        10,
+        0,
+        0,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 0.0,
+      "sel_stranded_control": 11.666666666666666,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": -80.0,
+        "mp": 0.1875,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -45.6875,
+        "mp": 0.3125,
+        "stranded": 14.375,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -80.0,
+        "mp": 0.1875,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -45.6875,
+        "mp": 0.3125,
+        "stranded": 14.375,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -34.3125,
+      "spread_candidate_minus_control": -34.3125,
+      "stranded_delta_candidate_minus_control": -14.375,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 5024.534699972719
+    },
+    {
+      "root_index": 6,
+      "game_seed": 1379834287,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 69,
+      "actor_margin": -7,
+      "initial_leave_value": -0.19999999999999996,
+      "initial_exp_face": 8,
+      "support_scores": [
+        42,
+        41,
+        37,
+        38,
+        44,
+        36
+      ],
+      "eligible": [
+        0,
+        4
+      ],
+      "kept_face": [
+        8,
+        0,
+        8,
+        0,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 4,
+      "native_index": 4,
+      "sel_stranded_candidate": 19.0,
+      "sel_stranded_control": 19.0,
+      "sel_stranded_penalty": 5.5,
+      "cand": {
+        "spread": 22.125,
+        "mp": 0.5625,
+        "stranded": 15.625,
+        "sale": 10.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 22.125,
+        "mp": 0.5625,
+        "stranded": 15.625,
+        "sale": 10.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 24.25,
+        "mp": 0.6875,
+        "stranded": 6.625,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 24.25,
+        "mp": 0.6875,
+        "stranded": 6.625,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": -2.125,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 9.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 5116.4533998817205
+    },
+    {
+      "root_index": 7,
+      "game_seed": 1379834357,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 62,
+      "actor_margin": -79,
+      "initial_leave_value": 9.599999999999998,
+      "initial_exp_face": 18,
+      "support_scores": [
+        21,
+        18,
+        12,
+        15,
+        12,
+        30
+      ],
+      "eligible": [
+        0,
+        5
+      ],
+      "kept_face": [
+        18,
+        18,
+        10,
+        18,
+        10,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 5,
+      "native_index": 0,
+      "sel_stranded_candidate": 30.833333333333332,
+      "sel_stranded_control": 30.833333333333332,
+      "sel_stranded_penalty": 14.833333333333334,
+      "cand": {
+        "spread": -35.9375,
+        "mp": 0.3125,
+        "stranded": 29.875,
+        "sale": 18.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -35.9375,
+        "mp": 0.3125,
+        "stranded": 29.875,
+        "sale": 18.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -77.625,
+        "mp": 0.1875,
+        "stranded": 13.75,
+        "sale": 19.875,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -35.9375,
+        "mp": 0.3125,
+        "stranded": 29.875,
+        "sale": 18.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 16.125,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4039.7442001849413
+    },
+    {
+      "root_index": 8,
+      "game_seed": 1379834362,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 51,
+      "actor_margin": -10,
+      "initial_leave_value": -2.0,
+      "initial_exp_face": 10,
+      "support_scores": [
+        39,
+        40,
+        29,
+        26,
+        24,
+        24
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 13.0,
+      "sel_stranded_control": 13.0,
+      "sel_stranded_penalty": 3.0,
+      "cand": {
+        "spread": 4.5,
+        "mp": 0.5,
+        "stranded": 18.0,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 4.5,
+        "mp": 0.5,
+        "stranded": 18.0,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -27.625,
+        "mp": 0.375,
+        "stranded": 3.625,
+        "sale": 13.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 4.5,
+        "mp": 0.5,
+        "stranded": 18.0,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 14.375,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4251.2123002670705
+    },
+    {
+      "root_index": 9,
+      "game_seed": 1379834375,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 45,
+      "actor_margin": -71,
+      "initial_leave_value": 16.6,
+      "initial_exp_face": 10,
+      "support_scores": [
+        40,
+        46,
+        37,
+        36,
+        33,
+        16
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 11.666666666666666,
+      "sel_stranded_control": 11.666666666666666,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": 1.125,
+        "mp": 0.5,
+        "stranded": 10.625,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 1.125,
+        "mp": 0.5,
+        "stranded": 10.625,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -61.25,
+        "mp": 0.1875,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 1.125,
+        "mp": 0.5,
+        "stranded": 10.625,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 10.625,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5956.368800252676
+    },
+    {
+      "root_index": 10,
+      "game_seed": 1379834386,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 39,
+      "actor_margin": -70,
+      "initial_leave_value": -0.2999999999999996,
+      "initial_exp_face": 8,
+      "support_scores": [
+        26,
+        24,
+        27,
+        20,
+        19,
+        16
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_face": [
+        8,
+        8,
+        0,
+        0,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 0,
+      "sel_stranded_candidate": 16.333333333333332,
+      "sel_stranded_control": 16.333333333333332,
+      "sel_stranded_penalty": 3.1666666666666665,
+      "cand": {
+        "spread": -50.9375,
+        "mp": 0.3125,
+        "stranded": 20.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -50.9375,
+        "mp": 0.3125,
+        "stranded": 20.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -68.5625,
+        "mp": 0.1875,
+        "stranded": 4.75,
+        "sale": 11.75,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -50.9375,
+        "mp": 0.3125,
+        "stranded": 20.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 15.25,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5203.084199689329
+    },
+    {
+      "root_index": 11,
+      "game_seed": 1379834404,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 25,
+      "actor_margin": 128,
+      "initial_leave_value": -3.0,
+      "initial_exp_face": 10,
+      "support_scores": [
+        20,
+        20,
+        31,
+        23,
+        26,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        0,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 0,
+      "sel_stranded_candidate": 15.0,
+      "sel_stranded_control": 15.0,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": 150.9375,
+        "mp": 1.0,
+        "stranded": 13.125,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 150.9375,
+        "mp": 1.0,
+        "stranded": 13.125,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 113.625,
+        "mp": 1.0,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 150.9375,
+        "mp": 1.0,
+        "stranded": 13.125,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 13.125,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3005.5686999112368
+    },
+    {
+      "root_index": 12,
+      "game_seed": 1379834408,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 76,
+      "actor_margin": -17,
+      "initial_leave_value": 1.2,
+      "initial_exp_face": 10,
+      "support_scores": [
+        21,
+        28,
+        28,
+        21,
+        20,
+        19
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kept_face": [
+        10,
+        0,
+        0,
+        10,
+        0,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 3.8333333333333335,
+      "sel_stranded_control": 17.166666666666668,
+      "sel_stranded_penalty": 3.8333333333333335,
+      "cand": {
+        "spread": -20.375,
+        "mp": 0.5625,
+        "stranded": 3.375,
+        "sale": 12.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -32.5,
+        "mp": 0.3125,
+        "stranded": 17.625,
+        "sale": 11.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -20.375,
+        "mp": 0.5625,
+        "stranded": 3.375,
+        "sale": 12.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -32.5,
+        "mp": 0.3125,
+        "stranded": 17.625,
+        "sale": 11.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 12.125,
+      "spread_candidate_minus_control": 12.125,
+      "stranded_delta_candidate_minus_control": -14.25,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 1.125,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 7154.072900302708
+    },
+    {
+      "root_index": 13,
+      "game_seed": 1379834420,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 60,
+      "actor_margin": -79,
+      "initial_leave_value": -0.8999999999999998,
+      "initial_exp_face": 10,
+      "support_scores": [
+        29,
+        31,
+        25,
+        39,
+        37,
+        25
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        10,
+        0,
+        0,
+        10
+      ],
+      "candidate_index": 3,
+      "control_index": 0,
+      "penalty_index": 3,
+      "native_index": 4,
+      "sel_stranded_candidate": 4.0,
+      "sel_stranded_control": 17.833333333333332,
+      "sel_stranded_penalty": 4.0,
+      "cand": {
+        "spread": -39.0,
+        "mp": 0.25,
+        "stranded": 6.375,
+        "sale": 14.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -64.625,
+        "mp": 0.21875,
+        "stranded": 18.875,
+        "sale": 13.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -39.0,
+        "mp": 0.25,
+        "stranded": 6.375,
+        "sale": 14.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -79.5,
+        "mp": 0.09375,
+        "stranded": 5.125,
+        "sale": 12.75,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 40.5,
+      "spread_candidate_minus_control": 25.625,
+      "stranded_delta_candidate_minus_control": -12.5,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.75,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 7407.359699718654
+    },
+    {
+      "root_index": 14,
+      "game_seed": 1379834446,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 57,
+      "actor_margin": -11,
+      "initial_leave_value": 10.999999999999998,
+      "initial_exp_face": 10,
+      "support_scores": [
+        26,
+        32,
+        28,
+        16,
+        23,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        0,
+        0,
+        10,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 7.666666666666667,
+      "sel_stranded_control": 7.666666666666667,
+      "sel_stranded_penalty": 7.666666666666667,
+      "cand": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "stranded": 5.75,
+        "sale": 15.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "stranded": 5.75,
+        "sale": 15.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "stranded": 5.75,
+        "sale": 15.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "stranded": 5.75,
+        "sale": 15.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4993.970300070941
+    },
+    {
+      "root_index": 15,
+      "game_seed": 1379834472,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 45,
+      "actor_margin": -29,
+      "initial_leave_value": -1.3999999999999995,
+      "initial_exp_face": 10,
+      "support_scores": [
+        12,
+        16,
+        26,
+        14,
+        26,
+        9
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 9.0,
+      "sel_stranded_control": 9.0,
+      "sel_stranded_penalty": 9.0,
+      "cand": {
+        "spread": -16.875,
+        "mp": 0.3125,
+        "stranded": 5.375,
+        "sale": 14.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -16.875,
+        "mp": 0.3125,
+        "stranded": 5.375,
+        "sale": 14.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -16.875,
+        "mp": 0.3125,
+        "stranded": 5.375,
+        "sale": 14.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -35.375,
+        "mp": 0.34375,
+        "stranded": 23.0,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 18.5,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 3926.0422997176647
+    },
+    {
+      "root_index": 16,
+      "game_seed": 1379834476,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 36,
+      "actor_margin": 97,
+      "initial_leave_value": 2.5999999999999996,
+      "initial_exp_face": 8,
+      "support_scores": [
+        24,
+        28,
+        24,
+        20,
+        28,
+        24
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        0,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 1.6666666666666667,
+      "sel_stranded_control": 1.6666666666666667,
+      "sel_stranded_penalty": 1.6666666666666667,
+      "cand": {
+        "spread": 121.0625,
+        "mp": 0.8125,
+        "stranded": 1.875,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": 121.0625,
+        "mp": 0.8125,
+        "stranded": 1.875,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": 121.0625,
+        "mp": 0.8125,
+        "stranded": 1.875,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 121.0625,
+        "mp": 0.8125,
+        "stranded": 1.875,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4444.867799989879
+    },
+    {
+      "root_index": 17,
+      "game_seed": 1379834502,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 27,
+      "actor_margin": 40,
+      "initial_leave_value": 2.5,
+      "initial_exp_face": 10,
+      "support_scores": [
+        32,
+        35,
+        34,
+        24,
+        35,
+        23
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        0,
+        10,
+        0,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 25.5,
+      "sel_stranded_control": 25.5,
+      "sel_stranded_penalty": 25.5,
+      "cand": {
+        "spread": 54.625,
+        "mp": 0.6875,
+        "stranded": 26.875,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 54.625,
+        "mp": 0.6875,
+        "stranded": 26.875,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 54.625,
+        "mp": 0.6875,
+        "stranded": 26.875,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "nat": {
+        "spread": 34.1875,
+        "mp": 0.5625,
+        "stranded": 26.75,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 20.4375,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 5383.049799595028
+    },
+    {
+      "root_index": 18,
+      "game_seed": 1379834508,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 72,
+      "actor_margin": -39,
+      "initial_leave_value": -9.4,
+      "initial_exp_face": 10,
+      "support_scores": [
+        13,
+        20,
+        24,
+        17,
+        20,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        10,
+        10,
+        10,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 3,
+      "control_index": 0,
+      "penalty_index": 3,
+      "native_index": 0,
+      "sel_stranded_candidate": 2.0,
+      "sel_stranded_control": 19.166666666666668,
+      "sel_stranded_penalty": 2.0,
+      "cand": {
+        "spread": -64.0,
+        "mp": 0.25,
+        "stranded": 8.375,
+        "sale": 15.875,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -60.0625,
+        "mp": 0.125,
+        "stranded": 30.625,
+        "sale": 13.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -64.0,
+        "mp": 0.25,
+        "stranded": 8.375,
+        "sale": 15.875,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -60.0625,
+        "mp": 0.125,
+        "stranded": 30.625,
+        "sale": 13.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -3.9375,
+      "spread_candidate_minus_control": -3.9375,
+      "stranded_delta_candidate_minus_control": -22.25,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 2.375,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 7732.568500097841
+    },
+    {
+      "root_index": 19,
+      "game_seed": 1379834536,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 62,
+      "actor_margin": -46,
+      "initial_leave_value": 18.5,
+      "initial_exp_face": 10,
+      "support_scores": [
+        14,
+        17,
+        9,
+        10,
+        6,
+        6
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 2.5,
+      "sel_stranded_control": 17.5,
+      "sel_stranded_penalty": 2.5,
+      "cand": {
+        "spread": -21.125,
+        "mp": 0.3125,
+        "stranded": 3.75,
+        "sale": 10.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -12.6875,
+        "mp": 0.53125,
+        "stranded": 19.375,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -21.125,
+        "mp": 0.3125,
+        "stranded": 3.75,
+        "sale": 10.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -12.6875,
+        "mp": 0.53125,
+        "stranded": 19.375,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -8.4375,
+      "spread_candidate_minus_control": -8.4375,
+      "stranded_delta_candidate_minus_control": -15.625,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.625,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 7704.020699951798
+    },
+    {
+      "root_index": 20,
+      "game_seed": 1379834560,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 55,
+      "actor_margin": -71,
+      "initial_leave_value": -0.7000000000000002,
+      "initial_exp_face": 10,
+      "support_scores": [
+        24,
+        22,
+        32,
+        22,
+        18,
+        20
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_face": [
+        10,
+        10,
+        0,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 0,
+      "sel_stranded_candidate": 11.666666666666666,
+      "sel_stranded_control": 11.666666666666666,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": -24.5625,
+        "mp": 0.3125,
+        "stranded": 16.875,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -24.5625,
+        "mp": 0.3125,
+        "stranded": 16.875,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -48.4375,
+        "mp": 0.25,
+        "stranded": 1.875,
+        "sale": 10.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -24.5625,
+        "mp": 0.3125,
+        "stranded": 16.875,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 15.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4677.617199718952
+    },
+    {
+      "root_index": 21,
+      "game_seed": 1379834561,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 41,
+      "actor_margin": -64,
+      "initial_leave_value": 13.400000000000002,
+      "initial_exp_face": 10,
+      "support_scores": [
+        48,
+        52,
+        30,
+        30,
+        29,
+        26
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 18.333333333333332,
+      "sel_stranded_control": 18.333333333333332,
+      "sel_stranded_penalty": 18.333333333333332,
+      "cand": {
+        "spread": -12.9375,
+        "mp": 0.375,
+        "stranded": 15.625,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -12.9375,
+        "mp": 0.375,
+        "stranded": 15.625,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -12.9375,
+        "mp": 0.375,
+        "stranded": 15.625,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "nat": {
+        "spread": -12.9375,
+        "mp": 0.375,
+        "stranded": 15.625,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2905.7573000900447
+    },
+    {
+      "root_index": 22,
+      "game_seed": 1379834573,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 33,
+      "actor_margin": -5,
+      "initial_leave_value": 3.4000000000000004,
+      "initial_exp_face": 8,
+      "support_scores": [
+        40,
+        46,
+        29,
+        31,
+        26,
+        34
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_face": [
+        0,
+        8,
+        0,
+        0,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 5.166666666666667,
+      "sel_stranded_control": 5.166666666666667,
+      "sel_stranded_penalty": 5.166666666666667,
+      "cand": {
+        "spread": 38.0,
+        "mp": 0.75,
+        "stranded": 6.875,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": 38.0,
+        "mp": 0.75,
+        "stranded": 6.875,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": 38.0,
+        "mp": 0.75,
+        "stranded": 6.875,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 38.0,
+        "mp": 0.75,
+        "stranded": 6.875,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3155.9732002206147
+    },
+    {
+      "root_index": 23,
+      "game_seed": 1379834582,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 31,
+      "actor_margin": 5,
+      "initial_leave_value": 0.7,
+      "initial_exp_face": 8,
+      "support_scores": [
+        26,
+        27,
+        27,
+        23,
+        25,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        0,
+        8,
+        0,
+        8,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 7.0,
+      "sel_stranded_control": 7.0,
+      "sel_stranded_penalty": 7.0,
+      "cand": {
+        "spread": 20.375,
+        "mp": 0.625,
+        "stranded": 7.25,
+        "sale": 12.75,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": 20.375,
+        "mp": 0.625,
+        "stranded": 7.25,
+        "sale": 12.75,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": 20.375,
+        "mp": 0.625,
+        "stranded": 7.25,
+        "sale": 12.75,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 34.3125,
+        "mp": 0.6875,
+        "stranded": 15.25,
+        "sale": 12.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -13.9375,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 3694.8684002272785
+    },
+    {
+      "root_index": 24,
+      "game_seed": 1379834633,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 71,
+      "actor_margin": 44,
+      "initial_leave_value": -1.9000000000000004,
+      "initial_exp_face": 18,
+      "support_scores": [
+        28,
+        28,
+        30,
+        32,
+        28,
+        18
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        18,
+        8,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 16.333333333333332,
+      "sel_stranded_control": 16.333333333333332,
+      "sel_stranded_penalty": 16.333333333333332,
+      "cand": {
+        "spread": 78.8125,
+        "mp": 0.9375,
+        "stranded": 18.375,
+        "sale": 20.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": 78.8125,
+        "mp": 0.9375,
+        "stranded": 18.375,
+        "sale": 20.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": 78.8125,
+        "mp": 0.9375,
+        "stranded": 18.375,
+        "sale": 20.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 78.8125,
+        "mp": 0.9375,
+        "stranded": 18.375,
+        "sale": 20.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3805.1791000179946
+    },
+    {
+      "root_index": 25,
+      "game_seed": 1379834686,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 60,
+      "actor_margin": 57,
+      "initial_leave_value": 17.5,
+      "initial_exp_face": 10,
+      "support_scores": [
+        34,
+        33,
+        31,
+        57,
+        29,
+        23
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_face": [
+        10,
+        10,
+        10,
+        0,
+        10,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 3,
+      "native_index": 0,
+      "sel_stranded_candidate": 12.5,
+      "sel_stranded_control": 12.5,
+      "sel_stranded_penalty": 0.8333333333333334,
+      "cand": {
+        "spread": 85.3125,
+        "mp": 0.875,
+        "stranded": 15.0,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 85.3125,
+        "mp": 0.875,
+        "stranded": 15.0,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 81.8125,
+        "mp": 0.875,
+        "stranded": 2.5,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 85.3125,
+        "mp": 0.875,
+        "stranded": 15.0,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 12.5,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5732.938000001013
+    },
+    {
+      "root_index": 26,
+      "game_seed": 1379834744,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 50,
+      "actor_margin": 42,
+      "initial_leave_value": -1.6999999999999997,
+      "initial_exp_face": 10,
+      "support_scores": [
+        13,
+        11,
+        11,
+        31,
+        22,
+        19
+      ],
+      "eligible": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 2.6666666666666665,
+      "sel_stranded_control": 2.6666666666666665,
+      "sel_stranded_penalty": 2.6666666666666665,
+      "cand": {
+        "spread": 95.9375,
+        "mp": 1.0,
+        "stranded": 3.0,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 95.9375,
+        "mp": 1.0,
+        "stranded": 3.0,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": 95.9375,
+        "mp": 1.0,
+        "stranded": 3.0,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 95.9375,
+        "mp": 1.0,
+        "stranded": 3.0,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4292.005700059235
+    },
+    {
+      "root_index": 27,
+      "game_seed": 1379834804,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 48,
+      "actor_margin": 2,
+      "initial_leave_value": -7.7,
+      "initial_exp_face": 10,
+      "support_scores": [
+        18,
+        16,
+        21,
+        21,
+        14,
+        13
+      ],
+      "eligible": [
+        0,
+        2,
+        3
+      ],
+      "kept_face": [
+        10,
+        10,
+        0,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 2,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 2,
+      "sel_stranded_candidate": 4.666666666666667,
+      "sel_stranded_control": 22.333333333333332,
+      "sel_stranded_penalty": 4.666666666666667,
+      "cand": {
+        "spread": -20.5,
+        "mp": 0.375,
+        "stranded": 2.25,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -5.9375,
+        "mp": 0.5625,
+        "stranded": 26.0,
+        "sale": 14.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -20.5,
+        "mp": 0.375,
+        "stranded": 2.25,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -20.5,
+        "mp": 0.375,
+        "stranded": 2.25,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": -14.5625,
+      "stranded_delta_candidate_minus_control": -23.75,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": -2.0,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "select_ms": 5332.536600064486
+    },
+    {
+      "root_index": 28,
+      "game_seed": 1379834811,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 40,
+      "actor_margin": -39,
+      "initial_leave_value": 0.9,
+      "initial_exp_face": 10,
+      "support_scores": [
+        30,
+        32,
+        30,
+        30,
+        30,
+        33
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        0,
+        10,
+        0
+      ],
+      "candidate_index": 3,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 1,
+      "sel_stranded_candidate": 6.666666666666667,
+      "sel_stranded_control": 21.666666666666668,
+      "sel_stranded_penalty": 10.666666666666666,
+      "cand": {
+        "spread": -1.8125,
+        "mp": 0.625,
+        "stranded": 8.5,
+        "sale": 14.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -27.8125,
+        "mp": 0.3125,
+        "stranded": 25.875,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -16.5,
+        "mp": 0.375,
+        "stranded": 9.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -16.5,
+        "mp": 0.375,
+        "stranded": 9.0,
+        "sale": 14.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 14.6875,
+      "spread_candidate_minus_control": 26.0,
+      "stranded_delta_candidate_minus_control": -17.375,
+      "stranded_delta_candidate_minus_penalty": -0.5,
+      "sale_delta_candidate_minus_control": 1.75,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 5624.446500092745
+    },
+    {
+      "root_index": 29,
+      "game_seed": 1379834815,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 27,
+      "actor_margin": -36,
+      "initial_leave_value": -1.9,
+      "initial_exp_face": 10,
+      "support_scores": [
+        15,
+        6,
+        9,
+        8,
+        32,
+        28
+      ],
+      "eligible": [
+        0,
+        4,
+        5
+      ],
+      "kept_face": [
+        10,
+        10,
+        10,
+        10,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 4,
+      "native_index": 0,
+      "sel_stranded_candidate": 19.666666666666668,
+      "sel_stranded_control": 19.666666666666668,
+      "sel_stranded_penalty": 4.333333333333333,
+      "cand": {
+        "spread": -29.625,
+        "mp": 0.3125,
+        "stranded": 18.875,
+        "sale": 15.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -29.625,
+        "mp": 0.3125,
+        "stranded": 18.875,
+        "sale": 15.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -49.25,
+        "mp": 0.125,
+        "stranded": 5.0,
+        "sale": 12.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -29.625,
+        "mp": 0.3125,
+        "stranded": 18.875,
+        "sale": 15.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 13.875,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4431.962999980897
+    },
+    {
+      "root_index": 30,
+      "game_seed": 1379834818,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 71,
+      "actor_margin": 32,
+      "initial_leave_value": 3.5,
+      "initial_exp_face": 8,
+      "support_scores": [
+        32,
+        36,
+        34,
+        23,
+        23,
+        20
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        8,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 12.0,
+      "sel_stranded_control": 12.0,
+      "sel_stranded_penalty": 5.833333333333333,
+      "cand": {
+        "spread": 67.375,
+        "mp": 0.90625,
+        "stranded": 10.0,
+        "sale": 8.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 67.375,
+        "mp": 0.90625,
+        "stranded": 10.0,
+        "sale": 8.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 20.3125,
+        "mp": 0.625,
+        "stranded": 3.5,
+        "sale": 10.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 67.375,
+        "mp": 0.90625,
+        "stranded": 10.0,
+        "sale": 8.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 6.5,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 7153.251499868929
+    },
+    {
+      "root_index": 31,
+      "game_seed": 1379834835,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 64,
+      "actor_margin": -39,
+      "initial_leave_value": 18.1,
+      "initial_exp_face": 8,
+      "support_scores": [
+        35,
+        20,
+        17,
+        15,
+        16,
+        36
+      ],
+      "eligible": [
+        0,
+        5
+      ],
+      "kept_face": [
+        0,
+        8,
+        8,
+        8,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 1.6666666666666667,
+      "sel_stranded_control": 1.6666666666666667,
+      "sel_stranded_penalty": 1.6666666666666667,
+      "cand": {
+        "spread": -3.75,
+        "mp": 0.5,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": -3.75,
+        "mp": 0.5,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": -3.75,
+        "mp": 0.5,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -3.75,
+        "mp": 0.5,
+        "stranded": 0.625,
+        "sale": 8.625,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3623.2320996932685
+    },
+    {
+      "root_index": 32,
+      "game_seed": 1379834851,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 61,
+      "actor_margin": -14,
+      "initial_leave_value": -3.0,
+      "initial_exp_face": 10,
+      "support_scores": [
+        20,
+        36,
+        36,
+        32,
+        18,
+        16
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kept_face": [
+        10,
+        0,
+        0,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 3.1666666666666665,
+      "sel_stranded_control": 14.666666666666666,
+      "sel_stranded_penalty": 3.1666666666666665,
+      "cand": {
+        "spread": -29.625,
+        "mp": 0.28125,
+        "stranded": 2.25,
+        "sale": 11.75,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -16.0625,
+        "mp": 0.3125,
+        "stranded": 17.875,
+        "sale": 11.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -29.625,
+        "mp": 0.28125,
+        "stranded": 2.25,
+        "sale": 11.75,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -16.0625,
+        "mp": 0.3125,
+        "stranded": 17.875,
+        "sale": 11.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -13.5625,
+      "spread_candidate_minus_control": -13.5625,
+      "stranded_delta_candidate_minus_control": -15.625,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.125,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 3809.9718000739813
+    },
+    {
+      "root_index": 33,
+      "game_seed": 1379834908,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 43,
+      "actor_margin": -88,
+      "initial_leave_value": -2.0,
+      "initial_exp_face": 8,
+      "support_scores": [
+        26,
+        16,
+        17,
+        26,
+        14,
+        16
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_face": [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 3.3333333333333335,
+      "sel_stranded_control": 3.3333333333333335,
+      "sel_stranded_penalty": 3.3333333333333335,
+      "cand": {
+        "spread": -90.3125,
+        "mp": 0.1875,
+        "stranded": 5.0,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": -90.3125,
+        "mp": 0.1875,
+        "stranded": 5.0,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": -90.3125,
+        "mp": 0.1875,
+        "stranded": 5.0,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -90.3125,
+        "mp": 0.1875,
+        "stranded": 5.0,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3040.7842001877725
+    },
+    {
+      "root_index": 34,
+      "game_seed": 1379834917,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 35,
+      "actor_margin": -58,
+      "initial_leave_value": -1.0999999999999996,
+      "initial_exp_face": 16,
+      "support_scores": [
+        30,
+        28,
+        35,
+        29,
+        24,
+        36
+      ],
+      "eligible": [
+        0,
+        2,
+        5
+      ],
+      "kept_face": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 15.0,
+      "sel_stranded_control": 15.0,
+      "sel_stranded_penalty": 15.0,
+      "cand": {
+        "spread": -36.3125,
+        "mp": 0.375,
+        "stranded": 16.375,
+        "sale": 20.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": -36.3125,
+        "mp": 0.375,
+        "stranded": 16.375,
+        "sale": 20.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": -36.3125,
+        "mp": 0.375,
+        "stranded": 16.375,
+        "sale": 20.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -36.3125,
+        "mp": 0.375,
+        "stranded": 16.375,
+        "sale": 20.375,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3367.118400055915
+    },
+    {
+      "root_index": 35,
+      "game_seed": 1379834978,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 23,
+      "actor_margin": 63,
+      "initial_leave_value": -1.4000000000000004,
+      "initial_exp_face": 10,
+      "support_scores": [
+        25,
+        25,
+        26,
+        22,
+        28,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        10,
+        10,
+        0,
+        0
+      ],
+      "candidate_index": 4,
+      "control_index": 0,
+      "penalty_index": 4,
+      "native_index": 0,
+      "sel_stranded_candidate": 0.0,
+      "sel_stranded_control": 15.833333333333334,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": 74.1875,
+        "mp": 0.9375,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 49.6875,
+        "mp": 0.875,
+        "stranded": 15.625,
+        "sale": 9.375,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 74.1875,
+        "mp": 0.9375,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 49.6875,
+        "mp": 0.875,
+        "stranded": 15.625,
+        "sale": 9.375,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 24.5,
+      "spread_candidate_minus_control": 24.5,
+      "stranded_delta_candidate_minus_control": -15.625,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.625,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 2887.598699890077
+    },
+    {
+      "root_index": 36,
+      "game_seed": 1379834991,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 76,
+      "actor_margin": -35,
+      "initial_leave_value": -3.0,
+      "initial_exp_face": 8,
+      "support_scores": [
+        8,
+        8,
+        11,
+        14,
+        4,
+        9
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "kept_face": [
+        8,
+        8,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_index": 2,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 0,
+      "sel_stranded_candidate": 7.833333333333333,
+      "sel_stranded_control": 16.833333333333332,
+      "sel_stranded_penalty": 7.833333333333333,
+      "cand": {
+        "spread": -12.375,
+        "mp": 0.375,
+        "stranded": 1.75,
+        "sale": 9.125,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": -35.0625,
+        "mp": 0.4375,
+        "stranded": 13.25,
+        "sale": 9.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -12.375,
+        "mp": 0.375,
+        "stranded": 1.75,
+        "sale": 9.125,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -35.0625,
+        "mp": 0.4375,
+        "stranded": 13.25,
+        "sale": 9.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 22.6875,
+      "spread_candidate_minus_control": 22.6875,
+      "stranded_delta_candidate_minus_control": -11.5,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 6984.193899668753
+    },
+    {
+      "root_index": 37,
+      "game_seed": 1379835070,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 61,
+      "actor_margin": -41,
+      "initial_leave_value": 1.0999999999999999,
+      "initial_exp_face": 10,
+      "support_scores": [
+        47,
+        47,
+        20,
+        29,
+        9,
+        18
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 21.166666666666668,
+      "sel_stranded_control": 21.166666666666668,
+      "sel_stranded_penalty": 21.166666666666668,
+      "cand": {
+        "spread": -0.875,
+        "mp": 0.5,
+        "stranded": 20.75,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": -0.875,
+        "mp": 0.5,
+        "stranded": 20.75,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -0.875,
+        "mp": 0.5,
+        "stranded": 20.75,
+        "sale": 11.875,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "nat": {
+        "spread": -10.0625,
+        "mp": 0.375,
+        "stranded": 5.125,
+        "sale": 13.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 9.1875,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 2986.762300133705
+    },
+    {
+      "root_index": 38,
+      "game_seed": 1379835072,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 47,
+      "actor_margin": -114,
+      "initial_leave_value": 0.6000000000000001,
+      "initial_exp_face": 10,
+      "support_scores": [
+        28,
+        35,
+        25,
+        39,
+        34,
+        36
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 5,
+      "sel_stranded_candidate": 4.166666666666667,
+      "sel_stranded_control": 18.0,
+      "sel_stranded_penalty": 4.166666666666667,
+      "cand": {
+        "spread": -133.0,
+        "mp": 0.0625,
+        "stranded": 6.5,
+        "sale": 14.875,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -122.375,
+        "mp": 0.0625,
+        "stranded": 17.25,
+        "sale": 13.625,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -133.0,
+        "mp": 0.0625,
+        "stranded": 6.5,
+        "sale": 14.875,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -119.1875,
+        "mp": 0.125,
+        "stranded": 3.75,
+        "sale": 13.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": -13.8125,
+      "spread_candidate_minus_control": -10.625,
+      "stranded_delta_candidate_minus_control": -10.75,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 1.25,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 9198.941699694842
+    },
+    {
+      "root_index": 39,
+      "game_seed": 1379835106,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 47,
+      "actor_margin": -48,
+      "initial_leave_value": 2.0,
+      "initial_exp_face": 10,
+      "support_scores": [
+        16,
+        35,
+        13,
+        28,
+        26,
+        14
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        0,
+        0,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 3,
+      "sel_stranded_candidate": 4.666666666666667,
+      "sel_stranded_control": 18.666666666666668,
+      "sel_stranded_penalty": 4.666666666666667,
+      "cand": {
+        "spread": -67.25,
+        "mp": 0.25,
+        "stranded": 8.125,
+        "sale": 15.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -13.875,
+        "mp": 0.375,
+        "stranded": 16.25,
+        "sale": 13.375,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -67.25,
+        "mp": 0.25,
+        "stranded": 8.125,
+        "sale": 15.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -17.1875,
+        "mp": 0.375,
+        "stranded": 7.75,
+        "sale": 16.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": -50.0625,
+      "spread_candidate_minus_control": -53.375,
+      "stranded_delta_candidate_minus_control": -8.125,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 2.125,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 8014.5338997244835
+    },
+    {
+      "root_index": 40,
+      "game_seed": 1379835130,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 45,
+      "actor_margin": 32,
+      "initial_leave_value": 15.200000000000003,
+      "initial_exp_face": 10,
+      "support_scores": [
+        20,
+        38,
+        20,
+        17,
+        35,
+        37
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        0,
+        10
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 1.3333333333333333,
+      "sel_stranded_control": 15.0,
+      "sel_stranded_penalty": 1.3333333333333333,
+      "cand": {
+        "spread": 78.25,
+        "mp": 0.9375,
+        "stranded": 2.5,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 70.75,
+        "mp": 0.9375,
+        "stranded": 16.125,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 78.25,
+        "mp": 0.9375,
+        "stranded": 2.5,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 70.75,
+        "mp": 0.9375,
+        "stranded": 16.125,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 7.5,
+      "spread_candidate_minus_control": 7.5,
+      "stranded_delta_candidate_minus_control": -13.625,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 1.0,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 8058.672099839896
+    },
+    {
+      "root_index": 41,
+      "game_seed": 1379835173,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 27,
+      "actor_margin": -76,
+      "initial_leave_value": -2.4000000000000004,
+      "initial_exp_face": 10,
+      "support_scores": [
+        12,
+        30,
+        30,
+        22,
+        15,
+        30
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        0,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 4.666666666666667,
+      "sel_stranded_control": 4.666666666666667,
+      "sel_stranded_penalty": 4.666666666666667,
+      "cand": {
+        "spread": -33.1875,
+        "mp": 0.3125,
+        "stranded": 2.0,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -33.1875,
+        "mp": 0.3125,
+        "stranded": 2.0,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -33.1875,
+        "mp": 0.3125,
+        "stranded": 2.0,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -33.1875,
+        "mp": 0.3125,
+        "stranded": 2.0,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6086.403999943286
+    },
+    {
+      "root_index": 42,
+      "game_seed": 1379835239,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 72,
+      "actor_margin": 30,
+      "initial_leave_value": 2.2,
+      "initial_exp_face": 8,
+      "support_scores": [
+        30,
+        33,
+        37,
+        20,
+        21,
+        21
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        8,
+        8,
+        0,
+        8,
+        8,
+        8
+      ],
+      "candidate_index": 2,
+      "control_index": 0,
+      "penalty_index": 2,
+      "native_index": 2,
+      "sel_stranded_candidate": 10.0,
+      "sel_stranded_control": 16.166666666666668,
+      "sel_stranded_penalty": 10.0,
+      "cand": {
+        "spread": 58.8125,
+        "mp": 0.6875,
+        "stranded": 8.75,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": 45.0625,
+        "mp": 0.75,
+        "stranded": 18.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 58.8125,
+        "mp": 0.6875,
+        "stranded": 8.75,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 58.8125,
+        "mp": 0.6875,
+        "stranded": 8.75,
+        "sale": 9.875,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 13.75,
+      "stranded_delta_candidate_minus_control": -9.25,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": -0.125,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "select_ms": 5852.306799963117
+    },
+    {
+      "root_index": 43,
+      "game_seed": 1379835258,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 60,
+      "actor_margin": 1,
+      "initial_leave_value": -2.4,
+      "initial_exp_face": 10,
+      "support_scores": [
+        25,
+        25,
+        26,
+        25,
+        25,
+        25
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        0,
+        0,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 3.3333333333333335,
+      "sel_stranded_control": 3.3333333333333335,
+      "sel_stranded_penalty": 3.3333333333333335,
+      "cand": {
+        "spread": -2.5,
+        "mp": 0.5,
+        "stranded": 3.5,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -2.5,
+        "mp": 0.5,
+        "stranded": 3.5,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -2.5,
+        "mp": 0.5,
+        "stranded": 3.5,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -2.5,
+        "mp": 0.5,
+        "stranded": 3.5,
+        "sale": 12.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2821.908100042492
+    },
+    {
+      "root_index": 44,
+      "game_seed": 1379835272,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 48,
+      "actor_margin": 54,
+      "initial_leave_value": -4.8,
+      "initial_exp_face": 10,
+      "support_scores": [
+        23,
+        22,
+        26,
+        25,
+        24,
+        27
+      ],
+      "eligible": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 3,
+      "sel_stranded_candidate": 3.6666666666666665,
+      "sel_stranded_control": 3.6666666666666665,
+      "sel_stranded_penalty": 3.6666666666666665,
+      "cand": {
+        "spread": 47.5,
+        "mp": 0.6875,
+        "stranded": 4.375,
+        "sale": 13.375,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 47.5,
+        "mp": 0.6875,
+        "stranded": 4.375,
+        "sale": 13.375,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": 47.5,
+        "mp": 0.6875,
+        "stranded": 4.375,
+        "sale": 13.375,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 67.4375,
+        "mp": 0.875,
+        "stranded": 5.125,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": -19.9375,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 6010.452600196004
+    },
+    {
+      "root_index": 45,
+      "game_seed": 1379835304,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 48,
+      "actor_margin": -52,
+      "initial_leave_value": -1.9,
+      "initial_exp_face": 10,
+      "support_scores": [
+        34,
+        31,
+        33,
+        35,
+        41,
+        32
+      ],
+      "eligible": [
+        0,
+        3,
+        4
+      ],
+      "kept_face": [
+        10,
+        10,
+        10,
+        10,
+        0,
+        10
+      ],
+      "candidate_index": 4,
+      "control_index": 0,
+      "penalty_index": 4,
+      "native_index": 0,
+      "sel_stranded_candidate": 0.0,
+      "sel_stranded_control": 15.833333333333334,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": -52.75,
+        "mp": 0.1875,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -44.25,
+        "mp": 0.25,
+        "stranded": 15.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -52.75,
+        "mp": 0.1875,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -44.25,
+        "mp": 0.25,
+        "stranded": 15.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -8.5,
+      "spread_candidate_minus_control": -8.5,
+      "stranded_delta_candidate_minus_control": -15.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 5369.7580001316965
+    },
+    {
+      "root_index": 46,
+      "game_seed": 1379835321,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 35,
+      "actor_margin": -32,
+      "initial_leave_value": 4.0,
+      "initial_exp_face": 8,
+      "support_scores": [
+        34,
+        34,
+        30,
+        32,
+        32,
+        36
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_face": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 5,
+      "native_index": 0,
+      "sel_stranded_candidate": 12.666666666666666,
+      "sel_stranded_control": 12.666666666666666,
+      "sel_stranded_penalty": 2.6666666666666665,
+      "cand": {
+        "spread": 0.5625,
+        "mp": 0.46875,
+        "stranded": 15.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 0.5625,
+        "mp": 0.46875,
+        "stranded": 15.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": -14.125,
+        "mp": 0.4375,
+        "stranded": 2.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 0.5625,
+        "mp": 0.46875,
+        "stranded": 15.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 13.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2461.2783999182284
+    },
+    {
+      "root_index": 47,
+      "game_seed": 1379835323,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 24,
+      "actor_margin": -49,
+      "initial_leave_value": -7.8,
+      "initial_exp_face": 18,
+      "support_scores": [
+        21,
+        18,
+        18,
+        22,
+        21,
+        18
+      ],
+      "eligible": [
+        0,
+        3,
+        4
+      ],
+      "kept_face": [
+        8,
+        8,
+        10,
+        18,
+        10,
+        18
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 8.666666666666666,
+      "sel_stranded_control": 8.666666666666666,
+      "sel_stranded_penalty": 8.666666666666666,
+      "cand": {
+        "spread": -67.8125,
+        "mp": 0.3125,
+        "stranded": 13.5,
+        "sale": 17.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -67.8125,
+        "mp": 0.3125,
+        "stranded": 13.5,
+        "sale": 17.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -67.8125,
+        "mp": 0.3125,
+        "stranded": 13.5,
+        "sale": 17.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -67.8125,
+        "mp": 0.3125,
+        "stranded": 13.5,
+        "sale": 17.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2075.598900206387
+    },
+    {
+      "root_index": 48,
+      "game_seed": 1379835358,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 75,
+      "actor_margin": -55,
+      "initial_leave_value": 2.3,
+      "initial_exp_face": 8,
+      "support_scores": [
+        28,
+        31,
+        35,
+        22,
+        21,
+        29
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "kept_face": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 1.3333333333333333,
+      "sel_stranded_control": 1.3333333333333333,
+      "sel_stranded_penalty": 1.3333333333333333,
+      "cand": {
+        "spread": 8.75,
+        "mp": 0.625,
+        "stranded": 0.5,
+        "sale": 8.5,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": 8.75,
+        "mp": 0.625,
+        "stranded": 0.5,
+        "sale": 8.5,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": 8.75,
+        "mp": 0.625,
+        "stranded": 0.5,
+        "sale": 8.5,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": 8.75,
+        "mp": 0.625,
+        "stranded": 0.5,
+        "sale": 8.5,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5318.185799755156
+    },
+    {
+      "root_index": 49,
+      "game_seed": 1379835359,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 57,
+      "actor_margin": 28,
+      "initial_leave_value": 13.099999999999998,
+      "initial_exp_face": 10,
+      "support_scores": [
+        24,
+        24,
+        46,
+        20,
+        24,
+        40
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_face": [
+        0,
+        10,
+        0,
+        10,
+        10,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 5.333333333333333,
+      "sel_stranded_control": 5.333333333333333,
+      "sel_stranded_penalty": 5.333333333333333,
+      "cand": {
+        "spread": 94.3125,
+        "mp": 0.9375,
+        "stranded": 6.5,
+        "sale": 14.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 94.3125,
+        "mp": 0.9375,
+        "stranded": 6.5,
+        "sale": 14.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": 94.3125,
+        "mp": 0.9375,
+        "stranded": 6.5,
+        "sale": 14.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 94.3125,
+        "mp": 0.9375,
+        "stranded": 6.5,
+        "sale": 14.125,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4349.952900316566
+    },
+    {
+      "root_index": 50,
+      "game_seed": 1379835360,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 59,
+      "actor_margin": 36,
+      "initial_leave_value": 19.1,
+      "initial_exp_face": 10,
+      "support_scores": [
+        42,
+        46,
+        42,
+        42,
+        48,
+        62
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_face": [
+        10,
+        0,
+        10,
+        10,
+        0,
+        0
+      ],
+      "candidate_index": 1,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 2,
+      "sel_stranded_candidate": 2.1666666666666665,
+      "sel_stranded_control": 14.833333333333334,
+      "sel_stranded_penalty": 2.1666666666666665,
+      "cand": {
+        "spread": 104.875,
+        "mp": 0.875,
+        "stranded": 4.125,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 121.75,
+        "mp": 1.0,
+        "stranded": 17.25,
+        "sale": 11.75,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 104.875,
+        "mp": 0.875,
+        "stranded": 4.125,
+        "sale": 12.375,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 103.0625,
+        "mp": 1.0,
+        "stranded": 17.875,
+        "sale": 11.75,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 1.8125,
+      "spread_candidate_minus_control": -16.875,
+      "stranded_delta_candidate_minus_control": -13.125,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.625,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 9506.473800167441
+    },
+    {
+      "root_index": 51,
+      "game_seed": 1379835404,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 46,
+      "actor_margin": 44,
+      "initial_leave_value": -1.3000000000000003,
+      "initial_exp_face": 10,
+      "support_scores": [
+        32,
+        21,
+        33,
+        21,
+        24,
+        20
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 4.666666666666667,
+      "sel_stranded_control": 4.666666666666667,
+      "sel_stranded_penalty": 4.666666666666667,
+      "cand": {
+        "spread": 29.8125,
+        "mp": 0.5625,
+        "stranded": 3.5,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 29.8125,
+        "mp": 0.5625,
+        "stranded": 3.5,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": 29.8125,
+        "mp": 0.5625,
+        "stranded": 3.5,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 29.8125,
+        "mp": 0.5625,
+        "stranded": 3.5,
+        "sale": 12.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3309.680899605155
+    },
+    {
+      "root_index": 52,
+      "game_seed": 1379835417,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 37,
+      "actor_margin": -7,
+      "initial_leave_value": 2.5999999999999996,
+      "initial_exp_face": 8,
+      "support_scores": [
+        30,
+        20,
+        31,
+        22,
+        27,
+        32
+      ],
+      "eligible": [
+        0,
+        2,
+        5
+      ],
+      "kept_face": [
+        8,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 11.0,
+      "sel_stranded_control": 11.0,
+      "sel_stranded_penalty": 11.0,
+      "cand": {
+        "spread": 13.375,
+        "mp": 0.5625,
+        "stranded": 15.125,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "ctrl": {
+        "spread": 13.375,
+        "mp": 0.5625,
+        "stranded": 15.125,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 13.375,
+        "mp": 0.5625,
+        "stranded": 15.125,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "nat": {
+        "spread": 13.375,
+        "mp": 0.5625,
+        "stranded": 15.125,
+        "sale": 11.125,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3723.4320999123156
+    },
+    {
+      "root_index": 53,
+      "game_seed": 1379835427,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 21,
+      "actor_margin": -103,
+      "initial_leave_value": -2.8,
+      "initial_exp_face": 10,
+      "support_scores": [
+        24,
+        27,
+        20,
+        27,
+        27,
+        16
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 1.3333333333333333,
+      "sel_stranded_control": 1.3333333333333333,
+      "sel_stranded_penalty": 1.3333333333333333,
+      "cand": {
+        "spread": -108.0,
+        "mp": 0.125,
+        "stranded": 3.0,
+        "sale": 13.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -108.0,
+        "mp": 0.125,
+        "stranded": 3.0,
+        "sale": 13.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -108.0,
+        "mp": 0.125,
+        "stranded": 3.0,
+        "sale": 13.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -87.75,
+        "mp": 0.0625,
+        "stranded": 26.25,
+        "sale": 9.0,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -20.25,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 3781.5859001129866
+    },
+    {
+      "root_index": 54,
+      "game_seed": 1379835498,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 71,
+      "actor_margin": -14,
+      "initial_leave_value": 2.8,
+      "initial_exp_face": 8,
+      "support_scores": [
+        21,
+        21,
+        23,
+        21,
+        12,
+        19
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kept_face": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 5.333333333333333,
+      "sel_stranded_control": 5.333333333333333,
+      "sel_stranded_penalty": 5.333333333333333,
+      "cand": {
+        "spread": -31.625,
+        "mp": 0.3125,
+        "stranded": 5.5,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "ctrl": {
+        "spread": -31.625,
+        "mp": 0.3125,
+        "stranded": 5.5,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "pen": {
+        "spread": -31.625,
+        "mp": 0.3125,
+        "stranded": 5.5,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "nat": {
+        "spread": -31.625,
+        "mp": 0.3125,
+        "stranded": 5.5,
+        "sale": 12.25,
+        "forced": 0.0,
+        "root_sale": 8.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4460.967500228435
+    },
+    {
+      "root_index": 55,
+      "game_seed": 1379835548,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 66,
+      "actor_margin": -41,
+      "initial_leave_value": -2.1,
+      "initial_exp_face": 10,
+      "support_scores": [
+        29,
+        24,
+        14,
+        14,
+        27,
+        35
+      ],
+      "eligible": [
+        0,
+        5
+      ],
+      "kept_face": [
+        0,
+        10,
+        0,
+        0,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 0.0,
+      "sel_stranded_control": 0.0,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": -19.125,
+        "mp": 0.3125,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -19.125,
+        "mp": 0.3125,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -19.125,
+        "mp": 0.3125,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -19.125,
+        "mp": 0.3125,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2629.210500046611
+    },
+    {
+      "root_index": 56,
+      "game_seed": 1379835549,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 54,
+      "actor_margin": -35,
+      "initial_leave_value": 0.6999999999999997,
+      "initial_exp_face": 10,
+      "support_scores": [
+        28,
+        29,
+        28,
+        26,
+        27,
+        18
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        0,
+        0,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 0,
+      "sel_stranded_candidate": 2.3333333333333335,
+      "sel_stranded_control": 2.3333333333333335,
+      "sel_stranded_penalty": 2.3333333333333335,
+      "cand": {
+        "spread": -22.9375,
+        "mp": 0.25,
+        "stranded": 3.75,
+        "sale": 12.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -22.9375,
+        "mp": 0.25,
+        "stranded": 3.75,
+        "sale": 12.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -22.9375,
+        "mp": 0.25,
+        "stranded": 3.75,
+        "sale": 12.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -22.9375,
+        "mp": 0.25,
+        "stranded": 3.75,
+        "sale": 12.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2368.7827000394464
+    },
+    {
+      "root_index": 57,
+      "game_seed": 1379835562,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 45,
+      "actor_margin": -21,
+      "initial_leave_value": -2.9000000000000004,
+      "initial_exp_face": 10,
+      "support_scores": [
+        30,
+        36,
+        22,
+        20,
+        31,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        4
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 5.0,
+      "sel_stranded_control": 5.0,
+      "sel_stranded_penalty": 5.0,
+      "cand": {
+        "spread": -32.9375,
+        "mp": 0.3125,
+        "stranded": 5.125,
+        "sale": 14.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -32.9375,
+        "mp": 0.3125,
+        "stranded": 5.125,
+        "sale": 14.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -32.9375,
+        "mp": 0.3125,
+        "stranded": 5.125,
+        "sale": 14.625,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -14.625,
+        "mp": 0.4375,
+        "stranded": 28.125,
+        "sale": 11.5,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": -18.3125,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 5028.47749972716
+    },
+    {
+      "root_index": 58,
+      "game_seed": 1379835578,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 28,
+      "actor_margin": 148,
+      "initial_leave_value": 19.9,
+      "initial_exp_face": 10,
+      "support_scores": [
+        19,
+        26,
+        31,
+        17,
+        17,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_face": [
+        10,
+        0,
+        0,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 2,
+      "control_index": 0,
+      "penalty_index": 1,
+      "native_index": 0,
+      "sel_stranded_candidate": 5.333333333333333,
+      "sel_stranded_control": 24.166666666666668,
+      "sel_stranded_penalty": 8.0,
+      "cand": {
+        "spread": 206.8125,
+        "mp": 1.0,
+        "stranded": 5.0,
+        "sale": 14.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": 178.1875,
+        "mp": 0.9375,
+        "stranded": 20.375,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "pen": {
+        "spread": 182.0625,
+        "mp": 1.0,
+        "stranded": 4.5,
+        "sale": 13.5,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": 178.1875,
+        "mp": 0.9375,
+        "stranded": 20.375,
+        "sale": 11.25,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 28.625,
+      "spread_candidate_minus_control": 28.625,
+      "stranded_delta_candidate_minus_control": -15.375,
+      "stranded_delta_candidate_minus_penalty": 0.5,
+      "sale_delta_candidate_minus_control": 2.75,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "select_ms": 4404.173899907619
+    },
+    {
+      "root_index": 59,
+      "game_seed": 1379835582,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 25,
+      "actor_margin": -94,
+      "initial_leave_value": -1.4000000000000004,
+      "initial_exp_face": 10,
+      "support_scores": [
+        16,
+        27,
+        14,
+        17,
+        13,
+        16
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "kept_face": [
+        0,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "penalty_index": 0,
+      "native_index": 1,
+      "sel_stranded_candidate": 0.0,
+      "sel_stranded_control": 0.0,
+      "sel_stranded_penalty": 0.0,
+      "cand": {
+        "spread": -89.375,
+        "mp": 0.0,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "ctrl": {
+        "spread": -89.375,
+        "mp": 0.0,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "pen": {
+        "spread": -89.375,
+        "mp": 0.0,
+        "stranded": 0.0,
+        "sale": 10.0,
+        "forced": 0.0,
+        "root_sale": 10.0
+      },
+      "nat": {
+        "spread": -115.375,
+        "mp": 0.0625,
+        "stranded": 18.75,
+        "sale": 8.75,
+        "forced": 0.0,
+        "root_sale": 0.0
+      },
+      "spread_candidate_minus_native": 26.0,
+      "spread_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_control": 0.0,
+      "stranded_delta_candidate_minus_penalty": 0.0,
+      "sale_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 2360.2922996506095
+    }
+  ],
+  "transfer_rows": [
+    {
+      "game_seed": 1379870001,
+      "ply": 3,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 13.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870001,
+      "ply": 6,
+      "actor": 0,
+      "y": 24.0,
+      "mech_pred": 21.833333333333332,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870001,
+      "ply": 8,
+      "actor": 0,
+      "y": 24.0,
+      "mech_pred": 20.833333333333332,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870002,
+      "ply": 8,
+      "actor": 0,
+      "y": 30.0,
+      "mech_pred": 16.333333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870002,
+      "ply": 10,
+      "actor": 0,
+      "y": 20.0,
+      "mech_pred": 29.666666666666668,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870002,
+      "ply": 12,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 14.666666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870003,
+      "ply": 6,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 12.166666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870003,
+      "ply": 7,
+      "actor": 1,
+      "y": 20.0,
+      "mech_pred": 22.0,
+      "static_pred": 60.0,
+      "exp_face": 20
+    },
+    {
+      "game_seed": 1379870003,
+      "ply": 8,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 8.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870004,
+      "ply": 5,
+      "actor": 1,
+      "y": 42.0,
+      "mech_pred": 36.5,
+      "static_pred": 54.0,
+      "exp_face": 18
+    },
+    {
+      "game_seed": 1379870004,
+      "ply": 7,
+      "actor": 1,
+      "y": 32.0,
+      "mech_pred": 29.333333333333332,
+      "static_pred": 48.0,
+      "exp_face": 16
+    },
+    {
+      "game_seed": 1379870004,
+      "ply": 8,
+      "actor": 0,
+      "y": 20.0,
+      "mech_pred": 25.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870005,
+      "ply": 3,
+      "actor": 1,
+      "y": 26.0,
+      "mech_pred": 22.333333333333332,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870005,
+      "ply": 5,
+      "actor": 1,
+      "y": 18.0,
+      "mech_pred": 11.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870005,
+      "ply": 7,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 13.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870006,
+      "ply": 2,
+      "actor": 0,
+      "y": 38.0,
+      "mech_pred": 38.666666666666664,
+      "static_pred": 54.0,
+      "exp_face": 18
+    },
+    {
+      "game_seed": 1379870006,
+      "ply": 4,
+      "actor": 0,
+      "y": 20.0,
+      "mech_pred": 23.833333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870006,
+      "ply": 6,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 15.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870007,
+      "ply": 4,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 11.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870007,
+      "ply": 5,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 10.5,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870007,
+      "ply": 12,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 10.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870008,
+      "ply": 5,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 12.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870008,
+      "ply": 11,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 10.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870009,
+      "ply": 2,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 12.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870009,
+      "ply": 11,
+      "actor": 1,
+      "y": 34.0,
+      "mech_pred": 24.333333333333332,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870009,
+      "ply": 13,
+      "actor": 1,
+      "y": 26.0,
+      "mech_pred": 30.666666666666668,
+      "static_pred": 54.0,
+      "exp_face": 18
+    },
+    {
+      "game_seed": 1379870010,
+      "ply": 2,
+      "actor": 0,
+      "y": 40.0,
+      "mech_pred": 37.333333333333336,
+      "static_pred": 60.0,
+      "exp_face": 20
+    },
+    {
+      "game_seed": 1379870010,
+      "ply": 4,
+      "actor": 0,
+      "y": 30.0,
+      "mech_pred": 23.333333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870010,
+      "ply": 6,
+      "actor": 0,
+      "y": 30.0,
+      "mech_pred": 27.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870011,
+      "ply": 2,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 12.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870011,
+      "ply": 6,
+      "actor": 0,
+      "y": 26.0,
+      "mech_pred": 12.833333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870011,
+      "ply": 8,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 19.666666666666668,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870012,
+      "ply": 9,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 14.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870012,
+      "ply": 10,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870012,
+      "ply": 14,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870013,
+      "ply": 3,
+      "actor": 1,
+      "y": 20.0,
+      "mech_pred": 25.333333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870013,
+      "ply": 5,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 15.833333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870013,
+      "ply": 6,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 9.333333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870014,
+      "ply": 3,
+      "actor": 1,
+      "y": 16.0,
+      "mech_pred": 18.666666666666668,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870014,
+      "ply": 5,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 14.166666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870014,
+      "ply": 11,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 13.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870015,
+      "ply": 2,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 12.166666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870015,
+      "ply": 6,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 14.166666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870015,
+      "ply": 7,
+      "actor": 1,
+      "y": 18.0,
+      "mech_pred": 10.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870016,
+      "ply": 2,
+      "actor": 0,
+      "y": 20.0,
+      "mech_pred": 13.666666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870016,
+      "ply": 4,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870016,
+      "ply": 7,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 8.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870017,
+      "ply": 5,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 10.166666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870017,
+      "ply": 8,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 10.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870017,
+      "ply": 14,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 16.666666666666668,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870018,
+      "ply": 5,
+      "actor": 1,
+      "y": 28.0,
+      "mech_pred": 31.166666666666668,
+      "static_pred": 54.0,
+      "exp_face": 18
+    },
+    {
+      "game_seed": 1379870018,
+      "ply": 7,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 11.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870018,
+      "ply": 13,
+      "actor": 1,
+      "y": 18.0,
+      "mech_pred": 10.5,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870019,
+      "ply": 7,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 14.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870020,
+      "ply": 6,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 12.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870020,
+      "ply": 9,
+      "actor": 1,
+      "y": 30.0,
+      "mech_pred": 22.833333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870020,
+      "ply": 11,
+      "actor": 1,
+      "y": 20.0,
+      "mech_pred": 25.666666666666668,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870021,
+      "ply": 10,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870021,
+      "ply": 13,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 8.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870022,
+      "ply": 10,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 14.166666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870022,
+      "ply": 11,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870022,
+      "ply": 14,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 8.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870023,
+      "ply": 4,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 9.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870023,
+      "ply": 6,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 10.5,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870023,
+      "ply": 7,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 13.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870024,
+      "ply": 15,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 13.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870024,
+      "ply": 16,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 25.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870024,
+      "ply": 18,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 13.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870025,
+      "ply": 4,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 10.5,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870025,
+      "ply": 5,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 13.666666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870025,
+      "ply": 10,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 8.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870026,
+      "ply": 3,
+      "actor": 1,
+      "y": 28.0,
+      "mech_pred": 11.833333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870026,
+      "ply": 4,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 13.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870026,
+      "ply": 5,
+      "actor": 1,
+      "y": 20.0,
+      "mech_pred": 29.666666666666668,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870027,
+      "ply": 4,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 8.833333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870027,
+      "ply": 6,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 14.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870027,
+      "ply": 13,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 11.666666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870028,
+      "ply": 6,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 16.333333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870028,
+      "ply": 10,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 12.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870028,
+      "ply": 13,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 8.0,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870029,
+      "ply": 8,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 12.5,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870029,
+      "ply": 12,
+      "actor": 0,
+      "y": 40.0,
+      "mech_pred": 26.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870029,
+      "ply": 14,
+      "actor": 0,
+      "y": 38.0,
+      "mech_pred": 32.833333333333336,
+      "static_pred": 60.0,
+      "exp_face": 20
+    },
+    {
+      "game_seed": 1379870030,
+      "ply": 2,
+      "actor": 0,
+      "y": 46.0,
+      "mech_pred": 24.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870030,
+      "ply": 3,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 10.833333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870030,
+      "ply": 4,
+      "actor": 0,
+      "y": 44.0,
+      "mech_pred": 45.0,
+      "static_pred": 54.0,
+      "exp_face": 18
+    },
+    {
+      "game_seed": 1379870031,
+      "ply": 2,
+      "actor": 0,
+      "y": 30.0,
+      "mech_pred": 27.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870031,
+      "ply": 4,
+      "actor": 0,
+      "y": 20.0,
+      "mech_pred": 27.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870031,
+      "ply": 6,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 14.166666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870032,
+      "ply": 2,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 12.666666666666666,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870032,
+      "ply": 13,
+      "actor": 1,
+      "y": 18.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870032,
+      "ply": 16,
+      "actor": 0,
+      "y": 16.0,
+      "mech_pred": 18.666666666666668,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870033,
+      "ply": 4,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 9.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870033,
+      "ply": 10,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 10.5,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870034,
+      "ply": 5,
+      "actor": 1,
+      "y": 30.0,
+      "mech_pred": 28.666666666666668,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870034,
+      "ply": 6,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 11.833333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870034,
+      "ply": 7,
+      "actor": 1,
+      "y": 20.0,
+      "mech_pred": 24.833333333333332,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870035,
+      "ply": 10,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 15.833333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870035,
+      "ply": 16,
+      "actor": 0,
+      "y": 24.0,
+      "mech_pred": 29.333333333333332,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870036,
+      "ply": 3,
+      "actor": 1,
+      "y": 18.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870036,
+      "ply": 5,
+      "actor": 1,
+      "y": 10.0,
+      "mech_pred": 10.833333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870036,
+      "ply": 12,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 10.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870037,
+      "ply": 4,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 13.0,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870037,
+      "ply": 8,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 11.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870037,
+      "ply": 12,
+      "actor": 0,
+      "y": 10.0,
+      "mech_pred": 13.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870038,
+      "ply": 3,
+      "actor": 1,
+      "y": 8.0,
+      "mech_pred": 8.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870038,
+      "ply": 6,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 11.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870038,
+      "ply": 8,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 9.666666666666666,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870039,
+      "ply": 8,
+      "actor": 0,
+      "y": 20.0,
+      "mech_pred": 25.5,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870039,
+      "ply": 10,
+      "actor": 0,
+      "y": 18.0,
+      "mech_pred": 11.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870039,
+      "ply": 14,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 9.333333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    },
+    {
+      "game_seed": 1379870040,
+      "ply": 5,
+      "actor": 1,
+      "y": 20.0,
+      "mech_pred": 14.333333333333334,
+      "static_pred": 30.0,
+      "exp_face": 10
+    },
+    {
+      "game_seed": 1379870040,
+      "ply": 6,
+      "actor": 0,
+      "y": 24.0,
+      "mech_pred": 28.5,
+      "static_pred": 48.0,
+      "exp_face": 16
+    },
+    {
+      "game_seed": 1379870040,
+      "ply": 8,
+      "actor": 0,
+      "y": 8.0,
+      "mech_pred": 8.833333333333334,
+      "static_pred": 24.0,
+      "exp_face": 8
+    }
+  ],
+  "elapsed_seconds": 114.85
+}

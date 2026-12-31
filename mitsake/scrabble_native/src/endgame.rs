@@ -81,10 +81,22 @@ pub struct Peg1ContinuationStats {
 }
 
 pub fn bag_empty_exact_eligible(snap: &GameSnapshot, max_rack_tiles: usize) -> bool {
-    if snap.over || !snap.bag.is_empty() {
+    if snap.over || !snap.bag.is_empty() || snap.racks.iter().any(Vec::is_empty) {
         return false;
     }
     snap.racks[0].len() + snap.racks[1].len() <= max_rack_tiles
+}
+
+// Validate before indexing, utility arithmetic or an early timeout fallback.
+// A panic while the Python entry point holds TRIE would poison later searches.
+pub(crate) fn validate_perspective(snap: &GameSnapshot, root_player: usize) -> Result<(), String> {
+    if root_player > 1 || snap.turn > 1 {
+        return Err("root player and turn must be 0 or 1".to_string());
+    }
+    if !crate::rules::valid_scores(snap.scores) {
+        return Err("scores outside supported game range".to_string());
+    }
+    Ok(())
 }
 
 fn clone_for_search(snap: &GameSnapshot) -> GameSnapshot {
@@ -192,13 +204,15 @@ impl CompactStateKeyPrototype {
 }
 
 fn state_key(snap: &GameSnapshot, root_player: usize, lex_generation: u64) -> StateKey {
+    // The exact solver is bagless. Pre-endgame continuations draw by popping
+    // a deterministic stack, so only racks may be canonicalized as multisets.
     StateKey {
         lex_generation,
         root_player,
         board: snap.board,
         rack0: sorted_rack_tokens(&snap.racks[0]),
         rack1: sorted_rack_tokens(&snap.racks[1]),
-        bag: sorted_rack_tokens(&snap.bag),
+        bag: snap.bag.iter().map(Tile::token).collect(),
         turn: snap.turn,
         scores: (snap.scores[0], snap.scores[1]),
         consecutive_zeros: snap.consecutive_zeros,
@@ -476,10 +490,10 @@ fn alphabeta(
     memo: &mut HashMap<StateKey, TranspositionEntry>,
     history: &mut HashMap<HistoryKey, u64>,
     internal_order: u8,
-    mut alpha: i32,
-    mut beta: i32,
+    alpha: i32,
+    beta: i32,
     nodes: &mut u64,
-) -> i32 {
+) -> Result<i32, String> {
     alphabeta_with_key(
         snap,
         root_player,
@@ -507,7 +521,7 @@ fn alphabeta_with_key<K, KeyFn>(
     mut beta: i32,
     nodes: &mut u64,
     key_fn: KeyFn,
-) -> i32
+) -> Result<i32, String>
 where
     K: Clone + Eq + Hash,
     KeyFn: Fn(&GameSnapshot, usize, u64) -> K + Copy,
@@ -518,10 +532,10 @@ where
     let beta_original = beta;
     if let Some(&cached) = memo.get(&key) {
         if let Some(value) = probe_entry(cached, &mut alpha, &mut beta) {
-            return value;
+            return Ok(value);
         }
         if alpha >= beta {
-            return alpha;
+            return Ok(alpha);
         }
     }
     if snap.over {
@@ -533,7 +547,7 @@ where
                 bound: BoundKind::Exact,
             },
         );
-        return value;
+        return Ok(value);
     }
     let mut actions = legal_actions(snap, trie);
     order_internal_actions(
@@ -549,9 +563,8 @@ where
         let mut a = alpha;
         for action in &actions {
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, action, trie).is_err() {
-                continue;
-            }
+            apply_action(&mut child, action, trie)
+                .map_err(|error| format!("exact search legal child failed to apply: {error}"))?;
             let v = alphabeta_with_key(
                 &child,
                 root_player,
@@ -564,7 +577,7 @@ where
                 beta,
                 nodes,
                 key_fn,
-            );
+            )?;
             best = best.max(v);
             a = a.max(best);
             if a >= beta {
@@ -578,9 +591,8 @@ where
         let mut b = beta;
         for action in &actions {
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, action, trie).is_err() {
-                continue;
-            }
+            apply_action(&mut child, action, trie)
+                .map_err(|error| format!("exact search legal child failed to apply: {error}"))?;
             let v = alphabeta_with_key(
                 &child,
                 root_player,
@@ -593,7 +605,7 @@ where
                 b,
                 nodes,
                 key_fn,
-            );
+            )?;
             best = best.min(v);
             b = b.min(best);
             if alpha >= b {
@@ -610,7 +622,7 @@ where
             bound: classify_bound(value, alpha_original, beta_original),
         },
     );
-    value
+    Ok(value)
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -678,14 +690,13 @@ fn visit_action_until(
     best_action: &mut Option<Action>,
     alpha: &mut i32,
     beta: &mut i32,
-) -> VisitActionResult {
+) -> Result<VisitActionResult, String> {
     if Instant::now() >= deadline {
-        return VisitActionResult::Incomplete;
+        return Ok(VisitActionResult::Incomplete);
     }
     let mut child = clone_for_search(snap);
-    if apply_action(&mut child, action, trie).is_err() {
-        return VisitActionResult::Continue;
-    }
+    apply_action(&mut child, action, trie)
+        .map_err(|error| format!("exact search legal child failed to apply: {error}"))?;
     let value = if child.over {
         Some(utility(&child, root_player))
     } else {
@@ -705,10 +716,10 @@ fn visit_action_until(
             streaming,
             tt_action_ordering,
             stats,
-        )
+        )?
     };
     let Some(value) = value else {
-        return VisitActionResult::Incomplete;
+        return Ok(VisitActionResult::Incomplete);
     };
     if snap.turn == root_player {
         if value > *best {
@@ -724,7 +735,7 @@ fn visit_action_until(
                 history,
             );
             stats.alpha_beta_cutoffs += 1;
-            return VisitActionResult::Cutoff;
+            return Ok(VisitActionResult::Cutoff);
         }
     } else {
         if value < *best {
@@ -740,10 +751,10 @@ fn visit_action_until(
                 history,
             );
             stats.alpha_beta_cutoffs += 1;
-            return VisitActionResult::Cutoff;
+            return Ok(VisitActionResult::Cutoff);
         }
     }
-    VisitActionResult::Continue
+    Ok(VisitActionResult::Continue)
 }
 
 fn alphabeta_until(
@@ -757,7 +768,7 @@ fn alphabeta_until(
     beta: i32,
     nodes: &mut u64,
     deadline: Instant,
-) -> Option<i32> {
+) -> Result<Option<i32>, String> {
     let mut stats = ExactSearchWorkStats::default();
     let mut action_memo = HashMap::new();
     alphabeta_until_mode(
@@ -795,9 +806,9 @@ fn alphabeta_until_mode(
     streaming: bool,
     tt_action_ordering: bool,
     stats: &mut ExactSearchWorkStats,
-) -> Option<i32> {
+) -> Result<Option<i32>, String> {
     if Instant::now() >= deadline {
-        return None;
+        return Ok(None);
     }
     *nodes += 1;
     let key = state_key(snap, root_player, lex_generation);
@@ -805,10 +816,10 @@ fn alphabeta_until_mode(
     let beta_original = beta;
     if let Some(&cached) = memo.get(&key) {
         if let Some(value) = probe_entry(cached, &mut alpha, &mut beta) {
-            return Some(value);
+            return Ok(Some(value));
         }
         if alpha >= beta {
-            return Some(alpha);
+            return Ok(Some(alpha));
         }
     }
     let cached_best_action = if tt_action_ordering {
@@ -829,7 +840,7 @@ fn alphabeta_until_mode(
                 bound: BoundKind::Exact,
             },
         );
-        return Some(value);
+        return Ok(Some(value));
     }
     let maximizing = snap.turn == root_player;
     let mut best = if maximizing {
@@ -843,6 +854,7 @@ fn alphabeta_until_mode(
     let mut incomplete = false;
     let mut cutoff = false;
     if streaming {
+        let mut callback_error: Option<String> = None;
         let generated = generate_plays_all_streaming(
             &snap.board,
             &rack_counts(&snap.racks[snap.turn]),
@@ -869,28 +881,35 @@ fn alphabeta_until_mode(
                 &mut current_alpha,
                 &mut current_beta,
             ) {
-                VisitActionResult::Continue => false,
-                VisitActionResult::Cutoff => {
+                Ok(VisitActionResult::Continue) => false,
+                Ok(VisitActionResult::Cutoff) => {
                     cutoff = true;
                     true
                 }
-                VisitActionResult::Incomplete => {
+                Ok(VisitActionResult::Incomplete) => {
                     incomplete = true;
+                    true
+                }
+                Err(error) => {
+                    callback_error = Some(error);
                     true
                 }
             },
         );
+        if let Some(error) = callback_error {
+            return Err(error);
+        }
         stats.generated_actions += generated.generated as u64;
         if generated.deadline_interrupted {
             stats.deadline_movegen_interruptions += 1;
-            return None;
+            return Ok(None);
         }
         if incomplete {
-            return None;
+            return Ok(None);
         }
         if !generated.generation_complete {
             if !cutoff {
-                return None;
+                return Ok(None);
             }
             stats.streamed_cutoff_nodes += 1;
         } else {
@@ -913,7 +932,7 @@ fn alphabeta_until_mode(
                 &mut best_action,
                 &mut current_alpha,
                 &mut current_beta,
-            ) {
+            )? {
                 VisitActionResult::Continue => {}
                 VisitActionResult::Cutoff => {}
                 VisitActionResult::Incomplete => incomplete = true,
@@ -924,7 +943,7 @@ fn alphabeta_until_mode(
         stats.generated_actions += actions.len() as u64;
         if !generation_complete {
             stats.deadline_movegen_interruptions += 1;
-            return None;
+            return Ok(None);
         }
         if internal_order == 0 {
             order_actions(&mut actions, snap.turn, history);
@@ -963,7 +982,7 @@ fn alphabeta_until_mode(
                 &mut best_action,
                 &mut current_alpha,
                 &mut current_beta,
-            ) {
+            )? {
                 VisitActionResult::Continue => {}
                 VisitActionResult::Cutoff => break,
                 VisitActionResult::Incomplete => {
@@ -974,11 +993,11 @@ fn alphabeta_until_mode(
         }
     }
     if incomplete {
-        return None;
+        return Ok(None);
     }
     let value = best;
     if Instant::now() >= deadline {
-        return None;
+        return Ok(None);
     }
     memo.insert(
         key.clone(),
@@ -992,7 +1011,7 @@ fn alphabeta_until_mode(
             action_memo.insert(key, cached_action(action, snap.turn));
         }
     }
-    Some(value)
+    Ok(Some(value))
 }
 
 fn incomplete_root_result(
@@ -1065,6 +1084,7 @@ pub fn solve_outcome_bounded(
     if root_player != snap.turn {
         return Err("outcome solver requires root player to move".to_string());
     }
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("outcome solver requires an eligible unfinished empty-bag position".to_string());
     }
@@ -1097,16 +1117,15 @@ pub fn solve_outcome_bounded(
                        started.elapsed().as_secs_f64() * 1000.0));
         }
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
-            continue;
-        }
+        apply_action(&mut child, action, trie)
+            .map_err(|error| format!("exact solver legal action failed to apply: {error}"))?;
         let value = if child.over {
             Some(utility(&child, root_player))
         } else {
             alphabeta_until_mode(
                 &child, root_player, lex_generation, trie, &mut memo, &mut action_memo,
                 &mut history, 0, 1, &mut nodes, deadline, 0, false, false, &mut stats,
-            )
+            )?
         };
         let Some(value) = value else {
             return Ok((fallback_result(None, &fallback, nodes), false,
@@ -1126,16 +1145,15 @@ pub fn solve_outcome_bounded(
                        started.elapsed().as_secs_f64() * 1000.0));
         }
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
-            continue;
-        }
+        apply_action(&mut child, action, trie)
+            .map_err(|error| format!("exact solver legal action failed to apply: {error}"))?;
         let value = if child.over {
             Some(utility(&child, root_player))
         } else {
             alphabeta_until_mode(
                 &child, root_player, lex_generation, trie, &mut memo, &mut action_memo,
                 &mut history, -1, 0, &mut nodes, deadline, 0, false, false, &mut stats,
-            )
+            )?
         };
         let Some(value) = value else {
             return Ok((fallback_result(None, &fallback, nodes), false,
@@ -1163,9 +1181,7 @@ pub fn prove_outcome_value_bounded(
 ) -> Result<(Option<i8>, u64, bool, f64), String> {
     let started = Instant::now();
     let deadline = started + budget;
-    if root_player > 1 {
-        return Err("root player must be 0 or 1".to_string());
-    }
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("outcome proof requires an eligible unfinished empty-bag position".to_string());
     }
@@ -1178,7 +1194,7 @@ pub fn prove_outcome_value_bounded(
     let win_value = alphabeta_until_mode(
         snap, root_player, lex_generation, trie, &mut memo, &mut action_memo,
         &mut history, 0, 1, &mut nodes, deadline, 0, false, false, &mut stats,
-    );
+    )?;
     let Some(win_value) = win_value else {
         return Ok((None, nodes, false, started.elapsed().as_secs_f64() * 1000.0));
     };
@@ -1189,7 +1205,7 @@ pub fn prove_outcome_value_bounded(
     let draw_value = alphabeta_until_mode(
         snap, root_player, lex_generation, trie, &mut memo, &mut action_memo,
         &mut history, -1, 0, &mut nodes, deadline, 0, false, false, &mut stats,
-    );
+    )?;
     let Some(draw_value) = draw_value else {
         return Ok((None, nodes, false, started.elapsed().as_secs_f64() * 1000.0));
     };
@@ -1266,17 +1282,17 @@ fn dfpn_search_until(
     deadline: Instant,
     node_limit: u64,
     stats: &mut DfpnWorkStats,
-) -> Option<DfpnNumbers> {
+) -> Result<Option<DfpnNumbers>, String> {
     if Instant::now() >= deadline || stats.nodes >= node_limit {
-        return None;
+        return Ok(None);
     }
     stats.nodes += 1;
     if snap.over {
-        return Some(if utility(snap, root_player) >= target {
+        return Ok(Some(if utility(snap, root_player) >= target {
             DfpnNumbers::proven()
         } else {
             DfpnNumbers::disproven()
-        });
+        }));
     }
 
     let key = state_key(snap, root_player, lex_generation);
@@ -1285,13 +1301,13 @@ fn dfpn_search_until(
     if let Some(children) = &cached_children {
         let numbers = dfpn_aggregate(children, or_node);
         if numbers.proof == 0 || numbers.disproof == 0 {
-            return Some(numbers);
+            return Ok(Some(numbers));
         }
     }
 
     let (actions, generation_complete) = legal_actions_until(snap, trie, Some(deadline));
     if !generation_complete {
-        return None;
+        return Ok(None);
     }
     stats.generated_actions = stats.generated_actions.saturating_add(actions.len() as u64);
     let mut children = match cached_children {
@@ -1307,17 +1323,15 @@ fn dfpn_search_until(
         if numbers.proof == 0 || numbers.disproof == 0 {
             table.insert(key, DfpnEntry { children });
             stats.tt_entries = table.len() as u64;
-            return Some(numbers);
+            return Ok(Some(numbers));
         }
         if numbers.proof >= phi || numbers.disproof >= delta {
             table.insert(key, DfpnEntry { children });
             stats.tt_entries = table.len() as u64;
-            return Some(numbers);
+            return Ok(Some(numbers));
         }
         if Instant::now() >= deadline || stats.nodes >= node_limit {
-            table.insert(key, DfpnEntry { children });
-            stats.tt_entries = table.len() as u64;
-            return None;
+            return Ok(None);
         }
 
         let mut order: Vec<usize> = (0..children.len()).collect();
@@ -1346,20 +1360,15 @@ fn dfpn_search_until(
         };
 
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, &actions[best_index], trie).is_err() {
-            // A generated legal child that cannot be applied invalidates the proof.
-            table.insert(key, DfpnEntry { children });
-            stats.tt_entries = table.len() as u64;
-            return None;
-        }
+        apply_action(&mut child, &actions[best_index], trie).map_err(|error| {
+            format!("DFPN child legal action failed to apply: {error}")
+        })?;
         let child_numbers = dfpn_search_until(
             &child, root_player, target, lex_generation, trie, table,
             child_phi.max(1), child_delta.max(1), deadline, node_limit, stats,
-        );
+        )?;
         let Some(child_numbers) = child_numbers else {
-            table.insert(key, DfpnEntry { children });
-            stats.tt_entries = table.len() as u64;
-            return None;
+            return Ok(None);
         };
         children[best_index] = child_numbers;
     }
@@ -1381,6 +1390,7 @@ pub fn solve_outcome_dfpn_bounded(
     if root_player != snap.turn {
         return Err("DFPN outcome solver requires root player to move".to_string());
     }
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("DFPN outcome solver requires an eligible unfinished empty-bag position".to_string());
     }
@@ -1418,7 +1428,7 @@ pub fn solve_outcome_dfpn_bounded(
                 let result = dfpn_search_until(
                     &child, root_player, target, lex_generation, trie, &mut table,
                     DFPN_INFINITY, DFPN_INFINITY, deadline, node_limit, &mut stats,
-                );
+                )?;
                 let Some(numbers) = result else {
                     stats.tt_entries = stats.tt_entries.max(table.len() as u64);
                     return Ok((make_result(None, &fallback, stats.nodes), false,
@@ -1533,6 +1543,7 @@ fn solve_exact_bounded_internal(
 ) -> Result<(EndgameSolveResult, bool, f64), String> {
     let started = Instant::now();
     let deadline = started + budget;
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("exact solver requires an unfinished position with an empty bag".to_string());
     }
@@ -1595,9 +1606,8 @@ fn solve_exact_bounded_internal(
             ));
         }
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
-            continue;
-        }
+        apply_action(&mut child, action, trie)
+            .map_err(|error| format!("exact solver legal action failed to apply: {error}"))?;
         let value = if child.over {
             Some(utility(&child, root_player))
         } else if root_order == 13 && action_index > 0 {
@@ -1622,7 +1632,7 @@ fn solve_exact_bounded_internal(
                 streaming,
                 tt_action_ordering,
                 stats,
-            );
+            )?;
             if let Some(probe_value) = probe {
                 let requires_full_window = if maximizing {
                     probe_value > alpha && probe_value < beta
@@ -1646,7 +1656,7 @@ fn solve_exact_bounded_internal(
                         streaming,
                         tt_action_ordering,
                         stats,
-                    )
+                    )?
                 } else {
                     Some(probe_value)
                 }
@@ -1670,7 +1680,7 @@ fn solve_exact_bounded_internal(
                 streaming,
                 tt_action_ordering,
                 stats,
-            )
+            )?
         };
         let Some(value) = value else {
             return Ok((
@@ -1788,7 +1798,7 @@ fn solve_exact_mtdf_bounded(
             streaming,
             tt_action_ordering,
             stats,
-        ) else {
+        )? else {
             return Ok((
                 incomplete_root_result(fallback, None, 0, nodes),
                 false,
@@ -1824,9 +1834,8 @@ fn solve_exact_mtdf_bounded(
             ));
         }
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, &action, trie).is_err() {
-            continue;
-        }
+        apply_action(&mut child, &action, trie)
+            .map_err(|error| format!("exact solver legal action failed to apply: {error}"))?;
         let matches = if child.over {
             Some(utility(&child, root_player) == exact_value)
         } else if maximizing {
@@ -1846,7 +1855,7 @@ fn solve_exact_mtdf_bounded(
                 streaming,
                 tt_action_ordering,
                 stats,
-            )
+            )?
             .map(|value| value >= exact_value)
         } else {
             alphabeta_until_mode(
@@ -1865,7 +1874,7 @@ fn solve_exact_mtdf_bounded(
                 streaming,
                 tt_action_ordering,
                 stats,
-            )
+            )?
             .map(|value| value <= exact_value)
         };
         let Some(matches) = matches else {
@@ -1930,6 +1939,7 @@ where
     K: Clone + Eq + Hash,
     KeyFn: Fn(&GameSnapshot, usize, u64) -> K + Copy,
 {
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("exact solver requires an unfinished position with an empty bag".to_string());
     }
@@ -1982,9 +1992,8 @@ where
     let mut beta: i32 = 1_000_000_000;
     for (action_index, action) in actions.iter().enumerate() {
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
-            continue;
-        }
+        apply_action(&mut child, action, trie)
+            .map_err(|error| format!("exact solver legal action failed to apply: {error}"))?;
         let value = if root_order == 13 && action_index > 0 {
             let (probe_alpha, probe_beta) = if maximizing {
                 (alpha, alpha.saturating_add(1))
@@ -2003,7 +2012,7 @@ where
                 probe_beta,
                 &mut nodes,
                 key_fn,
-            );
+            )?;
             let requires_full_window = if maximizing {
                 probe > alpha && probe < beta
             } else {
@@ -2022,7 +2031,7 @@ where
                     beta,
                     &mut nodes,
                     key_fn,
-                )
+                )?
             } else {
                 probe
             }
@@ -2039,7 +2048,7 @@ where
                 beta,
                 &mut nodes,
                 key_fn,
-            )
+            )?
         };
         if (maximizing && value > best_value) || (!maximizing && value < best_value) {
             best_value = value;
@@ -2377,6 +2386,7 @@ pub fn solve_exact_root_action_probe(
     target_placements: &[(usize, usize, u8, bool)],
     target_horizontal: bool,
 ) -> Result<(EndgameSolveResult, ExactRootActionProbe), String> {
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("exact solver requires an unfinished position with an empty bag".to_string());
     }
@@ -2407,14 +2417,9 @@ pub fn solve_exact_root_action_probe(
         });
         let best_before = best_value;
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
-            if is_target {
-                probe.action_found = true;
-                probe.action_index = Some(index);
-                probe.apply_succeeded = Some(false);
-            }
-            continue;
-        }
+        apply_action(&mut child, action, trie).map_err(|error| {
+            format!("exact root probe legal action failed to apply: {error}")
+        })?;
         let value = if child.over {
             utility(&child, root_player)
         } else if is_target {
@@ -2458,7 +2463,7 @@ pub fn solve_exact_root_action_probe(
                         probe_alpha,
                         probe_beta,
                         &mut nodes,
-                    )
+                    )?
                 }
             } else {
                 probe.alpha_after_probe = Some(probe_alpha);
@@ -2474,7 +2479,7 @@ pub fn solve_exact_root_action_probe(
                     probe_alpha,
                     probe_beta,
                     &mut nodes,
-                )
+                )?
             }
         } else {
             alphabeta(
@@ -2488,7 +2493,7 @@ pub fn solve_exact_root_action_probe(
                 alpha,
                 beta,
                 &mut nodes,
-            )
+            )?
         };
         if is_target {
             probe.returned_value = Some(value);
@@ -2540,7 +2545,7 @@ fn alphabeta_with_diagnostic_counts(
     mut alpha: i32,
     mut beta: i32,
     stats: &mut ExactChildWindowStats,
-) -> i32 {
+) -> Result<i32, String> {
     stats.nodes += 1;
     stats.tt_probes += 1;
     let key = state_key(snap, root_player, lex_generation);
@@ -2550,11 +2555,11 @@ fn alphabeta_with_diagnostic_counts(
         stats.tt_hits += 1;
         if let Some(value) = probe_entry(cached, &mut alpha, &mut beta) {
             stats.tt_cutoffs += 1;
-            return value;
+            return Ok(value);
         }
         if alpha >= beta {
             stats.tt_cutoffs += 1;
-            return alpha;
+            return Ok(alpha);
         }
     }
     if snap.over {
@@ -2566,7 +2571,7 @@ fn alphabeta_with_diagnostic_counts(
                 bound: BoundKind::Exact,
             },
         );
-        return value;
+        return Ok(value);
     }
     let mut actions = legal_actions(snap, trie);
     order_actions(&mut actions, snap.turn, history);
@@ -2576,9 +2581,8 @@ fn alphabeta_with_diagnostic_counts(
         let mut a = alpha;
         for action in &actions {
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, action, trie).is_err() {
-                continue;
-            }
+            apply_action(&mut child, action, trie)
+                .map_err(|error| format!("diagnostic exact child failed to apply: {error}"))?;
             let value = alphabeta_with_diagnostic_counts(
                 &child,
                 root_player,
@@ -2589,7 +2593,7 @@ fn alphabeta_with_diagnostic_counts(
                 a,
                 beta,
                 stats,
-            );
+            )?;
             best = best.max(value);
             a = a.max(best);
             if a >= beta {
@@ -2604,9 +2608,8 @@ fn alphabeta_with_diagnostic_counts(
         let mut b = beta;
         for action in &actions {
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, action, trie).is_err() {
-                continue;
-            }
+            apply_action(&mut child, action, trie)
+                .map_err(|error| format!("diagnostic exact child failed to apply: {error}"))?;
             let value = alphabeta_with_diagnostic_counts(
                 &child,
                 root_player,
@@ -2617,7 +2620,7 @@ fn alphabeta_with_diagnostic_counts(
                 alpha,
                 b,
                 stats,
-            );
+            )?;
             best = best.min(value);
             b = b.min(best);
             if alpha >= b {
@@ -2635,7 +2638,7 @@ fn alphabeta_with_diagnostic_counts(
             bound: classify_bound(value, alpha_original, beta_original),
         },
     );
-    value
+    Ok(value)
 }
 
 /// Diagnostic fresh-table search for one legal root action under a supplied
@@ -2651,11 +2654,15 @@ pub fn solve_exact_child_window_probe(
     alpha: i32,
     beta: i32,
 ) -> Result<(i32, ExactChildWindowStats), String> {
+    validate_perspective(snap, root_player)?;
     if !bag_empty_exact_eligible(snap, max_rack_tiles) {
         return Err("exact solver requires an unfinished position with an empty bag".to_string());
     }
     let mut target = target_placements.to_vec();
     target.sort_unstable();
+    if alpha >= beta {
+        return Err("child search requires alpha < beta".to_string());
+    }
     let mut selected = None;
     for action in legal_actions(snap, trie) {
         if let Action::Play(play) = &action {
@@ -2684,7 +2691,7 @@ pub fn solve_exact_child_window_probe(
             alpha,
             beta,
             &mut stats,
-        )
+        )?
     };
     Ok((value, stats))
 }
@@ -2963,9 +2970,7 @@ fn bounded_peg_alphabeta(
         let mut best = i32::MIN / 2;
         for action in &actions {
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, action, trie).is_err() {
-                continue;
-            }
+            apply_action(&mut child, action, trie).ok()?;
             let value = bounded_peg_alphabeta(
                 &child,
                 root_player,
@@ -2988,9 +2993,7 @@ fn bounded_peg_alphabeta(
         let mut best = i32::MAX / 2;
         for action in &actions {
             let mut child = clone_for_search(snap);
-            if apply_action(&mut child, action, trie).is_err() {
-                continue;
-            }
+            apply_action(&mut child, action, trie).ok()?;
             let value = bounded_peg_alphabeta(
                 &child,
                 root_player,
@@ -3044,8 +3047,8 @@ fn bounded_peg_alphabeta_tt(
     lex_generation: u64,
     trie: &Trie,
     depth: u8,
-    mut alpha: i32,
-    mut beta: i32,
+    alpha: i32,
+    beta: i32,
     deadline: Instant,
     table: &mut HashMap<StateKey, PegTtEntry>,
     world_id: u32,
@@ -3105,7 +3108,9 @@ fn bounded_peg_alphabeta_tt_mode(
             stats.tt_cross_world_probes += 1;
         }
         tt_action = entry.best_action.clone();
-        if entry.depth >= depth {
+        // This continuation becomes greedy at the requested horizon.
+        // A different horizon supplies a move hint, never a value bound.
+        if entry.depth == depth {
             if entry.world_id != world_id {
                 stats.tt_cross_world_hits += 1;
             }
@@ -3152,9 +3157,7 @@ fn bounded_peg_alphabeta_tt_mode(
             return None;
         }
         let mut child = clone_for_search(snap);
-        if apply_action(&mut child, action, trie).is_err() {
-            continue;
-        }
+        apply_action(&mut child, action, trie).ok()?;
         let reduced = use_lmr && depth >= 3 && action_index >= 4;
         let mut value = if reduced {
             stats.lmr_reductions += 1;
@@ -5521,7 +5524,7 @@ mod tests {
             1000,
             1001,
             &mut nodes,
-        );
+        ).unwrap();
         let key = super::state_key(&state, 0, lex_generation);
         assert_eq!(memo[&key].bound, BoundKind::Upper);
         let cached_search = alphabeta(
@@ -5535,7 +5538,7 @@ mod tests {
             -1_000_000_000,
             1_000_000_000,
             &mut nodes,
-        );
+        ).unwrap();
         let oracle = oracle_value(&state, 0, &trie);
         assert!(narrow <= 1000);
         assert_eq!(cached_search, oracle);
@@ -5554,7 +5557,7 @@ mod tests {
             -1001,
             -1000,
             &mut nodes,
-        );
+        ).unwrap();
         assert_eq!(memo[&key].bound, BoundKind::Lower);
         let cached_search = alphabeta(
             &state,
@@ -5567,7 +5570,7 @@ mod tests {
             -1_000_000_000,
             1_000_000_000,
             &mut nodes,
-        );
+        ).unwrap();
         assert!(narrow >= -1000);
         assert_eq!(cached_search, oracle);
 
@@ -5879,7 +5882,7 @@ mod tests {
             -1_000_000_000,
             1_000_000_000,
             &mut fresh_nodes,
-        );
+        ).unwrap();
         assert_eq!(actual, expected);
     }
 
@@ -6579,7 +6582,7 @@ mod tests {
             i32::MAX / 2,
             &mut nodes,
             Instant::now(),
-        );
+        ).unwrap();
         assert!(value.is_none());
         assert!(memo.is_empty());
     }
@@ -6964,5 +6967,137 @@ mod tests {
             saw_disagreement |= spread_action != win_oracle.1;
         }
         assert!(saw_disagreement, "fixture set must expose objective disagreement");
+    }
+
+    #[test]
+    fn exact_entry_eligibility_requires_empty_bag_and_rack_limit() {
+        let mut state = snapshot();
+        assert!(super::bag_empty_exact_eligible(&state, 10));
+        state.bag = vec![Tile::from_token("A").unwrap()];
+        assert!(!super::bag_empty_exact_eligible(&state, 10));
+        state.bag.clear();
+        assert!(!super::bag_empty_exact_eligible(&state, 3));
+        state.over = true;
+        assert!(!super::bag_empty_exact_eligible(&state, 10));
+    }
+
+    #[test]
+    fn exact_alphabeta_propagates_legal_action_failure_without_caching() {
+        Python::initialize();
+        let trie = test_trie(&["AT", "TA", "AS", "SA", "AR", "RA"]);
+        let mut state = snapshot();
+        state.endgame_mode = "invalid-mode".to_string();
+        let mut memo = HashMap::new();
+        let mut history = HashMap::new();
+        let mut nodes = 0u64;
+        let result = alphabeta(
+            &state,
+            0,
+            17,
+            &trie,
+            &mut memo,
+            &mut history,
+            0,
+            -1_000_000_000,
+            1_000_000_000,
+            &mut nodes,
+        );
+        let error = result.expect_err("legal action application failure must propagate");
+        assert!(error.contains("failed to apply"), "unexpected error: {error}");
+        assert!(memo.is_empty(), "failed exact search must not publish TT entries");
+    }
+
+    #[test]
+    fn public_exact_entry_points_propagate_application_failure() {
+        Python::initialize();
+        let trie = test_trie(&["AT", "TA", "AS", "SA", "AR", "RA"]);
+        let mut state = snapshot();
+        state.endgame_mode = "invalid-mode".to_string();
+        let budget = Duration::from_secs(1);
+        assert!(solve_exact(&state, 0, 17, &trie, 10, 0, 0).is_err());
+        assert!(solve_exact_bounded(&state, 0, 17, &trie, 10, budget, false, 0).is_err());
+        assert!(solve_outcome_bounded(&state, 0, 17, &trie, 10, budget).is_err());
+        assert!(prove_outcome_value_bounded(&state, 0, 17, &trie, 10, budget).is_err());
+        assert!(solve_outcome_dfpn_bounded(&state, 0, 17, &trie, 10, budget, 10_000).is_err());
+    }
+
+    #[test]
+    fn boundary_deterministic_bag_preserves_draw_order() {
+        let mut state = snapshot();
+        state.bag = vec![Tile::from_token("A").unwrap(), Tile::from_token("Z").unwrap()];
+        let mut reversed = clone_for_search(&state);
+        reversed.bag.reverse();
+        assert_ne!(state_key(&state, 0, 17), state_key(&reversed, 0, 17));
+    }
+
+    #[test]
+    fn boundary_invalid_perspective_is_an_error_even_without_time() {
+        let state = snapshot();
+        let trie = test_trie(&["AT", "TA"]);
+        assert!(solve_exact_bounded(&state, 2, 17, &trie, 10, Duration::ZERO, false, 0).is_err());
+        assert!(solve_exact(&state, 2, 17, &trie, 10, 0, 0).is_err());
+    }
+
+    #[test]
+    fn boundary_dfpn_invalid_and_interrupted_have_distinct_results() {
+        use super::{dfpn_search_until, DfpnWorkStats, DFPN_INFINITY};
+        let trie = test_trie(&["AT", "AS", "AR"]);
+        let mut state = snapshot();
+        let deadline = Instant::now() + Duration::from_secs(5);
+        let mut table = HashMap::new();
+        for limit in [0, 1, 2] {
+            let result = dfpn_search_until(
+                &state, 0, 1, 17, &trie, &mut table, DFPN_INFINITY, DFPN_INFINITY,
+                deadline, limit, &mut DfpnWorkStats::default(),
+            );
+            assert_eq!(result, Ok(None));
+            assert!(!table.contains_key(&state_key(&state, 0, 17)));
+        }
+        state.endgame_mode = "invalid".to_owned();
+        let error = dfpn_search_until(
+            &state, 0, 1, 17, &trie, &mut table, DFPN_INFINITY, DFPN_INFINITY,
+            deadline, 1000, &mut DfpnWorkStats::default(),
+        ).unwrap_err();
+        assert!(error.contains("failed to apply"));
+        assert!(!table.contains_key(&state_key(&state, 0, 17)));
+        state.endgame_mode = ENDGAME_DOUBLE.to_owned();
+        let numbers = dfpn_search_until(
+            &state, 0, 1, 17, &trie, &mut table, DFPN_INFINITY, DFPN_INFINITY,
+            deadline, 10000, &mut DfpnWorkStats::default(),
+        ).unwrap().unwrap();
+        let exact = solve_exact(&state, 0, 17, &trie, 10, 0, 0).unwrap();
+        assert_eq!(numbers.proof == 0, exact.score_diff >= 1);
+        assert_eq!(numbers.disproof == 0, exact.score_diff < 1);
+    }
+
+    #[test]
+    fn boundary_peg_horizon_reversal_is_not_a_value_hit() {
+        // Synthetic search tree. At the same position the two minimax
+        // horizons followed by a greedy finish even have opposite signs.
+        let trie = test_trie(&[
+            "AT", "TA", "AS", "SA", "AR", "RA", "TEA", "EAT", "ATE", "TAR", "RAT", "ART",
+            "SAT", "SEA", "SET", "REST", "TARE", "EAR", "ARE", "ORE", "OR", "ON", "NO",
+        ]);
+        let mut state = snapshot();
+        state.racks = ["OS", "ST"].map(|s| {
+            s.chars().map(|c| Tile::from_token(&c.to_string()).unwrap()).collect()
+        });
+        state.board = [0; CELLS];
+        state.board[112] = Tile::from_token("A").unwrap().to_board_cell();
+        let deadline = Instant::now() + Duration::from_secs(5);
+        let mut table = HashMap::new();
+        for (depth, expected) in [(2, -1), (1, 1), (1, 1)] {
+            let plain = bounded_peg_alphabeta(
+                &state, 0, &trie, depth, -10000, 10000, deadline,
+                &mut Peg1ContinuationStats::default(),
+            ).unwrap();
+            let cached = super::bounded_peg_alphabeta_tt_mode(
+                &state, 0, 17, &trie, depth, -10000, 10000, deadline, &mut table,
+                0, false, false, &mut Peg1ContinuationStats::default(),
+                false, &mut HashMap::new(), false,
+            ).unwrap();
+            assert_eq!(plain, expected);
+            assert_eq!(cached, plain);
+        }
     }
 }

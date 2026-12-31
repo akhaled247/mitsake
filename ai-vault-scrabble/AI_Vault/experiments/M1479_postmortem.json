@@ -1,0 +1,297 @@
+{
+  "experiment": "M1479",
+  "stage": "retrospective_descriptive_postmortem",
+  "source": "audited M1476 main control arm only (champion defaults, Macondo Zig v1.0.8 SIU go auto)",
+  "panel": "M1476_main_control_panel.json",
+  "panel_sha256": "aaa4e4d46c4149236b1f5f6a657b6be3d6e389844a54f3bcd6f5dc594a387fe1",
+  "turns": "M1476_main_control_turns.jsonl",
+  "turns_sha256": "08665397cb8db7c6b28c9b430225712526f3a77d41ce8ccdd42ab81ec31a63d4",
+  "outcome_fields_used": true,
+  "strength_inference_permitted": false,
+  "official_seeds_used": false,
+  "games": 200,
+  "turns_total": 4863,
+  "wdl": {
+    "W": 86,
+    "D": 1,
+    "L": 113
+  },
+  "score_a_mean": 412.355,
+  "score_b_mean": 426.08,
+  "spread_a_mean": -13.725,
+  "by_outcome": {
+    "W": {
+      "games": 86,
+      "score_a_mean": 463.80232558139534,
+      "score_b_mean": 384.3953488372093,
+      "spread_a_mean": 79.40697674418605,
+      "phases": [
+        {
+          "phase": "31+",
+          "search_points_mean": 268.56976744186045,
+          "macondo_points_mean": 228.27906976744185,
+          "net_mean": 40.290697674418595,
+          "search_turns": 574,
+          "macondo_turns": 569
+        },
+        {
+          "phase": "15-30",
+          "search_points_mean": 81.72093023255815,
+          "macondo_points_mean": 61.80232558139535,
+          "net_mean": 19.918604651162795,
+          "search_turns": 166,
+          "macondo_turns": 169
+        },
+        {
+          "phase": "7-14",
+          "search_points_mean": 37.372093023255815,
+          "macondo_points_mean": 33.45348837209303,
+          "net_mean": 3.918604651162788,
+          "search_turns": 88,
+          "macondo_turns": 89
+        },
+        {
+          "phase": "1-6",
+          "search_points_mean": 44.18604651162791,
+          "macondo_points_mean": 17.546511627906977,
+          "net_mean": 26.63953488372093,
+          "search_turns": 95,
+          "macondo_turns": 63
+        },
+        {
+          "phase": "0",
+          "search_points_mean": 31.953488372093023,
+          "macondo_points_mean": 43.31395348837209,
+          "net_mean": -11.36046511627907,
+          "search_turns": 129,
+          "macondo_turns": 169
+        }
+      ],
+      "bingos_50plus_per_game": {
+        "search": 2.802325581395349,
+        "macondo": 1.8604651162790697
+      },
+      "kinds": {
+        "search": {
+          "play": 1044,
+          "pass": 8
+        },
+        "macondo": {
+          "play": 1024,
+          "pass": 28,
+          "exchange": 7
+        }
+      },
+      "mean_search_ms_per_decision": 78.40752325581394
+    },
+    "L": {
+      "games": 113,
+      "score_a_mean": 373.11504424778764,
+      "score_b_mean": 457.8407079646018,
+      "spread_a_mean": -84.72566371681415,
+      "phases": [
+        {
+          "phase": "31+",
+          "search_points_mean": 223.78761061946904,
+          "macondo_points_mean": 271.2300884955752,
+          "net_mean": -47.44247787610618,
+          "search_turns": 757,
+          "macondo_turns": 759
+        },
+        {
+          "phase": "15-30",
+          "search_points_mean": 63.743362831858406,
+          "macondo_points_mean": 75.69026548672566,
+          "net_mean": -11.946902654867259,
+          "search_turns": 215,
+          "macondo_turns": 227
+        },
+        {
+          "phase": "7-14",
+          "search_points_mean": 28.575221238938052,
+          "macondo_points_mean": 32.89380530973451,
+          "net_mean": -4.318584070796458,
+          "search_turns": 109,
+          "macondo_turns": 103
+        },
+        {
+          "phase": "1-6",
+          "search_points_mean": 32.176991150442475,
+          "macondo_points_mean": 24.150442477876105,
+          "net_mean": 8.02654867256637,
+          "search_turns": 117,
+          "macondo_turns": 88
+        },
+        {
+          "phase": "0",
+          "search_points_mean": 24.831858407079647,
+          "macondo_points_mean": 53.982300884955755,
+          "net_mean": -29.15044247787611,
+          "search_turns": 151,
+          "macondo_turns": 203
+        }
+      ],
+      "bingos_50plus_per_game": {
+        "search": 1.5044247787610618,
+        "macondo": 2.8761061946902653
+      },
+      "kinds": {
+        "search": {
+          "play": 1336,
+          "pass": 13
+        },
+        "macondo": {
+          "play": 1355,
+          "pass": 18,
+          "exchange": 7
+        }
+      },
+      "mean_search_ms_per_decision": 78.24458407079646
+    }
+  },
+  "max_score_regret": {
+    "turns": 2401,
+    "overall": {
+      "turns": 2401,
+      "max_score_mean": 36.68846314035818,
+      "chosen_score_mean": 33.945439400249896,
+      "regret_mean": 2.7430237401082884,
+      "regret_median": 0,
+      "regret_gt0": 1001,
+      "regret_ge5": 523,
+      "regret_ge15": 92,
+      "available_50plus": 428,
+      "missed_50plus": 18,
+      "phases": {
+        "31+": {
+          "turns": 1331,
+          "regret_mean": 2.617580766341097,
+          "regret_p90": 9,
+          "regret_max": 32
+        },
+        "15-30": {
+          "turns": 381,
+          "regret_mean": 2.6404199475065617,
+          "regret_p90": 9,
+          "regret_max": 37
+        },
+        "7-14": {
+          "turns": 197,
+          "regret_mean": 3.050761421319797,
+          "regret_p90": 11,
+          "regret_max": 24
+        },
+        "1-6": {
+          "turns": 212,
+          "regret_mean": 3.4764150943396226,
+          "regret_p90": 12,
+          "regret_max": 30
+        },
+        "0": {
+          "turns": 280,
+          "regret_mean": 2.7071428571428573,
+          "regret_p90": 9,
+          "regret_max": 34
+        }
+      }
+    },
+    "W": {
+      "turns": 1052,
+      "max_score_mean": 39.950570342205324,
+      "chosen_score_mean": 37.57509505703422,
+      "regret_mean": 2.3754752851711025,
+      "regret_median": 0.0,
+      "regret_gt0": 374,
+      "regret_ge5": 196,
+      "regret_ge15": 34,
+      "available_50plus": 250,
+      "missed_50plus": 10,
+      "phases": {
+        "31+": {
+          "turns": 574,
+          "regret_mean": 2.181184668989547,
+          "regret_p90": 7,
+          "regret_max": 32
+        },
+        "15-30": {
+          "turns": 166,
+          "regret_mean": 2.4397590361445785,
+          "regret_p90": 8,
+          "regret_max": 25
+        },
+        "7-14": {
+          "turns": 88,
+          "regret_mean": 2.7386363636363638,
+          "regret_p90": 10,
+          "regret_max": 24
+        },
+        "1-6": {
+          "turns": 95,
+          "regret_mean": 3.3157894736842106,
+          "regret_p90": 12,
+          "regret_max": 27
+        },
+        "0": {
+          "turns": 129,
+          "regret_mean": 2.2170542635658914,
+          "regret_p90": 7,
+          "regret_max": 28
+        }
+      }
+    },
+    "L": {
+      "turns": 1349,
+      "max_score_mean": 34.14455151964418,
+      "chosen_score_mean": 31.114899925871015,
+      "regret_mean": 3.029651593773165,
+      "regret_median": 0,
+      "regret_gt0": 627,
+      "regret_ge5": 327,
+      "regret_ge15": 58,
+      "available_50plus": 178,
+      "missed_50plus": 8,
+      "phases": {
+        "31+": {
+          "turns": 757,
+          "regret_mean": 2.9484808454425364,
+          "regret_p90": 10,
+          "regret_max": 31
+        },
+        "15-30": {
+          "turns": 215,
+          "regret_mean": 2.7953488372093025,
+          "regret_p90": 9,
+          "regret_max": 37
+        },
+        "7-14": {
+          "turns": 109,
+          "regret_mean": 3.302752293577982,
+          "regret_p90": 11,
+          "regret_max": 17
+        },
+        "1-6": {
+          "turns": 117,
+          "regret_mean": 3.606837606837607,
+          "regret_p90": 11,
+          "regret_max": 30
+        },
+        "0": {
+          "turns": 151,
+          "regret_mean": 3.1258278145695364,
+          "regret_p90": 10,
+          "regret_max": 34
+        }
+      }
+    }
+  },
+  "low_max_score_turns": {
+    "definition": "Search play turns with native max_play_score <= 20 and bag_count_before >= 7",
+    "turns": 170,
+    "low_turns_in_wins": 69,
+    "low_turns_in_losses": 101,
+    "games_with_low_turn": 109,
+    "games_with_low_turn_in_wins": 46,
+    "games_with_low_turn_in_losses": 63
+  },
+  "elapsed_seconds": 13.551
+}

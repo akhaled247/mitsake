@@ -1,0 +1,114 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1475",
+  "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+  "risk_tier": 2,
+  "hypothesis": "Bagless-horizon common-depth endgame search on the champion 6x4 depth-1 equity court improves match points vs the unchanged champion on Macondo go auto",
+  "expected_mechanism": "At bag-empty positions with 7-14 total rack tiles, rank six equity plays plus pass and run bounded common-depth alpha-beta with greedy leaf completion within the remaining 2,000 ms decision budget, returning the last fully completed common-horizon action",
+  "competing_explanations": [
+    "Endgame horizon search at 2 s depths 1-4 is weaker than depth-1 6x4 rollouts plus exact <=6 endgame",
+    "Deepening shallow depth-1 tactical plies with greedy leaves distorts strategic endgame choices",
+    "True effect is small and 60-cluster panel lacks power to exclude it"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults and frozen engine; same fresh seeds/clocks/opponent; candidate differs only by bagless_horizon_endgame=True with one worker",
+  "acceptance_criterion": "Single-stage gate: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta > 0; ~80% power only for large true effects near +0.10 MP",
+  "stopping_rule": "Fixed 60 clusters / 120 games per arm; no interim outcome inspection",
+  "budget": "2,000 ms actor clocks, 20 ms reserve, four workers each, 2,100 ms audit ceiling; candidate uses near-full 2 s on eligible bagless decisions",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1475 champion-court scoping and preflight passed focused checks, full baseline-exception suite, and outcome-blind local clock/action feasibility.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "pytest tests/test_m808_bagless_horizon_agent.py; pytest tests/test_bench_external.py -k bagless; excluded-import full pytest; python mitsake/scripts/m1475_bagless_horizon_preflight.py",
+        "artifact": "mitsake/tests/test_m808_bagless_horizon_agent.py; ai-vault-scrabble/AI_Vault/experiments/M1475_development_preflight.json; .tools/foundation-51e5c7cd/m1475-engine-full.xml",
+        "result": "13 + 4 focused tests passed; full excluded-import pytest 36 failed / 1991 passed / 10 skipped with all 36 documented baseline failures and no new failures; preflight 60 fresh states, 37/60 changed, candidate max 1985.184 ms zero >2000, depths 1-6, zero fallbacks, all legal",
+        "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "Both M1475 120-game main arms and smoke arms passed independent blind audits and source-freeze verification with zero decisions over the 2,100 ms ceiling.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1475_panel_tools.py freeze/verify/audit smoke/main; run main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1475_source_freeze.json; M1475_smoke_*_audit.json; M1475_main_*_audit.json",
+        "result": "freeze 207 files sha256 94722674... verified; all four audits integrity_pass; Search max 1992.447 ms control / 1988.053 ms candidate zero >2000; Macondo max 2006.717/2014.555 ms zero >2100; candidate game-total Search 2616.1 ms vs control 1002.2 ms",
+        "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1475 gate failed with a negative MP point estimate; bagless-horizon endgame route is closed on these seeds with no adoption or default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1475_panel_tools.py analyze; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1475_summary.json; M1475_results.md",
+        "result": "control 48-0-72 vs candidate 44-0-76; paired MP delta -0.0333 (95% CI [-0.0833,+0.0167]); spread delta +0.192 ([-8.650,+7.992]); endgame_gate_passed=false; adoption_authorized=false; 71/120 sequences differed",
+        "revision": "M1475-freeze-94722674d035802713502839888e95e4b1e0786e4e2fcffb102eb25b37016265",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1475.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Allowing bagless horizon on incompatible/deadline-free courts or ignoring the remaining decision budget would risk clock overruns/config drift.",
+      "mutant_or_defect_application": "Champion guard tests reject wrong deadline/reserve and earlier tests reject old near-miss court; dispatch test asserts budget <=1980 ms; preflight measures all 60 candidate walls.",
+      "observed_failure": "Wrong config raises ValueError; budget forwarding would fail assert if full 2500/6000 ms used; observed preflight max 1985.184 ms, zero >2100 ms.",
+      "reproduced": true
+    },
+    {
+      "id": "TD2",
+      "incorrect_implementation": "Treating a small/non-significant sample as candidate advance or ignoring action-difference/clock evidence.",
+      "mutant_or_defect_application": "Preregistered gate requires MP delta >= +0.03, CI lower >0, spread >0; observed negative MP and CI crossing zero.",
+      "observed_failure": "endgame_gate_passed=false; no adoption/default change; main seeds consumed.",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "a54dd391",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [
+    {
+      "change": "mitsake/tests/test_m808_bagless_horizon_agent.py: added champion-court guard and deadline-budget test",
+      "justification": "The M1475 scoping change allowed a new champion-court configuration in SearchAgent; the added regression test verifies guard acceptance/rejection and remaining-decision-budget forwarding without weakening existing old-court tests."
+    }
+  ],
+  "review": {
+    "type": "independent",
+    "packet": "M1475 preregistration, engine scoping diff, focused/full tests, preflight, freeze, smoke/main audits, and summary",
+    "findings": [
+      "Implementation scoping and audit/clock integrity were clean; 71/120 game sequences changed, so the mechanism was active, yet candidate scored lower MP (-0.0333) with CI crossing zero and spent more search time. No strength or adoption claim."
+    ],
+    "reproduced_findings": []
+  },
+  "adversarial_testing": [
+    {
+      "attempt": "Check whether failure could be attributed to an inactive candidate or clock/config artifact",
+      "scope": "Action differences, per-decision clocks, preflight depth/fallback distribution, audits",
+      "result": "Candidate changed 71/120 game sequences and completed depths 1-6 in preflight with zero fallback and zero clock overruns; failure is not an inactivity or integrity artifact.",
+      "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1475_development_preflight.json; M1475_summary.json; M1475_main_*_audit.json"
+    }
+  ],
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.03333333333333333,
+    "ci_low": -0.08333333333333333,
+    "ci_high": 0.016666666666666666,
+    "independent_validation_seeds": "20304395-20304454",
+    "preregistered": true,
+    "stopping_rule": "fixed 60 clusters / 120 games per arm; no interim outcomes",
+    "outcome": "rejected",
+    "confirmatory_validation": true
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1475_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

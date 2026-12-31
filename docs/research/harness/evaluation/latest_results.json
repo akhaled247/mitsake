@@ -5,7 +5,12 @@
     {
       "name": "unit_tests",
       "ok": true,
-      "detail": "68 tests; 33.72s"
+      "detail": "132 tests; 45.75s"
+    },
+    {
+      "name": "autonomy_first_eval",
+      "ok": true,
+      "detail": "8/8 cases; bootstrap 42.7% smaller; skills 57.9% smaller"
     },
     {
       "name": "search_paired_sampling",
@@ -18,15 +23,14 @@
           "M1468"
         ],
         "returned_experiments": [
-          "M1240",
           "M1284",
           "M1466",
+          "M1467",
           "M1468",
-          "M372",
-          "M975"
+          "M372"
         ],
-        "ms": 8.15,
-        "output_chars": 2903
+        "ms": 7.29,
+        "output_chars": 2813
       }
     },
     {
@@ -44,7 +48,7 @@
           "M1451",
           "M1460"
         ],
-        "ms": 4.45,
+        "ms": 3.47,
         "output_chars": 2725
       }
     },
@@ -60,10 +64,11 @@
         "returned_experiments": [
           "M1211",
           "M1472",
-          "M743"
+          "M1473",
+          "M1474"
         ],
-        "ms": 2.65,
-        "output_chars": 2633
+        "ms": 2.71,
+        "output_chars": 2649
       }
     },
     {
@@ -74,13 +79,13 @@
         "artifacts": 7,
         "seeds": 2,
         "related": [
-          "M1471",
-          "M1469",
-          "M1451",
-          "M1460",
-          "M1463"
+          "M1466",
+          "M1467",
+          "M1465",
+          "M1475",
+          "M1471"
         ],
-        "output_chars": 2199
+        "output_chars": 2682
       }
     },
     {
@@ -163,16 +168,16 @@
       "detail": {
         "errors": [],
         "active_doc_sizes": {
-          "TASK.md": 3526,
-          "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 2331,
-          "AGENTS.md": 11975,
-          "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": 4894
+          "TASK.md": 7169,
+          "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 2363,
+          "AGENTS.md": 8670,
+          "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": 2387
         },
-        "combined_task_current_bytes": 5857,
+        "combined_task_current_bytes": 9532,
         "active_skills": 36,
         "archived_skill_roots": 10,
         "archive_entries": 128,
-        "untrusted_scanned": 21,
+        "untrusted_scanned": 39,
         "untrusted_findings": 0
       }
     }
@@ -183,58 +188,266 @@
         "suite": "docs/research/tools/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 26,
-        "unittest_seconds": 4.402,
-        "wall_seconds": 4.762,
-        "tail": "----------------------------------------------------------------------\nRan 26 tests in 4.402s\n\nOK"
+        "tests": 64,
+        "unittest_seconds": 10.102,
+        "wall_seconds": 10.678,
+        "tail": "----------------------------------------------------------------------\nRan 64 tests in 10.102s\n\nOK"
       },
       {
         "suite": "docs/research/discovery/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 15,
-        "unittest_seconds": 0.425,
-        "wall_seconds": 0.717,
-        "tail": "----------------------------------------------------------------------\nRan 15 tests in 0.425s\n\nOK"
+        "tests": 37,
+        "unittest_seconds": 0.83,
+        "wall_seconds": 1.125,
+        "tail": "----------------------------------------------------------------------\nRan 37 tests in 0.830s\n\nOK"
       },
       {
         "suite": "docs/research/foundation/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 12,
-        "unittest_seconds": 3.671,
-        "wall_seconds": 4.002,
-        "tail": "----------------------------------------------------------------------\nRan 12 tests in 3.671s\n\nOK"
+        "tests": 13,
+        "unittest_seconds": 4.251,
+        "wall_seconds": 4.567,
+        "tail": "----------------------------------------------------------------------\nRan 13 tests in 4.251s\n\nOK"
       },
       {
         "suite": "docs/research/context_hygiene/tests",
         "ok": true,
         "returncode": 0,
         "tests": 6,
-        "unittest_seconds": 0.578,
-        "wall_seconds": 0.868,
-        "tail": "----------------------------------------------------------------------\nRan 6 tests in 0.578s\n\nOK"
+        "unittest_seconds": 0.499,
+        "wall_seconds": 0.738,
+        "tail": "----------------------------------------------------------------------\nRan 6 tests in 0.499s\n\nOK"
       },
       {
         "suite": "docs/research/workflow/tests",
         "ok": true,
         "returncode": 0,
-        "tests": 9,
-        "unittest_seconds": 23.071,
-        "wall_seconds": 23.373,
-        "tail": "----------------------------------------------------------------------\nRan 9 tests in 23.071s\n\nOK"
+        "tests": 12,
+        "unittest_seconds": 28.362,
+        "wall_seconds": 28.643,
+        "tail": "----------------------------------------------------------------------\nRan 12 tests in 28.362s\n\nOK"
       }
     ],
+    "autonomy_first": {
+      "schema": "mitsake-autonomy-first-eval/v1",
+      "base_ref": "90426b9c",
+      "cases_total": 8,
+      "cases_passed": 8,
+      "cases": [
+        {
+          "case": "informal_exploration_capture",
+          "intent": "Exploration needs one capture call; date/schema/claim scope/provenance/artifact hashes are automated.",
+          "passed": true,
+          "detail": {
+            "exit": 0,
+            "auto_provenance_fields": [
+              "artifact_metadata",
+              "branch",
+              "captured_at",
+              "dirty",
+              "dirty_count",
+              "environment",
+              "generated_by",
+              "revision",
+              "revision_short"
+            ],
+            "artifact_hash_captured": true,
+            "error": ""
+          }
+        },
+        {
+          "case": "mechanism_reconsideration_capture",
+          "intent": "A previously failed mechanism can be recombined with a recorded material difference without confirmation prereqs.",
+          "passed": true,
+          "detail": {
+            "exit": 0,
+            "material_differences": "Different representation and complementary activation.",
+            "error": ""
+          }
+        },
+        {
+          "case": "stage_bypass_rejected",
+          "intent": "Exploration labels cannot launder official seeds or confirmation claims.",
+          "passed": true,
+          "detail": {
+            "exit": 2,
+            "error": "{\"ok\": false, \"error\": \"record validation failed: stage misclassification/bypass: official seed_block requires confirmation/promotion stage\"}",
+            "file_created": false
+          }
+        },
+        {
+          "case": "seed_lifecycle_automation",
+          "intent": "Seed reservation/retirement/consumption is deterministic, audited, and rejects overlap/reuse.",
+          "passed": true,
+          "detail": {
+            "reserve_start": 20300021,
+            "invoke_exit": 0,
+            "consume_exit": 0,
+            "overlap_rejected": true,
+            "final_status": "CONSUMED"
+          }
+        },
+        {
+          "case": "support_discoverability",
+          "intent": "Support operations and compact state are immediately discoverable without reading long manuals.",
+          "passed": true,
+          "detail": {
+            "manifest_operations": 32,
+            "checked_paths": 17,
+            "manifest_errors": [],
+            "brief_chars": 3317
+          }
+        },
+        {
+          "case": "historical_evidence_bounded",
+          "intent": "Historical evidence is available in compact cards/reconsideration form instead of full archives.",
+          "passed": true,
+          "detail": {
+            "M1474_card_chars": 1907,
+            "M1474_reconsider_chars": 2142,
+            "reconsider_mentions_material": true
+          }
+        },
+        {
+          "case": "confirmation_contamination_rejected",
+          "intent": "Strict confirmations remain valid and overlapping development/validation seeds are rejected.",
+          "passed": true,
+          "detail": {
+            "valid_strict_record": true,
+            "overlap_errors": [
+              "confirmatory evidence contamination: independent_validation_seeds overlap development_seeds ([900110, 900111, 900112, 900113, 900114, 900115, 900116, 900117]...)"
+            ]
+          }
+        },
+        {
+          "case": "instruction_surface_reduction",
+          "intent": "Always-read bootstrap and overlapping project skills are smaller; the mandate and bootstrap contain the new model.",
+          "passed": true,
+          "detail": {
+            "bootstrap_reduction_pct": 42.7,
+            "bootstrap_delta_bytes": -19064,
+            "skills_reduction_pct": 57.9,
+            "skills_delta_bytes": -42855
+          }
+        }
+      ],
+      "instruction_metrics": {
+        "base_ref": "90426b9c",
+        "bootstrap_before_bytes": 44658,
+        "bootstrap_after_bytes": 25594,
+        "bootstrap_delta_bytes": -19064,
+        "bootstrap_reduction_pct": 42.7,
+        "skills_before_bytes": 74004,
+        "skills_after_bytes": 31149,
+        "skills_delta_bytes": -42855,
+        "skills_reduction_pct": 57.9,
+        "total_delta_bytes": -61919,
+        "approx_tokens_saved_chars_div4": 15479.8,
+        "files": [
+          {
+            "path": "AGENTS.md",
+            "before_bytes": 14770,
+            "after_bytes": 8670,
+            "delta_bytes": -6100,
+            "group": "bootstrap"
+          },
+          {
+            "path": "TASK.md",
+            "before_bytes": 12707,
+            "after_bytes": 7169,
+            "delta_bytes": -5538,
+            "group": "bootstrap"
+          },
+          {
+            "path": "CONSTRAINTS.md",
+            "before_bytes": 5955,
+            "after_bytes": 5005,
+            "delta_bytes": -950,
+            "group": "bootstrap"
+          },
+          {
+            "path": "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md",
+            "before_bytes": 6332,
+            "after_bytes": 2363,
+            "delta_bytes": -3969,
+            "group": "bootstrap"
+          },
+          {
+            "path": "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md",
+            "before_bytes": 4894,
+            "after_bytes": 2387,
+            "delta_bytes": -2507,
+            "group": "bootstrap"
+          },
+          {
+            "path": ".opencode/skills/scrabble-autonomous-research/SKILL.md",
+            "before_bytes": 21467,
+            "after_bytes": 5327,
+            "delta_bytes": -16140,
+            "group": "skills"
+          },
+          {
+            "path": ".opencode/skills/scrabble-autoresearch/SKILL.md",
+            "before_bytes": 6766,
+            "after_bytes": 1653,
+            "delta_bytes": -5113,
+            "group": "skills"
+          },
+          {
+            "path": ".opencode/skills/deepseek-research-reliability/SKILL.md",
+            "before_bytes": 21326,
+            "after_bytes": 6973,
+            "delta_bytes": -14353,
+            "group": "skills"
+          },
+          {
+            "path": ".opencode/skills/interdisciplinary-algorithm-discovery/SKILL.md",
+            "before_bytes": 9991,
+            "after_bytes": 4881,
+            "delta_bytes": -5110,
+            "group": "skills"
+          },
+          {
+            "path": ".opencode/skills/search-diagnostics/SKILL.md",
+            "before_bytes": 5149,
+            "after_bytes": 2396,
+            "delta_bytes": -2753,
+            "group": "skills"
+          },
+          {
+            "path": ".opencode/skills/research-to-implementation/SKILL.md",
+            "before_bytes": 4927,
+            "after_bytes": 5079,
+            "delta_bytes": 152,
+            "group": "skills"
+          },
+          {
+            "path": ".opencode/skills/match-experiment/SKILL.md",
+            "before_bytes": 4378,
+            "after_bytes": 4840,
+            "delta_bytes": 462,
+            "group": "skills"
+          }
+        ]
+      },
+      "notes": [
+        "Deterministic fixtures, not a claim of increased competitive playing strength or provider-allowance savings.",
+        "No real official seeds were reserved/transitioned; seed lifecycle was exercised on an isolated fixture ledger.",
+        "Existing strict confirmation/promotion and context/seed/restricted-asset boundaries remain enforced."
+      ]
+    },
     "evidence": {
-      "index_bytes": 30359552,
+      "index_bytes": 30601216,
       "ledger_query_chars": 799,
-      "ledger_file_bytes": 647616,
-      "related_M1468_chars": 2199,
-      "related_raw_files_bytes": 38630,
+      "ledger_file_bytes": 651168,
+      "related_M1468_chars": 2682,
+      "related_raw_files_bytes": 66531,
       "search_output_chars": {
-        "paired sampling": 2903,
+        "paired sampling": 2813,
         "opponent-leave utility": 2725,
-        "Pareto score leave exposure": 2633
+        "Pareto score leave exposure": 2649
       }
     },
     "position_lab": {
@@ -285,10 +498,10 @@
       "archived_skill_roots": 10,
       "archive_entries": 128,
       "active_doc_sizes": {
-        "TASK.md": 3526,
-        "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 2331,
-        "AGENTS.md": 11975,
-        "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": 4894
+        "TASK.md": 7169,
+        "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": 2363,
+        "AGENTS.md": 8670,
+        "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": 2387
       }
     }
   }

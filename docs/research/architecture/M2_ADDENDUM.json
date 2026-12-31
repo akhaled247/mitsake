@@ -1,0 +1,15 @@
+{
+  "schema": "mitsake-m2-addendum/v1",
+  "baseline": "classical-feature ridge margin predictor (alpha=10, bias unpenalized, train-fit)",
+  "weights": [
+    -12.415544005294786,
+    8.169825813332773,
+    26.215020584742575,
+    10.93856588553758
+  ],
+  "test_mae": 70.06542764868067,
+  "test_rmse": 95.76189797334753,
+  "test_ndcg5": 0.7286929294453007,
+  "test_top1": 0.19510135135135134,
+  "note": "Descriptive only: preregistered gate comparison used the SPSA ranking score whose raw scale is not a margin prediction (MAE ~71 for all ranking baselines incl train-mean). This addendum supplies the meaningful margin-scale classical baseline post hoc; it does not change the preregistered gate verdict (NDCG/top1/latency_batch1 fail regardless)."
+}

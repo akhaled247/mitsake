@@ -1,0 +1,30 @@
+{
+  "schema": "mitsake-value106-model-freeze/v1",
+  "experiment": "VALUE106",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "frozen": true,
+  "weights_file": "docs/research/discovery/VALUE106_GROSS_WEIGHTS_2026-12-28.json",
+  "weights_sha256": "690778671759262bca07a6ef6ba80c013f573ea8304c0b06e86c3315eda8ee66",
+  "ridge_alpha": 10.0,
+  "seed_bands": {
+    "train_start": 1270000001,
+    "train_last": 1270000300,
+    "train_games": 300,
+    "calib_start": 1270100001,
+    "calib_games": 120,
+    "root_start": 1270200001,
+    "root_max": 1270200240,
+    "roots": 80,
+    "selection_start": 1270300001,
+    "selection_worlds": 12,
+    "eval_start": 1270400001,
+    "eval_worlds": 16,
+    "agent_start": 1270500001,
+    "bootstrap_seed": 1270600001
+  },
+  "training": {
+    "rows": 4993,
+    "decisions_logged": 4688,
+    "randomized_decisions": 2554
+  }
+}

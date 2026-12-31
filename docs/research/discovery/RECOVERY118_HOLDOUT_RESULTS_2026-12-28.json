@@ -1,0 +1,5224 @@
+{
+  "schema": "mitsake-recovery118-results/v1",
+  "experiment": "RECOVERY-118",
+  "status": "failed",
+  "policy_evaluated": true,
+  "gates": {
+    "forced_reduction_ge_10pct": false,
+    "transfer_f_gt_1": true,
+    "spread_gt_static_control": false,
+    "spread_gt_native": true,
+    "paired_spread_ci_lower_gt_0": false,
+    "all_roots_complete": true
+  },
+  "holdout_roots": 60,
+  "root_seed_min": 1346984006,
+  "root_seed_max": 1346984665,
+  "transfer": {
+    "states": 120,
+    "games": 40,
+    "mse_mechanistic": 0.1185763888888889,
+    "mse_static": 0.2,
+    "mae_mechanistic": 0.18819444444444447,
+    "mae_static": 0.18333333333333332,
+    "transfer_f": 1.6866764275256223,
+    "gate_transfer_f_gt_1": true
+  },
+  "candidate_forced": 0.15833333333333333,
+  "control_forced": 0.15833333333333333,
+  "native_forced": 0.17395833333333333,
+  "forced_reduction": 0.0,
+  "candidate_no_exit": 0.0,
+  "control_no_exit": 0.0,
+  "native_no_exit": 0.0,
+  "candidate_short_mean": 681.7498263888889,
+  "control_short_mean": 681.7498263888889,
+  "native_short_mean": 604.0456597222222,
+  "eval_spread_candidate": -13.76875,
+  "eval_spread_control": -13.76875,
+  "eval_spread_native": -17.61875,
+  "spread_candidate_minus_native": 3.85,
+  "spread_candidate_minus_native_ci95": [
+    -0.5136197916666666,
+    8.422968749999995
+  ],
+  "spread_candidate_minus_control": 0.0,
+  "eval_mp_candidate": 0.44114583333333335,
+  "eval_mp_control": 0.44114583333333335,
+  "eval_mp_native": 0.40572916666666664,
+  "sel_noexit_candidate_mean": 0.0,
+  "sel_noexit_control_mean": 0.0,
+  "root_short_count_mean": 405.56666666666666,
+  "root_shared_share_mean": 0.6678386107012797,
+  "switches_vs_native": 24,
+  "switches_vs_control": 0,
+  "leave_bands": {
+    "low_lt0": {
+      "roots": 16,
+      "candidate_forced": 0.140625,
+      "control_forced": 0.140625,
+      "candidate_spread": -39.78125,
+      "control_spread": -39.78125,
+      "native_spread": -39.0078125
+    },
+    "mid_0_15": {
+      "roots": 43,
+      "candidate_forced": 0.1686046511627907,
+      "control_forced": 0.1686046511627907,
+      "candidate_spread": -5.911337209302325,
+      "control_spread": -5.911337209302325,
+      "native_spread": -11.571220930232558
+    },
+    "high_ge15": {
+      "roots": 1,
+      "candidate_forced": 0.0,
+      "control_forced": 0.0,
+      "candidate_spread": 64.5625,
+      "control_spread": 64.5625,
+      "native_spread": 64.5625
+    }
+  },
+  "select_ms_mean": 8367.968271672726,
+  "select_ms_max": 18836.54040005058,
+  "rows": [
+    {
+      "root_index": 0,
+      "game_seed": 1346984006,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 67,
+      "actor_margin": -32,
+      "initial_leave_value": -0.2999999999999998,
+      "root_short_count": 323,
+      "root_shared_share": 0.6470588235294118,
+      "support_scores": [
+        59,
+        67,
+        56,
+        50,
+        47,
+        46
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        0,
+        127,
+        28,
+        10,
+        114,
+        114
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 29.1875,
+        "mp": 0.6875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 586.4583333333334
+      },
+      "ctrl": {
+        "spread": 29.1875,
+        "mp": 0.6875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 586.4583333333334
+      },
+      "nat": {
+        "spread": -8.0625,
+        "mp": 0.5,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 280.3958333333333
+      },
+      "spread_candidate_minus_native": 37.25,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 7149.294199887663
+    },
+    {
+      "root_index": 1,
+      "game_seed": 1346984016,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 65,
+      "actor_margin": -13,
+      "initial_leave_value": 4.500000000000001,
+      "root_short_count": 225,
+      "root_shared_share": 0.5733333333333334,
+      "support_scores": [
+        26,
+        24,
+        20,
+        22,
+        28,
+        9
+      ],
+      "eligible": [
+        0,
+        4
+      ],
+      "kept_short": [
+        1,
+        1,
+        1,
+        7,
+        0,
+        103
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 24.25,
+        "mp": 0.5,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 623.8125
+      },
+      "ctrl": {
+        "spread": 24.25,
+        "mp": 0.5,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 623.8125
+      },
+      "nat": {
+        "spread": 24.25,
+        "mp": 0.5,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 623.8125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 7047.762400005013
+    },
+    {
+      "root_index": 2,
+      "game_seed": 1346984017,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 51,
+      "actor_margin": 76,
+      "initial_leave_value": 5.1000000000000005,
+      "root_short_count": 623,
+      "root_shared_share": 0.49919743178170145,
+      "support_scores": [
+        23,
+        18,
+        27,
+        44,
+        16,
+        14
+      ],
+      "eligible": [
+        0,
+        2,
+        3
+      ],
+      "kept_short": [
+        206,
+        331,
+        98,
+        0,
+        331,
+        331
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 75.6875,
+        "mp": 0.875,
+        "forced": 0.3125,
+        "no_exit": 0.0,
+        "short_mean": 711.5625
+      },
+      "ctrl": {
+        "spread": 75.6875,
+        "mp": 0.875,
+        "forced": 0.3125,
+        "no_exit": 0.0,
+        "short_mean": 711.5625
+      },
+      "nat": {
+        "spread": 105.875,
+        "mp": 0.875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 573.875
+      },
+      "spread_candidate_minus_native": -30.1875,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 13574.209299869835
+    },
+    {
+      "root_index": 3,
+      "game_seed": 1346984031,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 52,
+      "actor_margin": 17,
+      "initial_leave_value": 4.9,
+      "root_short_count": 289,
+      "root_shared_share": 0.5986159169550173,
+      "support_scores": [
+        20,
+        34,
+        28,
+        24,
+        35,
+        35
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        106,
+        4,
+        4,
+        28,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 32.1875,
+        "mp": 0.53125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 546.9791666666666
+      },
+      "ctrl": {
+        "spread": 32.1875,
+        "mp": 0.53125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 546.9791666666666
+      },
+      "nat": {
+        "spread": -15.4375,
+        "mp": 0.4375,
+        "forced": 0.5625,
+        "no_exit": 0.0,
+        "short_mean": 422.6875
+      },
+      "spread_candidate_minus_native": 47.625,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 12934.132599737495
+    },
+    {
+      "root_index": 4,
+      "game_seed": 1346984041,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 34,
+      "actor_margin": -7,
+      "initial_leave_value": 3.8,
+      "root_short_count": 434,
+      "root_shared_share": 0.45852534562211983,
+      "support_scores": [
+        12,
+        10,
+        10,
+        26,
+        14,
+        14
+      ],
+      "eligible": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        189,
+        189,
+        189,
+        0,
+        170,
+        170
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 39.3125,
+        "mp": 0.8125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 588.1875
+      },
+      "ctrl": {
+        "spread": 39.3125,
+        "mp": 0.8125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 588.1875
+      },
+      "nat": {
+        "spread": 6.1875,
+        "mp": 0.4375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 375.0416666666667
+      },
+      "spread_candidate_minus_native": 33.125,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 8530.344400089234
+    },
+    {
+      "root_index": 5,
+      "game_seed": 1346984067,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 32,
+      "actor_margin": 45,
+      "initial_leave_value": 1.7999999999999998,
+      "root_short_count": 455,
+      "root_shared_share": 0.8967032967032967,
+      "support_scores": [
+        36,
+        36,
+        32,
+        30,
+        28,
+        30
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        0,
+        15,
+        7,
+        11,
+        142,
+        7
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 71.5,
+        "mp": 0.875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 776.7916666666666
+      },
+      "ctrl": {
+        "spread": 71.5,
+        "mp": 0.875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 776.7916666666666
+      },
+      "nat": {
+        "spread": 71.5,
+        "mp": 0.875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 776.7916666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5220.74030013755
+    },
+    {
+      "root_index": 6,
+      "game_seed": 1346984076,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 74,
+      "actor_margin": -18,
+      "initial_leave_value": -5.7,
+      "root_short_count": 217,
+      "root_shared_share": 0.6543778801843319,
+      "support_scores": [
+        24,
+        29,
+        24,
+        22,
+        27,
+        27
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_short": [
+        20,
+        66,
+        132,
+        20,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -30.125,
+        "mp": 0.40625,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 589.0833333333334
+      },
+      "ctrl": {
+        "spread": -30.125,
+        "mp": 0.40625,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 589.0833333333334
+      },
+      "nat": {
+        "spread": -30.125,
+        "mp": 0.40625,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 589.0833333333334
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 9382.699999958277
+    },
+    {
+      "root_index": 7,
+      "game_seed": 1346984080,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 59,
+      "actor_margin": -105,
+      "initial_leave_value": 5.0,
+      "root_short_count": 220,
+      "root_shared_share": 0.6954545454545454,
+      "support_scores": [
+        11,
+        16,
+        13,
+        21,
+        16,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        169,
+        188,
+        52,
+        34,
+        0,
+        122
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -80.625,
+        "mp": 0.125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 735.9583333333334
+      },
+      "ctrl": {
+        "spread": -80.625,
+        "mp": 0.125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 735.9583333333334
+      },
+      "nat": {
+        "spread": -104.625,
+        "mp": 0.0625,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 528.1458333333334
+      },
+      "spread_candidate_minus_native": 24.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 8340.883099939674
+    },
+    {
+      "root_index": 8,
+      "game_seed": 1346984082,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 57,
+      "actor_margin": -12,
+      "initial_leave_value": 1.3999999999999995,
+      "root_short_count": 323,
+      "root_shared_share": 0.5820433436532507,
+      "support_scores": [
+        19,
+        19,
+        21,
+        19,
+        19,
+        21
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        17,
+        17,
+        6,
+        113,
+        20,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -34.8125,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 736.2083333333334
+      },
+      "ctrl": {
+        "spread": -34.8125,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 736.2083333333334
+      },
+      "nat": {
+        "spread": -31.8125,
+        "mp": 0.25,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 679.6666666666666
+      },
+      "spread_candidate_minus_native": -3.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 18836.54040005058
+    },
+    {
+      "root_index": 9,
+      "game_seed": 1346984083,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 48,
+      "actor_margin": 13,
+      "initial_leave_value": 3.1999999999999993,
+      "root_short_count": 163,
+      "root_shared_share": 0.6257668711656442,
+      "support_scores": [
+        31,
+        22,
+        25,
+        41,
+        31,
+        37
+      ],
+      "eligible": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        83,
+        83,
+        88,
+        0,
+        59,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 49.9375,
+        "mp": 0.875,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 243.5
+      },
+      "ctrl": {
+        "spread": 49.9375,
+        "mp": 0.875,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 243.5
+      },
+      "nat": {
+        "spread": 49.9375,
+        "mp": 0.875,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 243.5
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4527.191900182515
+    },
+    {
+      "root_index": 10,
+      "game_seed": 1346984093,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 34,
+      "actor_margin": -88,
+      "initial_leave_value": 3.7,
+      "root_short_count": 117,
+      "root_shared_share": 0.5641025641025641,
+      "support_scores": [
+        21,
+        24,
+        6,
+        6,
+        22,
+        16
+      ],
+      "eligible": [
+        0,
+        1,
+        4
+      ],
+      "kept_short": [
+        0,
+        11,
+        91,
+        91,
+        14,
+        17
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -100.75,
+        "mp": 0.0,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 199.0
+      },
+      "ctrl": {
+        "spread": -100.75,
+        "mp": 0.0,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 199.0
+      },
+      "nat": {
+        "spread": -100.75,
+        "mp": 0.0,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 199.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2438.144000247121
+    },
+    {
+      "root_index": 11,
+      "game_seed": 1346984102,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 20,
+      "actor_margin": 139,
+      "initial_leave_value": 4.0,
+      "root_short_count": 170,
+      "root_shared_share": 0.6647058823529411,
+      "support_scores": [
+        41,
+        32,
+        32,
+        43,
+        24,
+        32
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_short": [
+        29,
+        44,
+        75,
+        0,
+        46,
+        24
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 167.8125,
+        "mp": 1.0,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 331.125
+      },
+      "ctrl": {
+        "spread": 167.8125,
+        "mp": 1.0,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 331.125
+      },
+      "nat": {
+        "spread": 167.8125,
+        "mp": 1.0,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 331.125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2089.7858003154397
+    },
+    {
+      "root_index": 12,
+      "game_seed": 1346984109,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 78,
+      "actor_margin": -28,
+      "initial_leave_value": 1.8000000000000003,
+      "root_short_count": 34,
+      "root_shared_share": 0.6176470588235294,
+      "support_scores": [
+        19,
+        19,
+        18,
+        11,
+        14,
+        23
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_short": [
+        3,
+        1,
+        4,
+        12,
+        15,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -86.75,
+        "mp": 0.1875,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 223.02083333333334
+      },
+      "ctrl": {
+        "spread": -86.75,
+        "mp": 0.1875,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 223.02083333333334
+      },
+      "nat": {
+        "spread": -86.75,
+        "mp": 0.1875,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 223.02083333333334
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6298.306699842215
+    },
+    {
+      "root_index": 13,
+      "game_seed": 1346984128,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 64,
+      "actor_margin": -43,
+      "initial_leave_value": -4.7,
+      "root_short_count": 125,
+      "root_shared_share": 0.72,
+      "support_scores": [
+        46,
+        50,
+        50,
+        52,
+        48,
+        52
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        105,
+        10,
+        63,
+        0,
+        34,
+        21
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -0.375,
+        "mp": 0.625,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 648.8958333333334
+      },
+      "ctrl": {
+        "spread": -0.375,
+        "mp": 0.625,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 648.8958333333334
+      },
+      "nat": {
+        "spread": -12.6875,
+        "mp": 0.4375,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 581.625
+      },
+      "spread_candidate_minus_native": 12.3125,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 18115.016700234264
+    },
+    {
+      "root_index": 14,
+      "game_seed": 1346984168,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 58,
+      "actor_margin": -12,
+      "initial_leave_value": 4.4,
+      "root_short_count": 194,
+      "root_shared_share": 0.5567010309278351,
+      "support_scores": [
+        15,
+        14,
+        33,
+        9,
+        9,
+        23
+      ],
+      "eligible": [
+        0,
+        2,
+        5
+      ],
+      "kept_short": [
+        59,
+        163,
+        0,
+        59,
+        59,
+        22
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -14.1875,
+        "mp": 0.5,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 336.375
+      },
+      "ctrl": {
+        "spread": -14.1875,
+        "mp": 0.5,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 336.375
+      },
+      "nat": {
+        "spread": -14.1875,
+        "mp": 0.5,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 336.375
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5330.89239988476
+    },
+    {
+      "root_index": 15,
+      "game_seed": 1346984171,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 49,
+      "actor_margin": -63,
+      "initial_leave_value": 2.5,
+      "root_short_count": 228,
+      "root_shared_share": 0.6929824561403509,
+      "support_scores": [
+        24,
+        24,
+        16,
+        18,
+        19,
+        18
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        11,
+        0,
+        118,
+        8,
+        22,
+        82
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -31.5625,
+        "mp": 0.3125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 553.5416666666666
+      },
+      "ctrl": {
+        "spread": -31.5625,
+        "mp": 0.3125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 553.5416666666666
+      },
+      "nat": {
+        "spread": -31.5625,
+        "mp": 0.3125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 553.5416666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4526.558900251985
+    },
+    {
+      "root_index": 16,
+      "game_seed": 1346984179,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 40,
+      "actor_margin": -30,
+      "initial_leave_value": -1.5000000000000002,
+      "root_short_count": 190,
+      "root_shared_share": 0.8947368421052632,
+      "support_scores": [
+        28,
+        30,
+        26,
+        28,
+        28,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        5,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -17.9375,
+        "mp": 0.4375,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 494.9375
+      },
+      "ctrl": {
+        "spread": -17.9375,
+        "mp": 0.4375,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 494.9375
+      },
+      "nat": {
+        "spread": -40.5625,
+        "mp": 0.3125,
+        "forced": 0.6875,
+        "no_exit": 0.0,
+        "short_mean": 633.0625
+      },
+      "spread_candidate_minus_native": 22.625,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 12092.705599963665
+    },
+    {
+      "root_index": 17,
+      "game_seed": 1346984186,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 21,
+      "actor_margin": -85,
+      "initial_leave_value": -3.6,
+      "root_short_count": 791,
+      "root_shared_share": 0.5006321112515802,
+      "support_scores": [
+        28,
+        41,
+        34,
+        34,
+        34,
+        19
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_short": [
+        116,
+        0,
+        65,
+        42,
+        42,
+        231
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -85.25,
+        "mp": 0.0625,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 474.1041666666667
+      },
+      "ctrl": {
+        "spread": -85.25,
+        "mp": 0.0625,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 474.1041666666667
+      },
+      "nat": {
+        "spread": -79.0,
+        "mp": 0.0,
+        "forced": 0.3125,
+        "no_exit": 0.0,
+        "short_mean": 206.6875
+      },
+      "spread_candidate_minus_native": -6.25,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 5007.714299950749
+    },
+    {
+      "root_index": 18,
+      "game_seed": 1346984189,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 75,
+      "actor_margin": -60,
+      "initial_leave_value": 3.9999999999999996,
+      "root_short_count": 112,
+      "root_shared_share": 0.7321428571428571,
+      "support_scores": [
+        20,
+        23,
+        26,
+        26,
+        24,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        67,
+        18,
+        0,
+        0,
+        4,
+        8
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -92.1875,
+        "mp": 0.125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 294.8958333333333
+      },
+      "ctrl": {
+        "spread": -92.1875,
+        "mp": 0.125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 294.8958333333333
+      },
+      "nat": {
+        "spread": -92.1875,
+        "mp": 0.125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 294.8958333333333
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 10223.908500280231
+    },
+    {
+      "root_index": 19,
+      "game_seed": 1346984214,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 61,
+      "actor_margin": -52,
+      "initial_leave_value": -4.3,
+      "root_short_count": 545,
+      "root_shared_share": 0.5522935779816514,
+      "support_scores": [
+        28,
+        32,
+        20,
+        22,
+        11,
+        20
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        1,
+        0,
+        28,
+        1,
+        542,
+        23
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -53.0625,
+        "mp": 0.3125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 1108.75
+      },
+      "ctrl": {
+        "spread": -53.0625,
+        "mp": 0.3125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 1108.75
+      },
+      "nat": {
+        "spread": -53.0625,
+        "mp": 0.3125,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 1108.75
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6433.97010024637
+    },
+    {
+      "root_index": 20,
+      "game_seed": 1346984221,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 51,
+      "actor_margin": -28,
+      "initial_leave_value": -1.4000000000000001,
+      "root_short_count": 69,
+      "root_shared_share": 0.8985507246376812,
+      "support_scores": [
+        26,
+        34,
+        20,
+        22,
+        28,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        4
+      ],
+      "kept_short": [
+        0,
+        14,
+        17,
+        36,
+        35,
+        17
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -9.125,
+        "mp": 0.5625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 265.3541666666667
+      },
+      "ctrl": {
+        "spread": -9.125,
+        "mp": 0.5625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 265.3541666666667
+      },
+      "nat": {
+        "spread": -9.125,
+        "mp": 0.5625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 265.3541666666667
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4589.299399871379
+    },
+    {
+      "root_index": 21,
+      "game_seed": 1346984251,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 46,
+      "actor_margin": -22,
+      "initial_leave_value": 4.3,
+      "root_short_count": 225,
+      "root_shared_share": 0.6266666666666667,
+      "support_scores": [
+        35,
+        35,
+        33,
+        22,
+        33,
+        27
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        0,
+        1,
+        0,
+        27,
+        0,
+        67
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -4.375,
+        "mp": 0.5,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 442.2708333333333
+      },
+      "ctrl": {
+        "spread": -4.375,
+        "mp": 0.5,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 442.2708333333333
+      },
+      "nat": {
+        "spread": -4.375,
+        "mp": 0.5,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 442.2708333333333
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3096.4446999132633
+    },
+    {
+      "root_index": 22,
+      "game_seed": 1346984271,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 38,
+      "actor_margin": 13,
+      "initial_leave_value": 3.5999999999999996,
+      "root_short_count": 140,
+      "root_shared_share": 0.6,
+      "support_scores": [
+        24,
+        20,
+        27,
+        24,
+        24,
+        24
+      ],
+      "eligible": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        37,
+        73,
+        0,
+        31,
+        31,
+        31
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -5.625,
+        "mp": 0.5,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 412.4166666666667
+      },
+      "ctrl": {
+        "spread": -5.625,
+        "mp": 0.5,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 412.4166666666667
+      },
+      "nat": {
+        "spread": -5.625,
+        "mp": 0.5,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 412.4166666666667
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 7031.109400093555
+    },
+    {
+      "root_index": 23,
+      "game_seed": 1346984274,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 33,
+      "actor_margin": -2,
+      "initial_leave_value": 6.4,
+      "root_short_count": 410,
+      "root_shared_share": 0.6121951219512195,
+      "support_scores": [
+        26,
+        28,
+        30,
+        39,
+        24,
+        20
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kept_short": [
+        270,
+        149,
+        0,
+        52,
+        53,
+        136
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 30.875,
+        "mp": 0.6875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 492.0208333333333
+      },
+      "ctrl": {
+        "spread": 30.875,
+        "mp": 0.6875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 492.0208333333333
+      },
+      "nat": {
+        "spread": 30.875,
+        "mp": 0.6875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 492.0208333333333
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6299.797399900854
+    },
+    {
+      "root_index": 24,
+      "game_seed": 1346984305,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 69,
+      "actor_margin": -62,
+      "initial_leave_value": 3.5999999999999996,
+      "root_short_count": 68,
+      "root_shared_share": 0.6764705882352942,
+      "support_scores": [
+        24,
+        30,
+        30,
+        30,
+        24,
+        24
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        4,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 5,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -30.3125,
+        "mp": 0.25,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 426.1041666666667
+      },
+      "ctrl": {
+        "spread": -30.3125,
+        "mp": 0.25,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 426.1041666666667
+      },
+      "nat": {
+        "spread": -62.8125,
+        "mp": 0.1875,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 256.1875
+      },
+      "spread_candidate_minus_native": 32.5,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 8609.248900320381
+    },
+    {
+      "root_index": 25,
+      "game_seed": 1346984309,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 68,
+      "actor_margin": -17,
+      "initial_leave_value": 4.4,
+      "root_short_count": 598,
+      "root_shared_share": 0.5668896321070234,
+      "support_scores": [
+        39,
+        33,
+        36,
+        27,
+        34,
+        39
+      ],
+      "eligible": [
+        0,
+        5
+      ],
+      "kept_short": [
+        0,
+        52,
+        0,
+        156,
+        0,
+        17
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 30.375,
+        "mp": 0.75,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 665.0416666666666
+      },
+      "ctrl": {
+        "spread": 30.375,
+        "mp": 0.75,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 665.0416666666666
+      },
+      "nat": {
+        "spread": 30.375,
+        "mp": 0.75,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 665.0416666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4530.0103998743
+    },
+    {
+      "root_index": 26,
+      "game_seed": 1346984318,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 51,
+      "actor_margin": -113,
+      "initial_leave_value": 1.5,
+      "root_short_count": 225,
+      "root_shared_share": 0.8933333333333333,
+      "support_scores": [
+        33,
+        39,
+        22,
+        36,
+        39,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "kept_short": [
+        9,
+        0,
+        127,
+        0,
+        0,
+        3
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -73.8125,
+        "mp": 0.1875,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 875.3333333333334
+      },
+      "ctrl": {
+        "spread": -73.8125,
+        "mp": 0.1875,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 875.3333333333334
+      },
+      "nat": {
+        "spread": -73.8125,
+        "mp": 0.1875,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 875.3333333333334
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6271.663600113243
+    },
+    {
+      "root_index": 27,
+      "game_seed": 1346984325,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 44,
+      "actor_margin": -3,
+      "initial_leave_value": 24.7,
+      "root_short_count": 5367,
+      "root_shared_share": 0.9230482578721818,
+      "support_scores": [
+        39,
+        75,
+        74,
+        34,
+        71,
+        31
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_short": [
+        1543,
+        0,
+        0,
+        1543,
+        0,
+        1568
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 64.5625,
+        "mp": 0.75,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 3028.3333333333335
+      },
+      "ctrl": {
+        "spread": 64.5625,
+        "mp": 0.75,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 3028.3333333333335
+      },
+      "nat": {
+        "spread": 64.5625,
+        "mp": 0.75,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 3028.3333333333335
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 17259.589199908078
+    },
+    {
+      "root_index": 28,
+      "game_seed": 1346984326,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 47,
+      "actor_margin": -21,
+      "initial_leave_value": -6.1000000000000005,
+      "root_short_count": 30,
+      "root_shared_share": 0.8666666666666667,
+      "support_scores": [
+        16,
+        21,
+        21,
+        14,
+        14,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "kept_short": [
+        0,
+        30,
+        30,
+        10,
+        0,
+        28
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -39.75,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 823.1458333333334
+      },
+      "ctrl": {
+        "spread": -39.75,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 823.1458333333334
+      },
+      "nat": {
+        "spread": -39.75,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 823.1458333333334
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 7821.515399962664
+    },
+    {
+      "root_index": 29,
+      "game_seed": 1346984328,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 39,
+      "actor_margin": -67,
+      "initial_leave_value": -1.9,
+      "root_short_count": 26,
+      "root_shared_share": 0.8461538461538461,
+      "support_scores": [
+        10,
+        18,
+        17,
+        8,
+        11,
+        6
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_short": [
+        3,
+        0,
+        0,
+        3,
+        2,
+        13
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -112.0625,
+        "mp": 0.0625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 274.6666666666667
+      },
+      "ctrl": {
+        "spread": -112.0625,
+        "mp": 0.0625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 274.6666666666667
+      },
+      "nat": {
+        "spread": -96.4375,
+        "mp": 0.125,
+        "forced": 0.3125,
+        "no_exit": 0.0,
+        "short_mean": 332.5416666666667
+      },
+      "spread_candidate_minus_native": -15.625,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 9622.295500244945
+    },
+    {
+      "root_index": 30,
+      "game_seed": 1346984336,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 73,
+      "actor_margin": -18,
+      "initial_leave_value": -2.0,
+      "root_short_count": 136,
+      "root_shared_share": 0.5808823529411765,
+      "support_scores": [
+        17,
+        17,
+        17,
+        19,
+        19,
+        15
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_short": [
+        48,
+        48,
+        50,
+        0,
+        0,
+        48
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -47.4375,
+        "mp": 0.25,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 586.1041666666666
+      },
+      "ctrl": {
+        "spread": -47.4375,
+        "mp": 0.25,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 586.1041666666666
+      },
+      "nat": {
+        "spread": 3.8125,
+        "mp": 0.4375,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 518.375
+      },
+      "spread_candidate_minus_native": -51.25,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 16228.3656001091
+    },
+    {
+      "root_index": 31,
+      "game_seed": 1346984338,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 67,
+      "actor_margin": 5,
+      "initial_leave_value": 4.3999999999999995,
+      "root_short_count": 207,
+      "root_shared_share": 0.6328502415458938,
+      "support_scores": [
+        22,
+        22,
+        10,
+        22,
+        22,
+        21
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "kept_short": [
+        0,
+        0,
+        136,
+        9,
+        9,
+        3
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -19.8125,
+        "mp": 0.4375,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 738.9166666666666
+      },
+      "ctrl": {
+        "spread": -19.8125,
+        "mp": 0.4375,
+        "forced": 0.25,
+        "no_exit": 0.0,
+        "short_mean": 738.9166666666666
+      },
+      "nat": {
+        "spread": -20.5625,
+        "mp": 0.375,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 689.7291666666666
+      },
+      "spread_candidate_minus_native": 0.75,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 12202.345700003207
+    },
+    {
+      "root_index": 32,
+      "game_seed": 1346984350,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 47,
+      "actor_margin": -62,
+      "initial_leave_value": -6.2,
+      "root_short_count": 366,
+      "root_shared_share": 0.8005464480874317,
+      "support_scores": [
+        14,
+        20,
+        20,
+        16,
+        26,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        111,
+        1,
+        4,
+        0,
+        33,
+        200
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -74.4375,
+        "mp": 0.1875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 1065.7916666666667
+      },
+      "ctrl": {
+        "spread": -74.4375,
+        "mp": 0.1875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 1065.7916666666667
+      },
+      "nat": {
+        "spread": -74.4375,
+        "mp": 0.1875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 1065.7916666666667
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 16357.82069992274
+    },
+    {
+      "root_index": 33,
+      "game_seed": 1346984381,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 49,
+      "actor_margin": -14,
+      "initial_leave_value": 2.5,
+      "root_short_count": 111,
+      "root_shared_share": 0.8558558558558559,
+      "support_scores": [
+        27,
+        24,
+        36,
+        14,
+        26,
+        30
+      ],
+      "eligible": [
+        0,
+        2,
+        5
+      ],
+      "kept_short": [
+        20,
+        33,
+        0,
+        51,
+        35,
+        4
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 19.3125,
+        "mp": 0.75,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 618.5208333333334
+      },
+      "ctrl": {
+        "spread": 19.3125,
+        "mp": 0.75,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 618.5208333333334
+      },
+      "nat": {
+        "spread": -35.0,
+        "mp": 0.4375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 401.9583333333333
+      },
+      "spread_candidate_minus_native": 54.3125,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 10386.136900167912
+    },
+    {
+      "root_index": 34,
+      "game_seed": 1346984389,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 32,
+      "actor_margin": -8,
+      "initial_leave_value": -3.6000000000000005,
+      "root_short_count": 280,
+      "root_shared_share": 0.7214285714285714,
+      "support_scores": [
+        22,
+        21,
+        24,
+        21,
+        27,
+        24
+      ],
+      "eligible": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "kept_short": [
+        277,
+        9,
+        32,
+        32,
+        6,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -14.8125,
+        "mp": 0.375,
+        "forced": 0.5,
+        "no_exit": 0.0,
+        "short_mean": 266.3958333333333
+      },
+      "ctrl": {
+        "spread": -14.8125,
+        "mp": 0.375,
+        "forced": 0.5,
+        "no_exit": 0.0,
+        "short_mean": 266.3958333333333
+      },
+      "nat": {
+        "spread": -3.375,
+        "mp": 0.375,
+        "forced": 0.5,
+        "no_exit": 0.0,
+        "short_mean": 223.58333333333331
+      },
+      "spread_candidate_minus_native": -11.4375,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 4881.216099951416
+    },
+    {
+      "root_index": 35,
+      "game_seed": 1346984407,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 25,
+      "actor_margin": 57,
+      "initial_leave_value": 11.8,
+      "root_short_count": 1867,
+      "root_shared_share": 0.9608998393144081,
+      "support_scores": [
+        28,
+        28,
+        22,
+        25,
+        45,
+        17
+      ],
+      "eligible": [
+        0,
+        1,
+        4
+      ],
+      "kept_short": [
+        1251,
+        1251,
+        881,
+        1341,
+        0,
+        881
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 112.375,
+        "mp": 0.9375,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 1681.5833333333333
+      },
+      "ctrl": {
+        "spread": 112.375,
+        "mp": 0.9375,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 1681.5833333333333
+      },
+      "nat": {
+        "spread": 112.375,
+        "mp": 0.9375,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 1681.5833333333333
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 9092.160899657756
+    },
+    {
+      "root_index": 36,
+      "game_seed": 1346984424,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 73,
+      "actor_margin": -27,
+      "initial_leave_value": 4.2,
+      "root_short_count": 107,
+      "root_shared_share": 0.6355140186915887,
+      "support_scores": [
+        24,
+        26,
+        22,
+        9,
+        5,
+        23
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        22,
+        0,
+        6,
+        80,
+        96,
+        28
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -39.625,
+        "mp": 0.375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 450.5625
+      },
+      "ctrl": {
+        "spread": -39.625,
+        "mp": 0.375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 450.5625
+      },
+      "nat": {
+        "spread": -39.625,
+        "mp": 0.375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 450.5625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4719.645299948752
+    },
+    {
+      "root_index": 37,
+      "game_seed": 1346984429,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 62,
+      "actor_margin": -90,
+      "initial_leave_value": -7.0,
+      "root_short_count": 224,
+      "root_shared_share": 0.8214285714285714,
+      "support_scores": [
+        36,
+        41,
+        35,
+        33,
+        32,
+        33
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        0,
+        24,
+        11,
+        15,
+        15,
+        17
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -123.25,
+        "mp": 0.0,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 330.75
+      },
+      "ctrl": {
+        "spread": -123.25,
+        "mp": 0.0,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 330.75
+      },
+      "nat": {
+        "spread": -123.25,
+        "mp": 0.0,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 330.75
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 3875.0089998357
+    },
+    {
+      "root_index": 38,
+      "game_seed": 1346984435,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 59,
+      "actor_margin": -2,
+      "initial_leave_value": 3.4,
+      "root_short_count": 143,
+      "root_shared_share": 0.6223776223776224,
+      "support_scores": [
+        17,
+        16,
+        8,
+        14,
+        18,
+        6
+      ],
+      "eligible": [
+        0,
+        4
+      ],
+      "kept_short": [
+        0,
+        7,
+        48,
+        7,
+        28,
+        48
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -44.5625,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 619.6041666666666
+      },
+      "ctrl": {
+        "spread": -44.5625,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 619.6041666666666
+      },
+      "nat": {
+        "spread": -44.5625,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 619.6041666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5771.964900195599
+    },
+    {
+      "root_index": 39,
+      "game_seed": 1346984458,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 49,
+      "actor_margin": -50,
+      "initial_leave_value": 1.4000000000000001,
+      "root_short_count": 395,
+      "root_shared_share": 0.4810126582278481,
+      "support_scores": [
+        30,
+        38,
+        32,
+        27,
+        35,
+        36
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_short": [
+        13,
+        0,
+        114,
+        242,
+        35,
+        101
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -31.0625,
+        "mp": 0.3125,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 955.1041666666666
+      },
+      "ctrl": {
+        "spread": -31.0625,
+        "mp": 0.3125,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 955.1041666666666
+      },
+      "nat": {
+        "spread": -31.0625,
+        "mp": 0.3125,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 955.1041666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 12163.223899900913
+    },
+    {
+      "root_index": 40,
+      "game_seed": 1346984469,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 35,
+      "actor_margin": 8,
+      "initial_leave_value": 1.4000000000000004,
+      "root_short_count": 135,
+      "root_shared_share": 0.6074074074074074,
+      "support_scores": [
+        26,
+        26,
+        28,
+        30,
+        19,
+        26
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "kept_short": [
+        5,
+        5,
+        14,
+        0,
+        86,
+        49
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 5,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 32.0,
+        "mp": 0.6875,
+        "forced": 0.5625,
+        "no_exit": 0.0,
+        "short_mean": 1055.7291666666667
+      },
+      "ctrl": {
+        "spread": 32.0,
+        "mp": 0.6875,
+        "forced": 0.5625,
+        "no_exit": 0.0,
+        "short_mean": 1055.7291666666667
+      },
+      "nat": {
+        "spread": 25.875,
+        "mp": 0.625,
+        "forced": 0.5625,
+        "no_exit": 0.0,
+        "short_mean": 414.6458333333333
+      },
+      "spread_candidate_minus_native": 6.125,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 15688.125899992883
+    },
+    {
+      "root_index": 41,
+      "game_seed": 1346984471,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 24,
+      "actor_margin": -34,
+      "initial_leave_value": 11.0,
+      "root_short_count": 2163,
+      "root_shared_share": 0.9292649098474342,
+      "support_scores": [
+        43,
+        66,
+        64,
+        32,
+        46,
+        45
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_short": [
+        151,
+        0,
+        15,
+        510,
+        31,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -15.9375,
+        "mp": 0.3125,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 2212.9166666666665
+      },
+      "ctrl": {
+        "spread": -15.9375,
+        "mp": 0.3125,
+        "forced": 0.375,
+        "no_exit": 0.0,
+        "short_mean": 2212.9166666666665
+      },
+      "nat": {
+        "spread": -1.375,
+        "mp": 0.4375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 601.5
+      },
+      "spread_candidate_minus_native": -14.5625,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 18255.27779990807
+    },
+    {
+      "root_index": 42,
+      "game_seed": 1346984490,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 70,
+      "actor_margin": -32,
+      "initial_leave_value": 3.5999999999999996,
+      "root_short_count": 229,
+      "root_shared_share": 0.6724890829694323,
+      "support_scores": [
+        18,
+        18,
+        16,
+        10,
+        9,
+        12
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        0,
+        4,
+        34,
+        125,
+        125,
+        69
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -51.75,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 1018.4583333333334
+      },
+      "ctrl": {
+        "spread": -51.75,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 1018.4583333333334
+      },
+      "nat": {
+        "spread": -51.75,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 1018.4583333333334
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6919.737699907273
+    },
+    {
+      "root_index": 43,
+      "game_seed": 1346984494,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 63,
+      "actor_margin": -42,
+      "initial_leave_value": 3.9999999999999996,
+      "root_short_count": 224,
+      "root_shared_share": 0.4419642857142857,
+      "support_scores": [
+        14,
+        27,
+        24,
+        27,
+        18,
+        18
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_short": [
+        156,
+        0,
+        10,
+        0,
+        48,
+        48
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -36.9375,
+        "mp": 0.3125,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 435.8541666666667
+      },
+      "ctrl": {
+        "spread": -36.9375,
+        "mp": 0.3125,
+        "forced": 0.4375,
+        "no_exit": 0.0,
+        "short_mean": 435.8541666666667
+      },
+      "nat": {
+        "spread": -30.375,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 454.0625
+      },
+      "spread_candidate_minus_native": -6.5625,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 12566.493100021034
+    },
+    {
+      "root_index": 44,
+      "game_seed": 1346984498,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 48,
+      "actor_margin": -5,
+      "initial_leave_value": -6.4,
+      "root_short_count": 449,
+      "root_shared_share": 0.623608017817372,
+      "support_scores": [
+        31,
+        28,
+        28,
+        28,
+        31,
+        28
+      ],
+      "eligible": [
+        0,
+        4
+      ],
+      "kept_short": [
+        448,
+        28,
+        38,
+        35,
+        0,
+        22
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -26.1875,
+        "mp": 0.5,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 779.875
+      },
+      "ctrl": {
+        "spread": -26.1875,
+        "mp": 0.5,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 779.875
+      },
+      "nat": {
+        "spread": -26.1875,
+        "mp": 0.5,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 779.875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6307.149699889123
+    },
+    {
+      "root_index": 45,
+      "game_seed": 1346984503,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 43,
+      "actor_margin": -77,
+      "initial_leave_value": 4.300000000000001,
+      "root_short_count": 260,
+      "root_shared_share": 0.5576923076923077,
+      "support_scores": [
+        30,
+        33,
+        30,
+        27,
+        27,
+        27
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_short": [
+        0,
+        7,
+        0,
+        7,
+        7,
+        12
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -65.5625,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 667.0208333333334
+      },
+      "ctrl": {
+        "spread": -65.5625,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 667.0208333333334
+      },
+      "nat": {
+        "spread": -65.5625,
+        "mp": 0.1875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 667.0208333333334
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6186.257499735802
+    },
+    {
+      "root_index": 46,
+      "game_seed": 1346984509,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 31,
+      "actor_margin": -71,
+      "initial_leave_value": 2.8,
+      "root_short_count": 382,
+      "root_shared_share": 0.45549738219895286,
+      "support_scores": [
+        29,
+        29,
+        27,
+        21,
+        37,
+        32
+      ],
+      "eligible": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "kept_short": [
+        105,
+        140,
+        56,
+        126,
+        0,
+        13
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -24.125,
+        "mp": 0.5,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 381.7291666666667
+      },
+      "ctrl": {
+        "spread": -24.125,
+        "mp": 0.5,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 381.7291666666667
+      },
+      "nat": {
+        "spread": -75.375,
+        "mp": 0.125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 368.75
+      },
+      "spread_candidate_minus_native": 51.25,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 5926.3631999492645
+    },
+    {
+      "root_index": 47,
+      "game_seed": 1346984512,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 30,
+      "actor_margin": -86,
+      "initial_leave_value": 7.3999999999999995,
+      "root_short_count": 377,
+      "root_shared_share": 0.4986737400530504,
+      "support_scores": [
+        13,
+        11,
+        7,
+        11,
+        23,
+        30
+      ],
+      "eligible": [
+        0,
+        4,
+        5
+      ],
+      "kept_short": [
+        203,
+        181,
+        354,
+        203,
+        175,
+        0
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -55.25,
+        "mp": 0.15625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 260.1041666666667
+      },
+      "ctrl": {
+        "spread": -55.25,
+        "mp": 0.15625,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 260.1041666666667
+      },
+      "nat": {
+        "spread": -81.6875,
+        "mp": 0.125,
+        "forced": 0.6875,
+        "no_exit": 0.0,
+        "short_mean": 256.75
+      },
+      "spread_candidate_minus_native": 26.4375,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 4009.410999715328
+    },
+    {
+      "root_index": 48,
+      "game_seed": 1346984519,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 72,
+      "actor_margin": -23,
+      "initial_leave_value": 2.3000000000000003,
+      "root_short_count": 180,
+      "root_shared_share": 0.7277777777777777,
+      "support_scores": [
+        21,
+        23,
+        25,
+        24,
+        23,
+        19
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_short": [
+        87,
+        22,
+        34,
+        0,
+        38,
+        87
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -37.25,
+        "mp": 0.4375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 714.8958333333334
+      },
+      "ctrl": {
+        "spread": -37.25,
+        "mp": 0.4375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 714.8958333333334
+      },
+      "nat": {
+        "spread": -28.0625,
+        "mp": 0.375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 540.8125
+      },
+      "spread_candidate_minus_native": -9.1875,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 17164.094199892133
+    },
+    {
+      "root_index": 49,
+      "game_seed": 1346984540,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 56,
+      "actor_margin": -92,
+      "initial_leave_value": 4.0,
+      "root_short_count": 463,
+      "root_shared_share": 0.6155507559395248,
+      "support_scores": [
+        30,
+        33,
+        27,
+        25,
+        30,
+        30
+      ],
+      "eligible": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "kept_short": [
+        31,
+        0,
+        106,
+        77,
+        45,
+        45
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 5,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -67.375,
+        "mp": 0.1875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 587.4375
+      },
+      "ctrl": {
+        "spread": -67.375,
+        "mp": 0.1875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 587.4375
+      },
+      "nat": {
+        "spread": -75.75,
+        "mp": 0.1875,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 663.1875
+      },
+      "spread_candidate_minus_native": 8.375,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 9065.088200382888
+    },
+    {
+      "root_index": 50,
+      "game_seed": 1346984580,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 56,
+      "actor_margin": -77,
+      "initial_leave_value": -3.5999999999999996,
+      "root_short_count": 48,
+      "root_shared_share": 0.875,
+      "support_scores": [
+        26,
+        27,
+        26,
+        22,
+        22,
+        18
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_short": [
+        0,
+        2,
+        1,
+        0,
+        4,
+        32
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -64.5625,
+        "mp": 0.25,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 899.9375
+      },
+      "ctrl": {
+        "spread": -64.5625,
+        "mp": 0.25,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 899.9375
+      },
+      "nat": {
+        "spread": -64.5625,
+        "mp": 0.25,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 899.9375
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5684.746200218797
+    },
+    {
+      "root_index": 51,
+      "game_seed": 1346984582,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 55,
+      "actor_margin": -36,
+      "initial_leave_value": 5.3,
+      "root_short_count": 210,
+      "root_shared_share": 0.6571428571428571,
+      "support_scores": [
+        24,
+        24,
+        26,
+        21,
+        21,
+        11
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_short": [
+        20,
+        4,
+        0,
+        7,
+        33,
+        110
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -39.875,
+        "mp": 0.125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 439.83333333333337
+      },
+      "ctrl": {
+        "spread": -39.875,
+        "mp": 0.125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 439.83333333333337
+      },
+      "nat": {
+        "spread": -39.875,
+        "mp": 0.125,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 439.83333333333337
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 5170.831699855626
+    },
+    {
+      "root_index": 52,
+      "game_seed": 1346984596,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 39,
+      "actor_margin": -20,
+      "initial_leave_value": 1.5999999999999996,
+      "root_short_count": 224,
+      "root_shared_share": 0.6517857142857143,
+      "support_scores": [
+        45,
+        45,
+        42,
+        41,
+        36,
+        37
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        6,
+        0,
+        6,
+        6,
+        124,
+        65
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -25.375,
+        "mp": 0.375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 982.6666666666666
+      },
+      "ctrl": {
+        "spread": -25.375,
+        "mp": 0.375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 982.6666666666666
+      },
+      "nat": {
+        "spread": -25.375,
+        "mp": 0.375,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 982.6666666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6219.021100085229
+    },
+    {
+      "root_index": 53,
+      "game_seed": 1346984597,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 24,
+      "actor_margin": -24,
+      "initial_leave_value": 3.3999999999999995,
+      "root_short_count": 419,
+      "root_shared_share": 0.6109785202863962,
+      "support_scores": [
+        22,
+        31,
+        13,
+        20,
+        12,
+        12
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        144,
+        0,
+        234,
+        0,
+        234,
+        234
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -17.125,
+        "mp": 0.4375,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 710.6354166666666
+      },
+      "ctrl": {
+        "spread": -17.125,
+        "mp": 0.4375,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 710.6354166666666
+      },
+      "nat": {
+        "spread": -17.125,
+        "mp": 0.4375,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 710.6354166666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6010.31790021807
+    },
+    {
+      "root_index": 54,
+      "game_seed": 1346984626,
+      "plies": 3,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 71,
+      "actor_margin": 40,
+      "initial_leave_value": 0.5,
+      "root_short_count": 148,
+      "root_shared_share": 0.5608108108108109,
+      "support_scores": [
+        22,
+        22,
+        19,
+        19,
+        20,
+        23
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_short": [
+        0,
+        30,
+        2,
+        0,
+        32,
+        6
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 564.25
+      },
+      "ctrl": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 564.25
+      },
+      "nat": {
+        "spread": 53.9375,
+        "mp": 0.75,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 564.25
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 6175.539799965918
+    },
+    {
+      "root_index": 55,
+      "game_seed": 1346984638,
+      "plies": 5,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 59,
+      "actor_margin": -12,
+      "initial_leave_value": 3.2,
+      "root_short_count": 771,
+      "root_shared_share": 0.543450064850843,
+      "support_scores": [
+        35,
+        35,
+        29,
+        43,
+        24,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        3
+      ],
+      "kept_short": [
+        201,
+        161,
+        207,
+        0,
+        210,
+        90
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 2.125,
+        "mp": 0.5625,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 761.1041666666666
+      },
+      "ctrl": {
+        "spread": 2.125,
+        "mp": 0.5625,
+        "forced": 0.125,
+        "no_exit": 0.0,
+        "short_mean": 761.1041666666666
+      },
+      "nat": {
+        "spread": 19.0,
+        "mp": 0.5625,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 445.9375
+      },
+      "spread_candidate_minus_native": -16.875,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 8912.212300114334
+    },
+    {
+      "root_index": 56,
+      "game_seed": 1346984642,
+      "plies": 7,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 58,
+      "actor_margin": -38,
+      "initial_leave_value": 3.0999999999999996,
+      "root_short_count": 176,
+      "root_shared_share": 0.6079545454545454,
+      "support_scores": [
+        30,
+        35,
+        15,
+        17,
+        18,
+        15
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_short": [
+        0,
+        26,
+        43,
+        46,
+        1,
+        37
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 22.5,
+        "mp": 0.6875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 755.4791666666666
+      },
+      "ctrl": {
+        "spread": 22.5,
+        "mp": 0.6875,
+        "forced": 0.0,
+        "no_exit": 0.0,
+        "short_mean": 755.4791666666666
+      },
+      "nat": {
+        "spread": -16.75,
+        "mp": 0.3125,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 487.7916666666667
+      },
+      "spread_candidate_minus_native": 39.25,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "select_ms": 8446.099899709225
+    },
+    {
+      "root_index": 57,
+      "game_seed": 1346984657,
+      "plies": 9,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 45,
+      "actor_margin": 86,
+      "initial_leave_value": 3.5999999999999996,
+      "root_short_count": 193,
+      "root_shared_share": 0.7616580310880829,
+      "support_scores": [
+        41,
+        47,
+        38,
+        42,
+        39,
+        39
+      ],
+      "eligible": [
+        0,
+        1,
+        3
+      ],
+      "kept_short": [
+        5,
+        0,
+        8,
+        0,
+        1,
+        1
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 136.25,
+        "mp": 0.9375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 266.7291666666667
+      },
+      "ctrl": {
+        "spread": 136.25,
+        "mp": 0.9375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 266.7291666666667
+      },
+      "nat": {
+        "spread": 136.25,
+        "mp": 0.9375,
+        "forced": 0.1875,
+        "no_exit": 0.0,
+        "short_mean": 266.7291666666667
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 2573.131499812007
+    },
+    {
+      "root_index": 58,
+      "game_seed": 1346984659,
+      "plies": 11,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 37,
+      "actor_margin": 32,
+      "initial_leave_value": -0.09999999999999987,
+      "root_short_count": 173,
+      "root_shared_share": 0.653179190751445,
+      "support_scores": [
+        24,
+        29,
+        24,
+        20,
+        15,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_short": [
+        26,
+        0,
+        30,
+        30,
+        40,
+        7
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": 32.6875,
+        "mp": 0.6875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 254.22916666666666
+      },
+      "ctrl": {
+        "spread": 32.6875,
+        "mp": 0.6875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 254.22916666666666
+      },
+      "nat": {
+        "spread": 32.6875,
+        "mp": 0.6875,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 254.22916666666666
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 4388.33720004186
+    },
+    {
+      "root_index": 59,
+      "game_seed": 1346984665,
+      "plies": 13,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 27,
+      "actor_margin": -45,
+      "initial_leave_value": 5.3999999999999995,
+      "root_short_count": 338,
+      "root_shared_share": 0.6686390532544378,
+      "support_scores": [
+        33,
+        21,
+        27,
+        35,
+        26,
+        17
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_short": [
+        9,
+        159,
+        192,
+        0,
+        5,
+        93
+      ],
+      "candidate_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_noexit_candidate": 0.0,
+      "sel_noexit_control": 0.0,
+      "cand": {
+        "spread": -28.0,
+        "mp": 0.25,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 1334.8958333333333
+      },
+      "ctrl": {
+        "spread": -28.0,
+        "mp": 0.25,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 1334.8958333333333
+      },
+      "nat": {
+        "spread": -28.0,
+        "mp": 0.25,
+        "forced": 0.0625,
+        "no_exit": 0.0,
+        "short_mean": 1334.8958333333333
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "forced_delta_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "select_ms": 7500.19589997828
+    }
+  ],
+  "transfer_rows": [
+    {
+      "game_seed": 1347020001,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 255,
+      "share": 0.6352941176470588
+    },
+    {
+      "game_seed": 1347020001,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 2962,
+      "share": 0.9287643484132343
+    },
+    {
+      "game_seed": 1347020001,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 1922,
+      "share": 0.9380853277835588
+    },
+    {
+      "game_seed": 1347020002,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.25,
+      "static_pred": 0.0,
+      "short_count": 398,
+      "share": 0.507537688442211
+    },
+    {
+      "game_seed": 1347020002,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 2966,
+      "share": 0.9177343223196224
+    },
+    {
+      "game_seed": 1347020002,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 589,
+      "share": 0.5500848896434635
+    },
+    {
+      "game_seed": 1347020003,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 411,
+      "share": 0.6228710462287105
+    },
+    {
+      "game_seed": 1347020003,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 207,
+      "share": 0.7004830917874396
+    },
+    {
+      "game_seed": 1347020003,
+      "ply": 4,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.25,
+      "static_pred": 0.0,
+      "short_count": 370,
+      "share": 0.581081081081081
+    },
+    {
+      "game_seed": 1347020004,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.25,
+      "static_pred": 0.0,
+      "short_count": 94,
+      "share": 0.5
+    },
+    {
+      "game_seed": 1347020004,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 335,
+      "share": 0.5402985074626866
+    },
+    {
+      "game_seed": 1347020004,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 417,
+      "share": 0.580335731414868
+    },
+    {
+      "game_seed": 1347020005,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 191,
+      "share": 0.680628272251309
+    },
+    {
+      "game_seed": 1347020005,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 232,
+      "share": 0.5301724137931034
+    },
+    {
+      "game_seed": 1347020005,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 1386,
+      "share": 0.9451659451659452
+    },
+    {
+      "game_seed": 1347020006,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 128,
+      "share": 0.6015625
+    },
+    {
+      "game_seed": 1347020006,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.25,
+      "static_pred": 0.0,
+      "short_count": 326,
+      "share": 0.5797546012269938
+    },
+    {
+      "game_seed": 1347020006,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 164,
+      "share": 0.5
+    },
+    {
+      "game_seed": 1347020007,
+      "ply": 2,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.3333333333333333,
+      "static_pred": 0.0,
+      "short_count": 295,
+      "share": 0.6406779661016949
+    },
+    {
+      "game_seed": 1347020007,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 302,
+      "share": 0.5596026490066225
+    },
+    {
+      "game_seed": 1347020007,
+      "ply": 4,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 1.3333333333333333,
+      "static_pred": 0.0,
+      "short_count": 280,
+      "share": 0.65
+    },
+    {
+      "game_seed": 1347020008,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 122,
+      "share": 0.6639344262295082
+    },
+    {
+      "game_seed": 1347020008,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 310,
+      "share": 0.5451612903225806
+    },
+    {
+      "game_seed": 1347020008,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 369,
+      "share": 0.5338753387533876
+    },
+    {
+      "game_seed": 1347020009,
+      "ply": 3,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 631,
+      "share": 0.5435816164817749
+    },
+    {
+      "game_seed": 1347020009,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 404,
+      "share": 0.6212871287128713
+    },
+    {
+      "game_seed": 1347020009,
+      "ply": 5,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 2667,
+      "share": 0.9400074990626172
+    },
+    {
+      "game_seed": 1347020010,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 80,
+      "share": 0.5875
+    },
+    {
+      "game_seed": 1347020010,
+      "ply": 3,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 97,
+      "share": 1.0
+    },
+    {
+      "game_seed": 1347020010,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.4166666666666667,
+      "static_pred": 0.0,
+      "short_count": 70,
+      "share": 0.8142857142857143
+    },
+    {
+      "game_seed": 1347020011,
+      "ply": 2,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.4166666666666667,
+      "static_pred": 0.0,
+      "short_count": 140,
+      "share": 0.55
+    },
+    {
+      "game_seed": 1347020011,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 139,
+      "share": 0.5251798561151079
+    },
+    {
+      "game_seed": 1347020011,
+      "ply": 6,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 1.0,
+      "static_pred": 0.0,
+      "short_count": 164,
+      "share": 0.573170731707317
+    },
+    {
+      "game_seed": 1347020012,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 614,
+      "share": 0.5521172638436482
+    },
+    {
+      "game_seed": 1347020012,
+      "ply": 4,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 329,
+      "share": 0.5227963525835866
+    },
+    {
+      "game_seed": 1347020012,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 200,
+      "share": 0.505
+    },
+    {
+      "game_seed": 1347020013,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 26,
+      "share": 0.6538461538461539
+    },
+    {
+      "game_seed": 1347020013,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 188,
+      "share": 0.574468085106383
+    },
+    {
+      "game_seed": 1347020013,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 938,
+      "share": 0.9211087420042644
+    },
+    {
+      "game_seed": 1347020014,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 382,
+      "share": 0.5026178010471204
+    },
+    {
+      "game_seed": 1347020014,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 278,
+      "share": 0.6294964028776978
+    },
+    {
+      "game_seed": 1347020014,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 363,
+      "share": 0.650137741046832
+    },
+    {
+      "game_seed": 1347020015,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 66,
+      "share": 0.6363636363636364
+    },
+    {
+      "game_seed": 1347020015,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 270,
+      "share": 0.5777777777777777
+    },
+    {
+      "game_seed": 1347020015,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 170,
+      "share": 0.6882352941176471
+    },
+    {
+      "game_seed": 1347020016,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 359,
+      "share": 0.6908077994428969
+    },
+    {
+      "game_seed": 1347020016,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 280,
+      "share": 0.6571428571428571
+    },
+    {
+      "game_seed": 1347020016,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 209,
+      "share": 0.7799043062200957
+    },
+    {
+      "game_seed": 1347020017,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 2789,
+      "share": 0.9153818572965221
+    },
+    {
+      "game_seed": 1347020017,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 283,
+      "share": 0.6183745583038869
+    },
+    {
+      "game_seed": 1347020017,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 205,
+      "share": 0.697560975609756
+    },
+    {
+      "game_seed": 1347020018,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 493,
+      "share": 0.6389452332657201
+    },
+    {
+      "game_seed": 1347020018,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 474,
+      "share": 0.6497890295358649
+    },
+    {
+      "game_seed": 1347020018,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 423,
+      "share": 0.6170212765957447
+    },
+    {
+      "game_seed": 1347020019,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 241,
+      "share": 0.6597510373443983
+    },
+    {
+      "game_seed": 1347020019,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 196,
+      "share": 0.6275510204081632
+    },
+    {
+      "game_seed": 1347020019,
+      "ply": 4,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 254,
+      "share": 0.6062992125984252
+    },
+    {
+      "game_seed": 1347020020,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 152,
+      "share": 0.6578947368421053
+    },
+    {
+      "game_seed": 1347020020,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 105,
+      "share": 0.8285714285714286
+    },
+    {
+      "game_seed": 1347020020,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 243,
+      "share": 0.6831275720164609
+    },
+    {
+      "game_seed": 1347020021,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.25,
+      "static_pred": 0.0,
+      "short_count": 154,
+      "share": 0.5194805194805194
+    },
+    {
+      "game_seed": 1347020021,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 160,
+      "share": 0.7
+    },
+    {
+      "game_seed": 1347020021,
+      "ply": 5,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 328,
+      "share": 0.7682926829268293
+    },
+    {
+      "game_seed": 1347020022,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 280,
+      "share": 0.5964285714285714
+    },
+    {
+      "game_seed": 1347020022,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 137,
+      "share": 0.656934306569343
+    },
+    {
+      "game_seed": 1347020022,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 185,
+      "share": 0.6594594594594595
+    },
+    {
+      "game_seed": 1347020023,
+      "ply": 2,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 219,
+      "share": 0.5662100456621004
+    },
+    {
+      "game_seed": 1347020023,
+      "ply": 3,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 1.5833333333333333,
+      "static_pred": 0.0,
+      "short_count": 306,
+      "share": 0.5326797385620915
+    },
+    {
+      "game_seed": 1347020023,
+      "ply": 4,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 2321,
+      "share": 0.934080137871607
+    },
+    {
+      "game_seed": 1347020024,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 3988,
+      "share": 0.9205115346038114
+    },
+    {
+      "game_seed": 1347020024,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 408,
+      "share": 0.8137254901960784
+    },
+    {
+      "game_seed": 1347020024,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 377,
+      "share": 0.5755968169761273
+    },
+    {
+      "game_seed": 1347020025,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 379,
+      "share": 0.6437994722955145
+    },
+    {
+      "game_seed": 1347020025,
+      "ply": 3,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 316,
+      "share": 0.5379746835443038
+    },
+    {
+      "game_seed": 1347020025,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 434,
+      "share": 0.5253456221198156
+    },
+    {
+      "game_seed": 1347020026,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 450,
+      "share": 0.6244444444444445
+    },
+    {
+      "game_seed": 1347020026,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 5394,
+      "share": 0.9217649239896181
+    },
+    {
+      "game_seed": 1347020026,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 440,
+      "share": 0.5909090909090909
+    },
+    {
+      "game_seed": 1347020027,
+      "ply": 2,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 112,
+      "share": 0.5714285714285714
+    },
+    {
+      "game_seed": 1347020027,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 155,
+      "share": 0.8451612903225807
+    },
+    {
+      "game_seed": 1347020027,
+      "ply": 4,
+      "actor": 0,
+      "y": 2.0,
+      "mech_pred": 1.0833333333333333,
+      "static_pred": 0.0,
+      "short_count": 108,
+      "share": 0.7407407407407407
+    },
+    {
+      "game_seed": 1347020028,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.3333333333333333,
+      "static_pred": 0.0,
+      "short_count": 30,
+      "share": 0.6333333333333333
+    },
+    {
+      "game_seed": 1347020028,
+      "ply": 3,
+      "actor": 1,
+      "y": 1.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 260,
+      "share": 0.7653846153846153
+    },
+    {
+      "game_seed": 1347020028,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 205,
+      "share": 0.7707317073170732
+    },
+    {
+      "game_seed": 1347020029,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 293,
+      "share": 0.5733788395904437
+    },
+    {
+      "game_seed": 1347020029,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 1699,
+      "share": 0.9276044732195409
+    },
+    {
+      "game_seed": 1347020029,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 4428,
+      "share": 0.9146341463414634
+    },
+    {
+      "game_seed": 1347020030,
+      "ply": 2,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 293,
+      "share": 0.5802047781569966
+    },
+    {
+      "game_seed": 1347020030,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 209,
+      "share": 0.6602870813397129
+    },
+    {
+      "game_seed": 1347020030,
+      "ply": 4,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 1.0833333333333333,
+      "static_pred": 0.0,
+      "short_count": 2567,
+      "share": 0.9509154655239579
+    },
+    {
+      "game_seed": 1347020031,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 202,
+      "share": 0.594059405940594
+    },
+    {
+      "game_seed": 1347020031,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 607,
+      "share": 0.5403624382207578
+    },
+    {
+      "game_seed": 1347020031,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 178,
+      "share": 0.6179775280898876
+    },
+    {
+      "game_seed": 1347020032,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 491,
+      "share": 0.5743380855397149
+    },
+    {
+      "game_seed": 1347020032,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 149,
+      "share": 0.5503355704697986
+    },
+    {
+      "game_seed": 1347020032,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 272,
+      "share": 0.6617647058823529
+    },
+    {
+      "game_seed": 1347020033,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 42,
+      "share": 0.7619047619047619
+    },
+    {
+      "game_seed": 1347020033,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 110,
+      "share": 0.509090909090909
+    },
+    {
+      "game_seed": 1347020033,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 208,
+      "share": 0.5528846153846154
+    },
+    {
+      "game_seed": 1347020034,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 118,
+      "share": 0.6440677966101694
+    },
+    {
+      "game_seed": 1347020034,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 328,
+      "share": 0.7835365853658537
+    },
+    {
+      "game_seed": 1347020034,
+      "ply": 6,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 3730,
+      "share": 0.9319034852546917
+    },
+    {
+      "game_seed": 1347020035,
+      "ply": 2,
+      "actor": 0,
+      "y": 1.0,
+      "mech_pred": 1.0,
+      "static_pred": 0.0,
+      "short_count": 271,
+      "share": 0.6789667896678967
+    },
+    {
+      "game_seed": 1347020035,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 279,
+      "share": 0.6093189964157706
+    },
+    {
+      "game_seed": 1347020035,
+      "ply": 5,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 486,
+      "share": 0.5987654320987654
+    },
+    {
+      "game_seed": 1347020036,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 174,
+      "share": 0.7816091954022989
+    },
+    {
+      "game_seed": 1347020036,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 219,
+      "share": 0.680365296803653
+    },
+    {
+      "game_seed": 1347020036,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 459,
+      "share": 0.6034858387799564
+    },
+    {
+      "game_seed": 1347020037,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 303,
+      "share": 0.6204620462046204
+    },
+    {
+      "game_seed": 1347020037,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 421,
+      "share": 0.6247030878859857
+    },
+    {
+      "game_seed": 1347020037,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 254,
+      "share": 0.5708661417322834
+    },
+    {
+      "game_seed": 1347020038,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.16666666666666666,
+      "static_pred": 0.0,
+      "short_count": 333,
+      "share": 0.6066066066066066
+    },
+    {
+      "game_seed": 1347020038,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 343,
+      "share": 0.577259475218659
+    },
+    {
+      "game_seed": 1347020038,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 525,
+      "share": 0.5447619047619048
+    },
+    {
+      "game_seed": 1347020039,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 206,
+      "share": 0.7135922330097088
+    },
+    {
+      "game_seed": 1347020039,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 287,
+      "share": 0.8153310104529616
+    },
+    {
+      "game_seed": 1347020039,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 195,
+      "share": 0.8871794871794871
+    },
+    {
+      "game_seed": 1347020040,
+      "ply": 2,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.08333333333333333,
+      "static_pred": 0.0,
+      "short_count": 200,
+      "share": 0.625
+    },
+    {
+      "game_seed": 1347020040,
+      "ply": 3,
+      "actor": 1,
+      "y": 0.0,
+      "mech_pred": 0.0,
+      "static_pred": 0.0,
+      "short_count": 362,
+      "share": 0.6850828729281768
+    },
+    {
+      "game_seed": 1347020040,
+      "ply": 4,
+      "actor": 0,
+      "y": 0.0,
+      "mech_pred": 0.25,
+      "static_pred": 0.0,
+      "short_count": 3228,
+      "share": 0.9296778190830235
+    }
+  ],
+  "elapsed_seconds": 116.46
+}

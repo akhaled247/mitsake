@@ -24,34 +24,53 @@ and test directions, not parallel engine development.
 
 ## 2. Divergent exploration (generate before evaluating)
 
-At a safe boundary, record the observed bottleneck in one sentence. Then
-generate **at least four genuinely distinct candidates** before evaluating any:
-1. first-principles reformulation of representation/objective/information;
-2. cross-domain transfer candidate;
-3. challenge to an inherited assumption (depth, trial count, utility, opponent
-   model, information structure, clock allocation, candidate generation);
-4. a way to **eliminate** the bottleneck rather than tune it.
+At a safe boundary, read `docs/research/METHODOLOGY.md` and record the observed
+bottleneck in one sentence. Generate candidate hypotheses **before** loading
+detailed historical conclusions: provide neutral architectural facts/capabilities/
+constraints first, then retrieve historical evidence selectively and record what
+was seen before/after generation. When useful (not a rigid quota for every
+note), generate at least four genuinely distinct candidates: first-principles
+reformulation, cross-domain transfer, challenge to an inherited assumption, and
+a way to eliminate the bottleneck; also consider complementary combinations and
+materially different architectures/representations.
 
-Label claims as idea/assumption/prediction/evidence. Preserve unusual ideas
-through generation; postpone criticism. Only after generation, search external
-literature/transfer records and reopen one generation round if assumptions
-changed. Do not confuse novelty with usefulness.
+Label claims as idea/assumption/prediction/evidence. Preserve unusual ideas and
+observations through generation; postpone criticism. Only after generation,
+search external literature/transfer records and reopen one generation round if
+assumptions changed. Do not confuse novelty with usefulness. Historical failures
+are candidate/cohort/condition-scoped, not automatic mechanism exhaustion;
+record material differences for reconsideration.
 
-## 3. Convergent evaluation
+## 3. Convergent evaluation (stage-proportional)
 
-For each candidate, assess mathematical validity, computational feasibility,
-dependencies, expected playing-strength benefit vs existing baseline, cheapest
-discriminating experiment, and evidence required. Reject superficial analogies.
-For consequential mathematical proposals require the structured contract:
+Match validation depth to declared stage (`exploration`, `mechanism_development`,
+`confirmation`, `promotion`):
 
-- variables and units; assumptions; objective/utility; constraints;
-- derivation steps; independently checkable prediction;
-- cheapest falsification (change, metric with numeric threshold, criterion,
-  numeric budget); competing alternatives; evidence needed.
+- **Exploration:** a lightweight question/observation plus next useful probe is
+  sufficient; `validate-proposal --stage exploration` checks minimum structure
+  and treats the full math/transfer contract as optional.
+- **Mechanism development:** require mechanism hypothesis, working assumptions,
+  probe/ablation/interaction plan, observations and unresolved uncertainties;
+  `--stage mechanism_development`. Deeper math/transfer contracts are required
+  when relying on a mathematical or cross-domain claim.
+- **Confirmation/promotion:** require the full structured first-principles
+  contract and transfer contract (10 fields) if cross-domain: variables/units,
+  assumptions, objective/utility, constraints, derivation steps, independently
+  checkable prediction, cheapest falsification (change, metric/threshold,
+  criterion, budget), competing alternatives, evidence needed. `validate-proposal`
+  defaults to this strict confirmation contract.
 
-Validate with:
+For each candidate assess mathematical validity, computational feasibility and
+recoverable value, dependencies, expected benefit vs baseline, cheapest
+discriminating probe, and evidence required by stage. Reject superficial analogies;
+an asymptotic result elsewhere is not Scrabble evidence. For expensive mechanisms
+document cost and a plausible optimization/conditional-activation path before
+abandoning. Keep why and what fresh evidence/material difference would reopen.
+
+Validate structured proposals with:
 ```powershell
-mitsake\.venv\Scripts\python.exe docs\research\discovery\tools\discovery_tools.py validate-proposal --file proposal.json --require-transfer
+mitsake\.venv\Scripts\python.exe docs\research\discovery\tools\discovery_tools.py validate-proposal --file proposal.json --stage exploration
+mitsake\.venv\Scripts\python.exe docs\research\discovery\tools\discovery_tools.py validate-proposal --file proposal.json --stage confirmation --require-transfer
 ```
 Use deterministic math tools where relevant:
 - `bayes`: exact rational posterior from prior + likelihood;
@@ -113,20 +132,23 @@ result to force a trigger.
 
 On a trigger at the next safe boundary: run one bounded divergent/convergent
 pass (Section 2–4), inspect relevant verified literature, and choose at most one
-cheap falsification or explicitly record why no new experiment is selected.
-Triggers never restart the session, alter the goal/model, cancel jobs, or
-require immediate interruption. Do not repeat closed mechanisms without fresh
-development evidence and a new registered route.
+cheap probe or explicitly record why no new probe is selected. Triggers never
+restart the session, alter the goal/model, cancel jobs, or require immediate
+interruption. Do not merely repeat an unchanged failed configuration on the same
+cohort; distinguish candidate/cohort closure from mechanism exhaustion and
+record any material difference (representation/objective/evaluator/activation/
+foundation fix/complement/distribution/compute) before a new exploration or
+development route, with fresh independent evidence required for confirmation.
 
 ## 7. Portfolio management
 
-Initial directional heuristic: **~50%** established promising approaches,
-**~25%** new algorithms, **~15%** interdisciplinary/literature discovery,
-**~10%** strategic synthesis. These are not quotas; adapt based on observed
+There are no fixed portfolio percentages or required family allocations. Choose
+the mix of incremental engineering, new algorithms, literature/transfer, and
+synthesis that best serves expected competitive improvement given observed
 productivity, computational cost, uncertainty, and engine maturity. Prefer
 diversifying when a direction saturates or proxies fail confirmation. Record
-allocation rationale in existing roadmap/state overlays at synthesis boundaries;
-do not create a parallel planning ledger.
+optional rationale in existing roadmap/state overlays; do not create a parallel
+planning ledger or assign yourself busywork to satisfy a quota.
 
 ## 8. Automated algorithm discovery
 

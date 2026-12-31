@@ -35,25 +35,56 @@ fn accepts(node: u32) -> bool {
     node & ACCEPTS != 0
 }
 
-fn count_words_at(word_counts: &mut [u32], nodes: &[u32], p: usize) -> u32 {
-    if word_counts[p] == 0xffff_ffff {
-        return 0;
+// Only the DAWG under node zero is a retained-leave table. Mark a run
+// checked after all children succeed. The six-tile limit bounds the stack
+// even on cyclic input. Sibling order is significant for the parallel array.
+fn leave_counts(nodes: &[u32]) -> Result<Vec<u32>, String> {
+    use std::collections::HashSet;
+    fn visit(
+        nodes: &[u32], counts: &mut [u32], checked: &mut HashSet<(usize, u32, u8)>,
+        start: usize, minimum: u32, remaining: u8,
+    ) -> Result<(), String> {
+        if remaining == 0 {
+            return Err("KLV2 path too long or cyclic".into());
+        }
+        if checked.contains(&(start, minimum, remaining)) {
+            return Ok(());
+        }
+        let mut labels = 0u32;
+        let mut p = start;
+        loop {
+            let node = nodes[p];
+            let face = tile(node);
+            if !(minimum..=26).contains(&face) || labels & (1 << face) != 0 {
+                return Err("invalid KLV2 machine letters".into());
+            }
+            labels |= 1 << face;
+            let child = arc(node);
+            if child != 0 {
+                visit(nodes, counts, checked, child, face, remaining - 1)?;
+            }
+            if is_end(node) {
+                break;
+            }
+            p += 1;
+        }
+        // Even ignoring multiplicities, at most sum C(26+k,k), k=1..6.
+        let mut total = 0;
+        for i in (start..=p).rev() {
+            total += u32::from(accepts(nodes[i])) + counts[arc(nodes[i])];
+            counts[i] = total;
+        }
+        checked.insert((start, minimum, remaining));
+        Ok(())
     }
-    if word_counts[p] != 0 {
-        return word_counts[p];
+    if nodes.len() < 2 || arc(nodes[0]) == 0 || !is_end(nodes[nodes.len() - 1])
+        || nodes.iter().any(|&node| arc(node) >= nodes.len())
+    {
+        return Err("invalid KLV2 graph".into());
     }
-    word_counts[p] = 0xffff_ffff;
-    let node = nodes[p];
-    let mut total = if accepts(node) { 1u32 } else { 0 };
-    let a = arc(node);
-    if a != 0 {
-        total += count_words_at(word_counts, nodes, a);
-    }
-    if !is_end(node) {
-        total += count_words_at(word_counts, nodes, p + 1);
-    }
-    word_counts[p] = total;
-    total
+    let mut counts = vec![0; nodes.len()];
+    visit(nodes, &mut counts, &mut HashSet::new(), arc(nodes[0]), 0, 6)?;
+    Ok(counts)
 }
 
 fn word_index_of(state: &Klv2State, letters: &[u32]) -> i32 {
@@ -89,17 +120,20 @@ fn word_index_of(state: &Klv2State, letters: &[u32]) -> i32 {
     -1
 }
 
-fn leave_for_sorted_machine(state: &Klv2State, machine: &[u32]) -> f64 {
+fn leave_for_sorted_machine(state: &Klv2State, machine: &[u32]) -> Option<f64> {
+    if machine.is_empty() {
+        return Some(0.0);
+    }
     let idx = word_index_of(state, machine);
     if idx < 0 || idx as usize >= state.leave_values.len() {
-        return 0.0;
+        return None;
     }
-    state.leave_values[idx as usize] as f64
+    Some(state.leave_values[idx as usize] as f64)
 }
 
-fn leave_for_letters(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 {
+fn leave_for_letters(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> Option<f64> {
     if letters.len() != blanks.len() {
-        return 0.0;
+        return None;
     }
     if letters.len() <= 7 {
         let mut machine = [0u32; 7];
@@ -128,9 +162,9 @@ fn leave_for_letters(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 
 }
 
 #[cfg(feature = "klv2-lookup-profile")]
-fn leave_for_letters_vector(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 {
+fn leave_for_letters_vector(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> Option<f64> {
     if letters.len() != blanks.len() {
-        return 0.0;
+        return None;
     }
     let mut mapped: Vec<(u8, u32)> = Vec::new();
     for (i, &letter_idx) in letters.iter().enumerate() {
@@ -151,13 +185,13 @@ pub fn set_stack_lookup_enabled(enabled: bool) {
 }
 
 pub fn init_klv2(nodes: Vec<u32>, leave_values: Vec<f32>) -> Result<(), String> {
-    if nodes.len() < 2 {
-        return Err("KWG too small".into());
-    }
+    let word_counts = leave_counts(&nodes)?;
     let dawg_root = arc(nodes[0]);
-    let mut word_counts = vec![0u32; nodes.len()];
-    for p in (0..nodes.len()).rev() {
-        count_words_at(&mut word_counts, &nodes, p);
+    if leave_values.is_empty() || leave_values.len() != word_counts[dawg_root] as usize {
+        return Err("KLV2 leave count does not match graph".into());
+    }
+    if leave_values.iter().any(|value| !value.is_finite()) {
+        return Err("KLV2 contains a non-finite value".into());
     }
     let state = Klv2State {
         nodes,
@@ -208,7 +242,7 @@ pub fn leave_for_machine_tiles(machine: &[u32]) -> Option<f64> {
             letters.push((tile - 1) as u8);
             blanks.push(false);
         } else {
-            return Some(0.0);
+            return None;
         }
     }
     leave_value_macondo(&letters, &blanks)
@@ -218,14 +252,13 @@ pub fn leave_value_macondo(letters: &[u8], blanks: &[bool]) -> Option<f64> {
     let guard = KLV2.lock().ok()?;
     let state = guard.as_ref()?;
     #[cfg(feature = "klv2-lookup-profile")]
-    let value = if STACK_LOOKUP_ENABLED.load(Ordering::Relaxed) {
+    if STACK_LOOKUP_ENABLED.load(Ordering::Relaxed) {
         leave_for_letters(state, letters, blanks)
     } else {
         leave_for_letters_vector(state, letters, blanks)
-    };
+    }
     #[cfg(not(feature = "klv2-lookup-profile"))]
-    let value = leave_for_letters(state, letters, blanks);
-    Some(value)
+    leave_for_letters(state, letters, blanks)
 }
 
 #[cfg(test)]
@@ -243,7 +276,10 @@ mod tests {
         }
     }
 
-    fn allocating_reference(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> f64 {
+    fn allocating_reference(state: &Klv2State, letters: &[u8], blanks: &[bool]) -> Option<f64> {
+        if letters.len() != blanks.len() {
+            return None;
+        }
         let mut mapped: Vec<(u8, u32)> = Vec::new();
         for (i, &letter_idx) in letters.iter().enumerate() {
             if blanks[i] {
@@ -285,10 +321,7 @@ mod tests {
             .map(|chunk| f32::from_le_bytes(chunk.try_into().unwrap()))
             .collect();
 
-        let mut word_counts = vec![0u32; nodes.len()];
-        for p in (0..nodes.len()).rev() {
-            count_words_at(&mut word_counts, &nodes, p);
-        }
+        let word_counts = leave_counts(&nodes).unwrap();
         Klv2State {
             dawg_root: arc(nodes[0]),
             nodes,
@@ -324,7 +357,8 @@ mod tests {
                 "rack length {len}"
             );
         }
-        assert_eq!(leave_for_letters(&state, &[0], &[]), 0.0);
+        assert_eq!(leave_for_letters(&state, &[], &[]), Some(0.0));
+        assert_eq!(leave_for_letters(&state, &[0], &[]), None);
     }
 
     #[test]

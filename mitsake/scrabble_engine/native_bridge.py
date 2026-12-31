@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import math
 import sys
+import time
+from contextvars import ContextVar
+from functools import wraps
 from pathlib import Path
 
 from .board import BOARD_SIZE
+from .klv2_reader import NATIVE_STATE_LOCK, native_generations
 from .lexicon import Lexicon, serialize_trie_for_native
 from .move_gen_context import get_board_gen_context
 from .game import PublicView
@@ -13,9 +18,43 @@ from .moves import BestPlayResult, Move, PlaySearchSummary, _rack_counts
 from .rules import Placement, ScoredPlay
 from .tiles import Tile
 
-_TRIE_KEY: int | None = None
-_GADDAG_KEY: int | None = None
-_KWG_PATH: Path | None = None
+_TRIE_KEY: tuple[int, int] | None = None
+_GADDAG_KEY: tuple[int, int] | None = None
+_KWG_PATH: tuple[Path, int, int, int, int] | None = None
+_NATIVE_DEADLINE = ContextVar("native_deadline", default=None)
+
+
+def _native_call(operation):
+    """Keep asset selection, use, and diagnostics in one critical section.
+
+    Bounded solvers charge lock wait, initialization, and packing against
+    their relative allowance. The native clock is cooperative. SearchAgent
+    also accounts for work done before entering the bridge.
+    """
+    @wraps(operation)
+    def call(*args, **kwargs):
+        budget = kwargs.get("time_budget_ms", kwargs.get("budget_ms"))
+        token = None
+        if budget is not None:
+            if not math.isfinite(budget):
+                raise ValueError("non-finite native budget")
+            deadline = time.monotonic_ns() + max(0, int(budget * 1_000_000))
+            parent = _NATIVE_DEADLINE.get()
+            token = _NATIVE_DEADLINE.set(deadline if parent is None else min(parent, deadline))
+        try:
+            with NATIVE_STATE_LOCK:
+                return operation(*args, **kwargs)
+        finally:
+            if token is not None:
+                _NATIVE_DEADLINE.reset(token)
+    return call
+
+
+def _remaining_native_ms() -> int:
+    deadline = _NATIVE_DEADLINE.get()
+    if deadline is None:
+        raise ValueError("bounded solver requires a time budget")
+    return max(0, (deadline - time.monotonic_ns()) // 1_000_000)
 
 
 def _native_reply_policy_args(agent) -> tuple[int, float]:
@@ -46,6 +85,7 @@ def _placement_key_for_native(key: tuple | None) -> list[tuple[int, int, int, bo
     return out
 
 
+@_native_call
 def _sync_macondo_klv2(lexicon: Lexicon) -> None:
     """Keep Rust leave table aligned with lexicon (global static in native code)."""
     import scrabble_native
@@ -56,6 +96,7 @@ def _sync_macondo_klv2(lexicon: Lexicon) -> None:
         scrabble_native.clear_nwl23_klv2()
 
 
+@_native_call
 def _ensure_trie(lexicon: Lexicon) -> None:
     """Reload the native trie when the Lexicon object changes.
 
@@ -64,27 +105,25 @@ def _ensure_trie(lexicon: Lexicon) -> None:
     to the next lexicon, and the trie from the dead list would stay installed.
     """
     global _TRIE_KEY
-    key = lexicon.cache_token()
-    if _TRIE_KEY == key:
-        _sync_macondo_klv2(lexicon)
-        return
     import scrabble_native
 
-    scrabble_native.init_trie(serialize_trie_for_native(lexicon.root))
-    _TRIE_KEY = key
+    key = lexicon.cache_token()
+    if _TRIE_KEY != (key, native_generations(scrabble_native)[0]):
+        scrabble_native.init_trie(serialize_trie_for_native(lexicon.root))
+        _TRIE_KEY = (key, native_generations(scrabble_native)[0])
     _sync_macondo_klv2(lexicon)
 
 
+@_native_call
 def _ensure_gaddag(lexicon: Lexicon) -> None:
     """Build the opt-in wide GADDAG when the active lexicon changes."""
     global _GADDAG_KEY
-    key = lexicon.cache_token()
-    if _GADDAG_KEY == key:
-        return
     import scrabble_native
 
-    scrabble_native.init_gaddag_from_words(sorted(lexicon.words))
-    _GADDAG_KEY = key
+    key = lexicon.cache_token()
+    if _GADDAG_KEY != (key, native_generations(scrabble_native)[3]):
+        scrabble_native.init_gaddag_from_words(sorted(lexicon.words))
+        _GADDAG_KEY = (key, native_generations(scrabble_native)[3])
 
 
 def pack_board_cells(board) -> bytes:
@@ -115,6 +154,7 @@ def pack_cross_masks(board, lexicon: Lexicon) -> list[int]:
     return masks
 
 
+@_native_call
 def native_max_play_score(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> PlaySearchSummary:
     import scrabble_native
 
@@ -128,6 +168,7 @@ def native_max_play_score(board, rack: tuple[Tile, ...] | list[Tile], lexicon: L
     return PlaySearchSummary(max_score=max_score, count=count)
 
 
+@_native_call
 def native_max_play_score_profiled(
     board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
 ) -> dict:
@@ -149,6 +190,7 @@ def native_max_play_score_profiled(
     )
 
 
+@_native_call
 def native_max_play_score_batch(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
 ) -> list[PlaySearchSummary]:
@@ -163,6 +205,7 @@ def native_max_play_score_batch(
     return [PlaySearchSummary(max_score=max_score, count=count) for max_score, count in results]
 
 
+@_native_call
 def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> BestPlayResult:
     import scrabble_native
 
@@ -192,6 +235,184 @@ def native_best_play(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexico
     return BestPlayResult(best=move, count=count)
 
 
+@_native_call
+def native_bingo_access_residuals(
+    view,
+    moves,
+    seed: int,
+    *,
+    time_budget_ms: float | None = None,
+) -> tuple[list[float], bool]:
+    """Per-candidate incremental bingo-access probability (O02/E04 opt-in)."""
+    import scrabble_native
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    placements = [
+        [
+            (
+                int(p.row),
+                int(p.col),
+                LETTERS.index(p.letter.upper()),
+                bool(p.is_blank),
+            )
+            for p in move.placements
+        ]
+        for move in moves
+    ]
+    unseen = [
+        (str(token), int(count))
+        for token, count in sorted(view.unseen.items())
+        if int(count) > 0
+    ]
+    residuals, completed = scrabble_native.bingo_access_residuals(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        int(view.opponent_rack_size),
+        placements,
+        int(seed),
+        time_budget_ms=time_budget_ms,
+    )
+    return list(residuals), bool(completed)
+
+
+@_native_call
+def native_mlmc_turn_pair_values(
+    view,
+    moves,
+    seed: int,
+    *,
+    time_budget_ms: float | None = None,
+    level1_worlds: int | None = None,
+    level2_worlds: int | None = None,
+) -> tuple[list[float], list[float], list[float], list[float], bool, float, float, int, int]:
+    """Native multilevel turn-pair rollout values for candidate moves (S02)."""
+    import scrabble_native
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    placements = [
+        [
+            (
+                int(p.row),
+                int(p.col),
+                LETTERS.index(p.letter.upper()),
+                bool(p.is_blank),
+            )
+            for p in move.placements
+        ]
+        for move in moves
+    ]
+    scores = [int(move.score) for move in moves]
+    unseen = [
+        (str(token), int(count))
+        for token, count in sorted(view.unseen.items())
+        if int(count) > 0
+    ]
+    kwargs = {}
+    if level1_worlds is not None:
+        kwargs["level1_worlds"] = int(level1_worlds)
+    if level2_worlds is not None:
+        kwargs["level2_worlds"] = int(level2_worlds)
+    (
+        values,
+        v1_means,
+        paired_v1_means,
+        paired_v2_means,
+        completed,
+        level1_ms,
+        level2_ms,
+        worlds1,
+        worlds2,
+    ) = scrabble_native.mlmc_turn_pair_values(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        int(view.opponent_rack_size),
+        placements,
+        scores,
+        int(seed),
+        time_budget_ms=time_budget_ms,
+        **kwargs,
+    )
+    return (
+        list(values),
+        list(v1_means),
+        list(paired_v1_means),
+        list(paired_v2_means),
+        bool(completed),
+        float(level1_ms),
+        float(level2_ms),
+        int(worlds1),
+        int(worlds2),
+    )
+
+
+@_native_call
+def native_g01_geometry_alternative(
+    view,
+    base_move,
+    seed: int,
+    *,
+    time_budget_ms: float | None = None,
+):
+    """Native G01 same-score/same-tile geometry alternative selector."""
+    import scrabble_native
+    from .tiles import LETTERS
+
+    _ensure_trie(view.lexicon)
+    placements = [
+        (
+            int(p.row),
+            int(p.col),
+            LETTERS.index(p.letter.upper()),
+            bool(p.is_blank),
+        )
+        for p in base_move.placements
+    ]
+    unseen = [
+        (str(token), int(count))
+        for token, count in sorted(view.unseen.items())
+        if int(count) > 0
+    ]
+    (
+        packed,
+        completed,
+        other_available,
+        distinct_boards,
+        incumbent_mean,
+        selected_mean,
+        improvement,
+        shrunk,
+        rack_draws,
+        elapsed_ms,
+    ) = scrabble_native.g01_geometry_alternative(
+        pack_board_cells(view.board),
+        _rack_counts(view.rack),
+        unseen,
+        int(view.opponent_rack_size),
+        placements,
+        int(base_move.score),
+        int(seed),
+        time_budget_ms=time_budget_ms,
+    )
+    selected = scored_tuple_to_move(packed) if packed is not None else None
+    return (
+        selected,
+        bool(completed),
+        bool(other_available),
+        int(distinct_boards),
+        float(incumbent_mean),
+        float(selected_mean),
+        float(improvement),
+        float(shrunk),
+        int(rack_draws),
+        float(elapsed_ms),
+    )
+
+
+@_native_call
 def native_board_has_legal_bingos(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon
 ) -> list[bool]:
@@ -206,6 +427,7 @@ def native_board_has_legal_bingos(
     )
 
 
+@_native_call
 def native_best_play_gaddag(board, rack, lexicon: Lexicon) -> BestPlayResult:
     """Diagnostic best-score search by wide-GADDAG enumeration and exact tie reduction."""
     import scrabble_native
@@ -234,6 +456,7 @@ def native_best_play_gaddag(board, rack, lexicon: Lexicon) -> BestPlayResult:
     return BestPlayResult(best=move, count=count)
 
 
+@_native_call
 def native_best_play_gaddag_best_only(board, rack, lexicon: Lexicon) -> BestPlayResult:
     """Diagnostic best-only wide-GADDAG collector; does not materialize all plays."""
     import scrabble_native
@@ -262,6 +485,7 @@ def native_best_play_gaddag_best_only(board, rack, lexicon: Lexicon) -> BestPlay
     return BestPlayResult(best=move, count=count)
 
 
+@_native_call
 def native_best_play_static_equity(
     board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
 ) -> BestPlayResult:
@@ -294,6 +518,7 @@ def native_best_play_static_equity(
     return BestPlayResult(best=move, count=count)
 
 
+@_native_call
 def native_softmax_action_probability(
     board, rack: tuple[Tile, ...] | list[Tile], observed_move: Move, lexicon: Lexicon, temperature: float
 ) -> tuple[float, int]:
@@ -319,6 +544,7 @@ def native_softmax_action_probability(
     return float(probability), int(legal_count)
 
 
+@_native_call
 def native_softmax_action_probabilities(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float
@@ -345,6 +571,7 @@ def native_softmax_action_probabilities(
     return [(float(probability), int(legal_count)) for probability, legal_count in raw]
 
 
+@_native_call
 def native_softmax_action_probabilities_budgeted(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float, budget_seconds: float,
@@ -372,6 +599,7 @@ def native_softmax_action_probabilities_budgeted(
     return ([(float(probability), int(legal_count)) for probability, legal_count in raw], bool(complete))
 
 
+@_native_call
 def native_leave_weighted_softmax_action_probability(
     board, rack: tuple[Tile, ...] | list[Tile], observed_move: Move,
     lexicon: Lexicon, temperature: float, leave_coefficient: float,
@@ -395,6 +623,7 @@ def native_leave_weighted_softmax_action_probability(
     return float(probability), int(count)
 
 
+@_native_call
 def native_leave_weighted_softmax_action_probabilities_multi(
     board, rack: tuple[Tile, ...] | list[Tile], observed_move: Move,
     lexicon: Lexicon, temperature: float, leave_coefficients: tuple[float, ...],
@@ -418,6 +647,7 @@ def native_leave_weighted_softmax_action_probabilities_multi(
     return [(float(probability), int(count)) for probability, count in raw]
 
 
+@_native_call
 def native_leave_weighted_softmax_action_probabilities(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float, leave_coefficient: float,
@@ -442,6 +672,7 @@ def native_leave_weighted_softmax_action_probabilities(
     return [(float(probability), int(count)) for probability, count in raw]
 
 
+@_native_call
 def native_leave_weighted_softmax_action_probabilities_budgeted(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float, leave_coefficient: float, budget_seconds: float,
@@ -466,6 +697,7 @@ def native_leave_weighted_softmax_action_probabilities_budgeted(
     return ([(float(probability), int(count)) for probability, count in raw], bool(complete))
 
 
+@_native_call
 def native_gaddag_softmax_action_probabilities(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float,
@@ -493,6 +725,7 @@ def native_gaddag_softmax_action_probabilities(
     return [(float(probability), int(count)) for probability, count in raw]
 
 
+@_native_call
 def native_compare_gaddag_plays(
     board, racks: list[tuple[Tile, ...] | list[Tile]], lexicon: Lexicon,
 ) -> list[bool]:
@@ -511,6 +744,7 @@ def native_compare_gaddag_plays(
     ]
 
 
+@_native_call
 def native_softmax_action_probabilities_topk(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float, k: int, *,
@@ -538,6 +772,7 @@ def native_softmax_action_probabilities_topk(
             for probability, retained, observed_in_top in raw]
 
 
+@_native_call
 def native_softmax_action_probabilities_streaming(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float, *, compact_dedup: bool = False,
@@ -561,6 +796,7 @@ def native_softmax_action_probabilities_streaming(
     return [(float(probability), int(legal_count)) for probability, legal_count in raw]
 
 
+@_native_call
 def native_softmax_action_probabilities_shared_superrack(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperature: float,
@@ -584,6 +820,7 @@ def native_softmax_action_probabilities_shared_superrack(
     return [(float(probability), int(legal_count)) for probability, legal_count in raw]
 
 
+@_native_call
 def native_softmax_action_probabilities_shared_superrack_multi_temperature(
     board, racks: list[tuple[Tile, ...] | list[Tile]], observed_move: Move,
     lexicon: Lexicon, temperatures: list[float] | tuple[float, ...],
@@ -640,6 +877,7 @@ def native_softmax_action_probabilities_shared_superrack_multi_temperature(
     return [item for item in output if item is not None]
 
 
+@_native_call
 def native_topk_static_equity(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon, k: int = 3):
     """Return deterministic top-k plays by static equity for opponent belief filtering."""
     import scrabble_native
@@ -661,6 +899,7 @@ def native_topk_static_equity(board, rack: tuple[Tile, ...] | list[Tile], lexico
     return out
 
 
+@_native_call
 def native_sample_softmax_reply(board, rack, lexicon: Lexicon, *, temperature: float, seed: int):
     """Sample one full-support native reply; returns the move and legal-action count."""
     import scrabble_native
@@ -701,6 +940,7 @@ def scored_tuple_to_move(raw) -> Move:
     )
 
 
+@_native_call
 def native_rank_search_candidates(
     view: PublicView,
     *,
@@ -720,6 +960,7 @@ def native_rank_search_candidates(
     return [scored_tuple_to_move(item) for item in packed]
 
 
+@_native_call
 def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon) -> list[Move]:
     import scrabble_native
 
@@ -732,6 +973,7 @@ def native_list_plays(board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexic
     return [scored_tuple_to_move(item) for item in packed]
 
 
+@_native_call
 def native_list_plays_gaddag(
     board, rack: tuple[Tile, ...] | list[Tile], lexicon: Lexicon
 ) -> list[Move]:
@@ -748,6 +990,7 @@ def native_list_plays_gaddag(
     return [scored_tuple_to_move(item) for item in packed]
 
 
+@_native_call
 def native_diagnostic_depth2_trial_value(
     view: PublicView,
     move: Move,
@@ -800,6 +1043,7 @@ def native_diagnostic_depth2_trial_value(
     )
 
 
+@_native_call
 def native_diagnostic_depth2_trial_values(
     view: PublicView,
     moves,
@@ -845,18 +1089,21 @@ def native_diagnostic_depth2_trial_values(
     return output
 
 
+@_native_call
 def init_kwg_from_path(path: Path | str) -> None:
     """Load Macondo ``.kwg`` bytes into the native GADDAG static."""
     global _KWG_PATH
     import scrabble_native
 
     resolved = Path(path).resolve()
-    if _KWG_PATH == resolved:
-        return
-    scrabble_native.init_kwg(resolved.read_bytes())
-    _KWG_PATH = resolved
+    status = resolved.stat()
+    key = (resolved, status.st_size, status.st_mtime_ns, status.st_ino)
+    if _KWG_PATH != (*key, native_generations(scrabble_native)[2]):
+        scrabble_native.init_kwg(resolved.read_bytes())
+        _KWG_PATH = (*key, native_generations(scrabble_native)[2])
 
 
+@_native_call
 def native_list_plays_kwg(
     board,
     rack: tuple[Tile, ...] | list[Tile],
@@ -893,6 +1140,7 @@ def native_heuristic_choose(view: PublicView) -> Move | None:
     )
 
 
+@_native_call
 def native_search_choose(
     view: PublicView, agent, stats=None, *, trie_ensured: bool = False
 ) -> Move | None:
@@ -901,10 +1149,17 @@ def native_search_choose(
 
     import scrabble_native
 
-    if not trie_ensured:
-        _ensure_trie(view.lexicon)
-    unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
+    # A caller's trie_ensured hint can go stale before we acquire the lock.
+    _ensure_trie(view.lexicon)
+    unseen = sorted(
+        (str(letter), int(count))
+        for letter, count in view.unseen.items()
+        if int(count) > 0
+    )
     started = time.perf_counter()
+    board_cells = pack_board_cells(view.board)
+    rack_counts = _rack_counts(view.rack)
+    cross_masks = pack_cross_masks(view.board, view.lexicon)
     decision_deadline_ms = None
     decision_budget = getattr(agent, "total_decision_deadline_ms", None)
     if decision_budget is not None:
@@ -919,10 +1174,18 @@ def native_search_choose(
             elapsed_ms,
             agent.search_decision_deadline_reserve_ms,
         )
-    packed, new_rng, completed_trials, candidate_estimates, selected_index, immediate_rackout_override = scrabble_native.search_choose(
-        pack_board_cells(view.board),
-        _rack_counts(view.rack),
-        pack_cross_masks(view.board, view.lexicon),
+    (
+        packed,
+        new_rng,
+        completed_trials,
+        candidate_estimates,
+        selected_index,
+        immediate_rackout_override,
+        counter_stats,
+    ) = scrabble_native.search_choose(
+        board_cells,
+        rack_counts,
+        cross_masks,
         unseen,
         view.opponent_rack_size,
         agent._search_seed,
@@ -941,7 +1204,24 @@ def native_search_choose(
         root_score_diff=view.scores[view.player] - view.scores[1 - view.player],
         enable_immediate_rackout=bool(getattr(agent, "immediate_rackout_override", False)),
         double_rackout=view.endgame_mode == "wespa_double",
+        reply_equity=bool(getattr(agent, "reply_eval", "max_score") == "max_equity"),
+        reply_equity_legacy_utility=bool(
+            getattr(agent, "rollout_utility", "legacy") == "max_equity_reply_legacy"
+        ),
+        reply_counter_exposure=bool(
+            getattr(agent, "reply_counter_exposure", False)
+        ),
     )
+    (
+        ce_active,
+        ce_reply_trials,
+        ce_reply_switches,
+        ce_root_comparisons,
+        ce_root_switches,
+        ce_counter_racks,
+        ce_elapsed_ms,
+        ce_fallback,
+    ) = counter_stats
     elapsed = time.perf_counter() - started
     agent.last_native_rollout_candidate_estimates = candidate_estimates
     agent.last_native_rollout_selected_index = selected_index
@@ -955,6 +1235,14 @@ def native_search_choose(
         stats.opponent_reply_generations = completed_trials
         stats.simulations = completed_trials
         stats.immediate_rackout_override = immediate_rackout_override
+        stats.counter_exposure_active = bool(ce_active)
+        stats.counter_exposure_reply_trials = int(ce_reply_trials)
+        stats.counter_exposure_reply_switches = int(ce_reply_switches)
+        stats.counter_exposure_root_comparisons = int(ce_root_comparisons)
+        stats.counter_exposure_root_switches = int(ce_root_switches)
+        stats.counter_exposure_counter_racks = int(ce_counter_racks)
+        stats.counter_exposure_elapsed_ms = float(ce_elapsed_ms)
+        stats.counter_exposure_fallback = bool(ce_fallback)
     elif agent.last_stats is not None:
         agent.last_stats.root_generations += 1
         agent.last_stats.root_gen_seconds += elapsed
@@ -963,6 +1251,14 @@ def native_search_choose(
         agent.last_stats.opponent_reply_generations = completed_trials
         agent.last_stats.simulations = completed_trials
         agent.last_stats.immediate_rackout_override = immediate_rackout_override
+        agent.last_stats.counter_exposure_active = bool(ce_active)
+        agent.last_stats.counter_exposure_reply_trials = int(ce_reply_trials)
+        agent.last_stats.counter_exposure_reply_switches = int(ce_reply_switches)
+        agent.last_stats.counter_exposure_root_comparisons = int(ce_root_comparisons)
+        agent.last_stats.counter_exposure_root_switches = int(ce_root_switches)
+        agent.last_stats.counter_exposure_counter_racks = int(ce_counter_racks)
+        agent.last_stats.counter_exposure_elapsed_ms = float(ce_elapsed_ms)
+        agent.last_stats.counter_exposure_fallback = bool(ce_fallback)
     if packed is None:
         return None
     return scored_tuple_to_move(packed)
@@ -1028,6 +1324,7 @@ def _require_native_serial_bai_result(
     return reason
 
 
+@_native_call
 def native_search_choose_depth2(
     view: PublicView,
     agent,
@@ -1042,9 +1339,13 @@ def native_search_choose_depth2(
     import scrabble_native
 
     _require_native_serial_bai(agent, scrabble_native)
-    if not trie_ensured:
-        _ensure_trie(view.lexicon)
-    unseen = [(letter, int(count)) for letter, count in view.unseen.items()]
+    # A caller's trie_ensured hint can go stale before we acquire the lock.
+    _ensure_trie(view.lexicon)
+    unseen = sorted(
+        (str(letter), int(count))
+        for letter, count in view.unseen.items()
+        if int(count) > 0
+    )
     weight = agent.match_margin_weight
     if weight is None or weight == 0.0:
         margin_bias = 0.0
@@ -1596,6 +1897,7 @@ def native_search_choose_depth2(
     return scored_tuple_to_move(packed)
 
 
+@_native_call
 def native_solve_exact(
     game, *, root_player: int | None = None, max_rack_tiles: int = 6,
     root_order: int = 0, internal_order: int = 0,
@@ -1637,6 +1939,7 @@ def native_solve_exact(
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=True)
 
 
+@_native_call
 def native_solve_exact_bounded(
     game, *, time_budget_ms: int, root_player: int | None = None,
     max_rack_tiles: int = 6, preserve_completed_root_action: bool = False,
@@ -1664,7 +1967,7 @@ def native_solve_exact_bounded(
             [tile.token() for tile in game.bag],
             pack_board_cells(game.board),
             rng_state,
-            max(0, int(time_budget_ms)),
+            _remaining_native_ms(),
             game.end_reason,
             root_player,
             max_rack_tiles,
@@ -1676,6 +1979,47 @@ def native_solve_exact_bounded(
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), complete, elapsed_ms
 
 
+@_native_call
+def native_solve_exact_fast_bounded(
+    game, *, time_budget_ms: int, root_player: int | None = None,
+    max_rack_tiles: int = 6, preserve_completed_root_action: bool = False,
+    root_order: int = 0,
+):
+    """Compact exact endgame solver with the same bounded result contract."""
+    import scrabble_native
+
+    from .endgame import EndgameResult
+    from .moves import pass_move
+
+    if root_order not in (0, 13):
+        raise ValueError("bounded root_order must be 0 or 13")
+    _ensure_trie(game.lexicon)
+    rng_state = _normalize_rng_state(game.to_dict()["rng_state"])
+    score_diff, nodes, play_raw, is_pass, complete, elapsed_ms = (
+        scrabble_native.solve_exact_endgame_fast_bounded(
+            game.endgame_mode,
+            game.turn,
+            (game.scores[0], game.scores[1]),
+            game.consecutive_zeros,
+            game.over,
+            [tile.token() for tile in game.racks[0]],
+            [tile.token() for tile in game.racks[1]],
+            [tile.token() for tile in game.bag],
+            pack_board_cells(game.board),
+            rng_state,
+            _remaining_native_ms(),
+            game.end_reason,
+            root_player,
+            max_rack_tiles,
+            preserve_completed_root_action,
+            root_order,
+        )
+    )
+    move = pass_move() if is_pass or play_raw is None else scored_tuple_to_move(play_raw)
+    return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=complete), bool(complete), elapsed_ms
+
+
+@_native_call
 def native_solve_endgame_outcome_bounded(
     game, *, time_budget_ms: int, root_player: int | None = None,
     max_rack_tiles: int = 10,
@@ -1699,7 +2043,7 @@ def native_solve_endgame_outcome_bounded(
             [tile.token() for tile in game.bag],
             pack_board_cells(game.board),
             rng_state,
-            max(0, int(time_budget_ms)),
+            _remaining_native_ms(),
             game.end_reason,
             root_player,
             max_rack_tiles,
@@ -1709,6 +2053,7 @@ def native_solve_endgame_outcome_bounded(
     return category, move, bool(complete), int(nodes), float(elapsed_ms)
 
 
+@_native_call
 def native_solve_endgame_outcome_dfpn_bounded(
     game, *, time_budget_ms: int, root_player: int | None = None,
     max_rack_tiles: int = 10, node_limit: int = 100_000,
@@ -1733,7 +2078,7 @@ def native_solve_endgame_outcome_dfpn_bounded(
             [tile.token() for tile in game.bag],
             pack_board_cells(game.board),
             rng_state,
-            max(0, int(time_budget_ms)),
+            _remaining_native_ms(),
             game.end_reason,
             root_player,
             max_rack_tiles,
@@ -1753,6 +2098,7 @@ def native_solve_endgame_outcome_dfpn_bounded(
     }
 
 
+@_native_call
 def native_prove_endgame_outcome_bounded(
     game, *, root_player: int, time_budget_ms: int, max_rack_tiles: int = 10,
 ):
@@ -1772,13 +2118,14 @@ def native_prove_endgame_outcome_bounded(
         [tile.token() for tile in game.bag],
         pack_board_cells(game.board),
         rng_state,
-        max(0, int(time_budget_ms)),
+        _remaining_native_ms(),
         game.end_reason,
         root_player,
         max_rack_tiles,
     )
 
 
+@_native_call
 def native_solve_exact_bounded_diagnostic(
     game,
     *,
@@ -1817,7 +2164,7 @@ def native_solve_exact_bounded_diagnostic(
         [tile.token() for tile in game.bag],
         pack_board_cells(game.board),
         rng_state,
-        max(0, int(time_budget_ms)),
+        _remaining_native_ms(),
         game.end_reason,
         root_player,
         max_rack_tiles,
@@ -1878,6 +2225,7 @@ def bag_empty_id_exact_public_eligible(game) -> bool:
     return True
 
 
+@_native_call
 def native_solve_bag_empty_id_exact(game, *, root_player: int | None = None):
     """Opt-in diagnostic bag-empty ID exact search. Always uses a 5000ms deadline."""
     import scrabble_native
@@ -1933,6 +2281,29 @@ def native_solve_bag_empty_id_exact(game, *, root_player: int | None = None):
     return EndgameResult(score_diff=score_diff, move=move, nodes=nodes, exact=False), stats
 
 
+def _pack_action(placements, direction):
+    """Validate the wire types before PyO3 narrows coordinates or letters."""
+    from .rules import IllegalMove
+
+    if direction not in ("", None, "H", "V"):
+        raise IllegalMove(f"unknown direction {direction}")
+    packed = []
+    for p in placements:
+        if (type(p.row) is not int or type(p.col) is not int
+                or not 0 <= p.row < BOARD_SIZE or not 0 <= p.col < BOARD_SIZE):
+            raise IllegalMove("placement is off the board")
+        if (type(p.is_blank) is not bool or not isinstance(p.letter, str)
+                or len(p.letter) != 1 or not "A" <= p.letter <= "Z"):
+            raise IllegalMove("invalid placement letter or blank flag")
+        packed.append((p.row, p.col, ord(p.letter) - ord("A"), p.is_blank))
+    if direction:
+        return packed, (direction == "H",)
+    if len(packed) == 1:
+        return packed, (True, False)
+    return packed, (not packed or all(item[0] == packed[0][0] for item in packed),)
+
+
+@_native_call
 def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:
     """Apply one move in Rust; returns updated snapshot fields (R1-3)."""
     import scrabble_native
@@ -1944,33 +2315,26 @@ def native_game_apply(snap: dict, move: Move, *, lexicon: Lexicon) -> dict:
     if isinstance(rng_state, list) and len(rng_state) == 3:
         version, state, gauss = rng_state
         rng_state = (version, tuple(state), gauss)
-    placements = [
-        (p.row, p.col, ord(p.letter) - ord("A"), p.is_blank) for p in move.placements
-    ]
-    horizontal = move.direction == "H" if move.direction else True
-    try:
-        out = scrabble_native.game_apply(
-            snap["endgame_mode"],
-            snap["turn"],
-            (snap["scores"][0], snap["scores"][1]),
-            snap["consecutive_zeros"],
-            snap["over"],
-            snap["rack0"],
-            snap["rack1"],
-            snap["bag"],
-            snap["board"],
-            rng_state,
-            move.kind,
-            snap.get("end_reason"),
-            placements,
-            horizontal,
-            list(move.exchange),
-        )
-    except ValueError as exc:
-        raise IllegalMove(str(exc)) from exc
+    placements, axes = _pack_action(move.placements, move.direction)
+    if len(snap["scores"]) != 2:
+        raise IllegalMove("expected two scores")
+    for horizontal in axes:
+        try:
+            out = scrabble_native.game_apply(
+                snap["endgame_mode"], snap["turn"], tuple(snap["scores"]),
+                snap["consecutive_zeros"], snap["over"], snap["rack0"], snap["rack1"],
+                snap["bag"], snap["board"], rng_state, move.kind,
+                snap.get("end_reason"), placements, horizontal, list(move.exchange),
+            )
+            break
+        except (ValueError, OverflowError, TypeError) as exc:
+            # Only an unspecified single-tile axis can have another legal interpretation.
+            if horizontal == axes[-1]:
+                raise IllegalMove(str(exc)) from exc
     return dict(out)
 
 
+@_native_call
 def native_score_placements(
     board,
     placements: tuple[Placement, ...] | list[Placement],
@@ -1985,13 +2349,12 @@ def native_score_placements(
     from .rules import IllegalMove
 
     _ensure_trie(lexicon)
-    packed = [(p.row, p.col, ord(p.letter) - ord("A"), p.is_blank) for p in placements]
-    horizontal = direction == "H"
-    result = scrabble_native.score_placements(
-        pack_board_cells(board),
-        packed,
-        horizontal,
-    )
+    packed, axes = _pack_action(placements, direction)
+    cells = pack_board_cells(board)
+    for horizontal in axes:
+        result = scrabble_native.score_placements(cells, packed, horizontal, enforce_connection)
+        if result is not None:
+            break
     if result is None:
         raise IllegalMove("rust score_placements rejected placement")
     score, main_word, words, row, col, axis = result
@@ -2005,6 +2368,7 @@ def native_score_placements(
     )
 
 
+@_native_call
 def native_bagless_horizon_search(
     view: PublicView,
     *,
@@ -2066,7 +2430,7 @@ def native_bagless_horizon_search(
         pack_board_cells(game.board),
         _normalize_rng_state(game.rng.getstate()),
         candidate_keys,
-        max(0, int(budget_ms)),
+        _remaining_native_ms(),
         max(1, int(deep_width)),
         max(1, int(max_depth)),
     )

@@ -1,0 +1,58 @@
+{
+  "schema": "mitsake-a118-training-evidence/v1",
+  "stage": "train",
+  "experiment": "A177",
+  "freeze": "docs/research/discovery/A177_MODEL_FREEZE_2026-12-28.json",
+  "train_rows": 5005,
+  "train_brier": 0.15994930794216053,
+  "phase_rows": {
+    "0": 162,
+    "1": 750,
+    "2": 714,
+    "3": 705,
+    "4": 2674
+  },
+  "phase_covariance": {
+    "0": {
+      "cov": -406.93270842859323,
+      "var_delta": 2557.635459533608,
+      "var_independent": 1743.7700426764216
+    },
+    "1": {
+      "cov": -317.1500071111111,
+      "var_delta": 3154.475733333333,
+      "var_independent": 2520.175719111111
+    },
+    "2": {
+      "cov": -473.38535021851874,
+      "var_delta": 4025.7114845938377,
+      "var_independent": 3078.9407841568
+    },
+    "3": {
+      "cov": -511.6932971178513,
+      "var_delta": 4650.5313414818165,
+      "var_independent": 3627.144747246114
+    },
+    "4": {
+      "cov": 1719.6901079063243,
+      "var_delta": 7230.13565756063,
+      "var_independent": 10669.515873373279
+    }
+  },
+  "seed_bands": {
+    "train_start": 1000000001,
+    "train_games": 300,
+    "calib_start": 1000100001,
+    "calib_games": 120,
+    "root_start": 1000200001,
+    "root_max": 1000200240,
+    "roots": 60,
+    "selection_start": 1000300001,
+    "selection_worlds": 12,
+    "eval_start": 1000400001,
+    "eval_worlds": 16,
+    "agent_start": 1000500001,
+    "bootstrap_seed": 1000600001
+  },
+  "elapsed_seconds": 11.72
+}

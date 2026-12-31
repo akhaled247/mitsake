@@ -117,13 +117,14 @@ def test_opponent_leave_utility_no_reply_charges_full_opponent_leave():
 def test_opponent_leave_utility_changes_root_choice_on_fixed_fixture():
     pytest.importorskip("scrabble_native")
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
-    game = Game.new(lexicon, seed=6)
+    # Seed 14 retains mechanism activation under canonical unseen ordering.
+    game = Game.new(lexicon, seed=14)
     greedy = GreedyAgent()
     for _ in range(3):
         game.apply(greedy.choose(game.public_view()))
     view = game.public_view()
     assert view.bag_count == 70 and view.opponent_rack_size == 7
-    assert view.scores == (82, 72) and view.player == 1
+    assert view.scores == (52, 80) and view.player == 1
     legacy = SearchAgent(
         seed=61, candidates=6, trials=4, rollout_depth=1,
         rollout_utility="legacy",
@@ -134,8 +135,8 @@ def test_opponent_leave_utility_changes_root_choice_on_fixed_fixture():
     )
     legacy_move = legacy.choose(view)
     candidate_move = candidate.choose(view)
-    assert notation(view.board, legacy_move) == "9I CRYER 24"
-    assert notation(view.board, candidate_move) == "10E HYENIC 28"
+    assert notation(view.board, legacy_move) == "12C JOKE 34"
+    assert notation(view.board, candidate_move) == "12C KOJI 34"
     assert notation(view.board, legacy_move) != notation(view.board, candidate_move)
     # Determinism from a fresh identical agent.
     repeat = SearchAgent(
@@ -153,7 +154,7 @@ def test_fast_runtime_patch_preserves_legacy_and_candidate_actions():
     )
 
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
-    game = Game.new(lexicon, seed=6)
+    game = Game.new(lexicon, seed=14)
     greedy = GreedyAgent()
     for _ in range(3):
         game.apply(greedy.choose(game.public_view()))
@@ -177,6 +178,6 @@ def test_fast_runtime_patch_preserves_legacy_and_candidate_actions():
     finally:
         restore_original_opponent_leave()
     assert notation(view.board, fast_legacy) == notation(view.board, expected_legacy)
-    assert notation(view.board, fast_legacy) == "9I CRYER 24"
-    assert notation(view.board, fast_candidate) == "10E HYENIC 28"
+    assert notation(view.board, fast_legacy) == "12C JOKE 34"
+    assert notation(view.board, fast_candidate) == "12C KOJI 34"
 

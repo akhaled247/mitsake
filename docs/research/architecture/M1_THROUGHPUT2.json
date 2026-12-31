@@ -1,0 +1,42 @@
+{
+  "schema": "mitsake-m1-throughput-addendum/v1",
+  "positions": 40,
+  "peak_rss_mb": 363.646976,
+  "rank_candidates1_proxy": {
+    "n": 40,
+    "mean_ms": 7.0511675090529025,
+    "p50_ms": 3.7517002783715725,
+    "max_ms": 61.60119967535138,
+    "note": "K=1 rank call still generates+scores internally; returned-moves/s is a lower-bound proxy, not pure movegen"
+  },
+  "depth2_choose_subset": {
+    "n": 15,
+    "mean_ms": 765.6763333516816,
+    "p50_ms": 706.5901001915336,
+    "max_ms": 1756.4594000577927
+  },
+  "depth2_simulations_per_s_from_stats": {
+    "mean": 164.54491422506914,
+    "values": [
+      109.57629473446433,
+      107.96904929255494,
+      154.22734753398183,
+      95.21059938498269,
+      139.42002427528317,
+      245.43560083784277,
+      173.7051323017992,
+      110.81150960269937,
+      54.65540507047377,
+      83.03702379623113,
+      488.1409709198789,
+      298.18489254438094,
+      135.86377727904414,
+      158.69234868482738,
+      113.24373711759256
+    ]
+  },
+  "rank50_mean_ms_thread_compare": {
+    "default_threads": 8.078686598067483,
+    "rayon_1_thread": 8.302143340309462
+  }
+}

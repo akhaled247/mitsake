@@ -10,8 +10,8 @@ config edit, auth change, or session restart was performed.**
 
 - OpenCode: **v2.6.7** (matches Modulator's documented verified OpenCode 2.x
   version `2.6.7`).
-- Local plugin config: `C:\GitHub\opencode-free-setup\config\opencode.json`
-  contains only the existing auto-fallback plugin; no `modulator` entry.
+- Local plugin config at audit time (historical opencode-free-setup path; default OpenCode migration completed 2026-12-30): `C:\GitHub\opencode-free-setup\config\opencode.json`
+  contained only the existing auto-fallback plugin; no `modulator` entry.
 - Project has no `.opencode/plugins` and no `.modulator/` directory.
 - Node.js: `v22.17.0`; Modulator `package.json` requires `>=22.19.0`.
 - Modulator docs: OpenCode 2.x loads a **local plugin only from a folder** named
@@ -89,7 +89,7 @@ confirm OpenCode Go plus free models are sufficient for review; decide restart
 timing at safe boundary; preserve prompt-cache expectations.
 
 1. Add Modulator folder to **global**
-   `C:\GitHub\opencode-free-setup\config\opencode.json`:
+   `C:\Users\abdul\.config\opencode\opencode.json` (historical audit path: `C:\GitHub\opencode-free-setup\config\opencode.json`):
    ```json
    { "plugins": ["C:/path/to/modulator/src/adapters/opencode"] }
    ```

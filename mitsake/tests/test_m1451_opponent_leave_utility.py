@@ -148,7 +148,8 @@ def test_native_ranking_matches_original_python_tie_heavy_ranking():
 def test_fixed_fixture_patch_preserves_legacy_and_candidate_and_restores():
     pytest.importorskip("scrabble_native")
     lexicon = get_cached_lexicon(str(default_lexicon_path()))
-    game = Game.new(lexicon, seed=6)
+    # Seed 14 retains mechanism activation under canonical unseen ordering.
+    game = Game.new(lexicon, seed=14)
     greedy = GreedyAgent()
     for _ in range(3):
         game.apply(greedy.choose(game.public_view()))
@@ -190,9 +191,9 @@ def test_fixed_fixture_patch_preserves_legacy_and_candidate_and_restores():
         restore_original_opponent_leave()
     assert agents_mod.generate_plays is original_generate
     assert agents_mod._rank_search_candidates is original_rank
-    assert notation(view.board, expected_legacy) == "9I CRYER 24"
-    assert notation(view.board, expected_moves) == "9I CRYER 24"
+    assert notation(view.board, expected_legacy) == "12C JOKE 34"
+    assert notation(view.board, expected_moves) == "12C JOKE 34"
     assert notation(view.board, python_legacy) == notation(view.board, expected_moves)
     assert notation(view.board, patched_candidate) == notation(view.board, expected_candidate)
-    assert notation(view.board, patched_candidate) == "10E HYENIC 28"
+    assert notation(view.board, patched_candidate) == "12C KOJI 34"
     assert notation(view.board, patched_candidate) != notation(view.board, expected_moves)

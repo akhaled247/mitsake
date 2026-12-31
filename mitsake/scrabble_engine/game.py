@@ -11,6 +11,7 @@ import json
 import random
 import time
 from collections import Counter
+from copy import copy, deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,6 +20,8 @@ from .lexicon import Lexicon
 from .moves import Move, notation
 from .rules import IllegalMove, score_placements
 from .tiles import (
+    BOARD_SIZE,
+    DISTRIBUTION,
     EXCHANGE_MIN_BAG,
     RACK_SIZE,
     ZERO_TURNS_TO_END,
@@ -29,6 +32,11 @@ from .tiles import (
 
 ENDGAME_DOUBLE = "wespa_double"
 ENDGAME_TRANSFER = "transfer"
+_ENDGAME_MODES = (ENDGAME_DOUBLE, ENDGAME_TRANSFER)
+# A physical game has at most 100 scoring placements, 16 words per play,
+# 15 letters per word at <=30 each and at most 27x word multiplier.
+# Allow bingo and settlement, keeping all score arithmetic inside native i32.
+MAX_GAME_SCORE = 20_000_000
 
 
 @dataclass(slots=True)
@@ -45,8 +53,31 @@ class PublicView:
     consecutive_zeros: int
 
 
+def public_unseen(board, rack, inventory=DISTRIBUTION) -> Counter:
+    """Compute a canonical multiset without inspecting a hidden allocation."""
+    counts = Counter(inventory)
+    for row in board.grid:
+        for tile in row:
+            if tile is not None:
+                if tile.letter == "?":
+                    raise ValueError("board blank requires a designation")
+                counts["?" if tile.is_blank else tile.letter] -= 1
+    for tile in rack:
+        if tile.is_blank and tile.letter != "?":
+            raise ValueError("rack blank must be undesignated")
+        counts[tile.letter] -= 1
+    if any(value < 0 for value in counts.values()):
+        raise RuntimeError("public tile inventory underflow")
+    return Counter({key: counts[key] for key in sorted(counts) if counts[key] > 0})
+
+
 class Game:
+    # The rules determine the inventory. A save file never supplies it.
+    _inventory = Counter(DISTRIBUTION)
+
     def __init__(self, lexicon: Lexicon, seed: int = 0, endgame_mode: str = ENDGAME_DOUBLE) -> None:
+        if endgame_mode not in _ENDGAME_MODES:
+            raise ValueError(f"unknown endgame mode {endgame_mode}")
         self.lexicon = lexicon
         self.seed = seed
         self.endgame_mode = endgame_mode
@@ -81,20 +112,42 @@ class Game:
         return sum(tile.is_blank for tile in tiles)
 
     def assert_tile_invariant(self) -> None:
-        total = self.tile_total()
-        blanks = self.blank_total()
-        if total != 100 or blanks != 2:
-            raise RuntimeError(f"tile invariant broken: tiles={total} blanks={blanks}")
+        counts: Counter = Counter()
+        if len(self.racks) != 2 or any(len(rack) > RACK_SIZE for rack in self.racks):
+            raise RuntimeError("tile invariant broken: expected two racks of at most 7 tiles")
+        for tiles in (*self.racks, self.bag):
+            for tile in tiles:
+                if tile.is_blank and tile.letter != "?":
+                    raise RuntimeError("tile invariant broken: designated blank off board")
+                counts[tile.letter] += 1
+        for row in self.board.grid:
+            for tile in row:
+                if tile is not None:
+                    if tile.letter == "?":
+                        raise RuntimeError("tile invariant broken: undesignated blank on board")
+                    counts["?" if tile.is_blank else tile.letter] += 1
+        if counts != self._inventory:
+            diff = {
+                key: (counts.get(key, 0), self._inventory.get(key, 0))
+                for key in sorted(set(counts) | set(self._inventory))
+                if counts.get(key, 0) != self._inventory.get(key, 0)
+            }
+            raise RuntimeError(f"tile invariant broken: {diff}")
 
     def public_view(self, player: int | None = None) -> PublicView:
         if player is None:
             player = self.turn
+        if type(player) is not int or player not in (0, 1):
+            raise ValueError("player must be 0 or 1")
         opponent = 1 - player
-        unseen: Counter = Counter()
-        for tile in self.racks[opponent]:
-            unseen["?" if tile.is_blank else tile.letter] += 1
-        for tile in self.bag:
-            unseen["?" if tile.is_blank else tile.letter] += 1
+        # Derive the public unseen multiset from the known physical tile
+        # inventory minus public board tiles and the acting player's rack.
+        # This deliberately does not iterate the hidden opponent rack or bag,
+        # and canonicalizes key order so hidden allocations cannot leak via
+        # Python insertion order.
+        unseen = public_unseen(self.board, self.racks[player], self._inventory)
+        if sum(unseen.values()) != len(self.racks[opponent]) + len(self.bag):
+            raise RuntimeError("public unseen inventory mismatch")
         return PublicView(
             board=self.board.copy(),
             rack=tuple(self.racks[player]),
@@ -111,15 +164,44 @@ class Game:
     def apply(self, move: Move) -> None:
         if self.over:
             raise IllegalMove("the game is over")
-        if move.kind == "pass":
-            self._finish_turn(0, "PASS")
-        elif move.kind == "exchange":
-            self._exchange(move.exchange)
-        elif move.kind == "play":
-            self._play(move)
-        else:
+        if self.endgame_mode not in _ENDGAME_MODES:
+            raise IllegalMove(f"unknown endgame mode {self.endgame_mode}")
+        if type(self.turn) is not int or self.turn not in (0, 1):
+            raise IllegalMove("turn must be 0 or 1")
+        if self.end_reason is not None or self.adjustment is not None or not all(self.racks):
+            raise IllegalMove("inconsistent live game status")
+        if len(self.scores) != 2 or any(
+            type(score) is not int or abs(score) > MAX_GAME_SCORE for score in self.scores
+        ):
+            raise IllegalMove("scores outside supported game range")
+        if type(self.consecutive_zeros) is not int or not 0 <= self.consecutive_zeros < ZERO_TURNS_TO_END:
+            raise IllegalMove("invalid consecutive_zeros for live game")
+        if move.kind not in ("play", "exchange", "pass"):
             raise IllegalMove(f"unknown move kind {move.kind}")
-        self.assert_tile_invariant()
+        if (move.kind != "play" and move.placements) or (move.kind != "exchange" and move.exchange):
+            raise IllegalMove("move payload does not match kind")
+        if len(move.placements) > RACK_SIZE or len(move.exchange) > RACK_SIZE:
+            raise IllegalMove("cannot use more than 7 tiles")
+
+        # Work on private copies of only the fields this action can mutate.
+        # Restoring fields after an error leaves aliases to mutated objects.
+        pending = copy(self)
+        pending.scores = self.scores.copy()
+        pending.history = self.history.copy()
+        if move.kind == "pass":
+            pending._finish_turn(0, "PASS")
+        else:
+            pending.racks = self.racks.copy()
+            pending.racks[self.turn] = self.racks[self.turn].copy()
+            pending.bag = self.bag.copy()
+            if move.kind == "exchange":
+                pending.rng = copy(self.rng)
+                pending._exchange(move.exchange)
+            else:
+                pending.board = self.board.copy()
+                pending._play(move)
+        pending.assert_tile_invariant()
+        self.__dict__.update(pending.__dict__)
 
     def status_text(self) -> str:
         lines = [self.board.render(), ""]
@@ -167,7 +249,9 @@ class Game:
             )
         if not letters:
             raise IllegalMove("exchange needs at least one tile")
-        removed = self._take_letters(letters)
+        removed, selected_indices = self._take_letters(letters)
+        for index in sorted(selected_indices, reverse=True):
+            self.racks[self.turn].pop(index)
         drawn = self._draw(len(removed))
         self.racks[self.turn].extend(drawn)
         self.bag.extend(removed)
@@ -253,12 +337,15 @@ class Game:
         for index in sorted(used, reverse=True):
             rack.pop(index)
 
-    def _take_letters(self, letters: tuple[str, ...]) -> list[Tile]:
+    def _take_letters(self, letters: tuple[str, ...]) -> tuple[list[Tile], list[int]]:
         rack = self.racks[self.turn]
-        removed: list[Tile] = []
+        selected: list[int] = []
+        used: set[int] = set()
         for letter in letters:
             found = None
             for index, tile in enumerate(rack):
+                if index in used:
+                    continue
                 if letter == "?" and tile.is_blank:
                     found = index
                     break
@@ -267,8 +354,9 @@ class Game:
                     break
             if found is None:
                 raise IllegalMove(f"rack does not have {letter} to exchange")
-            removed.append(rack.pop(found))
-        return removed
+            used.add(found)
+            selected.append(found)
+        return [rack[index] for index in selected], selected
 
     def to_dict(self) -> dict:
         data = {
@@ -282,14 +370,14 @@ class Game:
             "consecutive_zeros": self.consecutive_zeros,
             "over": self.over,
             "end_reason": self.end_reason,
-            "adjustment": self.adjustment,
+            "adjustment": deepcopy(self.adjustment),
             "racks": [[tile.token() for tile in rack] for rack in self.racks],
             "bag": [tile.token() for tile in self.bag],
             "board": [
                 [None if cell is None else cell.token() for cell in row]
                 for row in self.board.grid
             ],
-            "history": self.history,
+            "history": deepcopy(self.history),
             "rng_state": _dump_rng(self.rng),
         }
         if len(self.lexicon.words) <= 5000:
@@ -301,17 +389,39 @@ class Game:
 
     @classmethod
     def from_dict(cls, data: dict, lexicon: Lexicon | None = None) -> Game:
+        if data.get("version", 1) != 1:
+            raise ValueError("unsupported game version")
         if lexicon is None:
             if "words" not in data:
                 raise ValueError("a lexicon is required to load this game")
             lexicon = Lexicon(data["words"], name=data.get("lexicon_name", "memory"))
         game = cls(lexicon, seed=data["seed"], endgame_mode=data["endgame_mode"])
+        if type(data["turn"]) is not int or data["turn"] not in (0, 1):
+            raise ValueError("turn must be 0 or 1")
+        if len(data["scores"]) != 2 or any(
+            type(score) is not int or abs(score) > MAX_GAME_SCORE for score in data["scores"]
+        ):
+            raise ValueError("expected two integer scores in supported game range")
+        zeros = data["consecutive_zeros"]
+        if type(zeros) is not int or not 0 <= zeros <= ZERO_TURNS_TO_END:
+            raise ValueError("invalid consecutive_zeros")
+        if type(data["over"]) is not bool or (not data["over"] and (
+            zeros == ZERO_TURNS_TO_END or data["end_reason"] is not None
+            or data["adjustment"] is not None
+        )):
+            raise ValueError("inconsistent live game status")
+        if len(data["racks"]) != 2 or any(len(rack) > RACK_SIZE for rack in data["racks"]):
+            raise ValueError("expected two racks of at most 7 tiles")
+        if len(data["board"]) != BOARD_SIZE or any(
+            len(row) != BOARD_SIZE for row in data["board"]
+        ):
+            raise ValueError("expected a 15 by 15 board")
         game.turn = data["turn"]
         game.scores = list(data["scores"])
         game.consecutive_zeros = data["consecutive_zeros"]
         game.over = data["over"]
         game.end_reason = data["end_reason"]
-        game.adjustment = data["adjustment"]
+        game.adjustment = deepcopy(data["adjustment"])
         game.racks = [[_tile_from_token(token) for token in rack] for rack in data["racks"]]
         game.bag = [_tile_from_token(token) for token in data["bag"]]
         game.board = Board()
@@ -320,9 +430,28 @@ class Game:
                 if token is not None:
                     game.board.grid[row][col] = _tile_from_token(token)
         game.board.sync_placed_count()
-        game.history = data["history"]
+        game.history = deepcopy(data["history"])
         _load_rng(data["rng_state"], game.rng)
         game.assert_tile_invariant()
+        if not game.over:
+            if not all(game.racks):
+                raise ValueError("live game requires two nonempty racks")
+        elif game.end_reason == "playout":
+            if game.bag or game.racks[game.turn] or not game.racks[1 - game.turn]:
+                raise ValueError("inconsistent playout")
+            settlement = sum(t.value for t in game.racks[1 - game.turn])
+            expected = dict(mode=game.endgame_mode, player=game.turn,
+                            amount=settlement * (2 if game.endgame_mode == ENDGAME_DOUBLE else 1))
+            if game.adjustment != expected:
+                raise ValueError("inconsistent playout adjustment")
+        elif game.end_reason == "six_zeros":
+            deductions = [sum(t.value for t in rack) for rack in game.racks]
+            if (not all(game.racks) or zeros != ZERO_TURNS_TO_END
+                    or game.adjustment != dict(mode="six_zeros", deducted=deductions)):
+                raise ValueError("inconsistent scoreless settlement")
+        elif (game.end_reason != "turn_limit" or game.adjustment is not None
+              or zeros == ZERO_TURNS_TO_END or not all(game.racks)):
+            raise ValueError("inconsistent terminal status")
         return game
 
     @classmethod
@@ -332,6 +461,8 @@ class Game:
 
 
 def _tile_from_token(token: str) -> Tile:
+    if not isinstance(token, str) or len(token) != 1 or not token.isascii():
+        raise ValueError("expected one ASCII tile token")
     if token == "?":
         return Tile("?", True)
     if token.islower():

@@ -4,8 +4,12 @@ use std::io::{Cursor, Read};
 #[derive(Clone)]
 pub struct Trie {
     terminal: Vec<bool>,
-    edges_letter: Vec<Vec<u8>>,
-    edges_child: Vec<Vec<u32>>,
+    // CSR adjacency: node n owns ranges edge_offsets[n]..edge_offsets[n+1] in
+    // the flat edge arrays. This keeps traversal cache-friendly and avoids one
+    // heap allocation per trie node.
+    edge_offsets: Vec<u32>,
+    edges_letter: Vec<u8>,
+    edges_child: Vec<u32>,
 }
 
 impl Trie {
@@ -57,19 +61,19 @@ impl Trie {
             return Err("trie has zero nodes".into());
         }
         let mut terminal = Vec::with_capacity(n);
-        let mut edges_letter = Vec::with_capacity(n);
-        let mut edges_child = Vec::with_capacity(n);
+        let mut edge_offsets = Vec::with_capacity(n + 1);
+        let mut edges_letter = Vec::new();
+        let mut edges_child = Vec::new();
         for _ in 0..n {
             let mut tb = [0u8; 1];
             cur.read_exact(&mut tb)
                 .map_err(|e| format!("trie node: {e}"))?;
             terminal.push(tb[0] != 0);
+            edge_offsets.push(edges_letter.len() as u32);
             let mut eb = [0u8; 1];
             cur.read_exact(&mut eb)
                 .map_err(|e| format!("trie edges: {e}"))?;
             let ec = eb[0] as usize;
-            let mut letters = Vec::with_capacity(ec);
-            let mut children = Vec::with_capacity(ec);
             for _ in 0..ec {
                 let mut lb = [0u8; 1];
                 cur.read_exact(&mut lb)
@@ -77,14 +81,14 @@ impl Trie {
                 let mut cb = [0u8; 4];
                 cur.read_exact(&mut cb)
                     .map_err(|e| format!("trie child: {e}"))?;
-                letters.push(lb[0]);
-                children.push(u32::from_le_bytes(cb));
+                edges_letter.push(lb[0]);
+                edges_child.push(u32::from_le_bytes(cb));
             }
-            edges_letter.push(letters);
-            edges_child.push(children);
         }
+        edge_offsets.push(edges_letter.len() as u32);
         Ok(Trie {
             terminal,
+            edge_offsets,
             edges_letter,
             edges_child,
         })
@@ -98,14 +102,17 @@ impl Trie {
     #[inline]
     pub fn edges(&self, node: u32) -> (&[u8], &[u32]) {
         let i = node as usize;
-        (&self.edges_letter[i], &self.edges_child[i])
+        let start = self.edge_offsets[i] as usize;
+        let end = self.edge_offsets[i + 1] as usize;
+        (
+            &self.edges_letter[start..end],
+            &self.edges_child[start..end],
+        )
     }
 
     #[inline]
     pub fn child(&self, node: u32, letter_idx: u8) -> Option<u32> {
-        let i = node as usize;
-        let letters = &self.edges_letter[i];
-        let children = &self.edges_child[i];
+        let (letters, children) = self.edges(node);
         for (pos, &l) in letters.iter().enumerate() {
             if l == letter_idx {
                 return Some(children[pos]);

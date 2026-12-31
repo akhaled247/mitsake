@@ -22,6 +22,7 @@ from scrabble_engine.m683_rollout import (
     top_equity_support,
 )
 from scrabble_engine.tiles import Tile
+from tests.abstract_inventory import repeated_a_game
 
 
 def _worlds():
@@ -190,7 +191,7 @@ def test_m683_common_scenario_assignment_is_deterministic_and_conserves_tiles():
 
 def test_m683_exact_physical_and_multiset_oracles_match_and_respect_information():
     lex = Lexicon(["A" * n for n in range(2, 16)])
-    game = Game(lex, seed=683)
+    game = repeated_a_game(lex, seed=683, other="BC")
     game.board.grid = [[None for _ in range(15)] for _ in range(15)]
     for row in range(6):
         game.board.grid[row] = [Tile("A") for _ in range(15)]

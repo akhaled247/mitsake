@@ -1,0 +1,98 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1474",
+  "revision": "M1474-freeze-62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61",
+  "risk_tier": 2,
+  "hypothesis": "Independent confirmation: Pareto score/leave/exposure candidate pool improves match points vs champion equity pool on Macondo go auto after exact front-peeling clock repair",
+  "expected_mechanism": "Exposure-aware Pareto-nondominated score/leave/exposure candidates enter the six-candidate root support and run unchanged depth-1 legacy rollouts",
+  "competing_explanations": [
+    "M1473 screen gain (+0.0500 MP, CI crossing zero) was sampling noise",
+    "Candidate spends more search time per game (1290.5 vs 918.9 ms) without a valuation advantage",
+    "Finite 60-cluster panel has limited power for very small true effects"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults and frozen engine; same seeds/clocks/opponent; only search_candidate_pool differs",
+  "acceptance_criterion": "Confirmation gate: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta > 0; no adoption/default change",
+  "stopping_rule": "Fixed 60 clusters / 120 games per arm; no interim outcome inspection",
+  "budget": "2,000 ms actor clocks, 20 ms reserve, four workers each, 2,100 ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1474 ran the identical frozen implementation on fresh seeds and both 120-game main arms passed independent blind audits without clock overruns beyond the 2,100 ms ceiling.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "m1474_panel_tools.py freeze/verify/audit main control 20304334 60/audit main candidate 20304334 60",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1474_source_freeze.json; M1474_smoke_*_audit.json; M1474_main_*_audit.json",
+        "result": "freeze 205 files sha256 62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61 verified; smoke and both 120-game audits integrity_pass; Search max 2044.891 ms control (1 >2000, zero >2050/2100) and 1987.284 ms candidate (zero >2000); Macondo max 2012.756/2009.709 ms zero >2100",
+        "revision": "M1474-freeze-62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1474 confirmation gate failed; the M1473 screen gain did not replicate and the Pareto candidate-pool route is closed on these seeds with no adoption/default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1474_panel_tools.py analyze; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1474_summary.json; M1474_results.md",
+        "result": "control 56-0-64 vs candidate 56-1-63; paired MP delta +0.0042 (95% CI [-0.1000,+0.1083]); spread delta -4.850 ([-23.883,+14.250]); confirmation_gate_passed=false; adoption_authorized=false; 118/120 sequences differed",
+        "revision": "M1474-freeze-62c50cc48e315e5ca79953191f1c165cfe4a52bc819f74aa71d341017dbf0a61",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1474.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Changing the candidate pool or clock/default config between screen and confirmation, or reading outcomes before blind audits.",
+      "mutant_or_defect_application": "Freeze verification and per-arm config checks would detect pool/schema drift; audit lifecycle requires both audits before analyze and outputs absent before invocation.",
+      "observed_failure": "No drift observed: freeze verified, both arm audits integrity_pass, summary integrity PASS_BEFORE_OUTCOME_ANALYSIS.",
+      "reproduced": true
+    },
+    {
+      "id": "TD2",
+      "incorrect_implementation": "Treating the non-significant confirmation as adoption or weakening the gate after seeing a smaller point estimate.",
+      "mutant_or_defect_application": "Preregistered confirmation gate requires MP delta >= +0.03, CI lower > 0 and spread delta > 0; observed values fail all three conditions.",
+      "observed_failure": "confirmation_gate_passed=false; adoption_authorized=false; main seeds consumed without default change.",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "dfd3ccc2",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "independent",
+    "packet": "M1474 preregistration, source freeze, M1473 screen evidence, smoke/main audits and summary",
+    "findings": [
+      "The confirmatory panel was integrity-clean and mechanically valid, but the M1473 positive screen point estimate did not replicate (+0.0042 MP, negative spread); route closed honestly without promotion."
+    ],
+    "reproduced_findings": []
+  },
+  "adversarial_testing": [
+    {
+      "attempt": "Check whether M1474 outcomes could be explained by a hidden clock/config defect rather than candidate weakness",
+      "scope": "Both 120-game arm audits and decision-clock maxima under 2,100 ms ceiling",
+      "result": "No clock ceiling violation and no config drift; in fact candidate was slower in game-total Search time (1290.5 vs 918.9 ms) yet produced no MP gain.",
+      "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1474_main_control_audit.json; M1474_main_candidate_audit.json; M1474_summary.json"
+    }
+  ],
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": 0.004166666666666667,
+    "ci_low": -0.1,
+    "ci_high": 0.10833333333333334,
+    "independent_validation_seeds": "20304334-20304393",
+    "preregistered": true,
+    "stopping_rule": "fixed 60 clusters / 120 games per arm; no interim outcomes",
+    "outcome": "rejected",
+    "confirmatory_validation": true
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1474_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

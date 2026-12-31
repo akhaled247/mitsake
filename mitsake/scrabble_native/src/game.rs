@@ -2,8 +2,8 @@
 
 use crate::board::{BOARD_SIZE, CELLS};
 use crate::rules::{
-    rack_value, Tile, ENDGAME_DOUBLE, ENDGAME_TRANSFER, EXCHANGE_MIN_BAG, RACK_SIZE, TILE_COUNT,
-    ZERO_TURNS_TO_END,
+    rack_value, Tile, ENDGAME_DOUBLE, ENDGAME_TRANSFER, EXCHANGE_MIN_BAG, RACK_SIZE,
+    TILE_DISTRIBUTION, ZERO_TURNS_TO_END,
 };
 use crate::score::placement_scored_play;
 use crate::trie::Trie;
@@ -25,6 +25,7 @@ pub struct GameSnapshot {
     pub rng_state: Py<PyAny>,
 }
 
+#[derive(Debug)]
 pub struct IllegalMove(pub String);
 
 impl IllegalMove {
@@ -37,36 +38,58 @@ fn parse_tiles(tokens: &[String]) -> Result<Vec<Tile>, IllegalMove> {
     let mut out = Vec::with_capacity(tokens.len());
     for t in tokens {
         let tile = Tile::from_token(t).ok_or_else(|| IllegalMove(format!("bad tile token {t}")))?;
+        if tile.is_blank && !tile.rack_blank {
+            return Err(IllegalMove("designated blank off board".to_string()));
+        }
         out.push(tile);
     }
     Ok(out)
 }
 
-fn tile_total(board: &[u8; CELLS], racks: &[Vec<Tile>; 2], bag: &[Tile]) -> usize {
-    let on_board = board.iter().filter(|c| **c != 0).count();
-    racks[0].len() + racks[1].len() + bag.len() + on_board
-}
-
-fn blank_total(board: &[u8; CELLS], racks: &[Vec<Tile>; 2], bag: &[Tile]) -> usize {
-    let mut n = 0usize;
+fn tile_counts(
+    board: &[u8; CELLS],
+    racks: &[Vec<Tile>; 2],
+    bag: &[Tile],
+) -> Result<[u16; 27], IllegalMove> {
+    let mut counts = [0u16; 27];
     for rack in racks {
-        for t in rack {
-            if t.is_blank {
-                n += 1;
-            }
+        for tile in rack {
+            let index = if tile.is_blank {
+                26
+            } else {
+                let idx = tile.letter_idx as usize;
+                if idx >= 26 {
+                    return Err(IllegalMove(format!("invalid rack tile letter index {idx}")));
+                }
+                idx
+            };
+            counts[index] = counts[index].saturating_add(1);
         }
     }
-    for t in bag {
-        if t.is_blank {
-            n += 1;
-        }
+    for tile in bag {
+        let index = if tile.is_blank {
+            26
+        } else {
+            let idx = tile.letter_idx as usize;
+            if idx >= 26 {
+                return Err(IllegalMove(format!("invalid bag tile letter index {idx}")));
+            }
+            idx
+        };
+        counts[index] = counts[index].saturating_add(1);
     }
     for &cell in board {
-        if cell != 0 && (cell & 0x80) != 0 {
-            n += 1;
+        if cell == 0 {
+            continue;
         }
+        let idx = (cell & 0x7f) as usize;
+        if !(1..=26).contains(&idx) {
+            return Err(IllegalMove(format!("invalid board cell {cell}")));
+        }
+        let index = if (cell & 0x80) != 0 { 26 } else { idx - 1 };
+        counts[index] = counts[index].saturating_add(1);
     }
-    n
+    Ok(counts)
 }
 
 fn assert_invariant(
@@ -74,14 +97,46 @@ fn assert_invariant(
     racks: &[Vec<Tile>; 2],
     bag: &[Tile],
 ) -> Result<(), IllegalMove> {
-    let total = tile_total(board, racks, bag);
-    let blanks = blank_total(board, racks, bag);
-    if total != TILE_COUNT || blanks != 2 {
-        return Err(IllegalMove(format!(
-            "tile invariant broken: tiles={total} blanks={blanks}"
-        )));
+    let counts = tile_counts(board, racks, bag)?;
+    for index in 0..27 {
+        if counts[index] != TILE_DISTRIBUTION[index] as u16 {
+            return Err(IllegalMove(format!(
+                "tile invariant broken at index {index}: got {}, expected {}",
+                counts[index], TILE_DISTRIBUTION[index]
+            )));
+        }
     }
     Ok(())
+}
+
+fn assert_transition_invariant(
+    before: &[u16; 27],
+    board: &[u8; CELLS],
+    racks: &[Vec<Tile>; 2],
+    bag: &[Tile],
+) -> Result<(), IllegalMove> {
+    let after = tile_counts(board, racks, bag)?;
+    if after != *before {
+        return Err(IllegalMove(
+            "tile transition changed the physical tile multiset".to_string(),
+        ));
+    }
+    Ok(())
+}
+
+pub fn clone_snapshot(py: Python<'_>, snap: &GameSnapshot) -> GameSnapshot {
+    GameSnapshot {
+        endgame_mode: snap.endgame_mode.clone(),
+        turn: snap.turn,
+        scores: snap.scores,
+        consecutive_zeros: snap.consecutive_zeros,
+        over: snap.over,
+        end_reason: snap.end_reason.clone(),
+        racks: [snap.racks[0].clone(), snap.racks[1].clone()],
+        bag: snap.bag.clone(),
+        board: snap.board,
+        rng_state: snap.rng_state.clone_ref(py),
+    }
 }
 
 fn py_shuffle_bag(
@@ -150,10 +205,14 @@ fn take_placements(
 }
 
 fn take_letters(rack: &mut Vec<Tile>, letters: &[String]) -> Result<Vec<Tile>, IllegalMove> {
-    let mut removed = Vec::with_capacity(letters.len());
+    let mut selected: Vec<usize> = Vec::with_capacity(letters.len());
+    let mut used = vec![false; rack.len()];
     for letter in letters {
         let mut found: Option<usize> = None;
         for (index, tile) in rack.iter().enumerate() {
+            if used[index] {
+                continue;
+            }
             if letter == "?" && tile.rack_blank {
                 found = Some(index);
                 break;
@@ -163,12 +222,19 @@ fn take_letters(rack: &mut Vec<Tile>, letters: &[String]) -> Result<Vec<Tile>, I
                 break;
             }
         }
-        if found.is_none() {
+        let Some(index) = found else {
             return Err(IllegalMove(format!(
                 "rack does not have {letter} to exchange"
             )));
-        }
-        removed.push(rack.remove(found.unwrap()));
+        };
+        used[index] = true;
+        selected.push(index);
+    }
+    let removed: Vec<Tile> = selected.iter().map(|&index| rack[index]).collect();
+    let mut ordered = selected.clone();
+    ordered.sort_by(|a, b| b.cmp(a));
+    for index in ordered {
+        rack.remove(index);
     }
     Ok(removed)
 }
@@ -209,37 +275,90 @@ fn settle_six_zeros(scores: &mut [i32; 2], racks: &[Vec<Tile>; 2]) {
     }
 }
 
-fn finish_turn(snap: &mut GameSnapshot, score: i32) -> Result<(), IllegalMove> {
-    let player = snap.turn;
-    snap.scores[player] += score;
+#[allow(clippy::too_many_arguments)]
+fn finish_turn_fields(
+    endgame_mode: &str,
+    player: usize,
+    score: i32,
+    scores: &mut [i32; 2],
+    consecutive_zeros: &mut u32,
+    over: &mut bool,
+    end_reason: &mut Option<String>,
+    turn: &mut usize,
+    racks: &[Vec<Tile>; 2],
+) -> Result<(), IllegalMove> {
+    scores[player] += score;
     if score == 0 {
-        snap.consecutive_zeros += 1;
+        *consecutive_zeros += 1;
     } else {
-        snap.consecutive_zeros = 0;
+        *consecutive_zeros = 0;
     }
     let mut ended: Option<String> = None;
-    if snap.racks[player].is_empty() {
-        settle_playout(&snap.endgame_mode, player, &mut snap.scores, &snap.racks)?;
+    if racks[player].is_empty() {
+        settle_playout(endgame_mode, player, scores, racks)?;
         ended = Some("playout".to_string());
-    } else if snap.consecutive_zeros >= ZERO_TURNS_TO_END {
-        settle_six_zeros(&mut snap.scores, &snap.racks);
+    } else if *consecutive_zeros >= ZERO_TURNS_TO_END {
+        settle_six_zeros(scores, racks);
         ended = Some("six_zeros".to_string());
     }
     if let Some(reason) = ended {
-        snap.over = true;
-        snap.end_reason = Some(reason);
+        *over = true;
+        *end_reason = Some(reason);
         return Ok(());
     }
-    snap.turn = 1 - player;
+    *turn = 1 - player;
     Ok(())
+}
+
+fn finish_turn(snap: &mut GameSnapshot, score: i32) -> Result<(), IllegalMove> {
+    let player = snap.turn;
+    finish_turn_fields(
+        &snap.endgame_mode,
+        player,
+        score,
+        &mut snap.scores,
+        &mut snap.consecutive_zeros,
+        &mut snap.over,
+        &mut snap.end_reason,
+        &mut snap.turn,
+        &snap.racks,
+    )
 }
 
 pub fn apply_pass(snap: &mut GameSnapshot) -> Result<(), IllegalMove> {
     if snap.over {
         return Err(IllegalMove("the game is over".to_string()));
     }
-    finish_turn(snap, 0)?;
-    assert_invariant(&snap.board, &snap.racks, &snap.bag)?;
+    if snap.endgame_mode != ENDGAME_DOUBLE && snap.endgame_mode != ENDGAME_TRANSFER {
+        return Err(IllegalMove(format!(
+            "unknown endgame mode {}",
+            snap.endgame_mode
+        )));
+    }
+    let before = tile_counts(&snap.board, &snap.racks, &snap.bag)?;
+    let player = snap.turn;
+    let mut turn = snap.turn;
+    let mut scores = snap.scores;
+    let mut consecutive_zeros = snap.consecutive_zeros;
+    let mut over = snap.over;
+    let mut end_reason = snap.end_reason.clone();
+    finish_turn_fields(
+        &snap.endgame_mode,
+        player,
+        0,
+        &mut scores,
+        &mut consecutive_zeros,
+        &mut over,
+        &mut end_reason,
+        &mut turn,
+        &snap.racks,
+    )?;
+    assert_transition_invariant(&before, &snap.board, &snap.racks, &snap.bag)?;
+    snap.turn = turn;
+    snap.scores = scores;
+    snap.consecutive_zeros = consecutive_zeros;
+    snap.over = over;
+    snap.end_reason = end_reason;
     Ok(())
 }
 
@@ -251,6 +370,12 @@ pub fn apply_exchange(
     if snap.over {
         return Err(IllegalMove("the game is over".to_string()));
     }
+    if snap.endgame_mode != ENDGAME_DOUBLE && snap.endgame_mode != ENDGAME_TRANSFER {
+        return Err(IllegalMove(format!(
+            "unknown endgame mode {}",
+            snap.endgame_mode
+        )));
+    }
     if snap.bag.len() < EXCHANGE_MIN_BAG {
         return Err(IllegalMove(format!(
             "exchange requires at least {EXCHANGE_MIN_BAG} tiles in the bag, bag has {}",
@@ -260,16 +385,19 @@ pub fn apply_exchange(
     if letters.is_empty() {
         return Err(IllegalMove("exchange needs at least one tile".to_string()));
     }
+    let before = tile_counts(&snap.board, &snap.racks, &snap.bag)?;
     let player = snap.turn;
-    let removed = take_letters(&mut snap.racks[player], &letters)?;
-    let drawn = draw(&mut snap.bag, removed.len());
-    snap.racks[player].extend(drawn);
-    snap.bag.extend(removed);
-    let rng = snap.rng_state.bind(py);
-    snap.rng_state =
-        py_shuffle_bag(py, rng, &mut snap.bag).map_err(|e| IllegalMove(e.to_string()))?;
-    finish_turn(snap, 0)?;
-    assert_invariant(&snap.board, &snap.racks, &snap.bag)?;
+    let mut next = clone_snapshot(py, snap);
+    let removed = take_letters(&mut next.racks[player], &letters)?;
+    let drawn = draw(&mut next.bag, removed.len());
+    next.racks[player].extend(drawn);
+    next.bag.extend(removed);
+    let rng_state = next.rng_state.clone_ref(py);
+    next.rng_state = py_shuffle_bag(py, rng_state.bind(py), &mut next.bag)
+        .map_err(|e| IllegalMove(e.to_string()))?;
+    finish_turn(&mut next, 0)?;
+    assert_transition_invariant(&before, &next.board, &next.racks, &next.bag)?;
+    *snap = next;
     Ok(())
 }
 
@@ -282,22 +410,58 @@ pub fn apply_play(
     if snap.over {
         return Err(IllegalMove("the game is over".to_string()));
     }
+    if snap.endgame_mode != ENDGAME_DOUBLE && snap.endgame_mode != ENDGAME_TRANSFER {
+        return Err(IllegalMove(format!(
+            "unknown endgame mode {}",
+            snap.endgame_mode
+        )));
+    }
+    let before = tile_counts(&snap.board, &snap.racks, &snap.bag)?;
+    if !crate::score::valid_placement(&snap.board, &placements, horizontal, true) {
+        return Err(IllegalMove("illegal play geometry or connection".to_string()));
+    }
     let scored = placement_scored_play(&snap.board, &placements, horizontal, trie)
         .ok_or_else(|| IllegalMove("illegal play".to_string()))?;
     let player = snap.turn;
-    take_placements(&mut snap.racks[player], &placements)?;
+    let mut racks = [snap.racks[0].clone(), snap.racks[1].clone()];
+    take_placements(&mut racks[player], &placements)?;
+    let mut board = snap.board;
     for &(row, col, letter_idx, is_blank) in &placements {
         let tile = Tile {
             letter_idx,
             is_blank,
             rack_blank: false,
         };
-        snap.board[row * BOARD_SIZE + col] = tile.to_board_cell();
+        board[row * BOARD_SIZE + col] = tile.to_board_cell();
     }
-    let need = RACK_SIZE - snap.racks[player].len();
-    snap.racks[player].extend(draw(&mut snap.bag, need));
-    finish_turn(snap, scored.score)?;
-    assert_invariant(&snap.board, &snap.racks, &snap.bag)?;
+    let mut bag = snap.bag.clone();
+    let need = RACK_SIZE.saturating_sub(racks[player].len());
+    racks[player].extend(draw(&mut bag, need));
+    let mut turn = snap.turn;
+    let mut scores = snap.scores;
+    let mut consecutive_zeros = snap.consecutive_zeros;
+    let mut over = snap.over;
+    let mut end_reason = snap.end_reason.clone();
+    finish_turn_fields(
+        &snap.endgame_mode,
+        player,
+        scored.score,
+        &mut scores,
+        &mut consecutive_zeros,
+        &mut over,
+        &mut end_reason,
+        &mut turn,
+        &racks,
+    )?;
+    assert_transition_invariant(&before, &board, &racks, &bag)?;
+    snap.turn = turn;
+    snap.scores = scores;
+    snap.consecutive_zeros = consecutive_zeros;
+    snap.over = over;
+    snap.end_reason = end_reason;
+    snap.racks = racks;
+    snap.bag = bag;
+    snap.board = board;
     Ok(())
 }
 
@@ -318,6 +482,41 @@ pub fn snapshot_from_python(
     if board.len() != CELLS {
         return Err(IllegalMove(format!("board must be {CELLS} bytes")));
     }
+    if turn > 1 {
+        return Err(IllegalMove(format!("turn must be 0 or 1, got {turn}")));
+    }
+    if endgame_mode != ENDGAME_DOUBLE && endgame_mode != ENDGAME_TRANSFER {
+        return Err(IllegalMove(format!("unknown endgame mode {endgame_mode}")));
+    }
+    if !crate::rules::valid_scores(scores) {
+        return Err(IllegalMove("scores outside supported game range".to_string()));
+    }
+    if !over && (end_reason.is_some() || rack0.is_empty() || rack1.is_empty()) {
+        return Err(IllegalMove("inconsistent live game status".to_string()));
+    }
+    if over {
+        let empty = [rack0.is_empty(), rack1.is_empty()];
+        let valid = match end_reason.as_deref() {
+            Some("playout") => bag.is_empty() && empty[turn] && !empty[1 - turn],
+            Some("six_zeros") => !empty.contains(&true) && consecutive_zeros == ZERO_TURNS_TO_END,
+            Some("turn_limit") => !empty.contains(&true) && consecutive_zeros < ZERO_TURNS_TO_END,
+            _ => false,
+        };
+        if !valid {
+            return Err(IllegalMove("game is over with inconsistent terminal status".to_string()));
+        }
+    }
+    if rack0.len() > RACK_SIZE || rack1.len() > RACK_SIZE {
+        return Err(IllegalMove("rack exceeds 7 tiles".to_string()));
+    }
+    if consecutive_zeros > ZERO_TURNS_TO_END || (!over && consecutive_zeros == ZERO_TURNS_TO_END) {
+        return Err(IllegalMove(format!(
+            "invalid consecutive_zeros {consecutive_zeros} for over={over}"
+        )));
+    }
+    let rack0_tiles = parse_tiles(&rack0)?;
+    let rack1_tiles = parse_tiles(&rack1)?;
+    let bag_tiles = parse_tiles(&bag)?;
     let mut board_arr = [0u8; CELLS];
     board_arr.copy_from_slice(board);
     let snap = GameSnapshot {
@@ -327,8 +526,8 @@ pub fn snapshot_from_python(
         consecutive_zeros,
         over,
         end_reason,
-        racks: [parse_tiles(&rack0)?, parse_tiles(&rack1)?],
-        bag: parse_tiles(&bag)?,
+        racks: [rack0_tiles, rack1_tiles],
+        bag: bag_tiles,
         board: board_arr,
         rng_state: rng_state.unbind(),
     };
@@ -353,4 +552,83 @@ pub fn snapshot_to_dict(py: Python<'_>, snap: &GameSnapshot) -> PyResult<Py<PyAn
     dict.set_item("board", snap.board.to_vec())?;
     dict.set_item("rng_state", snap.rng_state.bind(py))?;
     Ok(dict.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn physical_board() -> [u8; CELLS] {
+        let mut board = [0u8; CELLS];
+        let mut index = 0usize;
+        for (letter_idx, &count) in TILE_DISTRIBUTION.iter().enumerate() {
+            for _ in 0..count {
+                let tile = if letter_idx == 26 {
+                    Tile {
+                        letter_idx: 0,
+                        is_blank: true,
+                        rack_blank: false,
+                    }
+                } else {
+                    Tile {
+                        letter_idx: letter_idx as u8,
+                        is_blank: false,
+                        rack_blank: false,
+                    }
+                };
+                board[index] = tile.to_board_cell();
+                index += 1;
+            }
+        }
+        board
+    }
+
+    #[test]
+    fn exact_physical_invariant_rejects_letter_substitution() {
+        let board = physical_board();
+        let racks: [Vec<Tile>; 2] = [vec![], vec![]];
+        let bag: Vec<Tile> = vec![];
+        assert_invariant(&board, &racks, &bag).unwrap();
+        let mut corrupted = board;
+        corrupted[0] = Tile::from_token("Z").unwrap().to_board_cell();
+        let error = assert_invariant(&corrupted, &racks, &bag).unwrap_err();
+        assert!(error.0.contains("tile invariant broken"));
+    }
+
+    #[test]
+    fn transition_invariant_rejects_multiset_change() {
+        let board = physical_board();
+        let racks: [Vec<Tile>; 2] = [vec![], vec![]];
+        let bag: Vec<Tile> = vec![];
+        let before = tile_counts(&board, &racks, &bag).unwrap();
+        assert_transition_invariant(&before, &board, &racks, &bag).unwrap();
+        let mut corrupted = board;
+        let original_cell = corrupted[0];
+        corrupted[0] = if original_cell == Tile::from_token("Z").unwrap().to_board_cell() {
+            Tile::from_token("A").unwrap().to_board_cell()
+        } else {
+            Tile::from_token("Z").unwrap().to_board_cell()
+        };
+        assert!(assert_transition_invariant(&before, &corrupted, &racks, &bag).is_err());
+    }
+
+    #[test]
+    fn take_letters_validates_all_letters_before_mutation() {
+        let mut rack = vec![
+            Tile::from_token("A").unwrap(),
+            Tile::from_token("T").unwrap(),
+        ];
+        let before: Vec<String> = rack.iter().map(Tile::token).collect();
+        let error = take_letters(
+            &mut rack,
+            &["A".to_string(), "Z".to_string()],
+        )
+        .unwrap_err();
+        assert!(error.0.contains("rack does not have Z"));
+        assert_eq!(rack.iter().map(Tile::token).collect::<Vec<_>>(), before);
+
+        let error = take_letters(&mut rack, &["A".to_string(), "A".to_string()]).unwrap_err();
+        assert!(error.0.contains("rack does not have A"));
+        assert_eq!(rack.iter().map(Tile::token).collect::<Vec<_>>(), before);
+    }
 }

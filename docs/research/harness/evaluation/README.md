@@ -7,6 +7,12 @@ turning the main research loop into a fixed benchmark target:
   compactness measurements + position-lab safety/split checks.
   - Outputs JSON; optional `--out docs/research/harness/evaluation/latest_results.json`.
   - No LLM calls and no writes to research artifacts.
+- `autonomy_first_eval.py` — matched workflow cases for lightweight exploration
+  capture, mechanism reconsideration, seed lifecycle automation, support
+  discoverability, bounded history retrieval, strict confirmation/contamination
+  preservation, and measured instruction-surface reduction.
+  - Outputs JSON; optional `--out docs/research/harness/evaluation/autonomy_first_results.json`.
+  - Uses isolated fixture ledgers/artifacts; no real seed or engine mutation.
 
 Existing complementary evaluations (reused, not duplicated):
 

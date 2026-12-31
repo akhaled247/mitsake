@@ -1,7 +1,7 @@
 # Operating-system persistence plan (Windows 11 Pro)
 
 Inspection 2026-12-26: OS Windows 11 Pro (10.0.26200). OpenCode v2.6.7 background
-service runs at `http://127.0.0.1:28894` (localhost only; do not expose publicly).
+service runs at `http://127.0.0.1:28895` (localhost only; do not expose publicly).
 No scheduled task matches `*opencode*`; OpenCode service did not auto-start after
 machine restart in current setup. Sleep/power settings were not inspected/modified;
 do not change them without user authorization.
@@ -26,7 +26,7 @@ do not change them without user authorization.
 
 1. Ensure Node/OpenCode background service starts at logon via Task Scheduler:
    `opencode service start` (use full path
-   `C:\GitHub\opencode-free-setup\opencode.cmd`). Do not expose server publicly;
+   `C:\Users\abdul\AppData\Roaming\npm\opencode.cmd`). Do not expose server publicly;
    keep localhost.
 2. Create a Windows Task Scheduler task running the supervisor periodically
    (every 1 minute; lock prevents overlap) or persistent loop. Example (prepared,
@@ -34,7 +34,7 @@ do not change them without user authorization.
    ```powershell
    $python = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
    $script = 'C:\GitHub\scrabble\docs\research\persistence\supervisor.py'
-   $action = New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --session ses_d4ffcf811ffexxDHtXQbn6hjwu --project-dir C:\GitHub\scrabble --action tick --act --resume-goal" -WorkingDirectory 'C:\GitHub\scrabble'
+   $action = New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --session ses_d47d01ddfffeEXHWg4vEEtkNag --project-dir C:\GitHub\scrabble --action tick --act --resume-goal" -WorkingDirectory 'C:\GitHub\scrabble'
    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
    Register-ScheduledTask -TaskName 'Mitsake-Research-Supervisor' -Action $action -Trigger $trigger -Description 'Mitsake autonomous research supervisor (local only)' -RunLevel Limited
    ```
@@ -64,7 +64,7 @@ do not change them without user authorization.
   process may be lost; supervisor must not blindly relaunch benchmark without
   verifying result artifacts/process identity; state file records next action.
 
-## Activation record (2026-12-26)
+## Activation record (2026-12-26; historical session IDs below; current main session is `ses_d47d01ddfffeEXHWg4vEEtkNag`)
 
 Authorized activation performed:
 - Native goal resumed via verified API:
@@ -79,10 +79,10 @@ Authorized activation performed:
   - Task name: `\Mitsake-Research-Persistence`
   - Action: `C:\GitHub\scrabble\docs\research\persistence\scheduled_tick.cmd`
   - Wrapper runs venv Python `supervisor.py` with:
-    `--session ses_d4ffcf811ffexxDHtXQbn6hjwu --project-dir C:\GitHub\scrabble
+    `--session ses_d47d01ddfffeEXHWg4vEEtkNag --project-dir C:\GitHub\scrabble
     --action tick --act --resume-goal --allow-goal-resume --renew-goal-limits
-    --ensure-service --opencode-cmd C:\GitHub\opencode-free-setup\opencode.cmd
-    --opencode-config-dir C:\GitHub\opencode-free-setup\config`, then hourly
+    --ensure-service --opencode-cmd C:\Users\abdul\AppData\Roaming\npm\opencode.cmd
+    --opencode-config-dir C:\Users\abdul\.config\opencode`, then hourly
     `operations_report.py --write --min-interval-seconds 3600`; output appended to
     `docs/research/persistence/scheduler.log`. No secrets in task args.
   - Triggers: minute repetition (one-time start 2026-12-26 09:20, interval PT1M,
@@ -150,4 +150,6 @@ validation, fast-forward-only push, bounded transient retries, halted stop
 conditions, and local state/log under `%LOCALAPPDATA%\Mitsake\git_sync\`.
 No new scheduled task/automation/service or model inference was created. See
 `docs/research/workflow/GIT_SYNC_POLICY.md` for authorization/branch/stop rules
-and dashboard visibility.
+and dashboard visibility. Corrected policy (2026-12-26): `main` is protected and
+automatic sync NEVER pushes `main`; only `develop`, `harness/*`, and explicitly
+designated `research/*` branches may be pushed.

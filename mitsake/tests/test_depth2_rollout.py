@@ -1062,15 +1062,20 @@ def test_m759_fixed12_allocators_fail_closed_symmetrically_below_12_roots(monkey
     monkeypatch.setenv("SCRABBLE_ENGINE", "rust")
     monkeypatch.setenv("MITSAKE_SEARCH_PARALLEL_WORKERS", "16")
     game = Game.new(Lexicon(["AT"]), seed=759)
-    a_index = next((i for i, tile in enumerate(game.bag) if tile.letter == "A" and not tile.is_blank), None)
-    if a_index is not None:
-        game.bag.pop(a_index)
-    else:
-        a_index = next(i for i, tile in enumerate(game.racks[1]) if tile.letter == "A" and not tile.is_blank)
-        game.racks[1].pop(a_index)
-    game.bag.extend(game.racks[0][1:])
-    game.racks[0] = [Tile("T")]
-    game.board.place(7, 7, Tile("A"))
+    pool = game.racks[0] + game.racks[1] + game.bag
+    board_a_index = next(
+        i for i, tile in enumerate(pool) if tile.letter == "A" and not tile.is_blank
+    )
+    board_a = pool.pop(board_a_index)
+    rack_t_index = next(
+        i for i, tile in enumerate(pool) if tile.letter == "T" and not tile.is_blank
+    )
+    rack_t = pool.pop(rack_t_index)
+    game.board.place(7, 7, board_a)
+    game.racks[0] = [rack_t]
+    game.racks[1] = pool[:7]
+    game.bag = pool[7:]
+    game.turn = 0
     game.assert_tile_invariant()
     view = game.public_view()
     assert 0 < len(generate_plays(game.board, game.racks[0], game.lexicon)) < 12

@@ -32,6 +32,18 @@ CLAIM_LEVELS = [
     "Inconclusive",
 ]
 
+RESEARCH_STAGES = ("exploration", "mechanism_development", "confirmation", "promotion")
+LIGHTWEIGHT_STAGES = ("exploration", "mechanism_development")
+EXPLORATION_CLAIM_LEVELS = {
+    "Unverified", "Implemented", "Compiles", "Unit-tested",
+    "Experimentally promising", "Inconclusive",
+}
+CONFIRMATION_ONLY_FLAGS = (
+    "experiment_accepted", "implementation_accepted", "adoption_authorized",
+    "champion_default_change", "promotion_authorized", "confirmatory_claim",
+    "confirmation_claimed", "official_seeds_used",
+)
+
 REQUIRED_ROW_FIELDS = [
     "id",
     "requirement",
@@ -105,7 +117,149 @@ def check_matrix_data(matrix, require_complete=False):
     return errors
 
 
-def check_record_data(rec):
+def _nonempty_text(value) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _first_present(rec: dict, keys: tuple[str, ...]):
+    for key in keys:
+        value = rec.get(key)
+        if value is not None and value != "" and value != [] and value != {}:
+            return key, value
+    return None, None
+
+
+def _seed_members(value) -> set[int]:
+    """Best-effort parse of seed ints/ranges from strings/lists for contamination checks."""
+    out: set[int] = set()
+    if isinstance(value, bool) or value is None:
+        return out
+    if isinstance(value, int):
+        out.add(value)
+        return out
+    if isinstance(value, (list, tuple, set)):
+        for item in value:
+            out |= _seed_members(item)
+        return out
+    text = str(value)
+    for a, b in re.findall(r"(\d+)\s*[-–]\s*(\d+)", text):
+        lo, hi = int(a), int(b)
+        if lo <= hi and hi - lo <= 100000:
+            out.update(range(lo, hi + 1))
+    for n in re.findall(r"\b\d+\b", re.sub(r"\d+\s*[-–]\s*\d+", " ", text)):
+        out.add(int(n))
+    return out
+
+
+def _check_stage_bypass(rec: dict, stage: str) -> list[str]:
+    errors: list[str] = []
+    if stage not in RESEARCH_STAGES:
+        return [f"research_stage invalid: {stage!r}; expected one of {list(RESEARCH_STAGES)}"]
+    if stage not in LIGHTWEIGHT_STAGES:
+        return errors
+    for flag in CONFIRMATION_ONLY_FLAGS:
+        if rec.get(flag) is True:
+            errors.append(f"stage misclassification/bypass: {flag}=true requires confirmation/promotion stage")
+    if rec.get("statistical") not in (None, {}, []):
+        errors.append("stage misclassification/bypass: statistical block requires confirmation/promotion stage")
+    if rec.get("seed_block") not in (None, {}, [], ""):
+        errors.append("stage misclassification/bypass: official seed_block requires confirmation/promotion stage")
+    claim_scope = str(rec.get("claim_scope") or "").lower()
+    if any(tok in claim_scope for tok in ("confirm", "strength", "promotion", "adoption", "competitive")):
+        errors.append(f"stage misclassification/bypass: claim_scope {rec.get('claim_scope')!r} requires confirmation/promotion stage")
+    if rec.get("outcome") in ("accepted", "rejected"):
+        errors.append("stage misclassification/bypass: confirmatory outcome accepted/rejected requires confirmation/promotion stage")
+    claims = rec.get("claims")
+    if isinstance(claims, list):
+        for i, c in enumerate(claims):
+            if not isinstance(c, dict):
+                continue
+            level = c.get("level")
+            if level in CLAIM_LEVELS and level not in EXPLORATION_CLAIM_LEVELS:
+                errors.append(
+                    f"claims[{i}] level {level!r} requires confirmation/promotion stage; "
+                    f"lightweight stages allow {sorted(EXPLORATION_CLAIM_LEVELS)}")
+    return errors
+
+
+def _check_lightweight_record(rec: dict, stage: str) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    if not rec.get("experiment_id") and not rec.get("id"):
+        errors.append("experiment_id (or id) is required")
+    if not (rec.get("date") or rec.get("recorded_at")):
+        warnings.append("date/recorded_at missing; provenance will be less reproducible")
+    if not _nonempty_text(rec.get("research_stage")) and rec.get("research_stage") not in LIGHTWEIGHT_STAGES:
+        errors.append("research_stage must be explicitly recorded")
+
+    # Minimum sufficient provenance: source/environment identity plus artifact references.
+    prov = rec.get("provenance")
+    provenance_ok = False
+    if isinstance(prov, dict) and any(_nonempty_text(prov.get(k)) for k in ("revision", "source_revision", "git_revision", "environment", "worktree", "snapshot")):
+        provenance_ok = True
+    if any(_nonempty_text(rec.get(k)) for k in ("revision", "source_revision", "git_revision", "environment", "worktree")):
+        provenance_ok = True
+    if not provenance_ok:
+        errors.append("provenance requires at least one of revision/source_revision/git_revision/environment/worktree/snapshot")
+    artifact_key, artifacts = _first_present(rec, ("artifacts", "artifact", "evidence", "evidence_paths"))
+    if not artifacts:
+        errors.append("artifacts/evidence path(s) are required to understand what was investigated")
+    if isinstance(artifacts, list):
+        if not all(_nonempty_text(x) for x in artifacts):
+            errors.append("artifacts/evidence list entries must be non-empty strings")
+    elif not _nonempty_text(artifacts):
+        errors.append("artifacts/evidence must be a non-empty string or list of strings")
+
+    qkey, qval = _first_present(rec, ("question", "hypothesis", "observation", "observed_anomaly", "scientific_question"))
+    if not qval:
+        errors.append("question/hypothesis/observation is required")
+    ikey, ival = _first_present(rec, ("investigation", "probe", "diagnostic", "method", "what_was_tried", "summary"))
+    if not ival:
+        errors.append("investigation/probe/method is required")
+    okey, oval = _first_present(rec, ("observations", "results", "findings", "observed_behavior"))
+    if not oval:
+        errors.append("observations/results/findings are required")
+    ukey, uval = _first_present(rec, ("uncertainty", "unresolved_uncertainties", "unresolved_questions", "limitations", "interpretation_limit"))
+    if not uval:
+        errors.append("uncertainty/limitations/unresolved questions are required")
+
+    if stage == "mechanism_development":
+        mk, mv = _first_present(rec, ("mechanism", "mechanism_hypothesis", "candidate_mechanism"))
+        if not mv:
+            errors.append("mechanism/mechanism_hypothesis is required for mechanism_development")
+        ak, av = _first_present(rec, ("assumptions", "working_assumptions"))
+        if not av or (isinstance(av, list) and not all(_nonempty_text(x) for x in av)):
+            errors.append("working assumptions are required for mechanism_development")
+        if not rec.get("next_step") and not rec.get("next_probe"):
+            warnings.append("next_step/next_probe recommended to preserve development continuity")
+    if stage == "exploration":
+        if not rec.get("next_step") and not rec.get("next_question") and not rec.get("open_questions"):
+            warnings.append("next_step/next_question recommended for exploratory follow-up")
+
+    # Explicit privileged-information isolation.
+    priv = rec.get("privileged_information")
+    if priv is None and isinstance(prov, dict):
+        priv = prov.get("privileged_information")
+    if priv is True:
+        iso = rec.get("isolation") or (prov.get("isolation") if isinstance(prov, dict) else None)
+        if not _nonempty_text(iso) or not re.search(r"isolat|diagnostic|privileged", str(iso), re.I):
+            errors.append("privileged_information=true requires explicit isolation/privileged-diagnostic-only declaration")
+        if rec.get("claim_scope") not in (None, "exploratory_only", "mechanism_development_only", "privileged_diagnostic_only"):
+            errors.append("privileged_information=true cannot carry confirmatory/production claim_scope")
+
+    # Reconsideration requires a material difference, not blind repetition.
+    reconsider_keys = ("prior_experiment_ids", "reconsidering", "failed_candidate_ids", "related_failed_ids", "prior_failure_ids")
+    rk, rv = _first_present(rec, reconsider_keys)
+    if rv:
+        md = rec.get("material_differences") or rec.get("material_difference")
+        if not md or (isinstance(md, list) and not any(_nonempty_text(x) for x in md)):
+            errors.append("reconsideration references prior failure/candidate(s) but lacks material_differences")
+
+    if rec.get("claim_scope") in (None, ""):
+        warnings.append(f"claim_scope not declared; treat as {stage}_only and not confirmation")
+    return errors, warnings
+
+
+def _check_confirmatory_record_data(rec):
     errors = []
     warnings = []
     if not isinstance(rec, dict):
@@ -169,6 +323,22 @@ def check_record_data(rec):
                     errors.append("statistical.independent_validation_seeds must be non-empty")
                 if st.get("outcome") not in ("accepted", "rejected", "inconclusive"):
                     errors.append("statistical.outcome must be accepted/rejected/inconclusive")
+
+    st = rec.get("statistical")
+    if isinstance(st, dict):
+        for flag in ("heldout_touched_during_development", "outcome_conditioned",
+                     "evidence_reused_from_development"):
+            if st.get(flag) is True:
+                errors.append(f"confirmatory evidence contamination: statistical.{flag}=true")
+        dev_vals = st.get("development_seeds", rec.get("development_seeds"))
+        val_seeds = st.get("independent_validation_seeds")
+        if dev_vals not in (None, "", []) and val_seeds not in (None, "", []):
+            overlap = _seed_members(dev_vals) & _seed_members(val_seeds)
+            if overlap:
+                sample = sorted(overlap)[:8]
+                errors.append(
+                    f"confirmatory evidence contamination: independent_validation_seeds overlap "
+                    f"development_seeds ({sample}{'...' if len(overlap) > len(sample) else ''})")
 
     if tier >= 1:
         if rec.get("regression_test_changes"):
@@ -245,6 +415,26 @@ def check_record_data(rec):
     return errors, warnings
 
 
+def check_record_data(rec):
+    """Stage-aware validation: lightweight exploration/development, strict confirm/promote."""
+    if not isinstance(rec, dict):
+        return ["record must be a JSON object"], []
+    stage = rec.get("research_stage")
+    if stage is None:
+        # Backwards compatible: legacy records retain strict confirmation checks.
+        return _check_confirmatory_record_data(rec)
+    if stage not in RESEARCH_STAGES:
+        return [f"research_stage invalid: {stage!r}; expected one of {list(RESEARCH_STAGES)}"], []
+    if stage in LIGHTWEIGHT_STAGES:
+        errors, warnings = _check_lightweight_record(rec, stage)
+        errors.extend(_check_stage_bypass(rec, stage))
+        return errors, warnings
+    errors, warnings = _check_confirmatory_record_data(rec)
+    if stage == "promotion" and rec.get("implementation_accepted") is not True:
+        warnings.append("explicit promotion stage record should carry implementation_accepted=true or be paired with champion-promotion adoption artifacts")
+    return errors, warnings
+
+
 def cmd_check_matrix(args):
     data = load_json(args.file)
     errs = check_matrix_data(data, require_complete=args.require_complete)
@@ -255,7 +445,9 @@ def cmd_check_matrix(args):
 def cmd_check_record(args):
     rec = load_json(args.file)
     errs, warns = check_record_data(rec)
-    print(json.dumps({"ok": not errs, "errors": errs, "warnings": warns}, indent=2))
+    print(json.dumps({"ok": not errs, "errors": errs, "warnings": warns,
+                      "research_stage": rec.get("research_stage") if isinstance(rec, dict) else None},
+                     indent=2))
     return 1 if errs else 0
 
 

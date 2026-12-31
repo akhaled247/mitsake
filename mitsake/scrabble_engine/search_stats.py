@@ -167,6 +167,10 @@ class SearchStats:
     exact_solves: int = 0
     exact_nodes: int = 0
     exact_endgame_fallback: bool = False
+    exact_win_certificate_attempted: bool = False
+    exact_win_certificate_completed: bool = False
+    exact_win_certificate_nodes: int = 0
+    exact_win_certificate_seconds: float = 0.0
     bagless_horizon_calls: int = 0
     bagless_horizon_candidate_count: int = 0
     bagless_horizon_valid_candidates: int = 0
@@ -175,6 +179,210 @@ class SearchStats:
     bagless_horizon_value: int | None = None
     bagless_horizon_fallback: bool = False
     bagless_horizon_elapsed_ms: float = 0.0
+    terminal_rollout_active: bool = False
+    terminal_rollout_candidates: int = 0
+    terminal_rollout_worlds_completed: int = 0
+    terminal_rollout_selected_index: int | None = None
+    terminal_rollout_fallback: bool = False
+    terminal_rollout_elapsed_ms: float = 0.0
+    bagless_wdl_certification_active: bool = False
+    bagless_wdl_certification_attempts: int = 0
+    bagless_wdl_certification_completions: int = 0
+    bagless_wdl_certification_selected_changed: bool = False
+    bagless_wdl_certification_control_category: int | None = None
+    bagless_wdl_certification_selected_category: int | None = None
+    bagless_wdl_certification_elapsed_ms: float = 0.0
+    exact_small_bag_active: bool = False
+    exact_small_bag_worlds: int = 0
+    exact_small_bag_candidates: int = 0
+    exact_small_bag_score_guard_overrides: int = 0
+    exact_small_bag_selected_not_equity_top: bool = False
+    exact_small_bag_elapsed_ms: float = 0.0
+    early_rack_board_trajectory_active: bool = False
+    early_rack_board_trajectory_aborted: bool = False
+    early_rack_board_trajectory_worlds: int = 0
+    early_rack_board_trajectory_candidates: int = 0
+    early_rack_board_trajectory_score_guard_overrides: int = 0
+    early_rack_board_trajectory_selected_not_equity_top: bool = False
+    early_rack_board_trajectory_elapsed_ms: float = 0.0
+    early_same_rack_correction_eligible: bool = False
+    early_same_rack_correction_active: bool = False
+    early_same_rack_correction_aborted: bool = False
+    early_same_rack_correction_worlds: int = 0
+    early_same_rack_correction_candidates: int = 0
+    early_same_rack_correction_score_guard_overrides: int = 0
+    early_same_rack_correction_changed_vs_base: bool = False
+    early_same_rack_correction_selected_not_equity_top: bool = False
+    early_same_rack_correction_elapsed_ms: float = 0.0
+    learned_guard_disagreement: bool = False
+    learned_guard_override: bool = False
+    learned_guard_fallback: bool = False
+    learned_guard_probability: float = 0.0
+    learned_guard_elapsed_ms: float = 0.0
+    counter_exposure_active: bool = False
+    counter_exposure_reply_trials: int = 0
+    counter_exposure_reply_switches: int = 0
+    counter_exposure_root_comparisons: int = 0
+    counter_exposure_root_switches: int = 0
+    counter_exposure_counter_racks: int = 0
+    counter_exposure_elapsed_ms: float = 0.0
+    counter_exposure_fallback: bool = False
+    bingo_access_eligible: bool = False
+    bingo_access_active: bool = False
+    bingo_access_fallback: bool = False
+    bingo_access_candidates: int = 0
+    bingo_access_worlds: int = 0
+    bingo_access_draws_per_world: int = 0
+    bingo_access_draw_samples: int = 0
+    bingo_access_changed_vs_native: bool = False
+    bingo_access_selected_not_equity_top: bool = False
+    bingo_access_score_guard_overrides: int = 0
+    bingo_access_selected_residual: float = 0.0
+    bingo_access_elapsed_ms: float = 0.0
+    mlmc_eligible: bool = False
+    mlmc_active: bool = False
+    mlmc_fallback: bool = False
+    mlmc_candidates: int = 0
+    mlmc_level1_worlds: int = 0
+    mlmc_level2_worlds: int = 0
+    mlmc_changed_vs_native: bool = False
+    mlmc_selected_not_equity_top: bool = False
+    mlmc_score_guard_overrides: int = 0
+    mlmc_selected_value: float = 0.0
+    mlmc_level1_ms: float = 0.0
+    mlmc_level2_ms: float = 0.0
+    mlmc_elapsed_ms: float = 0.0
+    a101_eligible: bool = False
+    a101_active: bool = False
+    a101_fallback: bool = False
+    a101_candidates: int = 0
+    a101_changed_vs_native: bool = False
+    a101_selected_not_equity_top: bool = False
+    a101_score_guard_overrides: int = 0
+    a101_selected_model_score: float = 0.0
+    a101_elapsed_ms: float = 0.0
+    a102_eligible: bool = False
+    a102_active: bool = False
+    a102_fallback: bool = False
+    a102_candidates: int = 0
+    a102_changed_vs_native: bool = False
+    a102_selected_not_equity_top: bool = False
+    a102_score_guard_overrides: int = 0
+    a102_selected_model_score: float = 0.0
+    a102_elapsed_ms: float = 0.0
+    a104_eligible: bool = False
+    a104_active: bool = False
+    a104_fallback: bool = False
+    a104_candidates: int = 0
+    a104_changed_vs_native: bool = False
+    a104_selected_not_equity_top: bool = False
+    a104_score_guard_overrides: int = 0
+    a104_selected_model_score: float = 0.0
+    a104_elapsed_ms: float = 0.0
+    a105_eligible: bool = False
+    a105_active: bool = False
+    a105_fallback: bool = False
+    a105_candidates: int = 0
+    a105_changed_vs_native: bool = False
+    a105_selected_not_equity_top: bool = False
+    a105_score_guard_overrides: int = 0
+    a105_selected_model_score: float = 0.0
+    a105_elapsed_ms: float = 0.0
+    a106_eligible: bool = False
+    a106_active: bool = False
+    a106_fallback: bool = False
+    a106_candidates: int = 0
+    a106_changed_vs_native: bool = False
+    a106_selected_not_equity_top: bool = False
+    a106_score_guard_overrides: int = 0
+    a106_selected_model_score: float = 0.0
+    a106_elapsed_ms: float = 0.0
+    a107_eligible: bool = False
+    a107_active: bool = False
+    a107_fallback: bool = False
+    a107_candidates: int = 0
+    a107_changed_vs_native: bool = False
+    a107_selected_not_equity_top: bool = False
+    a107_score_guard_overrides: int = 0
+    a107_selected_model_score: float = 0.0
+    a107_elapsed_ms: float = 0.0
+    a133_eligible: bool = False
+    a133_active: bool = False
+    a133_fallback: bool = False
+    a133_candidates: int = 0
+    a133_changed_vs_native: bool = False
+    a133_selected_not_equity_top: bool = False
+    a133_score_guard_overrides: int = 0
+    a133_selected_model_score: float = 0.0
+    a133_elapsed_ms: float = 0.0
+    a141_eligible: bool = False
+    a141_active: bool = False
+    a141_fallback: bool = False
+    a141_candidates: int = 0
+    a141_changed_vs_native: bool = False
+    a141_selected_not_equity_top: bool = False
+    a141_score_guard_overrides: int = 0
+    a141_selected_model_score: float = 0.0
+    a141_elapsed_ms: float = 0.0
+    value104_eligible: bool = False
+    value104_active: bool = False
+    value104_fallback: bool = False
+    value104_candidates: int = 0
+    value104_changed_vs_native: bool = False
+    value104_selected_not_equity_top: bool = False
+    value104_score_guard_overrides: int = 0
+    value104_selected_model_score: float = 0.0
+    value104_elapsed_ms: float = 0.0
+    recovery111_eligible: bool = False
+    recovery111_active: bool = False
+    recovery111_fallback: bool = False
+    recovery111_candidates: int = 0
+    recovery111_changed_vs_native: bool = False
+    recovery111_selected_not_equity_top: bool = False
+    recovery111_score_guard_overrides: int = 0
+    recovery111_selected_model_score: float = 0.0
+    recovery111_elapsed_ms: float = 0.0
+    value109_eligible: bool = False
+    value109_active: bool = False
+    value109_fallback: bool = False
+    value109_candidates: int = 0
+    value109_changed_vs_native: bool = False
+    value109_selected_not_equity_top: bool = False
+    value109_score_guard_overrides: int = 0
+    value109_selected_model_score: float = 0.0
+    value109_elapsed_ms: float = 0.0
+    recovery112_eligible: bool = False
+    recovery112_active: bool = False
+    recovery112_fallback: bool = False
+    recovery112_candidates: int = 0
+    recovery112_changed_vs_native: bool = False
+    recovery112_selected_not_equity_top: bool = False
+    recovery112_score_guard_overrides: int = 0
+    recovery112_selected_model_score: float = 0.0
+    recovery112_elapsed_ms: float = 0.0
+    g01_eligible: bool = False
+    g01_active: bool = False
+    g01_fallback: bool = False
+    g01_other_available: bool = False
+    g01_distinct_boards: int = 0
+    g01_switched: bool = False
+    g01_incumbent_reply_mean: float = 0.0
+    g01_selected_reply_mean: float = 0.0
+    g01_improvement: float = 0.0
+    g01_shrunk_improvement: float = 0.0
+    g01_rack_draws: int = 0
+    g01_elapsed_ms: float = 0.0
+    g01_opening_eligible: bool = False
+    g01_opening_switched: bool = False
+    g01_subsequent_eligible: bool = False
+    g01_subsequent_switched: bool = False
+    a103_eligible: bool = False
+    a103_active: bool = False
+    a103_fallback: bool = False
+    a103_candidates: int = 0
+    a103_changed_vs_native: bool = False
+    a103_selected_value: float = 0.0
+    a103_elapsed_ms: float = 0.0
     posterior_updates: int = 0
     posterior_particles: int = 0
     posterior_effective_sample_size: float = 0.0
@@ -354,6 +562,214 @@ class SearchStats:
             "exact_solves": self.exact_solves,
             "exact_nodes": self.exact_nodes,
             "exact_endgame_fallback": self.exact_endgame_fallback,
+            "exact_win_certificate_attempted": self.exact_win_certificate_attempted,
+            "exact_win_certificate_completed": self.exact_win_certificate_completed,
+            "exact_win_certificate_nodes": self.exact_win_certificate_nodes,
+            "exact_win_certificate_seconds": round(self.exact_win_certificate_seconds, 6),
+            "terminal_rollout_active": self.terminal_rollout_active,
+            "terminal_rollout_candidates": self.terminal_rollout_candidates,
+            "terminal_rollout_worlds_completed": self.terminal_rollout_worlds_completed,
+            "terminal_rollout_selected_index": self.terminal_rollout_selected_index,
+            "terminal_rollout_fallback": self.terminal_rollout_fallback,
+            "terminal_rollout_elapsed_ms": round(self.terminal_rollout_elapsed_ms, 3),
+            "bagless_wdl_certification_active": self.bagless_wdl_certification_active,
+            "bagless_wdl_certification_attempts": self.bagless_wdl_certification_attempts,
+            "bagless_wdl_certification_completions": self.bagless_wdl_certification_completions,
+            "bagless_wdl_certification_selected_changed": self.bagless_wdl_certification_selected_changed,
+            "bagless_wdl_certification_control_category": self.bagless_wdl_certification_control_category,
+            "bagless_wdl_certification_selected_category": self.bagless_wdl_certification_selected_category,
+            "bagless_wdl_certification_elapsed_ms": round(self.bagless_wdl_certification_elapsed_ms, 3),
+            "exact_small_bag_active": self.exact_small_bag_active,
+            "exact_small_bag_worlds": self.exact_small_bag_worlds,
+            "exact_small_bag_candidates": self.exact_small_bag_candidates,
+            "exact_small_bag_score_guard_overrides": self.exact_small_bag_score_guard_overrides,
+            "exact_small_bag_selected_not_equity_top": self.exact_small_bag_selected_not_equity_top,
+            "exact_small_bag_elapsed_ms": round(self.exact_small_bag_elapsed_ms, 3),
+            "early_rack_board_trajectory_active": self.early_rack_board_trajectory_active,
+            "early_rack_board_trajectory_aborted": self.early_rack_board_trajectory_aborted,
+            "early_rack_board_trajectory_worlds": self.early_rack_board_trajectory_worlds,
+            "early_rack_board_trajectory_candidates": self.early_rack_board_trajectory_candidates,
+            "early_rack_board_trajectory_score_guard_overrides": self.early_rack_board_trajectory_score_guard_overrides,
+            "early_rack_board_trajectory_selected_not_equity_top": self.early_rack_board_trajectory_selected_not_equity_top,
+            "early_rack_board_trajectory_elapsed_ms": round(self.early_rack_board_trajectory_elapsed_ms, 3),
+            "early_same_rack_correction_eligible": self.early_same_rack_correction_eligible,
+            "early_same_rack_correction_active": self.early_same_rack_correction_active,
+            "early_same_rack_correction_aborted": self.early_same_rack_correction_aborted,
+            "early_same_rack_correction_worlds": self.early_same_rack_correction_worlds,
+            "early_same_rack_correction_candidates": self.early_same_rack_correction_candidates,
+            "early_same_rack_correction_score_guard_overrides": self.early_same_rack_correction_score_guard_overrides,
+            "early_same_rack_correction_changed_vs_base": self.early_same_rack_correction_changed_vs_base,
+            "early_same_rack_correction_selected_not_equity_top": self.early_same_rack_correction_selected_not_equity_top,
+            "early_same_rack_correction_elapsed_ms": round(self.early_same_rack_correction_elapsed_ms, 3),
+            "learned_guard_disagreement": self.learned_guard_disagreement,
+            "learned_guard_override": self.learned_guard_override,
+            "learned_guard_fallback": self.learned_guard_fallback,
+            "learned_guard_probability": round(self.learned_guard_probability, 6),
+            "learned_guard_elapsed_ms": round(self.learned_guard_elapsed_ms, 3),
+            "counter_exposure_active": self.counter_exposure_active,
+            "counter_exposure_reply_trials": self.counter_exposure_reply_trials,
+            "counter_exposure_reply_switches": self.counter_exposure_reply_switches,
+            "counter_exposure_root_comparisons": self.counter_exposure_root_comparisons,
+            "counter_exposure_root_switches": self.counter_exposure_root_switches,
+            "counter_exposure_counter_racks": self.counter_exposure_counter_racks,
+            "counter_exposure_elapsed_ms": round(self.counter_exposure_elapsed_ms, 3),
+            "counter_exposure_fallback": self.counter_exposure_fallback,
+            "bingo_access_eligible": self.bingo_access_eligible,
+            "bingo_access_active": self.bingo_access_active,
+            "bingo_access_fallback": self.bingo_access_fallback,
+            "bingo_access_candidates": self.bingo_access_candidates,
+            "bingo_access_worlds": self.bingo_access_worlds,
+            "bingo_access_draws_per_world": self.bingo_access_draws_per_world,
+            "bingo_access_draw_samples": self.bingo_access_draw_samples,
+            "bingo_access_changed_vs_native": self.bingo_access_changed_vs_native,
+            "bingo_access_selected_not_equity_top": self.bingo_access_selected_not_equity_top,
+            "bingo_access_score_guard_overrides": self.bingo_access_score_guard_overrides,
+            "bingo_access_selected_residual": round(self.bingo_access_selected_residual, 6),
+            "bingo_access_elapsed_ms": round(self.bingo_access_elapsed_ms, 3),
+            "mlmc_eligible": self.mlmc_eligible,
+            "mlmc_active": self.mlmc_active,
+            "mlmc_fallback": self.mlmc_fallback,
+            "mlmc_candidates": self.mlmc_candidates,
+            "mlmc_level1_worlds": self.mlmc_level1_worlds,
+            "mlmc_level2_worlds": self.mlmc_level2_worlds,
+            "mlmc_changed_vs_native": self.mlmc_changed_vs_native,
+            "mlmc_selected_not_equity_top": self.mlmc_selected_not_equity_top,
+            "mlmc_score_guard_overrides": self.mlmc_score_guard_overrides,
+            "mlmc_selected_value": round(self.mlmc_selected_value, 6),
+            "mlmc_level1_ms": round(self.mlmc_level1_ms, 3),
+            "mlmc_level2_ms": round(self.mlmc_level2_ms, 3),
+            "mlmc_elapsed_ms": round(self.mlmc_elapsed_ms, 3),
+            "a101_eligible": self.a101_eligible,
+            "a101_active": self.a101_active,
+            "a101_fallback": self.a101_fallback,
+            "a101_candidates": self.a101_candidates,
+            "a101_changed_vs_native": self.a101_changed_vs_native,
+            "a101_selected_not_equity_top": self.a101_selected_not_equity_top,
+            "a101_score_guard_overrides": self.a101_score_guard_overrides,
+            "a101_selected_model_score": round(self.a101_selected_model_score, 6),
+            "a101_elapsed_ms": round(self.a101_elapsed_ms, 3),
+            "a102_eligible": self.a102_eligible,
+            "a102_active": self.a102_active,
+            "a102_fallback": self.a102_fallback,
+            "a102_candidates": self.a102_candidates,
+            "a102_changed_vs_native": self.a102_changed_vs_native,
+            "a102_selected_not_equity_top": self.a102_selected_not_equity_top,
+            "a102_score_guard_overrides": self.a102_score_guard_overrides,
+            "a102_selected_model_score": round(self.a102_selected_model_score, 6),
+            "a102_elapsed_ms": round(self.a102_elapsed_ms, 3),
+            "a104_eligible": self.a104_eligible,
+            "a104_active": self.a104_active,
+            "a104_fallback": self.a104_fallback,
+            "a104_candidates": self.a104_candidates,
+            "a104_changed_vs_native": self.a104_changed_vs_native,
+            "a104_selected_not_equity_top": self.a104_selected_not_equity_top,
+            "a104_score_guard_overrides": self.a104_score_guard_overrides,
+            "a104_selected_model_score": round(self.a104_selected_model_score, 6),
+            "a104_elapsed_ms": round(self.a104_elapsed_ms, 3),
+            "a105_eligible": self.a105_eligible,
+            "a105_active": self.a105_active,
+            "a105_fallback": self.a105_fallback,
+            "a105_candidates": self.a105_candidates,
+            "a105_changed_vs_native": self.a105_changed_vs_native,
+            "a105_selected_not_equity_top": self.a105_selected_not_equity_top,
+            "a105_score_guard_overrides": self.a105_score_guard_overrides,
+            "a105_selected_model_score": round(self.a105_selected_model_score, 6),
+            "a105_elapsed_ms": round(self.a105_elapsed_ms, 3),
+            "a106_eligible": self.a106_eligible,
+            "a106_active": self.a106_active,
+            "a106_fallback": self.a106_fallback,
+            "a106_candidates": self.a106_candidates,
+            "a106_changed_vs_native": self.a106_changed_vs_native,
+            "a106_selected_not_equity_top": self.a106_selected_not_equity_top,
+            "a106_score_guard_overrides": self.a106_score_guard_overrides,
+            "a106_selected_model_score": round(self.a106_selected_model_score, 6),
+            "a106_elapsed_ms": round(self.a106_elapsed_ms, 3),
+            "a107_eligible": self.a107_eligible,
+            "a107_active": self.a107_active,
+            "a107_fallback": self.a107_fallback,
+            "a107_candidates": self.a107_candidates,
+            "a107_changed_vs_native": self.a107_changed_vs_native,
+            "a107_selected_not_equity_top": self.a107_selected_not_equity_top,
+            "a107_score_guard_overrides": self.a107_score_guard_overrides,
+            "a107_selected_model_score": round(self.a107_selected_model_score, 6),
+            "a107_elapsed_ms": round(self.a107_elapsed_ms, 3),
+            "a133_eligible": self.a133_eligible,
+            "a133_active": self.a133_active,
+            "a133_fallback": self.a133_fallback,
+            "a133_candidates": self.a133_candidates,
+            "a133_changed_vs_native": self.a133_changed_vs_native,
+            "a133_selected_not_equity_top": self.a133_selected_not_equity_top,
+            "a133_score_guard_overrides": self.a133_score_guard_overrides,
+            "a133_selected_model_score": round(self.a133_selected_model_score, 6),
+            "a133_elapsed_ms": round(self.a133_elapsed_ms, 3),
+            "a141_eligible": self.a141_eligible,
+            "a141_active": self.a141_active,
+            "a141_fallback": self.a141_fallback,
+            "a141_candidates": self.a141_candidates,
+            "a141_changed_vs_native": self.a141_changed_vs_native,
+            "a141_selected_not_equity_top": self.a141_selected_not_equity_top,
+            "a141_score_guard_overrides": self.a141_score_guard_overrides,
+            "a141_selected_model_score": round(self.a141_selected_model_score, 6),
+            "a141_elapsed_ms": round(self.a141_elapsed_ms, 3),
+            "value104_eligible": self.value104_eligible,
+            "value104_active": self.value104_active,
+            "value104_fallback": self.value104_fallback,
+            "value104_candidates": self.value104_candidates,
+            "value104_changed_vs_native": self.value104_changed_vs_native,
+            "value104_selected_not_equity_top": self.value104_selected_not_equity_top,
+            "value104_score_guard_overrides": self.value104_score_guard_overrides,
+            "value104_selected_model_score": round(self.value104_selected_model_score, 6),
+            "value104_elapsed_ms": round(self.value104_elapsed_ms, 3),
+            "recovery111_eligible": self.recovery111_eligible,
+            "recovery111_active": self.recovery111_active,
+            "recovery111_fallback": self.recovery111_fallback,
+            "recovery111_candidates": self.recovery111_candidates,
+            "recovery111_changed_vs_native": self.recovery111_changed_vs_native,
+            "recovery111_selected_not_equity_top": self.recovery111_selected_not_equity_top,
+            "recovery111_score_guard_overrides": self.recovery111_score_guard_overrides,
+            "recovery111_selected_model_score": round(self.recovery111_selected_model_score, 6),
+            "recovery111_elapsed_ms": round(self.recovery111_elapsed_ms, 3),
+            "value109_eligible": self.value109_eligible,
+            "value109_active": self.value109_active,
+            "value109_fallback": self.value109_fallback,
+            "value109_candidates": self.value109_candidates,
+            "value109_changed_vs_native": self.value109_changed_vs_native,
+            "value109_selected_not_equity_top": self.value109_selected_not_equity_top,
+            "value109_score_guard_overrides": self.value109_score_guard_overrides,
+            "value109_selected_model_score": round(self.value109_selected_model_score, 6),
+            "value109_elapsed_ms": round(self.value109_elapsed_ms, 3),
+            "recovery112_eligible": self.recovery112_eligible,
+            "recovery112_active": self.recovery112_active,
+            "recovery112_fallback": self.recovery112_fallback,
+            "recovery112_candidates": self.recovery112_candidates,
+            "recovery112_changed_vs_native": self.recovery112_changed_vs_native,
+            "recovery112_selected_not_equity_top": self.recovery112_selected_not_equity_top,
+            "recovery112_score_guard_overrides": self.recovery112_score_guard_overrides,
+            "recovery112_selected_model_score": round(self.recovery112_selected_model_score, 6),
+            "recovery112_elapsed_ms": round(self.recovery112_elapsed_ms, 3),
+            "g01_eligible": self.g01_eligible,
+            "g01_active": self.g01_active,
+            "g01_fallback": self.g01_fallback,
+            "g01_other_available": self.g01_other_available,
+            "g01_distinct_boards": self.g01_distinct_boards,
+            "g01_switched": self.g01_switched,
+            "g01_incumbent_reply_mean": round(self.g01_incumbent_reply_mean, 6),
+            "g01_selected_reply_mean": round(self.g01_selected_reply_mean, 6),
+            "g01_improvement": round(self.g01_improvement, 6),
+            "g01_shrunk_improvement": round(self.g01_shrunk_improvement, 6),
+            "g01_rack_draws": self.g01_rack_draws,
+            "g01_elapsed_ms": round(self.g01_elapsed_ms, 3),
+            "g01_opening_eligible": self.g01_opening_eligible,
+            "g01_opening_switched": self.g01_opening_switched,
+            "g01_subsequent_eligible": self.g01_subsequent_eligible,
+            "g01_subsequent_switched": self.g01_subsequent_switched,
+            "a103_eligible": self.a103_eligible,
+            "a103_active": self.a103_active,
+            "a103_fallback": self.a103_fallback,
+            "a103_candidates": self.a103_candidates,
+            "a103_changed_vs_native": self.a103_changed_vs_native,
+            "a103_selected_value": round(self.a103_selected_value, 6),
+            "a103_elapsed_ms": round(self.a103_elapsed_ms, 3),
             "posterior_updates": self.posterior_updates,
             "posterior_particles": self.posterior_particles,
             "posterior_effective_sample_size": round(self.posterior_effective_sample_size, 4),

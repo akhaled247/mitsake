@@ -1,0 +1,42 @@
+{
+  "schema": "mitsake-mechanism-development-record/v1",
+  "research_stage": "mechanism_development",
+  "experiment_id": "DEV-1489",
+  "date": "2026-12-27",
+  "claim_scope": "mechanism_development_only",
+  "hypothesis": "A frozen M1373 WDL decision-state leaf evaluated after one sampled opponent reply can rank late-game candidate plays better than the current depth-1 rollout on late-game roots.",
+  "mechanism": "For each of 30 late-game M1474 control Search roots (bag 1-6, one root per deal selected by deterministic hash), evaluate six equity candidate moves over four paired hidden worlds: apply candidate, take deterministic native max-score opponent reply, then score the resulting pre-move state for our next turn with frozen M1373 candidate WDL (Pwin + 0.5 Pdraw) or terminal outcome; choose highest mean with existing score guard and compare with default champion SearchAgent on four independent static-equity terminal proxy worlds.",
+  "assumptions": [
+    "M1373 decision-state zero-shot signal measured on M1476/M1474/M1475 (EXPL-1487/EXPL-1488) reflects usable move-ranking signal late-game.",
+    "Four public unseen-world samples per candidate are enough to reveal a useful signal at this development scale.",
+    "Static-equity terminal continuation is only a development proxy; no match-strength or deployment claim follows."
+  ],
+  "investigation": "Ran M1489 prototype on M1474 released control late-game roots; recorded action changes, candidate decision wall, and paired static-equity terminal proxy MP/spread deltas with 20,000 root-bootstrap resamples.",
+  "observations": "30 roots; 10/30 actions changed. Proxy MP delta mean -0.00833 (95% CI [-0.0250, 0.0]); spread delta mean +0.025 (CI [-2.408, +2.533]); candidate decision wall mean 619.5 ms, max 2,820.5 ms (development timing, over 2,000 ms in some roots). No positive proxy signal; the model-leaf policy changed actions on one-third of roots but did not improve the paired terminal proxy.",
+  "uncertainty": "Small development sample (30 roots, 4 leaf/proxy worlds per arm), strong local static-continuation proxy limitation, model was trained on self-play post-action states and used on pre-move decision states, opponent reply fixed to deterministic max-score, and Python/model evaluation timing is not production-compatible without optimization. No causal/strength/adoption claim.",
+  "prior_experiment_ids": [
+    "M1373",
+    "M1379",
+    "M1424",
+    "M1425",
+    "M1426",
+    "M1486",
+    "EXPL-1487",
+    "EXPL-1488"
+  ],
+  "material_differences": "Prior M1379 used the model directly as a standalone top-8 static-support selector at all phases; M1489 uses the frozen model as a late-game decision-state leaf after an explicit opponent reply over the champion top-six equity support, with model zero-shot decision-state calibration verified on two additional control cohorts (EXPL-1487/1488).",
+  "privileged_information": false,
+  "isolation": "public-only",
+  "artifacts": [
+    "ai-vault-scrabble/AI_Vault/experiments/M1489_development_probe.json",
+    "mitsake/scripts/m1489_model_leaf_mechanism_probe.py",
+    "docs/research/reliability/records/EXPL-1487.json",
+    "docs/research/reliability/records/EXPL-1488.json"
+  ],
+  "provenance": {
+    "revision": "a85b227a-dirty-owner-stage-aware-worktree",
+    "environment": "Python 3.15.2, torch 2.14.0+cpu, local NWL23 assets, released M1474 control turns",
+    "method": "mitsake/scripts/m1489_model_leaf_mechanism_probe.py"
+  },
+  "next_step": "Do not advance this frozen-model leaf configuration without a materially different evaluator/representation or a positive independent signal; next work should investigate a genuinely different mechanism or await owner resource authorization."
+}

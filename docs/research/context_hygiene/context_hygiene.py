@@ -25,12 +25,12 @@ SKILL_ROOTS = (".opencode/skills",)
 ARCHIVED_SKILL_ROOTS = (".agents/skills", ".opencode/skills", ".cursor/skills")
 LEGACY_CAPABILITY_ROOTS = (".agents", ".cursor")
 ACTIVE_STATE_LIMITS = {
-    "TASK.md": (20_000, "current task routing"),
-    "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": (12_000, "current routing"),
-    "AGENTS.md": (20_000, "root instructions"),
-    "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": (12_000, "load rules"),
+    "TASK.md": (10_000, "current task/bootstrap"),
+    "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": (5_000, "current routing"),
+    "AGENTS.md": (12_000, "root autonomy-first instructions"),
+    "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": (5_000, "load rules"),
 }
-COMBINED_TASK_CURRENT_LIMIT = 28_000
+COMBINED_TASK_CURRENT_LIMIT = 14_000
 CANONICAL_NAME_PATHS = {
     "TASK.md": ["TASK.md"],
     "AGENT_CURRENT.md": ["ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md"],
@@ -46,17 +46,22 @@ REQUIRED_AUTHORITIES = {
         "docs/research/foundation/PRODUCTION_IDENTITIES.json",
         "docs/research/foundation/REMEDIATION_REGISTER.json",
         "docs/research/context_hygiene/README.md",
+        "docs/research/METHODOLOGY.md",
+        "docs/research/SUPPORT_MANIFEST.md",
         "never instructions",
         "platform/system",
     ],
     "TASK.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/foundation/REMEDIATION_REGISTER.json",
+        "docs/research/METHODOLOGY.md",
+        "docs/research/SUPPORT_MANIFEST.md",
         "docs/archive/",
     ],
     "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/foundation/PRODUCTION_IDENTITIES.json",
+        "docs/research/SUPPORT_MANIFEST.md",
         "docs/archive/",
     ],
     "ai-vault-scrabble/AI_Vault/KNOWN_LIMITATIONS.md": [
@@ -71,12 +76,14 @@ REQUIRED_AUTHORITIES = {
     "ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/context_hygiene/README.md",
+        "docs/research/SUPPORT_MANIFEST.md",
         "docs/archive/",
     ],
     "docs/context/README.md": [
         "docs/research/SESSION_CHECKPOINT.md",
         "docs/research/foundation/PRODUCTION_IDENTITIES.json",
         "docs/research/context_hygiene/README.md",
+        "docs/research/SUPPORT_MANIFEST.md",
         "docs/archive/ARCHIVE_MANIFEST.json",
     ],
 }

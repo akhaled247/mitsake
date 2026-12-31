@@ -1,0 +1,89 @@
+{
+  "schema": "mitsake-foundation-verification/v1",
+  "check_id": "integration_reconciliation",
+  "status": "pass",
+  "method": "deterministic_gate_and_restriction_review",
+  "item_ids": [
+    "FOUND-INTEGRATION-11"
+  ],
+  "depends_on": [
+    "source",
+    "config"
+  ],
+  "dependency_hashes": {
+    "source": "0e48dc88358b2dd0079536453d5dd223bfc52edcc5eede17e28a1b453ce4a969",
+    "config": "bd187dc9a0c567183a4319b89b27f35b5c885035e6df54265134190fc9391bc6"
+  },
+  "timestamp": "2026-12-27T03:07:20Z",
+  "duration_seconds": 0.0,
+  "description": "Reopened review reconciled with integrated isolated corrections; release blockers cleared and restrictions lifted with retained history.",
+  "evidence": {
+    "gate_result": {
+      "ok": true,
+      "errors": [],
+      "items": 11,
+      "open_items": [],
+      "subsystems": 24,
+      "release_blockers": [],
+      "completion_claimed": true
+    },
+    "original_findings_accounted_for": [
+      "F-001",
+      "F-002",
+      "F-004",
+      "F-006",
+      "F-015",
+      "F-016",
+      "F-017",
+      "F-018",
+      "F-021",
+      "F-022",
+      "F-025",
+      "F-026",
+      "F-027",
+      "F-028",
+      "F-029",
+      "F-030",
+      "F-031"
+    ],
+    "active_restrictions": 0,
+    "release_blockers": 0,
+    "reopened_counterexamples": [
+      "serialized synthetic flag bypass",
+      "missing file/native blank validation",
+      "third rack/empty board/mode pass",
+      "native invalid root panic/trie poisoning",
+      "nonphysical score sentinel",
+      "diagnostic bag-empty ID skipped child failures",
+      "horizon-mismatched TT value reuse",
+      "nested movegen cache loss"
+    ],
+    "note": "No new games, seeds, defaults or promotion were run.",
+    "full_integrated_pytest": {
+      "command": "pytest --tb=short -q --override-ini addopts= (excluding 15 scipy/psutil collection-error modules)",
+      "result": "40 failed, 1984 passed, 10 skipped in 1337.46s",
+      "candidate_caused_fixture_failures": [
+        "test_blank_movegen",
+        "test_ex043_replay_positions",
+        "test_m731_information_set::test_observation_key_merges_hidden_rack_bag_assignments_only",
+        "test_search_endgame::test_exact_endgame_threshold_blocks_large_racks"
+      ],
+      "disposition": "fixed test fixtures for physical live rack, inventory-consistent public view and designated board blanks; no test deleted or skipped"
+    },
+    "rerun_previously_failed_nodes": {
+      "result": "36 failed, 4 passed in 11.28s",
+      "remaining_failures": "all in disclosed baseline environment/archive categories: 20 M996 scipy, 2 M957 scipy, 10 psutil runtime/oracle, 1 M1011 missing historical native symbol, 1 missing tasks/todo.md, 2 root docs/seed assertions"
+    },
+    "effective_full_suite": "36 failed (baseline environment/archive only), 1988 passed, 10 skipped",
+    "other_checks": [
+      "cargo release 198 passed/0 failed/4 ignored",
+      "harness live probes 5/5, harness tests 12/12",
+      "audit_leave_domain.py --lookups 914,624 leaves",
+      "m1026 isolated 4 passed"
+    ]
+  },
+  "worktree_status": "dirty",
+  "git_head": "51e5c7cd4d710bb511f80fbc7608d96b4066ab40",
+  "native_source_newer_than_binary": false,
+  "caveat": "Recorded focused verification evidence from the integrated remediation review; not a full-suite or strength claim."
+}

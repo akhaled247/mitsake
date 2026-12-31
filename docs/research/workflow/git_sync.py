@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT_DEFAULT / "docs" / "research" / "tools"))
 import version_control_policy as VCP  # noqa: E402
 
 STATE_SCHEMA = "mitsake-git-sync-state/v1"
-POLICY_SCHEMA = "mitsake-git-sync-policy/v1"
+POLICY_SCHEMA = "mitsake-git-sync-policy/v2"
 DEFAULT_POLICY_REL = "docs/research/workflow/git_sync_policy.json"
 
 
@@ -98,10 +98,28 @@ def atomic_write_json(path: Path, obj: dict[str, Any]) -> None:
             pass
 
 
-def _branch_allowed(branch: str, patterns: list[str]) -> bool:
+def _matches_any(branch: str, patterns: list[str]) -> bool:
+    return any(fnmatch.fnmatchcase(branch, p) for p in patterns)
+
+
+def _branch_role(branch: str, policy: dict[str, Any]) -> str | None:
     if not branch or branch.startswith("-") or ".." in branch:
-        return False
-    return any(p != "*" and p != "**" and fnmatch.fnmatchcase(branch, p) for p in patterns)
+        return None
+    protected = policy.get("protected_branches") or []
+    if _matches_any(branch, protected):
+        return None
+    explicit = policy.get("explicit_research_branches") or []
+    if branch in explicit:
+        return "research_explicit"
+    patterns = policy.get("allowed_branch_patterns") or []
+    if not _matches_any(branch, patterns):
+        return None
+    designations = policy.get("branch_designations") or {}
+    if _matches_any(branch, designations.get("development") or []):
+        return "development"
+    if _matches_any(branch, designations.get("harness") or []):
+        return "harness"
+    return "allowed"
 
 
 def _is_auth_error(text: str) -> bool:
@@ -182,6 +200,28 @@ class GitSync:
             raise ValueError("policy allowed_branch_patterns invalid")
         if any(p in ("*", "**") for p in patterns):
             raise ValueError("policy allowed_branch_patterns must not use wildcard-all")
+        protected = data.get("protected_branches")
+        if (not isinstance(protected, list) or not protected or
+                not all(isinstance(p, str) and p.strip() and "*" not in p for p in protected) or
+                "main" not in protected):
+            raise ValueError("policy protected_branches must include exact protected branch 'main'")
+        if any(_matches_any(p, protected) for p in patterns):
+            raise ValueError("policy allowed_branch_patterns must never match a protected branch (main)")
+        if "develop" not in patterns:
+            raise ValueError("policy allowed_branch_patterns must include 'develop'")
+        if not any(p.startswith("harness/") for p in patterns):
+            raise ValueError("policy allowed_branch_patterns must include harness/* designation")
+        explicit = data.get("explicit_research_branches", [])
+        if not isinstance(explicit, list) or any(
+            not isinstance(b, str) or not b.startswith("research/") or "*" in b or
+            any(c.isspace() for c in b) or ".." in b for b in explicit
+        ):
+            raise ValueError("policy explicit_research_branches must be exact research/* names")
+        if any(_matches_any(b, protected) for b in explicit):
+            raise ValueError("policy explicit_research_branches cannot include a protected branch")
+        designations = data.get("branch_designations")
+        if not isinstance(designations, dict) or not isinstance(designations.get("development"), list) or not isinstance(designations.get("harness"), list):
+            raise ValueError("policy branch_designations must define development and harness roles")
         for key in ("min_interval_seconds", "max_retries", "retry_backoff_seconds"):
             val = data.get(key)
             if not isinstance(val, (int, float)) or val < 0:
@@ -333,9 +373,20 @@ class GitSync:
             raise SyncBlocked("detached_head", "repository is not on a named branch")
         branch = br.stdout.strip()
         state["branch"] = branch
-        if not _branch_allowed(branch, patterns):
+        protected = list(policy["protected_branches"])
+        state["protected_branches"] = protected
+        state["branch_designations"] = policy.get("branch_designations")
+        if _matches_any(branch, protected):
+            state["branch_role"] = "protected_integration"
+            raise SyncBlocked("protected_branch",
+                              f"branch {branch!r} is the protected integration branch; automatic sync "
+                              f"never pushes to main (allowed={patterns}; explicit_research={policy.get('explicit_research_branches', [])})")
+        role = _branch_role(branch, policy)
+        if not role:
             raise SyncBlocked("branch_not_authorized",
-                              f"branch {branch!r} is not designated for sync; allowed={patterns}")
+                              f"branch {branch!r} is not designated for sync; allowed={patterns}; "
+                              f"explicit_research={policy.get('explicit_research_branches', [])}")
+        state["branch_role"] = role
         url_res = self.git(["remote", "get-url", remote])
         if url_res.returncode != 0:
             raise SyncBlocked("remote_missing", f"authorized remote {remote!r} not configured: {url_res.stderr.strip()}")

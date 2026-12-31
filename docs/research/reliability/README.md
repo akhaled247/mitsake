@@ -1,16 +1,28 @@
 # Reliability verification toolkit
 
 Local deterministic procedures supporting
-`.opencode/skills/deepseek-research-reliability/SKILL.md`.
+`.opencode/skills/deepseek-research-reliability/SKILL.md` and the stage-aware
+methodology in `docs/research/METHODOLOGY.md`. `check-record` is stage-aware:
+explicit `research_stage: exploration|mechanism_development` uses lightweight
+provenance validation and rejects confirmation/promotion claims, statistical
+blocks, strength claims, or official seed blocks; `confirmation`/`promotion`
+and legacy records without a stage retain the full strict checks.
+
+Lightweight exploration/development records can be created automatically with
+provenance (revision, environment, artifact hashes, date) via
+`docs/research/tools/harness_support.py capture ...`; it runs the stage-aware
+validation below. Manual templates remain available. See
+`docs/research/SUPPORT_MANIFEST.md` for exact commands.
 
 ## Scripts
 
 - `reliability_gate.py`
   - `check-matrix <matrix.json> [--require-complete]` validates the
     requirements-to-test matrix fields and certification evidence.
-  - `check-record <record.json>` validates evidence-backed claims, risk-tier
-    requirements (tests discrimination, review, statistical validation),
-    diff-audit hygiene, and stale/revision-mismatched evidence.
+  - `check-record <record.json>` validates stage-appropriate records:
+    lightweight exploration/mechanism-development provenance or strict
+    evidence-backed claims, risk-tier requirements, statistical validation,
+    contamination checks, diff-audit hygiene, and stale/revision evidence.
   - `audit-diff --repo <path> --base <git-ref> [--justification <file>]` is
     read-only and flags deleted test files, removed assertions/tests, added skip
     markers, and touched benchmark/reference-condition files. Exits nonzero if
@@ -26,8 +38,15 @@ Local deterministic procedures supporting
 
 ## Templates
 
-- `requirements_matrix_template.json`
-- `verification_record_template.json`
+- `requirements_matrix_template.json` — confirmation/promotion and retained
+  production implementation correctness.
+- `verification_record_template.json` — strict confirmation/promotion (and
+  legacy) verification record.
+- `exploration_record_template.json` — lightweight exploration provenance
+  (question/investigation/observations/uncertainty/artifacts/revision).
+- `mechanism_development_record_template.json` — lightweight mechanism
+  development record (mechanism/assumptions/iterations/observations/material
+  differences/unresolved uncertainties).
 - `benchmark_cases.json`
 
 ## Current project tooling status (2026-12-26)

@@ -1,161 +1,95 @@
 ---
 name: interdisciplinary-algorithm-discovery
 description: >-
-  Project-local protocol for interdisciplinary reasoning, first-principles
-  mathematical reformulation, cross-domain technique transfer, selective
-  literature discovery, automated local algorithm search, and event-triggered
-  strategic reconsideration when Mitsake research stagnates. Load only at a
-  major direction choice, fundamental bottleneck, diminishing-returns trigger,
-  repeated rejection of related hypotheses, substantial architecture proposal,
-  or strategic synthesis boundary; never for routine code edits or every
-  experiment. Supplements scrabble-autonomous-research,
-  deepseek-research-reliability, scientific-brainstorming, and route gates.
+  Project-local creative and analytical toolkit for Mitsake research direction
+  choices: first-principles reformulation, cross-domain transfer, mathematical
+  modeling, bounded local algorithm search, and reconsideration of stalled
+  directions. Load at major direction changes or bottlenecks, not for routine
+  edits or every experiment.
 license: MIT
 metadata:
-  version: "1.0"
-  installed: "2026-12-26"
+  version: "2.0"
+  updated: "2026-12-27"
 ---
 
 # Interdisciplinary algorithm discovery (Mitsake)
 
-This skill improves the quality of **new research directions**. It does not
-replace the autonomous research loop, reliability gates, statistical acceptance,
-seed rules, or champion-promotion criteria. Never edit engine source, promote a
-default, or bypass a gate from this skill. It adds a bounded divergent/creative
-step and deterministic mathematical/transfer checks.
+Use this to generate and evaluate **new directions**, not as a parallel research
+protocol. Root policy and [`docs/research/METHODOLOGY.md`](../../../docs/research/METHODOLOGY.md)
+govern claims and stage. Support commands are in
+[`docs/research/SUPPORT_MANIFEST.md`](../../../docs/research/SUPPORT_MANIFEST.md).
+Never edit engine defaults or promote from this skill.
 
-Detailed project protocol and evidence:
-`docs/research/discovery/PROTOCOL.md`, `CAPABILITY_AUDIT.md`,
-`EXTERNAL_RESOURCES.md`, `TRANSFER_LIBRARY.md`.
+## Divergence before anchoring
 
-## 1. Activation (selective; not every cycle)
+At a bottleneck or direction choice, state the problem from evidence in one or
+two sentences. Before loading detailed historical conclusions, generate genuinely
+different candidate mechanisms/observations: a first-principles reformulation, a
+cross-domain transfer, a challenge to an inherited assumption, a way to eliminate
+the bottleneck, and optionally a complementary combination or new architecture.
+Work from neutral capabilities/constraints first, then retrieve history
+selectively (`scientific_support.py card|reconsider`, `research_evidence.py
+related|closed`, `discovery_tools.py transfer-search`). Treat old failures as
+candidate/cohort-scoped evidence, not bans; record any material difference.
 
-Activate only when at least one condition holds:
+Label ideas, assumptions, predictions, and evidence distinctly. Preserve unusual
+observations; postpone criticism until a short divergent pass is complete.
 
-- Starting a new major research direction or substantial architectural change.
-- A fundamental algorithmic bottleneck or unexplained failure persists.
-- `discovery_tools.py triggers` reports a stagnation signal at the next safe
-  boundary (no accepted improvement in recent window, repeated no-advance,
-  signal non-replication, direction concentration, diagnostic drift).
-- Investigating an unfamiliar mathematical problem/representation.
-- Repeated rejection of related hypotheses or diminishing experimental returns.
-- A relevant external technique/paper is encountered and needs transfer analysis.
-- A scheduled strategic synthesis boundary to rebalance the portfolio.
+## Evaluation by stage
 
-Do **not** load for routine bug fixes, standard benchmark runs, formatting, or
-small parameter changes. Do not interrupt or cancel an in-flight job to use it.
+- **Exploration:** a concise observation/question plus a cheap informative probe
+  is enough. `discovery_tools.py validate-proposal --stage exploration` is
+  lightweight.
+- **Mechanism development:** specify the mechanism hypothesis, assumptions,
+  probe/ablation plan, cost/feasibility path, and evidence needed from the next
+  step. Coupled changes and architecture prototypes are allowed.
+- **Confirmation/promotion:** use the strict prospective contract
+  (`validate-proposal --stage confirmation` if a formal proposal helps) and
+  existing confirmation/adoption gates. External papers are motivation, not
+  evidence for Mitsake.
 
-## 2. Divergent phase (generate before evaluating)
+For each candidate, ask: what is the mathematical/computational structure, what
+is realistically recoverable, what is the cheapest discriminating test, and what
+observation would falsify it? For expensive ideas, investigate an oracle/upper
+bound or approximate version before discarding or optimizing prematurely.
 
-At one bounded session (budget it explicitly; default ≤20% of one reasoning
-turn and no engine runs):
+## Deterministic tools
 
-1. Restate the bottleneck from evidence, not from the current implementation.
-2. Generate **at least 4 genuinely different candidate mechanisms** before
-   criticizing any. Include:
-   - one first-principles reformulation of the representation/objective;
-   - one transfer candidate from another domain;
-   - one challenge to an inherited assumption (e.g. depth, trial count, utility,
-     information structure, opponent model, clock allocation);
-   - one option to eliminate the bottleneck rather than optimize it.
-3. Record each as an **idea**, not a finding. Do not suppress unusual ideas yet.
-4. Only then search literature/transfer records and reopen one generation round
-   if the search changes assumptions. Avoid anchoring on the first proposal.
+- `docs/research/discovery/tools/discovery_tools.py`: `triggers`, stage-aware
+  `validate-proposal`, exact rational `bayes`, `ev` (EV/CVaR), `evsi`, and local
+  `transfer-search`.
+- Existing math environment: SymPy, NumPy, NetworkX, mpmath. Do not install new
+  packages or call paid services without authorization.
+- [`docs/research/discovery/PROTOCOL.md`](PROTOCOL.md) and
+  `transfer_library.jsonl` hold the detailed protocol/transfer notes; load them
+  only when relevant. `docs/research/support/` provides evidence cards and
+  bounded retrieval.
 
-## 3. Convergent phase (verify, bound, falsify)
+## Cross-domain transfer and literature
 
-For each shortlisted candidate, require:
+Search the underlying concept, not only the word "Scrabble". For an imported
+technique, identify the original assumptions, why it works there, the Scrabble
+analog, invalidating differences, adaptation, expected value, failure modes, and
+cheapest falsification. Check perfect-information, stationarity, i.i.d., exact-
+oracle, and binary-outcome assumptions before transferring. Use `paper-lookup` /
+`literature-review` for bounded primary-source searches; record identifiers and
+distinguish source claims from reproduced evidence. Never fabricate citations or
+novelty.
 
-- **Transfer contract** (10 fields) for any cross-domain idea: original problem,
-  underlying mathematical/computational structure, why it works there, Scrabble
-  analog, invalidating differences, proposed adaptation, expected benefit,
-  failure modes, cheapest falsification, evidence needed. Reject superficial
-  analogy or cost mismatch; an asymptotic result from another domain is not
-  evidence for Scrabble.
-- **First-principles contract** for consequential mathematical proposals:
-  explicit variables, assumptions, objective, constraints, derivation/
-  predictions, and independently checkable expected outcomes. Use
-  `discovery_tools.py validate-proposal` for structured proposals.
-- **Cheapest discriminating experiment** that could falsify the mechanism before
-  expensive Macondo seeds, with a numeric criterion and bounded local budget.
-- **Evidence boundary**: separate verified source claims from your adaptation;
-  no fabricated citations, metrics, or strength claims.
+## Local algorithm search
 
-Reject unsupported speculation, but keep a short record of why it was rejected
-and what fresh evidence would reopen it.
+If using program search/evolution, define the objective, cheap reproducible
+evaluator, bounded candidate representation, correctness constraints, disjoint
+validation split, and overfitting protection before running. The LLM proposes
+structure; deterministic local code evaluates many candidates. No default/engine
+integration without normal correctness and confirmation gates.
 
-## 4. Mathematical and computational tooling
+## Stagnation and portfolio judgment
 
-Use deterministic local tools before relying on mental arithmetic:
-
-- `docs/research/discovery/tools/discovery_tools.py`
-  - `triggers`: stagnation scan of `docs/research/EXPERIMENTS.jsonl` (read-only).
-  - `validate-proposal --file X.json [--require-transfer]`: structured contract.
-  - `bayes --file X.json`: exact rational posterior for finite hypotheses.
-  - `ev --file X.json`: exact expected value / lower-tail CVaR.
-  - `evsi --file X.json`: exact value of sample information (EVSI) for a finite
-    signal channel.
-  - `transfer-search --query "..."`: bounded retrieval from the local library.
-- Already installed and usable: SymPy 1.14.0 (symbolic algebra/derivations),
-  NumPy 2.5.5 (numeric checks), NetworkX 3.7 (graphs/small MDPs), mpmath 1.3.0.
-- Not installed (do not install without authorization): SciPy, Z3, OR-Tools,
-  Hypothesis, pandas, statsmodels, PyMC, JAX. Do not use paid APIs.
-
-Mathematical formulation prompts: belief state, POMDP, expected utility/win
-probability, Bayesian posterior, conditional sampling, sequential decisions,
-value of information, risk-sensitive optimization, compute-budget allocation,
-variance reduction, approximation/bounds, combinatorial enumeration, statistical
-learning. See `references/mathematical-reformulation.md`.
-
-## 5. Stagnation, portfolio, and knowledge transfer
-
-- Run `discovery_tools.py triggers` at cycle boundaries. Triggers are evidence
-  for reconsideration, **not** a reason to restart the session. Continue any
-  in-flight experiment; at the next safe boundary run this bounded protocol.
-- Default exploratory portfolio heuristic (adapt from evidence, not a quota):
-  ~50% established promising approaches, ~25% new algorithms, ~15%
-  interdisciplinary/literature discovery, ~10% strategic synthesis. Record the
-  chosen allocation and rationale in the existing roadmap/state overlay, not a
-  new parallel ledger.
-- Record only verified, actionable external techniques in
-  `docs/research/discovery/transfer_library.jsonl` (append-only) and summarize
-  new rows in `TRANSFER_LIBRARY.md`; link existing `LITERATURE.md`,
-  `CROSS_GAME_INSIGHTS.md`, `STRENGTH_CROSS_DISCIPLINE_NOTES.md`, and closed
-  experiment IDs. Retrieve selectively with `transfer-search`; never inject the
-  whole library.
-
-## 6. Automated algorithm discovery (local-first)
-
-Use LLM reasoning for proposing representations, mutations, and interpreting
-results. Use deterministic local programs for bulk evaluation/selection. Before
-any evolutionary/program-search experiment, define: objective function, cheap
-reproducible evaluator, candidate representation, correctness constraints,
-independent validation split, and overfitting protection. Generated candidates
-must pass existing correctness and research acceptance gates; they never enter
-production engine or default directly.
-
-## 7. Literature and independent perspectives
-
-- Use existing `paper-lookup`/`literature-review` capabilities or OpenAlex/
-  Crossref/arXiv/Semantic Scholar APIs with bounded queries; search concepts
-  (e.g. adaptive simulation allocation, belief-state inference, ranking and
-  selection) not only "Scrabble". Record query/date/identifier, distinguish
-  abstract/paper claims from verified reproduction, dedupe and link existing
-  records. Do not claim novelty from a quick empty search.
-- For consequential stalled or subtle mathematical problems, a **fresh-context
-  independent perspective** can be useful if expected benefit justifies cost:
-  give the independent reviewer the problem statement and evidence *without* the
-  original proposal to reduce anchoring; use the same authorized model, no paid
-  fallback, and bounded prompt. Not for routine experiments. Existing
-  `deepseek-research-reliability` fresh-context review remains the model for
-  verification, not a competing session.
-
-## 8. Existing authority and stop rules
-
-All `AGENTS.md`, `CONSTRAINTS.md`, `TASK.md`, `AGENT_CURRENT.md`,
-`scrabble-autonomous-research`, seed lifecycle, preregistration, integrity,
-champion-promotion, and statistical acceptance gates remain binding. This skill
-never authorizes engine edits from a side harness session, paid inference,
-executable plugins, dependency installs, seed reuse, or interrupting the main
-research thread. Deliver findings only as concise evidence-updates at safe
-boundaries.
+`discovery_tools.py triggers` gives read-only signals; use them to pause and
+reconsider, not to interrupt active work or reset sessions. Reallocate effort by
+evidence, expected information value, cost, and engine maturity; there are no
+fixed portfolio quotas. Prefer a materially different mechanism, architecture,
+metric, or resource strategy over endlessly retuning a saturated family. Record
+useful conclusions in existing roadmap/hypothesis/evidence artifacts, not new
+parallel diaries.

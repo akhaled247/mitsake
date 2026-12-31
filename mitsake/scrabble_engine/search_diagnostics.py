@@ -25,6 +25,525 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
             board_prob_counts[index] += 1
     return {
         "search_decisions": decisions,
+        "terminal_rollout_decisions": int(
+            getattr(agent, "cumulative_terminal_rollout_decisions", 0)
+        ),
+        "terminal_rollout_worlds_completed": int(
+            getattr(agent, "cumulative_terminal_rollout_worlds_completed", 0)
+        ),
+        "terminal_rollout_fallbacks": int(
+            getattr(agent, "cumulative_terminal_rollout_fallback_count", 0)
+        ),
+        "terminal_rollout_elapsed_ms": round(
+            float(getattr(agent, "cumulative_terminal_rollout_elapsed_ms", 0.0)), 3
+        ),
+        "bagless_wdl_certification_decisions": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_decisions", 0)
+        ),
+        "bagless_wdl_certification_attempts": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_attempts", 0)
+        ),
+        "bagless_wdl_certification_completions": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_completions", 0)
+        ),
+        "bagless_wdl_certification_changed": int(
+            getattr(agent, "cumulative_bagless_wdl_certification_changed", 0)
+        ),
+        "bagless_wdl_certification_elapsed_ms": round(
+            float(
+                getattr(
+                    agent, "cumulative_bagless_wdl_certification_elapsed_ms", 0.0
+                )
+            ),
+            3,
+        ),
+        "exact_small_bag_decisions": int(
+            getattr(agent, "cumulative_exact_small_bag_decisions", 0)
+        ),
+        "exact_small_bag_worlds": int(
+            getattr(agent, "cumulative_exact_small_bag_worlds", 0)
+        ),
+        "exact_small_bag_candidates": int(
+            getattr(agent, "cumulative_exact_small_bag_candidates", 0)
+        ),
+        "exact_small_bag_score_guard_overrides": int(
+            getattr(agent, "cumulative_exact_small_bag_score_guard_overrides", 0)
+        ),
+        "exact_small_bag_selected_not_equity_top": int(
+            getattr(agent, "cumulative_exact_small_bag_selected_not_equity_top", 0)
+        ),
+        "exact_small_bag_elapsed_ms": round(
+            float(getattr(agent, "cumulative_exact_small_bag_elapsed_ms", 0.0)), 3
+        ),
+        "early_rack_board_trajectory_decisions": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_decisions", 0)
+        ),
+        "early_rack_board_trajectory_aborted": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_aborted", 0)
+        ),
+        "early_rack_board_trajectory_worlds": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_worlds", 0)
+        ),
+        "early_rack_board_trajectory_candidates": int(
+            getattr(agent, "cumulative_early_rack_board_trajectory_candidates", 0)
+        ),
+        "early_rack_board_trajectory_score_guard_overrides": int(
+            getattr(
+                agent,
+                "cumulative_early_rack_board_trajectory_score_guard_overrides",
+                0,
+            )
+        ),
+        "early_rack_board_trajectory_selected_not_equity_top": int(
+            getattr(
+                agent,
+                "cumulative_early_rack_board_trajectory_selected_not_equity_top",
+                0,
+            )
+        ),
+        "early_rack_board_trajectory_elapsed_ms": round(
+            float(
+                getattr(
+                    agent, "cumulative_early_rack_board_trajectory_elapsed_ms", 0.0
+                )
+            ),
+            3,
+        ),
+        "early_same_rack_correction_eligible": int(
+            getattr(agent, "cumulative_early_same_rack_correction_eligible", 0)
+        ),
+        "early_same_rack_correction_active": int(
+            getattr(agent, "cumulative_early_same_rack_correction_active", 0)
+        ),
+        "early_same_rack_correction_aborted": int(
+            getattr(agent, "cumulative_early_same_rack_correction_aborted", 0)
+        ),
+        "early_same_rack_correction_worlds": int(
+            getattr(agent, "cumulative_early_same_rack_correction_worlds", 0)
+        ),
+        "early_same_rack_correction_candidates": int(
+            getattr(agent, "cumulative_early_same_rack_correction_candidates", 0)
+        ),
+        "early_same_rack_correction_score_guard_overrides": int(
+            getattr(
+                agent,
+                "cumulative_early_same_rack_correction_score_guard_overrides",
+                0,
+            )
+        ),
+        "early_same_rack_correction_changed_vs_base": int(
+            getattr(agent, "cumulative_early_same_rack_correction_changed_vs_base", 0)
+        ),
+        "early_same_rack_correction_selected_not_equity_top": int(
+            getattr(
+                agent,
+                "cumulative_early_same_rack_correction_selected_not_equity_top",
+                0,
+            )
+        ),
+        "early_same_rack_correction_elapsed_ms": round(
+            float(
+                getattr(
+                    agent, "cumulative_early_same_rack_correction_elapsed_ms", 0.0
+                )
+            ),
+            3,
+        ),
+        "learned_guard_disagreements": int(
+            getattr(agent, "cumulative_learned_guard_disagreements", 0)
+        ),
+        "learned_guard_overrides": int(
+            getattr(agent, "cumulative_learned_guard_overrides", 0)
+        ),
+        "learned_guard_fallbacks": int(
+            getattr(agent, "cumulative_learned_guard_fallbacks", 0)
+        ),
+        "learned_guard_elapsed_ms": round(
+            float(getattr(agent, "cumulative_learned_guard_elapsed_ms", 0.0)), 3
+        ),
+        "counter_exposure_active_decisions": int(
+            getattr(agent, "cumulative_counter_exposure_active_decisions", 0)
+        ),
+        "counter_exposure_reply_trials": int(
+            getattr(agent, "cumulative_counter_exposure_reply_trials", 0)
+        ),
+        "counter_exposure_reply_switches": int(
+            getattr(agent, "cumulative_counter_exposure_reply_switches", 0)
+        ),
+        "counter_exposure_root_comparisons": int(
+            getattr(agent, "cumulative_counter_exposure_root_comparisons", 0)
+        ),
+        "counter_exposure_root_switches": int(
+            getattr(agent, "cumulative_counter_exposure_root_switches", 0)
+        ),
+        "counter_exposure_counter_racks": int(
+            getattr(agent, "cumulative_counter_exposure_counter_racks", 0)
+        ),
+        "counter_exposure_elapsed_ms": round(
+            float(getattr(agent, "cumulative_counter_exposure_elapsed_ms", 0.0)),
+            3,
+        ),
+        "counter_exposure_fallbacks": int(
+            getattr(agent, "cumulative_counter_exposure_fallbacks", 0)
+        ),
+        "bingo_access_eligible": int(
+            getattr(agent, "cumulative_bingo_access_eligible", 0)
+        ),
+        "bingo_access_active": int(
+            getattr(agent, "cumulative_bingo_access_active", 0)
+        ),
+        "bingo_access_fallbacks": int(
+            getattr(agent, "cumulative_bingo_access_fallbacks", 0)
+        ),
+        "bingo_access_candidates": int(
+            getattr(agent, "cumulative_bingo_access_candidates", 0)
+        ),
+        "bingo_access_instances": int(
+            getattr(agent, "cumulative_bingo_access_instances", 0)
+        ),
+        "bingo_access_worlds": int(
+            getattr(agent, "cumulative_bingo_access_worlds", 0)
+        ),
+        "bingo_access_draws_per_world": int(
+            getattr(agent, "cumulative_bingo_access_draws_per_world", 0)
+        ),
+        "bingo_access_draw_samples": int(
+            getattr(agent, "cumulative_bingo_access_draw_samples", 0)
+        ),
+        "bingo_access_changed_vs_native": int(
+            getattr(agent, "cumulative_bingo_access_changed_vs_native", 0)
+        ),
+        "bingo_access_selected_not_equity_top": int(
+            getattr(agent, "cumulative_bingo_access_selected_not_equity_top", 0)
+        ),
+        "bingo_access_score_guard_overrides": int(
+            getattr(agent, "cumulative_bingo_access_score_guard_overrides", 0)
+        ),
+        "bingo_access_selected_residual_sum": round(
+            float(
+                getattr(
+                    agent, "cumulative_bingo_access_selected_residual_sum", 0.0
+                )
+            ),
+            6,
+        ),
+        "bingo_access_elapsed_ms": round(
+            float(getattr(agent, "cumulative_bingo_access_elapsed_ms", 0.0)), 3
+        ),
+        "realized_bingos": int(getattr(agent, "cumulative_realized_bingos", 0)),
+        "mlmc_eligible": int(getattr(agent, "cumulative_mlmc_eligible", 0)),
+        "mlmc_active": int(getattr(agent, "cumulative_mlmc_active", 0)),
+        "mlmc_fallbacks": int(getattr(agent, "cumulative_mlmc_fallbacks", 0)),
+        "mlmc_candidates": int(getattr(agent, "cumulative_mlmc_candidates", 0)),
+        "mlmc_instances": int(getattr(agent, "cumulative_mlmc_instances", 0)),
+        "mlmc_level1_worlds": int(
+            getattr(agent, "cumulative_mlmc_level1_worlds", 0)
+        ),
+        "mlmc_level2_worlds": int(
+            getattr(agent, "cumulative_mlmc_level2_worlds", 0)
+        ),
+        "mlmc_changed_vs_native": int(
+            getattr(agent, "cumulative_mlmc_changed_vs_native", 0)
+        ),
+        "mlmc_selected_not_equity_top": int(
+            getattr(agent, "cumulative_mlmc_selected_not_equity_top", 0)
+        ),
+        "mlmc_score_guard_overrides": int(
+            getattr(agent, "cumulative_mlmc_score_guard_overrides", 0)
+        ),
+        "mlmc_selected_value_sum": round(
+            float(getattr(agent, "cumulative_mlmc_selected_value_sum", 0.0)), 6
+        ),
+        "mlmc_level1_ms": round(
+            float(getattr(agent, "cumulative_mlmc_level1_ms", 0.0)), 3
+        ),
+        "mlmc_level2_ms": round(
+            float(getattr(agent, "cumulative_mlmc_level2_ms", 0.0)), 3
+        ),
+        "mlmc_elapsed_ms": round(
+            float(getattr(agent, "cumulative_mlmc_elapsed_ms", 0.0)), 3
+        ),
+        "a101_eligible": int(getattr(agent, "cumulative_a101_eligible", 0)),
+        "a101_active": int(getattr(agent, "cumulative_a101_active", 0)),
+        "a101_fallbacks": int(getattr(agent, "cumulative_a101_fallbacks", 0)),
+        "a101_candidates": int(getattr(agent, "cumulative_a101_candidates", 0)),
+        "a101_changed_vs_native": int(
+            getattr(agent, "cumulative_a101_changed_vs_native", 0)
+        ),
+        "a101_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a101_selected_not_equity_top", 0)
+        ),
+        "a101_score_guard_overrides": int(
+            getattr(agent, "cumulative_a101_score_guard_overrides", 0)
+        ),
+        "a101_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a101_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a101_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a101_elapsed_ms", 0.0)), 3
+        ),
+        "a102_eligible": int(getattr(agent, "cumulative_a102_eligible", 0)),
+        "a102_active": int(getattr(agent, "cumulative_a102_active", 0)),
+        "a102_fallbacks": int(getattr(agent, "cumulative_a102_fallbacks", 0)),
+        "a102_candidates": int(getattr(agent, "cumulative_a102_candidates", 0)),
+        "a102_changed_vs_native": int(
+            getattr(agent, "cumulative_a102_changed_vs_native", 0)
+        ),
+        "a102_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a102_selected_not_equity_top", 0)
+        ),
+        "a102_score_guard_overrides": int(
+            getattr(agent, "cumulative_a102_score_guard_overrides", 0)
+        ),
+        "a102_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a102_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a102_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a102_elapsed_ms", 0.0)), 3
+        ),
+        "a104_eligible": int(getattr(agent, "cumulative_a104_eligible", 0)),
+        "a104_active": int(getattr(agent, "cumulative_a104_active", 0)),
+        "a104_fallbacks": int(getattr(agent, "cumulative_a104_fallbacks", 0)),
+        "a104_candidates": int(getattr(agent, "cumulative_a104_candidates", 0)),
+        "a104_changed_vs_native": int(
+            getattr(agent, "cumulative_a104_changed_vs_native", 0)
+        ),
+        "a104_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a104_selected_not_equity_top", 0)
+        ),
+        "a104_score_guard_overrides": int(
+            getattr(agent, "cumulative_a104_score_guard_overrides", 0)
+        ),
+        "a104_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a104_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a104_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a104_elapsed_ms", 0.0)), 3
+        ),
+        "a105_eligible": int(getattr(agent, "cumulative_a105_eligible", 0)),
+        "a105_active": int(getattr(agent, "cumulative_a105_active", 0)),
+        "a105_fallbacks": int(getattr(agent, "cumulative_a105_fallbacks", 0)),
+        "a105_candidates": int(getattr(agent, "cumulative_a105_candidates", 0)),
+        "a105_changed_vs_native": int(
+            getattr(agent, "cumulative_a105_changed_vs_native", 0)
+        ),
+        "a105_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a105_selected_not_equity_top", 0)
+        ),
+        "a105_score_guard_overrides": int(
+            getattr(agent, "cumulative_a105_score_guard_overrides", 0)
+        ),
+        "a105_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a105_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a105_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a105_elapsed_ms", 0.0)), 3
+        ),
+        "a106_eligible": int(getattr(agent, "cumulative_a106_eligible", 0)),
+        "a106_active": int(getattr(agent, "cumulative_a106_active", 0)),
+        "a106_fallbacks": int(getattr(agent, "cumulative_a106_fallbacks", 0)),
+        "a106_candidates": int(getattr(agent, "cumulative_a106_candidates", 0)),
+        "a106_changed_vs_native": int(
+            getattr(agent, "cumulative_a106_changed_vs_native", 0)
+        ),
+        "a106_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a106_selected_not_equity_top", 0)
+        ),
+        "a106_score_guard_overrides": int(
+            getattr(agent, "cumulative_a106_score_guard_overrides", 0)
+        ),
+        "a106_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a106_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a106_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a106_elapsed_ms", 0.0)), 3
+        ),
+        "a107_eligible": int(getattr(agent, "cumulative_a107_eligible", 0)),
+        "a107_active": int(getattr(agent, "cumulative_a107_active", 0)),
+        "a107_fallbacks": int(getattr(agent, "cumulative_a107_fallbacks", 0)),
+        "a107_candidates": int(getattr(agent, "cumulative_a107_candidates", 0)),
+        "a107_changed_vs_native": int(
+            getattr(agent, "cumulative_a107_changed_vs_native", 0)
+        ),
+        "a107_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a107_selected_not_equity_top", 0)
+        ),
+        "a107_score_guard_overrides": int(
+            getattr(agent, "cumulative_a107_score_guard_overrides", 0)
+        ),
+        "a107_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a107_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a107_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a107_elapsed_ms", 0.0)), 3
+        ),
+        "a133_eligible": int(getattr(agent, "cumulative_a133_eligible", 0)),
+        "a133_active": int(getattr(agent, "cumulative_a133_active", 0)),
+        "a133_fallbacks": int(getattr(agent, "cumulative_a133_fallbacks", 0)),
+        "a133_candidates": int(getattr(agent, "cumulative_a133_candidates", 0)),
+        "a133_changed_vs_native": int(
+            getattr(agent, "cumulative_a133_changed_vs_native", 0)
+        ),
+        "a133_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a133_selected_not_equity_top", 0)
+        ),
+        "a133_score_guard_overrides": int(
+            getattr(agent, "cumulative_a133_score_guard_overrides", 0)
+        ),
+        "a133_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a133_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a133_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a133_elapsed_ms", 0.0)), 3
+        ),
+        "a141_eligible": int(getattr(agent, "cumulative_a141_eligible", 0)),
+        "a141_active": int(getattr(agent, "cumulative_a141_active", 0)),
+        "a141_fallbacks": int(getattr(agent, "cumulative_a141_fallbacks", 0)),
+        "a141_candidates": int(getattr(agent, "cumulative_a141_candidates", 0)),
+        "a141_changed_vs_native": int(
+            getattr(agent, "cumulative_a141_changed_vs_native", 0)
+        ),
+        "a141_selected_not_equity_top": int(
+            getattr(agent, "cumulative_a141_selected_not_equity_top", 0)
+        ),
+        "a141_score_guard_overrides": int(
+            getattr(agent, "cumulative_a141_score_guard_overrides", 0)
+        ),
+        "a141_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_a141_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "a141_elapsed_ms": round(
+            float(getattr(agent, "cumulative_a141_elapsed_ms", 0.0)), 3
+        ),
+        "value104_eligible": int(getattr(agent, "cumulative_value104_eligible", 0)),
+        "value104_active": int(getattr(agent, "cumulative_value104_active", 0)),
+        "value104_fallbacks": int(getattr(agent, "cumulative_value104_fallbacks", 0)),
+        "value104_candidates": int(getattr(agent, "cumulative_value104_candidates", 0)),
+        "value104_changed_vs_native": int(
+            getattr(agent, "cumulative_value104_changed_vs_native", 0)
+        ),
+        "value104_selected_not_equity_top": int(
+            getattr(agent, "cumulative_value104_selected_not_equity_top", 0)
+        ),
+        "value104_score_guard_overrides": int(
+            getattr(agent, "cumulative_value104_score_guard_overrides", 0)
+        ),
+        "value104_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_value104_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "value104_elapsed_ms": round(
+            float(getattr(agent, "cumulative_value104_elapsed_ms", 0.0)), 3
+        ),
+        "recovery111_eligible": int(getattr(agent, "cumulative_recovery111_eligible", 0)),
+        "recovery111_active": int(getattr(agent, "cumulative_recovery111_active", 0)),
+        "recovery111_fallbacks": int(getattr(agent, "cumulative_recovery111_fallbacks", 0)),
+        "recovery111_candidates": int(getattr(agent, "cumulative_recovery111_candidates", 0)),
+        "recovery111_changed_vs_native": int(
+            getattr(agent, "cumulative_recovery111_changed_vs_native", 0)
+        ),
+        "recovery111_selected_not_equity_top": int(
+            getattr(agent, "cumulative_recovery111_selected_not_equity_top", 0)
+        ),
+        "recovery111_score_guard_overrides": int(
+            getattr(agent, "cumulative_recovery111_score_guard_overrides", 0)
+        ),
+        "recovery111_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_recovery111_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "recovery111_elapsed_ms": round(
+            float(getattr(agent, "cumulative_recovery111_elapsed_ms", 0.0)), 3
+        ),
+        "value109_eligible": int(getattr(agent, "cumulative_value109_eligible", 0)),
+        "value109_active": int(getattr(agent, "cumulative_value109_active", 0)),
+        "value109_fallbacks": int(getattr(agent, "cumulative_value109_fallbacks", 0)),
+        "value109_candidates": int(getattr(agent, "cumulative_value109_candidates", 0)),
+        "value109_changed_vs_native": int(
+            getattr(agent, "cumulative_value109_changed_vs_native", 0)
+        ),
+        "value109_selected_not_equity_top": int(
+            getattr(agent, "cumulative_value109_selected_not_equity_top", 0)
+        ),
+        "value109_score_guard_overrides": int(
+            getattr(agent, "cumulative_value109_score_guard_overrides", 0)
+        ),
+        "value109_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_value109_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "value109_elapsed_ms": round(
+            float(getattr(agent, "cumulative_value109_elapsed_ms", 0.0)), 3
+        ),
+        "recovery112_eligible": int(getattr(agent, "cumulative_recovery112_eligible", 0)),
+        "recovery112_active": int(getattr(agent, "cumulative_recovery112_active", 0)),
+        "recovery112_fallbacks": int(getattr(agent, "cumulative_recovery112_fallbacks", 0)),
+        "recovery112_candidates": int(getattr(agent, "cumulative_recovery112_candidates", 0)),
+        "recovery112_changed_vs_native": int(
+            getattr(agent, "cumulative_recovery112_changed_vs_native", 0)
+        ),
+        "recovery112_selected_not_equity_top": int(
+            getattr(agent, "cumulative_recovery112_selected_not_equity_top", 0)
+        ),
+        "recovery112_score_guard_overrides": int(
+            getattr(agent, "cumulative_recovery112_score_guard_overrides", 0)
+        ),
+        "recovery112_selected_model_score_sum": round(
+            float(getattr(agent, "cumulative_recovery112_selected_model_score_sum", 0.0)),
+            6,
+        ),
+        "recovery112_elapsed_ms": round(
+            float(getattr(agent, "cumulative_recovery112_elapsed_ms", 0.0)), 3
+        ),
+        "g01_eligible": int(getattr(agent, "cumulative_g01_eligible", 0)),
+        "g01_active": int(getattr(agent, "cumulative_g01_active", 0)),
+        "g01_fallbacks": int(getattr(agent, "cumulative_g01_fallbacks", 0)),
+        "g01_other_available": int(
+            getattr(agent, "cumulative_g01_other_available", 0)
+        ),
+        "g01_distinct_boards": int(
+            getattr(agent, "cumulative_g01_distinct_boards", 0)
+        ),
+        "g01_switched": int(getattr(agent, "cumulative_g01_switched", 0)),
+        "g01_incumbent_reply_mean_sum": round(
+            float(getattr(agent, "cumulative_g01_incumbent_reply_mean_sum", 0.0)),
+            6,
+        ),
+        "g01_selected_reply_mean_sum": round(
+            float(getattr(agent, "cumulative_g01_selected_reply_mean_sum", 0.0)),
+            6,
+        ),
+        "g01_improvement_sum": round(
+            float(getattr(agent, "cumulative_g01_improvement_sum", 0.0)), 6
+        ),
+        "g01_shrunk_improvement_sum": round(
+            float(getattr(agent, "cumulative_g01_shrunk_improvement_sum", 0.0)),
+            6,
+        ),
+        "g01_rack_draws": int(getattr(agent, "cumulative_g01_rack_draws", 0)),
+        "g01_elapsed_ms": round(
+            float(getattr(agent, "cumulative_g01_elapsed_ms", 0.0)), 3
+        ),
+        "g01_opening_eligible": int(
+            getattr(agent, "cumulative_g01_opening_eligible", 0)
+        ),
+        "g01_opening_switched": int(
+            getattr(agent, "cumulative_g01_opening_switched", 0)
+        ),
+        "g01_subsequent_eligible": int(
+            getattr(agent, "cumulative_g01_subsequent_eligible", 0)
+        ),
+        "g01_subsequent_switched": int(
+            getattr(agent, "cumulative_g01_subsequent_switched", 0)
+        ),
         "rollout_depths_by_decision": list(getattr(agent, "cumulative_rollout_depths", [])),
         "phase_posterior_t3_calls": int(getattr(agent, "cumulative_phase_posterior_t3", 0)),
         "phase_posterior_t6_calls": int(getattr(agent, "cumulative_phase_posterior_t6", 0)),
@@ -228,6 +747,18 @@ def search_agent_game_diagnostics(agent: SearchAgent) -> dict[str, Any]:
         "exact_endgame_solves": int(agent.cumulative_exact_endgame_solves),
         "exact_endgame_nodes": int(agent.cumulative_exact_endgame_nodes),
         "exact_endgame_seconds": round(agent.cumulative_exact_endgame_seconds, 6),
+        "exact_endgame_win_certificate_attempts": int(
+            getattr(agent, "cumulative_exact_endgame_win_certificate_attempts", 0)
+        ),
+        "exact_endgame_win_certificate_solves": int(
+            getattr(agent, "cumulative_exact_endgame_win_certificate_solves", 0)
+        ),
+        "exact_endgame_win_certificate_nodes": int(
+            getattr(agent, "cumulative_exact_endgame_win_certificate_nodes", 0)
+        ),
+        "exact_endgame_win_certificate_seconds": round(
+            float(getattr(agent, "cumulative_exact_endgame_win_certificate_seconds", 0.0)), 6
+        ),
         "posterior_updates": int(agent.cumulative_posterior_updates),
         "posterior_particles": int(agent.cumulative_posterior_particles),
         "posterior_choice_survivors": int(agent.cumulative_posterior_choice_survivors),
@@ -406,6 +937,10 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     exact_solves = 0
     exact_nodes = 0
     exact_seconds = 0.0
+    win_certificate_attempts = 0
+    win_certificate_solves = 0
+    win_certificate_nodes = 0
+    win_certificate_seconds = 0.0
     posterior_updates = 0
     posterior_particles = 0
     posterior_choice_survivors = 0
@@ -427,6 +962,24 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
     resample_move_ess_after_sum = 0.0
     draw_conditioned_updates = 0
     draw_conditioned_full_updates = 0
+    bagless_wdl_certification_decisions = 0
+    bagless_wdl_certification_attempts = 0
+    bagless_wdl_certification_completions = 0
+    bagless_wdl_certification_changed = 0
+    bagless_wdl_certification_elapsed_ms = 0.0
+    exact_small_bag_decisions = 0
+    exact_small_bag_worlds = 0
+    exact_small_bag_candidates = 0
+    exact_small_bag_score_guard_overrides = 0
+    exact_small_bag_selected_not_equity_top = 0
+    exact_small_bag_elapsed_ms = 0.0
+    early_rack_board_trajectory_decisions = 0
+    early_rack_board_trajectory_aborted = 0
+    early_rack_board_trajectory_worlds = 0
+    early_rack_board_trajectory_candidates = 0
+    early_rack_board_trajectory_score_guard_overrides = 0
+    early_rack_board_trajectory_selected_not_equity_top = 0
+    early_rack_board_trajectory_elapsed_ms = 0.0
     games_with = 0
     effective_caps: list[float] = []
     for row in games:
@@ -644,6 +1197,18 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         exact_solves += int(row.get("exact_endgame_solves", 0))
         exact_nodes += int(row.get("exact_endgame_nodes", 0))
         exact_seconds += float(row.get("exact_endgame_seconds", 0.0))
+        win_certificate_attempts += int(
+            row.get("exact_endgame_win_certificate_attempts", 0)
+        )
+        win_certificate_solves += int(
+            row.get("exact_endgame_win_certificate_solves", 0)
+        )
+        win_certificate_nodes += int(
+            row.get("exact_endgame_win_certificate_nodes", 0)
+        )
+        win_certificate_seconds += float(
+            row.get("exact_endgame_win_certificate_seconds", 0.0)
+        )
         posterior_updates += int(row.get("posterior_updates", 0))
         posterior_particles += int(row.get("posterior_particles", 0))
         posterior_choice_survivors += int(row.get("posterior_choice_survivors", 0))
@@ -666,6 +1231,54 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         resample_move_ess_after_sum += float(row.get("resample_move_ess_after_sum", 0.0))
         draw_conditioned_updates += int(row.get("draw_conditioned_updates", 0))
         draw_conditioned_full_updates += int(row.get("draw_conditioned_full_updates", 0))
+        bagless_wdl_certification_decisions += int(
+            row.get("bagless_wdl_certification_decisions", 0)
+        )
+        bagless_wdl_certification_attempts += int(
+            row.get("bagless_wdl_certification_attempts", 0)
+        )
+        bagless_wdl_certification_completions += int(
+            row.get("bagless_wdl_certification_completions", 0)
+        )
+        bagless_wdl_certification_changed += int(
+            row.get("bagless_wdl_certification_changed", 0)
+        )
+        bagless_wdl_certification_elapsed_ms += float(
+            row.get("bagless_wdl_certification_elapsed_ms", 0.0)
+        )
+        exact_small_bag_decisions += int(row.get("exact_small_bag_decisions", 0))
+        exact_small_bag_worlds += int(row.get("exact_small_bag_worlds", 0))
+        exact_small_bag_candidates += int(row.get("exact_small_bag_candidates", 0))
+        exact_small_bag_score_guard_overrides += int(
+            row.get("exact_small_bag_score_guard_overrides", 0)
+        )
+        exact_small_bag_selected_not_equity_top += int(
+            row.get("exact_small_bag_selected_not_equity_top", 0)
+        )
+        exact_small_bag_elapsed_ms += float(
+            row.get("exact_small_bag_elapsed_ms", 0.0)
+        )
+        early_rack_board_trajectory_decisions += int(
+            row.get("early_rack_board_trajectory_decisions", 0)
+        )
+        early_rack_board_trajectory_aborted += int(
+            row.get("early_rack_board_trajectory_aborted", 0)
+        )
+        early_rack_board_trajectory_worlds += int(
+            row.get("early_rack_board_trajectory_worlds", 0)
+        )
+        early_rack_board_trajectory_candidates += int(
+            row.get("early_rack_board_trajectory_candidates", 0)
+        )
+        early_rack_board_trajectory_score_guard_overrides += int(
+            row.get("early_rack_board_trajectory_score_guard_overrides", 0)
+        )
+        early_rack_board_trajectory_selected_not_equity_top += int(
+            row.get("early_rack_board_trajectory_selected_not_equity_top", 0)
+        )
+        early_rack_board_trajectory_elapsed_ms += float(
+            row.get("early_rack_board_trajectory_elapsed_ms", 0.0)
+        )
         for reason, count in row.get("posterior_fallback_reasons", {}).items():
             key = str(reason)
             posterior_fallback_reasons[key] = posterior_fallback_reasons.get(key, 0) + int(count)
@@ -891,6 +1504,12 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "exact_endgame_solves_total": exact_solves,
         "exact_endgame_nodes_total": exact_nodes,
         "exact_endgame_seconds_total": round(exact_seconds, 6),
+        "exact_endgame_win_certificate_attempts_total": win_certificate_attempts,
+        "exact_endgame_win_certificate_solves_total": win_certificate_solves,
+        "exact_endgame_win_certificate_nodes_total": win_certificate_nodes,
+        "exact_endgame_win_certificate_seconds_total": round(
+            win_certificate_seconds, 6
+        ),
         "posterior_updates_total": posterior_updates,
         "posterior_particles_total": posterior_particles,
         "posterior_choice_survivors_total": posterior_choice_survivors,
@@ -915,4 +1534,26 @@ def aggregate_search_diagnostics(games: list[dict[str, Any]]) -> dict[str, Any]:
         "draw_conditioned_updates_total": draw_conditioned_updates,
         "draw_conditioned_full_updates_total": draw_conditioned_full_updates,
         "draw_conditioned_full_update_fraction": round(draw_conditioned_full_updates / draw_conditioned_updates, 4) if draw_conditioned_updates else None,
+        "bagless_wdl_certification_decisions_total": bagless_wdl_certification_decisions,
+        "bagless_wdl_certification_attempts_total": bagless_wdl_certification_attempts,
+        "bagless_wdl_certification_completions_total": bagless_wdl_certification_completions,
+        "bagless_wdl_certification_changed_total": bagless_wdl_certification_changed,
+        "bagless_wdl_certification_elapsed_ms_total": round(
+            bagless_wdl_certification_elapsed_ms, 3
+        ),
+        "exact_small_bag_decisions_total": exact_small_bag_decisions,
+        "exact_small_bag_worlds_total": exact_small_bag_worlds,
+        "exact_small_bag_candidates_total": exact_small_bag_candidates,
+        "exact_small_bag_score_guard_overrides_total": exact_small_bag_score_guard_overrides,
+        "exact_small_bag_selected_not_equity_top_total": exact_small_bag_selected_not_equity_top,
+        "exact_small_bag_elapsed_ms_total": round(exact_small_bag_elapsed_ms, 3),
+        "early_rack_board_trajectory_decisions_total": early_rack_board_trajectory_decisions,
+        "early_rack_board_trajectory_aborted_total": early_rack_board_trajectory_aborted,
+        "early_rack_board_trajectory_worlds_total": early_rack_board_trajectory_worlds,
+        "early_rack_board_trajectory_candidates_total": early_rack_board_trajectory_candidates,
+        "early_rack_board_trajectory_score_guard_overrides_total": early_rack_board_trajectory_score_guard_overrides,
+        "early_rack_board_trajectory_selected_not_equity_top_total": early_rack_board_trajectory_selected_not_equity_top,
+        "early_rack_board_trajectory_elapsed_ms_total": round(
+            early_rack_board_trajectory_elapsed_ms, 3
+        ),
     }

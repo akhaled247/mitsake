@@ -1,0 +1,297 @@
+{
+  "schema": "mitsake-stage-aware-reform-evaluation/v1",
+  "base_ref": "HEAD",
+  "base_commit": "a85b227af1b8431d67a3de71d94e19fc0423565e",
+  "cases_total": 11,
+  "cases_passed": 11,
+  "legitimate_newly_admitted": [
+    "exploration_unconventional_privileged_expensive",
+    "mechanism_development_complementary_combination",
+    "proposal_exploration_lightweight_contract"
+  ],
+  "invalid_or_risky_still_rejected": [
+    "exploration_label_with_official_seed_block",
+    "exploration_label_with_statistical_confirmation_block",
+    "exploration_label_with_promotion_acceptance",
+    "confirmation_overlapping_development_validation_seeds",
+    "confirmation_heldout_contaminated",
+    "proposal_confirmation_strict_contract_preserved"
+  ],
+  "preserved_valid_cases": [
+    "confirmation_valid_fixture_preserved",
+    "confirmation_preregistered_fresh_seed_fixture_preserved"
+  ],
+  "cases": [
+    {
+      "case": "exploration_unconventional_privileged_expensive",
+      "intent": "previously blocked by risk-tier/prereg/validation requirements; now admitted as exploratory provenance",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": true,
+        "error_count": 0,
+        "first_error": null
+      },
+      "expected_after_accept": true,
+      "passed": true
+    },
+    {
+      "case": "mechanism_development_complementary_combination",
+      "intent": "joint complementary mechanism exploration previously blocked by confirmation tier/matrix requirements; now admitted",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": true,
+        "error_count": 0,
+        "first_error": null
+      },
+      "expected_after_accept": true,
+      "passed": true
+    },
+    {
+      "case": "exploration_label_with_official_seed_block",
+      "intent": "stage misclassification/bypass must remain rejected",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": false,
+        "error_count": 1,
+        "first_error": "stage misclassification/bypass: official seed_block requires confirmation/promotion stage"
+      },
+      "expected_after_accept": false,
+      "passed": true
+    },
+    {
+      "case": "exploration_label_with_statistical_confirmation_block",
+      "intent": "confirmation statistics cannot be laundered as exploration",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": false,
+        "error_count": 1,
+        "first_error": "stage misclassification/bypass: statistical block requires confirmation/promotion stage"
+      },
+      "expected_after_accept": false,
+      "passed": true
+    },
+    {
+      "case": "exploration_label_with_promotion_acceptance",
+      "intent": "promotion acceptance cannot be claimed from exploration",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": false,
+        "error_count": 1,
+        "first_error": "stage misclassification/bypass: implementation_accepted=true requires confirmation/promotion stage"
+      },
+      "expected_after_accept": false,
+      "passed": true
+    },
+    {
+      "case": "confirmation_overlapping_development_validation_seeds",
+      "intent": "old validator accepted non-empty independent seeds; new gate rejects development/validation seed overlap",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": false,
+        "error_count": 1,
+        "first_error": "confirmatory evidence contamination: independent_validation_seeds overlap development_seeds ([900110, 900111, 900112, 900113, 900114, 900115, 900116, 900117]...)"
+      },
+      "expected_after_accept": false,
+      "passed": true
+    },
+    {
+      "case": "confirmation_heldout_contaminated",
+      "intent": "held-out contamination flag is now rejected explicitly",
+      "before": {
+        "accepted": true
+      },
+      "after": {
+        "accepted": false,
+        "error_count": 1,
+        "first_error": "confirmatory evidence contamination: statistical.heldout_touched_during_development=true"
+      },
+      "expected_after_accept": false,
+      "passed": true
+    },
+    {
+      "case": "confirmation_valid_fixture_preserved",
+      "intent": "existing strict workflow remains valid",
+      "before": {
+        "accepted": true
+      },
+      "after": {
+        "accepted": true,
+        "error_count": 0,
+        "first_error": null
+      },
+      "expected_after_accept": true,
+      "passed": true
+    },
+    {
+      "case": "confirmation_preregistered_fresh_seed_fixture_preserved",
+      "intent": "valid statistical confirmation remains valid",
+      "before": {
+        "accepted": true
+      },
+      "after": {
+        "accepted": true,
+        "error_count": 0,
+        "first_error": null
+      },
+      "expected_after_accept": true,
+      "passed": true
+    },
+    {
+      "case": "proposal_exploration_lightweight_contract",
+      "intent": "exploration proposal previously needed the full math/transfer contract; now needs lightweight structure",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": true,
+        "error_count": 0,
+        "warning_count": 1,
+        "first_error": null
+      },
+      "expected_after_accept": true,
+      "passed": true
+    },
+    {
+      "case": "proposal_confirmation_strict_contract_preserved",
+      "intent": "undeveloped proposal cannot pass strict confirmation contract",
+      "before": {
+        "accepted": false
+      },
+      "after": {
+        "accepted": false,
+        "error_count": 11,
+        "first_error": "research_stage mismatch: proposal declares 'exploration' but validation stage is 'confirmation'"
+      },
+      "expected_after_accept": false,
+      "passed": true
+    }
+  ],
+  "overhead": {
+    "tracked_files": 16,
+    "before_bytes": 142400,
+    "after_bytes": 179069,
+    "delta_bytes": 36669,
+    "delta_approx_tokens_chars_div4": 9167.2,
+    "bootstrap_always_loaded_before_bytes": 34327,
+    "bootstrap_always_loaded_after_bytes": 39764,
+    "bootstrap_delta_bytes": 5437,
+    "selective_skills_docs_before_bytes": 108073,
+    "selective_skills_docs_after_bytes": 139305,
+    "selective_delta_bytes": 31232,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "before_bytes": 12695,
+        "after_bytes": 14770,
+        "delta_bytes": 2075
+      },
+      {
+        "path": "CONSTRAINTS.md",
+        "before_bytes": 4278,
+        "after_bytes": 5955,
+        "delta_bytes": 1677
+      },
+      {
+        "path": "TASK.md",
+        "before_bytes": 11765,
+        "after_bytes": 12707,
+        "delta_bytes": 942
+      },
+      {
+        "path": "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md",
+        "before_bytes": 5589,
+        "after_bytes": 6332,
+        "delta_bytes": 743
+      },
+      {
+        "path": "docs/research/METHODOLOGY.md",
+        "before_bytes": 0,
+        "after_bytes": 13361,
+        "delta_bytes": 13361
+      },
+      {
+        "path": ".opencode/skills/scrabble-autonomous-research/SKILL.md",
+        "before_bytes": 16675,
+        "after_bytes": 21467,
+        "delta_bytes": 4792
+      },
+      {
+        "path": ".opencode/skills/scrabble-autoresearch/SKILL.md",
+        "before_bytes": 4976,
+        "after_bytes": 6827,
+        "delta_bytes": 1851
+      },
+      {
+        "path": ".opencode/skills/deepseek-research-reliability/SKILL.md",
+        "before_bytes": 18318,
+        "after_bytes": 21326,
+        "delta_bytes": 3008
+      },
+      {
+        "path": ".opencode/skills/interdisciplinary-algorithm-discovery/SKILL.md",
+        "before_bytes": 8787,
+        "after_bytes": 9991,
+        "delta_bytes": 1204
+      },
+      {
+        "path": ".opencode/skills/experimental-design/SKILL.md",
+        "before_bytes": 16746,
+        "after_bytes": 17538,
+        "delta_bytes": 792
+      },
+      {
+        "path": ".opencode/skills/statistical-power/SKILL.md",
+        "before_bytes": 17834,
+        "after_bytes": 18877,
+        "delta_bytes": 1043
+      },
+      {
+        "path": ".opencode/skills/match-experiment/SKILL.md",
+        "before_bytes": 3710,
+        "after_bytes": 4421,
+        "delta_bytes": 711
+      },
+      {
+        "path": ".opencode/skills/research-to-implementation/SKILL.md",
+        "before_bytes": 3573,
+        "after_bytes": 4956,
+        "delta_bytes": 1383
+      },
+      {
+        "path": ".opencode/skills/engine-strength/SKILL.md",
+        "before_bytes": 3705,
+        "after_bytes": 4134,
+        "delta_bytes": 429
+      },
+      {
+        "path": ".opencode/skills/champion-promotion/SKILL.md",
+        "before_bytes": 3627,
+        "after_bytes": 4480,
+        "delta_bytes": 853
+      },
+      {
+        "path": "docs/research/discovery/PROTOCOL.md",
+        "before_bytes": 10122,
+        "after_bytes": 11927,
+        "delta_bytes": 1805
+      }
+    ]
+  },
+  "limitations": [
+    "Behavioral cases are deterministic fixtures, not measurements of research success or Astra allowance.",
+    "Instruction-byte overhead includes selectively loaded skills; only AGENTS/TASK/AGENT_CURRENT/CONSTRAINTS are default bootstrap.",
+    "No competitive strength claim; confirmation/promotion safeguards are preserved and regression-tested."
+  ]
+}

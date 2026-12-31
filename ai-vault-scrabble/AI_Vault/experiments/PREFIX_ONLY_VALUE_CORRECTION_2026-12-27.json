@@ -1,0 +1,1052 @@
+{
+  "schema": "mitsake-prefix-only-value-correction/v1",
+  "stage": "exploration",
+  "claim_scope": "corrected_exploratory_retrospective_no_training_no_integration",
+  "supersedes": [
+    "EXPL-1487 pre-move decision-state claims",
+    "EXPL-1488 pre-move cross-cohort claims"
+  ],
+  "not_superseded": [
+    "M1486 post-action evaluation (separate interpretation; no empty-square timing leak, but not pre-move evidence)",
+    "DEV-1489 model-leaf negative probe (separate interpretation; owner map applied after moves)"
+  ],
+  "model_sha256": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31",
+  "model_fit_sha256": "a050346df6b7361a8cf8a0b6e6dabc87fe7ffd65c1c67f33438b2a98b85a113a",
+  "config": {
+    "cohorts": [
+      "M1474",
+      "M1475",
+      "M1476"
+    ],
+    "bootstrap_seed": 149200001,
+    "bootstrap_replicates": 20000,
+    "baseline_definition": "No-fit public normal baseline: final spread ~ Normal(mean=acting margin, sd=25*sqrt(1+bag_before/8)); loss if final spread < -0.5, draw if in [-0.5,+0.5], win if >+0.5; probabilities are normal CDF interval masses; Brier is summed over the three classes.",
+    "prefix_only_definition": "Board, rack, scores, bag, turn, and owner map use only boards strictly before the current decision; current row's board_after is applied only after emitting the row. Empty cells must have owner 0; every occupied cell must have a valid owner."
+  },
+  "cohorts": {
+    "M1474": {
+      "turns_sha256": "6b737ed0ca5e0ae783040189999b3a6f021018a91b09c53afe134356e89cf3c7",
+      "diagnostics": {
+        "legacy_empty_owner_marker_rows": 1447,
+        "legacy_empty_owner_marker_cells": 5815,
+        "legacy_rows_with_occupied_owner_mismatch": 0,
+        "prefix_empty_owner_marker_rows": 0,
+        "prefix_empty_owner_marker_cells": 0,
+        "prefix_rows_with_occupied_owner_missing": 0,
+        "prefix_rows_with_occupied_owner_mismatch": 0,
+        "search_rows": 1461,
+        "search_nonplay_rows": 14,
+        "search_move_kinds": {
+          "pass": 14,
+          "play": 1447
+        },
+        "board_continuity_errors": 0,
+        "prefix_owner_update_errors": 0,
+        "prefix_empty_cells_checked": 256409,
+        "prefix_occupied_cells_checked": 72316,
+        "games": 120
+      },
+      "legacy_leaky_reproduction": {
+        "computed_rows": 1461,
+        "computed_mean_wdl_logloss": 0.4987817883980368,
+        "computed_wdl_accuracy": 0.7535934291581109,
+        "computed_mean_brier": 0.3232986573590834,
+        "old_artifact_reference": {
+          "rows": 1461,
+          "mean_wdl_logloss": 0.49878180027008057,
+          "wdl_accuracy": 0.7535934291581109,
+          "mean_brier": 0.3232986573590834
+        },
+        "rows_match": true,
+        "logloss_match_abs_diff": 1.1872043792493514e-08,
+        "accuracy_match_abs_diff": 0.0,
+        "brier_match_abs_diff": 0.0
+      },
+      "prefix_only_evaluation": {
+        "rows": 1461,
+        "games": 120,
+        "class_counts_loss_draw_win": [
+          777,
+          0,
+          684
+        ],
+        "mean_prob_loss_draw_win": [
+          0.6395055616774799,
+          0.004224033746920165,
+          0.35627040384182884
+        ],
+        "model": {
+          "rows": 1461,
+          "games": 120,
+          "logloss": 0.49813929404138363,
+          "brier": 0.321912021803451,
+          "accuracy": 0.7597535934291582
+        },
+        "baseline_score_bag_normal": {
+          "rows": 1461,
+          "games": 120,
+          "logloss": 0.4482000309939359,
+          "brier": 0.29272252374931934,
+          "accuracy": 0.7816563997262149
+        },
+        "constant_prior": {
+          "logloss": 0.6911198286641242,
+          "brier": 0.4979740185268731,
+          "accuracy": 0.5318275154004107
+        },
+        "model_minus_baseline": {
+          "all": {
+            "mean_delta_model_minus_baseline": 0.029189498054131666,
+            "ci95": [
+              0.0031101928122125567,
+              0.055819798726253284
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          },
+          "1-6": {
+            "mean_delta_model_minus_baseline": 0.003065677938597225,
+            "ci95": [
+              -0.04458543725694463,
+              0.04970334293377533
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          }
+        },
+        "model_logloss_minus_baseline": {
+          "all": {
+            "mean_delta_model_minus_baseline": 0.049939263047447724,
+            "ci95": [
+              0.005103280641365134,
+              0.09681598808685164
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          },
+          "1-6": {
+            "mean_delta_model_minus_baseline": -0.06622965550969807,
+            "ci95": [
+              -0.23277227447955773,
+              0.049894864260345825
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          }
+        },
+        "by_phase": {
+          "0": {
+            "model": {
+              "rows": 191,
+              "games": 112,
+              "logloss": 0.16774112161046176,
+              "brier": 0.08741842054050537,
+              "accuracy": 0.9424083769633508
+            },
+            "baseline_score_bag_normal": {
+              "rows": 191,
+              "games": 112,
+              "logloss": 0.09302189967993355,
+              "brier": 0.05164383172202398,
+              "accuracy": 0.9738219895287958
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.035774588818481404,
+              "ci95": [
+                0.010589951405898412,
+                0.06610127075107043
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.4142742885200516,
+            "baseline_brier_gain_vs_constant_prior": 0.450048877338533
+          },
+          "1-6": {
+            "model": {
+              "rows": 111,
+              "games": 106,
+              "logloss": 0.30866854832428986,
+              "brier": 0.1908361762283992,
+              "accuracy": 0.8558558558558559
+            },
+            "baseline_score_bag_normal": {
+              "rows": 111,
+              "games": 106,
+              "logloss": 0.3748982038339878,
+              "brier": 0.187770498289802,
+              "accuracy": 0.8828828828828829
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.003065677938597225,
+              "ci95": [
+                -0.04458543725694463,
+                0.04970334293377533
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.30373471154733406,
+            "baseline_brier_gain_vs_constant_prior": 0.30680038948593125
+          },
+          "7-14": {
+            "model": {
+              "rows": 129,
+              "games": 113,
+              "logloss": 0.42880023056942457,
+              "brier": 0.2359458420377972,
+              "accuracy": 0.8604651162790697
+            },
+            "baseline_score_bag_normal": {
+              "rows": 129,
+              "games": 113,
+              "logloss": 0.3723165590722282,
+              "brier": 0.21816522471777366,
+              "accuracy": 0.8527131782945736
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.017780617320023527,
+              "ci95": [
+                -0.021145797624451113,
+                0.060756896768055534
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.26361289017948375,
+            "baseline_brier_gain_vs_constant_prior": 0.2813935074995073
+          },
+          "15-30": {
+            "model": {
+              "rows": 224,
+              "games": 120,
+              "logloss": 0.5190401527919334,
+              "brier": 0.3099390224749255,
+              "accuracy": 0.8080357142857143
+            },
+            "baseline_score_bag_normal": {
+              "rows": 224,
+              "games": 120,
+              "logloss": 0.4202076252252363,
+              "brier": 0.27102773069001035,
+              "accuracy": 0.8125
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.03891129178491517,
+              "ci95": [
+                0.0030301554840453182,
+                0.07584962279620874
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.18867686806244283,
+            "baseline_brier_gain_vs_constant_prior": 0.22758815984735797
+          },
+          "31+": {
+            "model": {
+              "rows": 806,
+              "games": 120,
+              "logloss": 0.6078170242357547,
+              "brier": 0.41261833165383865,
+              "accuracy": 0.673697270471464
+            },
+            "baseline_score_bag_normal": {
+              "rows": 806,
+              "games": 120,
+              "logloss": 0.5623871186686477,
+              "brier": 0.3822674743989155,
+              "accuracy": 0.7022332506203474
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.030350857254923185,
+              "ci95": [
+                0.0012249734856945315,
+                0.05964004126016961
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.0845111089884556,
+            "baseline_brier_gain_vs_constant_prior": 0.11486196624337874
+          }
+        }
+      },
+      "baseline_brier_expected_reference": 0.2927,
+      "baseline_brier_computed": 0.29272252374931934,
+      "baseline_brier_abs_diff_from_reference": 2.2523749319325326e-05
+    },
+    "M1475": {
+      "turns_sha256": "a873877470d9fa64dd1ae777ad217995d522f4a18897f30dc4f6e8371d5d4773",
+      "diagnostics": {
+        "legacy_empty_owner_marker_rows": 1441,
+        "legacy_empty_owner_marker_cells": 5710,
+        "legacy_rows_with_occupied_owner_mismatch": 0,
+        "prefix_empty_owner_marker_rows": 0,
+        "prefix_empty_owner_marker_cells": 0,
+        "prefix_rows_with_occupied_owner_missing": 0,
+        "prefix_rows_with_occupied_owner_mismatch": 0,
+        "search_rows": 1458,
+        "search_nonplay_rows": 17,
+        "search_move_kinds": {
+          "exchange": 1,
+          "pass": 16,
+          "play": 1441
+        },
+        "board_continuity_errors": 0,
+        "prefix_owner_update_errors": 0,
+        "prefix_empty_cells_checked": 256585,
+        "prefix_occupied_cells_checked": 71465,
+        "games": 120
+      },
+      "legacy_leaky_reproduction": {
+        "computed_rows": 1458,
+        "computed_mean_wdl_logloss": 0.5030981270197077,
+        "computed_wdl_accuracy": 0.7517146776406035,
+        "computed_mean_brier": 0.3212353332812214,
+        "old_artifact_reference": {
+          "rows": 1458,
+          "mean_wdl_logloss": 0.5030981302261353,
+          "wdl_accuracy": 0.7517146776406035,
+          "mean_brier": 0.3212353332812214
+        },
+        "rows_match": true,
+        "logloss_match_abs_diff": 3.206427567903347e-09,
+        "accuracy_match_abs_diff": 0.0,
+        "brier_match_abs_diff": 0.0
+      },
+      "prefix_only_evaluation": {
+        "rows": 1458,
+        "games": 120,
+        "class_counts_loss_draw_win": [
+          869,
+          0,
+          589
+        ],
+        "mean_prob_loss_draw_win": [
+          0.6822143933829686,
+          0.003869561915807848,
+          0.3139160431763627
+        ],
+        "model": {
+          "rows": 1458,
+          "games": 120,
+          "logloss": 0.502099108608893,
+          "brier": 0.320402205498581,
+          "accuracy": 0.7544581618655692
+        },
+        "baseline_score_bag_normal": {
+          "rows": 1458,
+          "games": 120,
+          "logloss": 0.4858572271208994,
+          "brier": 0.2969365190728968,
+          "accuracy": 0.7860082304526749
+        },
+        "constant_prior": {
+          "logloss": 0.6745916958152357,
+          "brier": 0.4815595710530426,
+          "accuracy": 0.5960219478737997
+        },
+        "model_minus_baseline": {
+          "all": {
+            "mean_delta_model_minus_baseline": 0.02346568642568416,
+            "ci95": [
+              -0.00899524378612864,
+              0.05515207825281474
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          },
+          "1-6": {
+            "mean_delta_model_minus_baseline": 0.016622158398601743,
+            "ci95": [
+              -0.05623257985714121,
+              0.08073408020307968
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          }
+        },
+        "model_logloss_minus_baseline": {
+          "all": {
+            "mean_delta_model_minus_baseline": 0.01624188148799371,
+            "ci95": [
+              -0.03427002743826079,
+              0.06375912145083398
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          },
+          "1-6": {
+            "mean_delta_model_minus_baseline": -0.09432739177794267,
+            "ci95": [
+              -0.31528897959216895,
+              0.07288478426248436
+            ],
+            "clusters": 60,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          }
+        },
+        "by_phase": {
+          "0": {
+            "model": {
+              "rows": 178,
+              "games": 108,
+              "logloss": 0.2549043154580321,
+              "brier": 0.14203305539975233,
+              "accuracy": 0.9044943820224719
+            },
+            "baseline_score_bag_normal": {
+              "rows": 178,
+              "games": 108,
+              "logloss": 0.20646284736083648,
+              "brier": 0.0912880101844546,
+              "accuracy": 0.9382022471910112
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.05074504521529773,
+              "ci95": [
+                0.012057452178357103,
+                0.09918896763897389
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.35914500089573553,
+            "baseline_brier_gain_vs_constant_prior": 0.40989004611103325
+          },
+          "1-6": {
+            "model": {
+              "rows": 103,
+              "games": 96,
+              "logloss": 0.41674513770579547,
+              "brier": 0.21052182154709154,
+              "accuracy": 0.8737864077669902
+            },
+            "baseline_score_bag_normal": {
+              "rows": 103,
+              "games": 96,
+              "logloss": 0.5110725294837383,
+              "brier": 0.1938996631484898,
+              "accuracy": 0.883495145631068
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.016622158398601743,
+              "ci95": [
+                -0.05623257985714121,
+                0.08073408020307968
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.26876402671346206,
+            "baseline_brier_gain_vs_constant_prior": 0.2853861851120638
+          },
+          "7-14": {
+            "model": {
+              "rows": 129,
+              "games": 108,
+              "logloss": 0.4359757355869322,
+              "brier": 0.24727859144651523,
+              "accuracy": 0.8294573643410853
+            },
+            "baseline_score_bag_normal": {
+              "rows": 129,
+              "games": 108,
+              "logloss": 0.4296074737438427,
+              "brier": 0.21679822117161693,
+              "accuracy": 0.8682170542635659
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.030480370274898326,
+              "ci95": [
+                -0.01509815576327262,
+                0.07687194379899573
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.22501175402621285,
+            "baseline_brier_gain_vs_constant_prior": 0.2554921243011111
+          },
+          "15-30": {
+            "model": {
+              "rows": 236,
+              "games": 120,
+              "logloss": 0.49465083451558317,
+              "brier": 0.3007390817067841,
+              "accuracy": 0.7669491525423728
+            },
+            "baseline_score_bag_normal": {
+              "rows": 236,
+              "games": 120,
+              "logloss": 0.44802825198915114,
+              "brier": 0.2666705417268437,
+              "accuracy": 0.8305084745762712
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.034068539979940464,
+              "ci95": [
+                -0.017585986480230624,
+                0.08394737034922357
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.18189655311773956,
+            "baseline_brier_gain_vs_constant_prior": 0.21596509309767997
+          },
+          "31+": {
+            "model": {
+              "rows": 812,
+              "games": 120,
+              "logloss": 0.5797836406159453,
+              "brier": 0.39077268787810737,
+              "accuracy": 0.6908866995073891
+            },
+            "baseline_score_bag_normal": {
+              "rows": 812,
+              "games": 120,
+              "logloss": 0.5638361430946083,
+              "brier": 0.3766148957050277,
+              "accuracy": 0.7142857142857143
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.014157792173079673,
+              "ci95": [
+                -0.018697757166828675,
+                0.04642275862589125
+              ],
+              "clusters": 60,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.08793452125900192,
+            "baseline_brier_gain_vs_constant_prior": 0.10209231343208158
+          }
+        }
+      },
+      "baseline_brier_expected_reference": 0.2969,
+      "baseline_brier_computed": 0.2969365190728968,
+      "baseline_brier_abs_diff_from_reference": 3.651907289681233e-05
+    },
+    "M1476": {
+      "turns_sha256": "08665397cb8db7c6b28c9b430225712526f3a77d41ce8ccdd42ab81ec31a63d4",
+      "diagnostics": {
+        "legacy_empty_owner_marker_rows": 2391,
+        "legacy_empty_owner_marker_cells": 9571,
+        "legacy_rows_with_occupied_owner_mismatch": 0,
+        "prefix_empty_owner_marker_rows": 0,
+        "prefix_empty_owner_marker_cells": 0,
+        "prefix_rows_with_occupied_owner_missing": 0,
+        "prefix_rows_with_occupied_owner_mismatch": 0,
+        "search_rows": 2412,
+        "search_nonplay_rows": 21,
+        "search_move_kinds": {
+          "pass": 21,
+          "play": 2391
+        },
+        "board_continuity_errors": 0,
+        "prefix_owner_update_errors": 0,
+        "prefix_empty_cells_checked": 424159,
+        "prefix_occupied_cells_checked": 118541,
+        "games": 200
+      },
+      "legacy_leaky_reproduction": {
+        "computed_rows": 2412,
+        "computed_mean_wdl_logloss": 0.5910909692726904,
+        "computed_wdl_accuracy": 0.7072968490878938,
+        "computed_mean_brier": 0.38157488448726834,
+        "old_artifact_reference": {
+          "rows": 2412,
+          "mean_wdl_logloss": 0.591090977191925,
+          "wdl_accuracy": 0.7072968490878938,
+          "mean_brier": 0.38157488448726834
+        },
+        "rows_match": true,
+        "logloss_match_abs_diff": 7.919234601416747e-09,
+        "accuracy_match_abs_diff": 0.0,
+        "brier_match_abs_diff": 0.0
+      },
+      "prefix_only_evaluation": {
+        "rows": 2412,
+        "games": 200,
+        "class_counts_loss_draw_win": [
+          1349,
+          11,
+          1052
+        ],
+        "mean_prob_loss_draw_win": [
+          0.6575475004826223,
+          0.004892127809752209,
+          0.3375603721587642
+        ],
+        "model": {
+          "rows": 2412,
+          "games": 200,
+          "logloss": 0.5884514926456628,
+          "brier": 0.37876136761707074,
+          "accuracy": 0.7093698175787728
+        },
+        "baseline_score_bag_normal": {
+          "rows": 2412,
+          "games": 200,
+          "logloss": 0.5582432124359886,
+          "brier": 0.34999331382695575,
+          "accuracy": 0.7317578772802653
+        },
+        "constant_prior": {
+          "logloss": 0.711483574939042,
+          "brier": 0.49694830160969616,
+          "accuracy": 0.5592868988391376
+        },
+        "model_minus_baseline": {
+          "all": {
+            "mean_delta_model_minus_baseline": 0.028768053790115006,
+            "ci95": [
+              0.003095887213514823,
+              0.05434938667849693
+            ],
+            "clusters": 100,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          },
+          "1-6": {
+            "mean_delta_model_minus_baseline": 0.01599520008214228,
+            "ci95": [
+              -0.03174520042767748,
+              0.06186957798741717
+            ],
+            "clusters": 100,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          }
+        },
+        "model_logloss_minus_baseline": {
+          "all": {
+            "mean_delta_model_minus_baseline": 0.030208280209674192,
+            "ci95": [
+              -0.011611968408141597,
+              0.07198325617111061
+            ],
+            "clusters": 100,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          },
+          "1-6": {
+            "mean_delta_model_minus_baseline": -0.0488172495677449,
+            "ci95": [
+              -0.15735394549102896,
+              0.04653765014891008
+            ],
+            "clusters": 100,
+            "bootstrap_replicates": 20000,
+            "cluster_unit": "game seed/deal"
+          }
+        },
+        "by_phase": {
+          "0": {
+            "model": {
+              "rows": 281,
+              "games": 176,
+              "logloss": 0.3440665743774467,
+              "brier": 0.19077672822930664,
+              "accuracy": 0.8825622775800712
+            },
+            "baseline_score_bag_normal": {
+              "rows": 281,
+              "games": 176,
+              "logloss": 0.3350695475761502,
+              "brier": 0.1655633128103705,
+              "accuracy": 0.8932384341637011
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.025213415418936132,
+              "ci95": [
+                -0.013649487963035558,
+                0.06222279005177929
+              ],
+              "clusters": 100,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.31070512071310036,
+            "baseline_brier_gain_vs_constant_prior": 0.3359185361320365
+          },
+          "1-6": {
+            "model": {
+              "rows": 213,
+              "games": 182,
+              "logloss": 0.4511494777770474,
+              "brier": 0.26832430267370616,
+              "accuracy": 0.812206572769953
+            },
+            "baseline_score_bag_normal": {
+              "rows": 213,
+              "games": 182,
+              "logloss": 0.49996672734479214,
+              "brier": 0.2523291025915639,
+              "accuracy": 0.8215962441314554
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.01599520008214228,
+              "ci95": [
+                -0.03174520042767748,
+                0.06186957798741717
+              ],
+              "clusters": 100,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.23120042960817272,
+            "baseline_brier_gain_vs_constant_prior": 0.247195629690315
+          },
+          "7-14": {
+            "model": {
+              "rows": 198,
+              "games": 177,
+              "logloss": 0.5512120107196118,
+              "brier": 0.31310168824329304,
+              "accuracy": 0.7828282828282829
+            },
+            "baseline_score_bag_normal": {
+              "rows": 198,
+              "games": 177,
+              "logloss": 0.47125690426519434,
+              "brier": 0.2682762196003296,
+              "accuracy": 0.803030303030303
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.04482546864296343,
+              "ci95": [
+                0.004032455364443022,
+                0.08713668549065944
+              ],
+              "clusters": 100,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.18643224543521636,
+            "baseline_brier_gain_vs_constant_prior": 0.2312577140781798
+          },
+          "15-30": {
+            "model": {
+              "rows": 383,
+              "games": 200,
+              "logloss": 0.5741667299347638,
+              "brier": 0.35903981585299233,
+              "accuracy": 0.7519582245430809
+            },
+            "baseline_score_bag_normal": {
+              "rows": 383,
+              "games": 200,
+              "logloss": 0.5342364968485218,
+              "brier": 0.3228546534504081,
+              "accuracy": 0.7859007832898173
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.03618516240258416,
+              "ci95": [
+                -0.004580897141881913,
+                0.07783228936477603
+              ],
+              "clusters": 100,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.1379694229466661,
+            "baseline_brier_gain_vs_constant_prior": 0.17415458534925032
+          },
+          "31+": {
+            "model": {
+              "rows": 1337,
+              "games": 200,
+              "logloss": 0.6712951521370735,
+              "brier": 0.4512376199301211,
+              "accuracy": 0.6335078534031413
+            },
+            "baseline_score_bag_normal": {
+              "rows": 1337,
+              "games": 200,
+              "logloss": 0.6341912694575715,
+              "brier": 0.4241903212015919,
+              "accuracy": 0.6574420344053852
+            },
+            "model_minus_baseline_brier": {
+              "mean_delta_model_minus_baseline": 0.027047298728529207,
+              "ci95": [
+                0.0006435792063241039,
+                0.05335835251164388
+              ],
+              "clusters": 100,
+              "bootstrap_replicates": 20000,
+              "cluster_unit": "game seed/deal"
+            },
+            "model_brier_gain_vs_constant_prior": 0.043947031247976553,
+            "baseline_brier_gain_vs_constant_prior": 0.07099432997650579
+          }
+        }
+      },
+      "baseline_brier_expected_reference": 0.35,
+      "baseline_brier_computed": 0.34999331382695575,
+      "baseline_brier_abs_diff_from_reference": 6.686173044223587e-06
+    }
+  },
+  "source_paths": {
+    "legacy_scripts": [
+      "mitsake/scripts/m1487_m1373_decision_state_probe.py",
+      "mitsake/scripts/m1488_m1373_cross_cohort_probe.py"
+    ],
+    "model_training_and_feature_code": [
+      "training/m1373_spatial_outcome.py",
+      "training/m1243_spatial_value.py"
+    ],
+    "old_artifacts_preserved": [
+      "ai-vault-scrabble/AI_Vault/experiments/EXPL1487_decision_state_probe.json",
+      "ai-vault-scrabble/AI_Vault/experiments/EXPL1488_cross_cohort_probe.json",
+      "ai-vault-scrabble/AI_Vault/experiments/M1486_zero_shot_validation.json"
+    ],
+    "corrected_script": "mitsake/scripts/prefix_only_value_leak_probe.py"
+  },
+  "official_seeds_used": false,
+  "external_games_used": false,
+  "training_performed": false,
+  "integration_performed": false,
+  "strength_inference_permitted": false,
+  "combined_three_cohorts": {
+    "rows": 5331,
+    "games": 440,
+    "class_counts_loss_draw_win": [
+      2995,
+      11,
+      2325
+    ],
+    "mean_prob_loss_draw_win": [
+      0.6593492369775373,
+      0.004429365382596235,
+      0.33622139722584654
+    ],
+    "model": {
+      "rows": 5331,
+      "games": 440,
+      "logloss": 0.5400838509111923,
+      "brier": 0.34722046485915353,
+      "accuracy": 0.7355092853123242
+    },
+    "baseline_score_bag_normal": {
+      "rows": 5331,
+      "games": 440,
+      "logloss": 0.5082878842281029,
+      "brier": 0.31978708027699426,
+      "accuracy": 0.7602701181767023
+    },
+    "constant_prior": {
+      "logloss": 0.6986019396521419,
+      "brier": 0.49415928697843015,
+      "accuracy": 0.5618082911273682
+    },
+    "model_minus_baseline": {
+      "all": {
+        "mean_delta_model_minus_baseline": 0.027433384582159305,
+        "ci95": [
+          0.011393768796176663,
+          0.043774036023606716
+        ],
+        "clusters": 220,
+        "bootstrap_replicates": 20000,
+        "cluster_unit": "game seed/deal"
+      },
+      "1-6": {
+        "mean_delta_model_minus_baseline": 0.012785363427954513,
+        "ci95": [
+          -0.0189296477156687,
+          0.04344713144866055
+        ],
+        "clusters": 220,
+        "bootstrap_replicates": 20000,
+        "cluster_unit": "game seed/deal"
+      }
+    },
+    "model_logloss_minus_baseline": {
+      "all": {
+        "mean_delta_model_minus_baseline": 0.03179596668308949,
+        "ci95": [
+          0.005089853830296138,
+          0.05836811058234872
+        ],
+        "clusters": 220,
+        "bootstrap_replicates": 20000,
+        "cluster_unit": "game seed/deal"
+      },
+      "1-6": {
+        "mean_delta_model_minus_baseline": -0.06432151586097012,
+        "ci95": [
+          -0.14829622712534404,
+          0.009530416836386805
+        ],
+        "clusters": 220,
+        "bootstrap_replicates": 20000,
+        "cluster_unit": "game seed/deal"
+      }
+    },
+    "by_phase": {
+      "0": {
+        "model": {
+          "rows": 650,
+          "games": 396,
+          "logloss": 0.26783727658337,
+          "brier": 0.1470570197181963,
+          "accuracy": 0.9061538461538462
+        },
+        "baseline_score_bag_normal": {
+          "rows": 650,
+          "games": 396,
+          "logloss": 0.22872632698152984,
+          "brier": 0.11174850549454401,
+          "accuracy": 0.9292307692307692
+        },
+        "model_minus_baseline_brier": {
+          "mean_delta_model_minus_baseline": 0.035308514223652304,
+          "ci95": [
+            0.01344607684799263,
+            0.05807026012935744
+          ],
+          "clusters": 220,
+          "bootstrap_replicates": 20000,
+          "cluster_unit": "game seed/deal"
+        },
+        "model_brier_gain_vs_constant_prior": 0.35483523508367176,
+        "baseline_brier_gain_vs_constant_prior": 0.39014374930732404
+      },
+      "1-6": {
+        "model": {
+          "rows": 427,
+          "games": 384,
+          "logloss": 0.4058121705250684,
+          "brier": 0.23423803196768653,
+          "accuracy": 0.8384074941451991
+        },
+        "baseline_score_bag_normal": {
+          "rows": 427,
+          "games": 384,
+          "logloss": 0.4701336863860384,
+          "brier": 0.22145266853973203,
+          "accuracy": 0.8524590163934426
+        },
+        "model_minus_baseline_brier": {
+          "mean_delta_model_minus_baseline": 0.012785363427954513,
+          "ci95": [
+            -0.0189296477156687,
+            0.04344713144866055
+          ],
+          "clusters": 220,
+          "bootstrap_replicates": 20000,
+          "cluster_unit": "game seed/deal"
+        },
+        "model_brier_gain_vs_constant_prior": 0.25951088620979834,
+        "baseline_brier_gain_vs_constant_prior": 0.2722962496377529
+      },
+      "7-14": {
+        "model": {
+          "rows": 456,
+          "games": 398,
+          "logloss": 0.48398262665932706,
+          "brier": 0.27265369778870246,
+          "accuracy": 0.8179824561403509
+        },
+        "baseline_score_bag_normal": {
+          "rows": 456,
+          "games": 398,
+          "logloss": 0.43148479666180184,
+          "brier": 0.23953722807148387,
+          "accuracy": 0.8355263157894737
+        },
+        "model_minus_baseline_brier": {
+          "mean_delta_model_minus_baseline": 0.03311646971721859,
+          "ci95": [
+            0.008207954092921443,
+            0.05869127072340864
+          ],
+          "clusters": 220,
+          "bootstrap_replicates": 20000,
+          "cluster_unit": "game seed/deal"
+        },
+        "model_brier_gain_vs_constant_prior": 0.22171982728550893,
+        "baseline_brier_gain_vs_constant_prior": 0.25483629700272753
+      },
+      "15-30": {
+        "model": {
+          "rows": 843,
+          "games": 440,
+          "logloss": 0.537257946306151,
+          "brier": 0.3296714279820645,
+          "accuracy": 0.7710557532621589
+        },
+        "baseline_score_bag_normal": {
+          "rows": 843,
+          "games": 440,
+          "logloss": 0.47980279218609306,
+          "brier": 0.2933544386638241,
+          "accuracy": 0.8054567022538552
+        },
+        "model_minus_baseline_brier": {
+          "mean_delta_model_minus_baseline": 0.03631698931824043,
+          "ci95": [
+            0.011096495667117482,
+            0.06179354590631846
+          ],
+          "clusters": 220,
+          "bootstrap_replicates": 20000,
+          "cluster_unit": "game seed/deal"
+        },
+        "model_brier_gain_vs_constant_prior": 0.16493639022097606,
+        "baseline_brier_gain_vs_constant_prior": 0.20125337953921646
+      },
+      "31+": {
+        "model": {
+          "rows": 2955,
+          "games": 440,
+          "logloss": 0.6288346721223124,
+          "brier": 0.4240888310377628,
+          "accuracy": 0.6602368866328258
+        },
+        "baseline_score_bag_normal": {
+          "rows": 2955,
+          "games": 440,
+          "logloss": 0.5952733309998393,
+          "brier": 0.39968234826549465,
+          "accuracy": 0.6852791878172588
+        },
+        "model_minus_baseline_brier": {
+          "mean_delta_model_minus_baseline": 0.02440648277226813,
+          "ci95": [
+            0.007667395285415573,
+            0.041472070622758886
+          ],
+          "clusters": 220,
+          "bootstrap_replicates": 20000,
+          "cluster_unit": "game seed/deal"
+        },
+        "model_brier_gain_vs_constant_prior": 0.0682677466339825,
+        "baseline_brier_gain_vs_constant_prior": 0.09267422940625064
+      }
+    }
+  }
+}

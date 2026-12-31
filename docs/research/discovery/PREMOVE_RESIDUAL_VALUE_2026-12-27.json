@@ -1,0 +1,561 @@
+{
+  "schema": "mitsake-premove-residual-value/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "public_premove_calibration_and_local_action_probes_no_official_seeds_no_strength_claim",
+  "model": {
+    "path": "docs/research/discovery/premove_model/premove_mlp32.pt",
+    "sha256": "c844fea7e22e7e64ccf3768ea6e314407674724aa4db0ca900e33e76b209ccf3",
+    "architecture": "residual MLP 22->32->3 on baseline log-prob offset",
+    "features": "22 public pre-move score+bag+rack/leave+board features"
+  },
+  "calibration": {
+    "validation": {
+      "baseline": {
+        "n": 24425,
+        "brier": 0.3419320676419704,
+        "logloss": 0.5194247538724824,
+        "accuracy": 0.7300307062436029
+      },
+      "model": {
+        "n": 24425,
+        "brier": 0.3162957015503737,
+        "logloss": 0.47883628534425315,
+        "accuracy": 0.7535721596724667
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.025636366091596766,
+          "ci95": [
+            -0.02812426323719534,
+            -0.02320199597052619
+          ]
+        },
+        "logloss": {
+          "mean": -0.040588468528229234,
+          "ci95": [
+            -0.0457311384638784,
+            -0.035617616751671514
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.02354145342886387,
+          "ci95": [
+            0.018905621745568844,
+            0.028255323908809696
+          ]
+        }
+      }
+    },
+    "heldout": {
+      "baseline": {
+        "n": 24562,
+        "brier": 0.3338389192534983,
+        "logloss": 0.5128358007256226,
+        "accuracy": 0.736259262275059
+      },
+      "model": {
+        "n": 24562,
+        "brier": 0.31130829946423577,
+        "logloss": 0.4786231547246857,
+        "accuracy": 0.7619086393616155
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.022530619789262466,
+          "ci95": [
+            -0.024885803183050236,
+            -0.020264072503419574
+          ]
+        },
+        "logloss": {
+          "mean": -0.03421264600093686,
+          "ci95": [
+            -0.03880681873576788,
+            -0.029821554377731704
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.025649377086556468,
+          "ci95": [
+            0.020898414655396713,
+            0.030389582514284023
+          ]
+        }
+      }
+    },
+    "external_all": {
+      "baseline": {
+        "n": 5331,
+        "brier": 0.31978708027699426,
+        "logloss": 0.5082878842281029,
+        "accuracy": 0.7602701181767023
+      },
+      "model": {
+        "n": 5331,
+        "brier": 0.3124921877918897,
+        "logloss": 0.49163594636194435,
+        "accuracy": 0.7608328643781654
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.007294892485104543,
+          "ci95": [
+            -0.01926199556137472,
+            0.004495432961004778
+          ]
+        },
+        "logloss": {
+          "mean": -0.01665193786615845,
+          "ci95": [
+            -0.03564659837597377,
+            0.001943558120151393
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.0005627462014631402,
+          "ci95": [
+            -0.01675141888445977,
+            0.01812762225967759
+          ]
+        }
+      }
+    },
+    "external_M1474": {
+      "baseline": {
+        "n": 1461,
+        "brier": 0.29272252374931934,
+        "logloss": 0.4482000309939359,
+        "accuracy": 0.7816563997262149
+      },
+      "model": {
+        "n": 1461,
+        "brier": 0.28007111339536894,
+        "logloss": 0.42515117924310697,
+        "accuracy": 0.783025325119781
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.012651410353950418,
+          "ci95": [
+            -0.037050369637913576,
+            0.011363143428796227
+          ]
+        },
+        "logloss": {
+          "mean": -0.023048851750828964,
+          "ci95": [
+            -0.05936327229779253,
+            0.010168617495611428
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.0013689253935660506,
+          "ci95": [
+            -0.03247643624577189,
+            0.03566651969429736
+          ]
+        }
+      }
+    },
+    "external_M1475": {
+      "baseline": {
+        "n": 1458,
+        "brier": 0.2969365190728968,
+        "logloss": 0.4858572271208994,
+        "accuracy": 0.7860082304526749
+      },
+      "model": {
+        "n": 1458,
+        "brier": 0.2902125807747212,
+        "logloss": 0.46574026034337945,
+        "accuracy": 0.7914951989026063
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.006723938298175629,
+          "ci95": [
+            -0.029062461558522806,
+            0.014838327166466117
+          ]
+        },
+        "logloss": {
+          "mean": -0.020116966777519896,
+          "ci95": [
+            -0.0564759949259154,
+            0.013061405952245673
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.0054869684499314125,
+          "ci95": [
+            -0.02714034722989515,
+            0.0398122929701876
+          ]
+        }
+      }
+    },
+    "external_M1476": {
+      "baseline": {
+        "n": 2412,
+        "brier": 0.34999331382695575,
+        "logloss": 0.5582432124359886,
+        "accuracy": 0.7317578772802653
+      },
+      "model": {
+        "n": 2412,
+        "brier": 0.3455978497837423,
+        "logloss": 0.5475605545608205,
+        "accuracy": 0.7288557213930348
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.0043954640432133886,
+          "ci95": [
+            -0.022089412495334013,
+            0.013366958901266804
+          ]
+        },
+        "logloss": {
+          "mean": -0.010682657875168141,
+          "ci95": [
+            -0.039336522160528374,
+            0.018182929559677978
+          ]
+        },
+        "accuracy_delta": {
+          "mean": -0.002902155887230514,
+          "ci95": [
+            -0.028595685878379545,
+            0.02285272430215296
+          ]
+        }
+      }
+    },
+    "external_bag1_14": {
+      "baseline": {
+        "n": 883,
+        "brier": 0.2307919201212483,
+        "logloss": 0.45017457685687434,
+        "accuracy": 0.8437146092865232
+      },
+      "model": {
+        "n": 883,
+        "brier": 0.21223958719770378,
+        "logloss": 0.38876190020704443,
+        "accuracy": 0.8629671574178935
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.01855233292354452,
+          "ci95": [
+            -0.03482061372920846,
+            -0.0033456217186090048
+          ]
+        },
+        "logloss": {
+          "mean": -0.06141267664982995,
+          "ci95": [
+            -0.10101238338371961,
+            -0.026344832278198272
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.01925254813137033,
+          "ci95": [
+            0.0022753128555176336,
+            0.03644646924829157
+          ]
+        }
+      }
+    },
+    "external_bag1_6": {
+      "baseline": {
+        "n": 427,
+        "brier": 0.22145266853973203,
+        "logloss": 0.4701336863860384,
+        "accuracy": 0.8524590163934426
+      },
+      "model": {
+        "n": 427,
+        "brier": 0.19898843965218493,
+        "logloss": 0.39249972064444394,
+        "accuracy": 0.8852459016393442
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.022464228887547094,
+          "ci95": [
+            -0.042148670280238124,
+            -0.004056974578508029
+          ]
+        },
+        "logloss": {
+          "mean": -0.07763396574159459,
+          "ci95": [
+            -0.12796064073438304,
+            -0.033816288654866695
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.03278688524590164,
+          "ci95": [
+            0.011655011655011656,
+            0.05542168674698795
+          ]
+        }
+      }
+    },
+    "external_bag7_14": {
+      "baseline": {
+        "n": 456,
+        "brier": 0.23953722807148387,
+        "logloss": 0.43148479666180184,
+        "accuracy": 0.8355263157894737
+      },
+      "model": {
+        "n": 456,
+        "brier": 0.22464800825458212,
+        "logloss": 0.38526179203430405,
+        "accuracy": 0.8421052631578947
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.014889219816901758,
+          "ci95": [
+            -0.032105318497213126,
+            0.0013494729602783163
+          ]
+        },
+        "logloss": {
+          "mean": -0.046223004627497725,
+          "ci95": [
+            -0.08143167961899053,
+            -0.014409598810343949
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.006578947368421052,
+          "ci95": [
+            -0.017279552700719007,
+            0.029019480065516
+          ]
+        }
+      }
+    },
+    "external_bag15_30": {
+      "baseline": {
+        "n": 843,
+        "brier": 0.2933544386638241,
+        "logloss": 0.47980279218609306,
+        "accuracy": 0.8054567022538552
+      },
+      "model": {
+        "n": 843,
+        "brier": 0.2762514376536581,
+        "logloss": 0.44238081720161415,
+        "accuracy": 0.8161328588374852
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.017103001010166003,
+          "ci95": [
+            -0.036762530058767194,
+            0.0015542618708191433
+          ]
+        },
+        "logloss": {
+          "mean": -0.0374219749844789,
+          "ci95": [
+            -0.06560186816751803,
+            -0.010724797795135297
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.010676156583629894,
+          "ci95": [
+            -0.013002364066193853,
+            0.03493975903614458
+          ]
+        }
+      }
+    },
+    "external_bag31plus": {
+      "baseline": {
+        "n": 2955,
+        "brier": 0.39968234826549465,
+        "logloss": 0.5952733309998393,
+        "accuracy": 0.6852791878172588
+      },
+      "model": {
+        "n": 2955,
+        "brier": 0.3978863268002883,
+        "logloss": 0.5932177929482433,
+        "accuracy": 0.6761421319796954
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.0017960214652063683,
+          "ci95": [
+            -0.01624870701423138,
+            0.01236940863502352
+          ]
+        },
+        "logloss": {
+          "mean": -0.0020555380515959246,
+          "ci95": [
+            -0.019749078874881514,
+            0.015237879710308797
+          ]
+        },
+        "accuracy_delta": {
+          "mean": -0.009137055837563452,
+          "ci95": [
+            -0.03435587040461028,
+            0.016610310303406484
+          ]
+        }
+      }
+    },
+    "external_bag0": {
+      "baseline": {
+        "n": 650,
+        "brier": 0.11174850549454401,
+        "logloss": 0.22872632698152984,
+        "accuracy": 0.9292307692307692
+      },
+      "model": {
+        "n": 650,
+        "brier": 0.10746806151708593,
+        "logloss": 0.2334597924764388,
+        "accuracy": 0.9353846153846154
+      },
+      "delta_model_minus_baseline": {
+        "brier": {
+          "mean": -0.0042804439774580755,
+          "ci95": [
+            -0.015025190586375997,
+            0.006436563454857491
+          ]
+        },
+        "logloss": {
+          "mean": 0.004733465494908977,
+          "ci95": [
+            -0.026558468317493214,
+            0.04864689800228143
+          ]
+        },
+        "accuracy_delta": {
+          "mean": 0.006153846153846154,
+          "ci95": [
+            -0.006792625066865129,
+            0.01957585644371941
+          ]
+        }
+      }
+    }
+  },
+  "action_probes": {
+    "leaf_bag1_6_96": {
+      "summary": {
+        "roots": 96,
+        "changed_unguarded": 63,
+        "changed_guarded": 27,
+        "guard_kept_control_count": 36,
+        "proxy_mp_delta_mean": -0.004557291666666667,
+        "proxy_mp_delta_ci95": [
+          -0.018229166666666668,
+          0.011067708333333334
+        ],
+        "proxy_spread_delta_mean": 0.265625,
+        "proxy_spread_delta_ci95": [
+          -1.6197916666666667,
+          2.1640625
+        ],
+        "proxy_mp_delta_unguarded_mean": -0.020833333333333332,
+        "proxy_mp_delta_unguarded_ci95": [
+          -0.046223958333333336,
+          0.0032552083333333335
+        ],
+        "proxy_spread_delta_unguarded_mean": -2.0299479166666665,
+        "proxy_spread_delta_unguarded_ci95": [
+          -5.053385416666667,
+          0.9166666666666666
+        ],
+        "select_wall_ms": {
+          "mean": 208.9310416666667,
+          "p95": 425.862,
+          "max": 1430.893
+        },
+        "selection_worlds": 4,
+        "proxy_worlds": 8,
+        "official_seeds_used": false,
+        "strength_inference_permitted": false
+      },
+      "artifact_copy": "docs/research/discovery/PREMOVE_ACTION_LEAF_BAG1_6_96_2026-12-27.json"
+    },
+    "leaf_discrimination_48": {
+      "summary": {
+        "roots": 48,
+        "leaf_worlds": 32,
+        "proxy_worlds": 12,
+        "elapsed_s": 89.5,
+        "changed_guarded": 9,
+        "changed_unguarded": 31,
+        "guard_proxy_delta_mean": -0.0026041666666666665,
+        "guard_proxy_delta_ci95": [
+          -0.016493055555555552,
+          0.008680555555555554
+        ],
+        "unguard_proxy_delta_mean": 0.005208333333333333,
+        "unguard_proxy_delta_ci95": [
+          -0.03819444444444445,
+          0.05381944444444445
+        ],
+        "control_proxy_mean": 0.4704861111111111,
+        "mean_spearman_model_vs_proxy": 0.10420108035326295,
+        "pairwise_accuracy_threshold_0.125": 0.5792682926829268,
+        "pairwise_total": 164,
+        "model_best_proxy_mean": 0.55555625
+      },
+      "artifact_copy": "docs/research/discovery/PREMOVE_ACTION_LEAF_DISCRIMINATION_48_2026-12-27.json"
+    },
+    "afterstate_128": {
+      "summary": {
+        "roots": 128,
+        "min_bag": 1,
+        "max_bag": 6,
+        "worlds": 16,
+        "proxy_worlds": 8,
+        "elapsed_s": 66.6,
+        "changed_guard": 4,
+        "changed_unguard": 123,
+        "proxy_mp_guard_mean": 0.0,
+        "proxy_mp_guard_ci95": [
+          0.0,
+          0.0
+        ],
+        "proxy_sp_guard_mean": 0.3466796875,
+        "proxy_sp_guard_ci95": [
+          -0.0712890625,
+          0.89453125
+        ],
+        "proxy_mp_unguard_mean": -0.03515625,
+        "proxy_mp_unguard_ci95": [
+          -0.05810546875,
+          -0.01416015625
+        ],
+        "proxy_sp_unguard_mean": -6.6845703125,
+        "proxy_sp_unguard_ci95": [
+          -9.865234375,
+          -3.51953125
+        ],
+        "select_wall_ms_mean": 184.278125,
+        "select_wall_ms_p95": 357.8,
+        "select_wall_ms_max": 1958.73,
+        "official_seeds_used": false,
+        "strength_inference_permitted": false
+      },
+      "artifact_copy": "docs/research/discovery/PREMOVE_ACTION_AFTERSTATE_128_2026-12-27.json"
+    }
+  }
+}

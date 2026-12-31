@@ -9,7 +9,9 @@
 - Runtime state: `EXECUTION_STATE.json`, `EXECUTION_METRICS.jsonl`,
   `USER_CONTROL.json` (created on tick/pause/resume), `supervisor.lock`
 - Unattended Git synchronization: `docs/research/workflow/git_sync.py` (30-minute
-  throttle inside the existing persistence task wrapper; state/out-of-repo logs in
+  throttle inside the existing persistence task wrapper; pushes only designated
+  `develop`/`harness/*`/explicitly listed `research/*` branches; `main` is
+  protected and never auto-pushed; state/out-of-repo logs in
   `%LOCALAPPDATA%\Mitsake\git_sync\`; policy in
   `docs/research/workflow/GIT_SYNC_POLICY.md`)
 - Tests: `test_supervisor.py` with mock local OpenCode API (no real model calls)
@@ -19,13 +21,14 @@
 ```powershell
 $py = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
 # read-only status/dry-run (safe):
-& $py docs/research/persistence/supervisor.py --session ses_d4ffcf811ffexxDHtXQbn6hjwu --action status
+& $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action status
 # single supervised tick (dry-run unless --act):
-& $py docs/research/persistence/supervisor.py --session ses_d4ffcf811ffexxDHtXQbn6hjwu --action tick --act --resume-goal
+& $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action tick --act --resume-goal
 # continuous loop (do not run on main until approved):
-& $py docs/research/persistence/supervisor.py --session ses_d4ffcf811ffexxDHtXQbn6hjwu --action loop --interval 45 --act --resume-goal
+& $py docs/research/persistence/supervisor.py --session ses_d47d01ddfffeEXHWg4vEEtkNag --action loop --interval 45 --act --resume-goal
 # user controls:
 & $py docs/research/persistence/supervisor.py --action pause --reason "manual"
+& $py docs/research/persistence/supervisor.py --action finish_current --reason "finish current job then stop"
 & $py docs/research/persistence/supervisor.py --action resume
 & $py docs/research/persistence/supervisor.py --action stop --reason "user stop"
 ```

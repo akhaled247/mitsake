@@ -1,0 +1,466 @@
+{
+  "actionable_recommendations": [
+    "Use bounded deterministic retrieval CLIs (research_evidence.py / scientific_support.py) instead of full-log/shell dumps; serialized tool-part volume is measurable and large relative to output tokens.",
+    "Route large raw outputs to files and read targeted excerpts; avoid repeated whole-file reads and repeated shell reconnaissance.",
+    "Batch targeted edits and verify once after the final material edit rather than iterative rereads; keep generated specifications/evidence external and pass references.",
+    "Preserve stable instruction prefixes when supported, but do not optimize cache-hit percentage as an end in itself: cache reads are large in absolute terms and provider cache pricing/TTL is not locally observable.",
+    "Keep durable evidence/checkpoints in files at safe boundaries to reduce compaction churn; main session has experienced repeated compactions.",
+    "Treat remaining allowance and all sessions as sharing one provider account; no per-session allowance isolation is exposed locally. Avoid using main research session for deterministic extraction or formatting work."
+  ],
+  "current_session": "ses_d4f64a12effeZo9Hd3fPmpVCQD",
+  "database": "C:\\GitHub\\opencode-free-setup\\data\\opencode\\opencode.db",
+  "generated_at": "2026-12-27T13:36:52.312352+00:00",
+  "main_session_from_execution_state": "ses_d4ffcf811ffexxDHtXQbn6hjwu",
+  "measured_vs_unavailable": {
+    "estimated": [
+      "Approximate tool-result tokens = serialized session_part characters / 4 (not exact tokenizer counts)"
+    ],
+    "measured": [
+      "Local session cumulative token counters in OpenCode session_v2",
+      "Assistant-message tokens (input output reasoning cache.read) in session_message",
+      "Local serialized session_part character volumes and tool-call counts",
+      "Provider-reported aggregate allowance percentages and resets from local API when available",
+      "Local context utilization, cache counters and compaction count from context API when available"
+    ],
+    "unavailable": [
+      "Per-request/provider allowance charge in tokens or currency",
+      "Provider prompt-cache billing/TTL/routing internals",
+      "Per-session or per-task share of the shared subscription allowance",
+      "Exact attribution of subscription percent depletion to specific activities/calls"
+    ]
+  },
+  "provider_allowance_snapshot": {
+    "allowance": {
+      "go": {
+        "monthly": {
+          "limited": false,
+          "percent": 7,
+          "resets_at": "2027-01-26T01:33:33+00:00",
+          "resets_in_hours": 707.94
+        },
+        "rolling": {
+          "limited": false,
+          "percent": 4,
+          "resets_at": "2026-12-27T15:46:12+00:00",
+          "resets_in_hours": 2.16
+        },
+        "weekly": {
+          "limited": false,
+          "percent": 15,
+          "resets_at": "2026-12-28T00:00:00+00:00",
+          "resets_in_hours": 10.39
+        }
+      }
+    },
+    "allowance_projection": {
+      "monthly": {
+        "eta_hours": 180.58,
+        "rate_pct_per_hour": 0.5427,
+        "window_hours": 1.843
+      },
+      "rolling": {
+        "eta_hours": 35.01,
+        "rate_pct_per_hour": 2.7135,
+        "window_hours": 1.843
+      },
+      "weekly": {
+        "eta_hours": 88.45,
+        "rate_pct_per_hour": 1.0854,
+        "window_hours": 1.843
+      }
+    },
+    "cache": {
+      "last": {
+        "cache_read": 557824,
+        "cache_write": 0,
+        "hit_weighted_pct": 99.9387,
+        "input": 342
+      },
+      "misses": 1,
+      "session": {
+        "cache_read": 49766912,
+        "cache_write": 0,
+        "hit_weighted_pct": 98.8478,
+        "input": 580087
+      }
+    },
+    "context": {
+      "compacted": true,
+      "compaction_count": 3,
+      "compaction_trigger": 850000,
+      "estimated_total": 560792,
+      "last_output": 203,
+      "last_reasoning": 273,
+      "limit": 1000000,
+      "measured": 558166,
+      "reserve": 150000
+    },
+    "recommended_action_from_context_tool": "50-65%: watch context growth and redundant context; preserve cache-friendly structure.",
+    "session_id": "ses_d4f64a12effeZo9Hd3fPmpVCQD",
+    "timestamp": "2026-12-27T13:36:52.547000+00:00",
+    "tokens_all_local_sessions": {
+      "1h": {
+        "cache_hit_weighted_pct": 99.2967,
+        "cache_read": 72088064,
+        "cache_write": 0,
+        "messages": 148,
+        "output": 139429,
+        "reasoning": 105213,
+        "total_input": 72598625,
+        "uncached_input": 510561
+      },
+      "24h": {
+        "cache_hit_weighted_pct": 98.9954,
+        "cache_read": 1004425728,
+        "cache_write": 0,
+        "messages": 2312,
+        "output": 1516352,
+        "reasoning": 1679834,
+        "total_input": 1014618729,
+        "uncached_input": 10193001
+      },
+      "5h": {
+        "cache_hit_weighted_pct": 98.9151,
+        "cache_read": 186823680,
+        "cache_write": 0,
+        "messages": 412,
+        "output": 262240,
+        "reasoning": 295029,
+        "total_input": 188872752,
+        "uncached_input": 2049072
+      },
+      "7d": {
+        "cache_hit_weighted_pct": 98.9844,
+        "cache_read": 1289234816,
+        "cache_write": 0,
+        "messages": 3199,
+        "output": 1883950,
+        "reasoning": 2187759,
+        "total_input": 1302463031,
+        "uncached_input": 13228215
+      }
+    },
+    "tokens_current_session": {
+      "1h": {
+        "cache_hit_weighted_pct": 99.015,
+        "cache_read": 41427712,
+        "cache_write": 0,
+        "messages": 93,
+        "output": 109468,
+        "reasoning": 70408,
+        "total_input": 41839821,
+        "uncached_input": 412109
+      },
+      "24h": {
+        "cache_hit_weighted_pct": 98.6594,
+        "cache_read": 278481920,
+        "cache_write": 0,
+        "messages": 622,
+        "output": 710933,
+        "reasoning": 572176,
+        "total_input": 282265955,
+        "uncached_input": 3784035
+      },
+      "5h": {
+        "cache_hit_weighted_pct": 99.015,
+        "cache_read": 41427712,
+        "cache_write": 0,
+        "messages": 93,
+        "output": 109468,
+        "reasoning": 70408,
+        "total_input": 41839821,
+        "uncached_input": 412109
+      },
+      "7d": {
+        "cache_hit_weighted_pct": 98.5613,
+        "cache_read": 310293760,
+        "cache_write": 0,
+        "messages": 739,
+        "output": 828618,
+        "reasoning": 660018,
+        "total_input": 314823009,
+        "uncached_input": 4529249
+      }
+    }
+  },
+  "provider_unavailable": [
+    "Per-request opencode.allowance value: documented for Go responses but not exposed in inspected local DB/API/logs; only aggregate meters + resets available.",
+    "Exact provider prompt-cache TTL/retention and cache routing internals: provider-managed; not exposed locally.",
+    "Compaction event history: only API compactionCount when event table is empty; session.compaction.* events may not persist."
+  ],
+  "recent_sessions_cumulative": [
+    {
+      "cache_read": 312647680,
+      "id": "ses_d4f64a12effeZo9Hd3fPmpVCQD",
+      "input": 4531761,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 837660,
+      "reasoning": 663501,
+      "time_updated_ms": 1798378593257,
+      "title": "Mitsake Dev Support & Refinement"
+    },
+    {
+      "cache_read": 949977600,
+      "id": "ses_d4ffcf811ffexxDHtXQbn6hjwu",
+      "input": 6562440,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 909021,
+      "reasoning": 1184011,
+      "time_updated_ms": 1798376988090,
+      "title": "24/7 Mitsake Development"
+    },
+    {
+      "cache_read": 1249280,
+      "id": "ses_d4a421b5effessE1B47QhzsQOE",
+      "input": 125344,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 6290,
+      "reasoning": 14272,
+      "time_updated_ms": 1798345632221,
+      "title": "Experiment Abort Audit and Prompt Update"
+    },
+    {
+      "cache_read": 17152,
+      "id": "ses_d4b7b3e41ffeIzRvFFFqwUSIUW",
+      "input": 21867,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 2189,
+      "reasoning": 31993,
+      "time_updated_ms": 1798325147844,
+      "title": "Blinded rubric judge E2"
+    },
+    {
+      "cache_read": 267776,
+      "id": "ses_d4b7e6cf3ffeJvv1GWuiQxjz3C",
+      "input": 39779,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 14743,
+      "reasoning": 7809,
+      "time_updated_ms": 1798324879045,
+      "title": "Eval E2 enhanced"
+    },
+    {
+      "cache_read": 2304,
+      "id": "ses_d4b7e6d00ffeB8Z2mfm1nXeo7U",
+      "input": 12606,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 3862,
+      "reasoning": 20783,
+      "time_updated_ms": 1798324868592,
+      "title": "Eval E2 baseline"
+    },
+    {
+      "cache_read": 16896,
+      "id": "ses_d4b7e6d01ffeDwBEG9MJ6b0bcj",
+      "input": 14533,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 315,
+      "reasoning": 737,
+      "time_updated_ms": 1798324728502,
+      "title": "Eval E1 enhanced"
+    },
+    {
+      "cache_read": 2304,
+      "id": "ses_d4b7e6d0fffeU7oPMYFwGTFgd6",
+      "input": 12416,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 179,
+      "reasoning": 678,
+      "time_updated_ms": 1798324727128,
+      "title": "Eval E1 baseline"
+    },
+    {
+      "cache_read": 4262400,
+      "id": "ses_d4d3a7133ffeYYsd6pEju2DB13",
+      "input": 297880,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 12190,
+      "reasoning": 30988,
+      "time_updated_ms": 1798295951524,
+      "title": "Review M1451 fixes"
+    },
+    {
+      "cache_read": 4358656,
+      "id": "ses_d4d493957ffeUElZi63wZxV01T",
+      "input": 209903,
+      "model": "{\"id\":\"deepseek-v4.1-flash\",\"providerID\":\"opencode-go\",\"variant\":\"high\"}",
+      "output": 11549,
+      "reasoning": 28043,
+      "time_updated_ms": 1798295006622,
+      "title": "Review M1450 pre-smoke"
+    },
+    {
+      "cache_read": 256,
+      "id": "ses_d4e1c70e4ffeldPA2w7mEYU309",
+      "input": 242,
+      "model": "{\"id\":\"nemotron-3.5-super-vl-free\",\"providerID\":\"opencode\"}",
+      "output": 8,
+      "reasoning": 109,
+      "time_updated_ms": 1798280818884,
+      "title": "Prioritized task from cleared brief"
+    },
+    {
+      "cache_read": 256,
+      "id": "ses_d4eb3e440ffebFNdUwGwsEELWe",
+      "input": 242,
+      "model": "{\"id\":\"nemotron-3.5-super-vl-free\",\"providerID\":\"opencode\"}",
+      "output": 8,
+      "reasoning": 93,
+      "time_updated_ms": 1798270893425,
+      "title": "Prioritized task from cleared brief"
+    }
+  ],
+  "schema": "mitsake-allowance-harness-audit/v1",
+  "sessions": {
+    "ses_d4f64a12effeZo9Hd3fPmpVCQD": {
+      "approximate_tool_tokens_chars_div4": 2191515,
+      "assistant_token_rollups": {
+        "24h": {
+          "assistant_messages": 622,
+          "cache_read_tokens": 278481920,
+          "output_tokens": 710933,
+          "reasoning_tokens": 572176,
+          "uncached_input_tokens": 3784035
+        },
+        "5h": {
+          "assistant_messages": 93,
+          "cache_read_tokens": 41427712,
+          "output_tokens": 109468,
+          "reasoning_tokens": 70408,
+          "uncached_input_tokens": 412109
+        },
+        "all": {
+          "assistant_messages": 739,
+          "cache_read_tokens": 310293760,
+          "output_tokens": 828618,
+          "reasoning_tokens": 660018,
+          "uncached_input_tokens": 4529249
+        }
+      },
+      "compaction_events_count": 3,
+      "label": "current_session",
+      "model": {
+        "id": "deepseek-v4.1-flash",
+        "providerID": "opencode-go",
+        "variant": "high"
+      },
+      "part_counts": {
+        "reasoning": 739,
+        "text": 165,
+        "tool": 1354
+      },
+      "part_serialized_chars": {
+        "reasoning": 2987378,
+        "text": 152824,
+        "tool": 8766060
+      },
+      "session_v2_cumulative": {
+        "cache_read_tokens": 312647680,
+        "cache_write_tokens": 4058,
+        "input_tokens": 4531761,
+        "output_tokens": 837660,
+        "reasoning_tokens": 663501
+      },
+      "time_created_ms": 1798259302247,
+      "time_updated_ms": 1798378593257,
+      "title": "Mitsake Dev Support & Refinement",
+      "tool_call_counts": {
+        "edit": 325,
+        "glob": 2,
+        "grep": 2,
+        "read": 31,
+        "shell": 812,
+        "skill": 2,
+        "subagent": 5,
+        "webfetch": 13,
+        "websearch": 19,
+        "write": 143
+      },
+      "tool_serialized_chars": {
+        "edit": 1214962,
+        "glob": 1351,
+        "grep": 53553,
+        "read": 367514,
+        "shell": 5202688,
+        "skill": 36049,
+        "subagent": 17445,
+        "webfetch": 224744,
+        "websearch": 69124,
+        "write": 1578630
+      }
+    },
+    "ses_d4ffcf811ffexxDHtXQbn6hjwu": {
+      "approximate_tool_tokens_chars_div4": 3983814,
+      "assistant_token_rollups": {
+        "24h": {
+          "assistant_messages": 1602,
+          "cache_read_tokens": 715767040,
+          "output_tokens": 754112,
+          "reasoning_tokens": 972355,
+          "uncached_input_tokens": 5674641
+        },
+        "5h": {
+          "assistant_messages": 319,
+          "cache_read_tokens": 145395968,
+          "output_tokens": 152772,
+          "reasoning_tokens": 224621,
+          "uncached_input_tokens": 1636963
+        },
+        "all": {
+          "assistant_messages": 2015,
+          "cache_read_tokens": 940138752,
+          "output_tokens": 889429,
+          "reasoning_tokens": 1176393,
+          "uncached_input_tokens": 6494013
+        }
+      },
+      "compaction_events_count": 7,
+      "label": "main_session_from_execution_state",
+      "model": {
+        "id": "deepseek-v4.1-flash",
+        "providerID": "opencode-go",
+        "variant": "high"
+      },
+      "part_counts": {
+        "reasoning": 1986,
+        "text": 66,
+        "tool": 2994
+      },
+      "part_serialized_chars": {
+        "reasoning": 5330290,
+        "text": 72520,
+        "tool": 15935258
+      },
+      "session_v2_cumulative": {
+        "cache_read_tokens": 949977600,
+        "cache_write_tokens": 4167,
+        "input_tokens": 6562440,
+        "output_tokens": 909021,
+        "reasoning_tokens": 1184011
+      },
+      "time_created_ms": 1798249318573,
+      "time_updated_ms": 1798376988090,
+      "title": "24/7 Mitsake Development",
+      "tool_call_counts": {
+        "edit": 382,
+        "read": 56,
+        "shell": 2362,
+        "skill": 16,
+        "subagent": 2,
+        "webfetch": 4,
+        "websearch": 11,
+        "write": 161
+      },
+      "tool_serialized_chars": {
+        "edit": 1315597,
+        "read": 672320,
+        "shell": 12685752,
+        "skill": 226079,
+        "subagent": 4732,
+        "webfetch": 108116,
+        "websearch": 148473,
+        "write": 774189
+      }
+    }
+  }
+}

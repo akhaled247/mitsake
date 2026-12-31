@@ -1,63 +1,55 @@
 {
   "schema": "mitsake-persistence-state/v1",
-  "updated_at": "2026-12-26T22:51:02.117000+00:00",
-  "updated_ms": 1798325462117,
-  "session_id": "ses_d4ffcf811ffexxDHtXQbn6hjwu",
-  "state": "WAITING_FOR_COMPUTATION",
-  "reason": "running_local_jobs_1",
+  "updated_at": "2026-12-31T15:55:02.181000+00:00",
+  "updated_ms": 1798732502181,
+  "session_id": "ses_d47d01ddfffeEXHWg4vEEtkNag",
+  "state": "BLOCKED_REQUIRING_USER",
+  "reason": "goal_reported_complete:Phase 1 manuscript+repro Critic PASS (beb019f6, gate_check ALL PASS); options memo/O0/O1 preregs and runners Critic PASSed; O0 executed on reserved seeds 20304557-20304806 with gate FAIL confirmed by Critic (spread +3.532 CI [-3.352,+10.460], c1af1bfe/44f50498); O1 screen executed under Amendment 1 with decision inconclusive_stop and Critic PASS at 0b8a14f0/9138a02c (240/240 roots, B-A +0.640 CI [-1.597,+2.898], 0.0ms overrun); AGENT_CURRENT final state committed/pushed (1516bc94), no further execution authorized without owner direction.",
   "planned_action": null,
   "last_action": "none",
   "action_result": {},
   "active": null,
-  "inbox_pending": 1,
-  "jobs": [
-    {
-      "id": "sh_2b47e590e001wUsrFW5KP1MusD",
-      "title": "$repo='C:\\GitHub\\scrabble'; $engine=Join-Path $repo 'mitsake'; $experiments=Join-Path $repo 'ai-vault-scrabble\\AI_Vault\\",
-      "status": "running",
-      "time_updated": 1798324508995,
-      "time_created": 1798324508994
-    }
-  ],
+  "inbox_pending": 0,
+  "jobs": [],
   "goal": {
-    "status": "paused",
-    "reason": "Nothing ran for 30 minutes while the goal waited on background work",
-    "rounds": 0,
+    "status": "complete",
+    "reason": "Phase 1 manuscript+repro Critic PASS (beb019f6, gate_check ALL PASS); options memo/O0/O1 preregs and runners Critic PASSed; O0 executed on reserved seeds 20304557-20304806 with gate FAIL confirmed by Critic (spread +3.532 CI [-3.352,+10.460], c1af1bfe/44f50498); O1 screen executed under Amendment 1 with decision inconclusive_stop and Critic PASS at 0b8a14f0/9138a02c (240/240 roots, B-A +0.640 CI [-1.597,+2.898], 0.0ms overrun); AGENT_CURRENT final state committed/pushed (1516bc94), no further execution authorized without owner direction.",
+    "rounds": 11,
     "maxRounds": 50,
-    "stalls": null,
-    "updatedAt": 1798312562007
+    "stalls": 0,
+    "updatedAt": 1798730967477
   },
   "allowance": {
     "rolling": {
-      "percent": 4,
+      "percent": 0,
       "limited": false,
-      "resetsAt": 1798328129000
+      "resetsAt": 1798749454000
     },
     "weekly": {
-      "percent": 7,
+      "percent": 34,
       "limited": false,
-      "resetsAt": 1798416000000
+      "resetsAt": 1799020800000
     },
     "monthly": {
-      "percent": 3,
+      "percent": 28,
       "limited": false,
       "resetsAt": 1800927213000
     }
   },
   "context": {
-    "measured": 642680,
-    "estimated": 645372,
-    "limit": 1000000,
-    "compaction_count": 3,
+    "measured": 115548,
+    "estimated": 124056,
+    "limit": 1048576,
+    "compaction_count": 12,
     "compacted": true
   },
   "checkpoint": {
     "exists": true,
     "path": "C:\\GitHub\\scrabble\\docs\\research\\SESSION_CHECKPOINT.md",
-    "mtime_ms": 1798324515877,
-    "mtime_iso": "2026-12-26T22:35:15.877000+00:00",
+    "mtime_ms": 1798384880379,
+    "mtime_iso": "2026-12-27T15:21:20.379000+00:00",
     "active_experiment": null,
-    "next_action": "preregister and run an independent fresh-seed **confirmation** (suggested 60 clusters / 120 games per arm, new seed block after checking `docs/plan/benchmark-seeds.md`, fresh smoke) with same M1451 implementation/freeze scope, confirmation gate same as M1418 pattern: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta >0; no default/adoption without separate champion pr"
+    "next_action": "resume autonomous competitive development under live `TASK.md`/`AGENT_CURRENT.md` and `CONSTRAINTS.md`; foundational remediation is closed but is not a strength claim. Pick the next evidence-supported preregistered candidate/route with fresh seeds after checking the seed ledger and active processes; do not reuse retired/consumed seeds, do not change defaults without the adoption gate, and preserve"
   },
   "service_recovery": {
     "checked": true,
@@ -66,122 +58,172 @@
     "attempted": false
   },
   "active_experiment": null,
-  "next_action": "preregister and run an independent fresh-seed **confirmation** (suggested 60 clusters / 120 games per arm, new seed block after checking `docs/plan/benchmark-seeds.md`, fresh smoke) with same M1451 implementation/freeze scope, confirmation gate same as M1418 pattern: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta >0; no default/adoption without separate champion pr",
+  "next_action": "resume autonomous competitive development under live `TASK.md`/`AGENT_CURRENT.md` and `CONSTRAINTS.md`; foundational remediation is closed but is not a strength claim. Pick the next evidence-supported preregistered candidate/route with fresh seeds after checking the seed ledger and active processes; do not reuse retired/consumed seeds, do not change defaults without the adoption gate, and preserve",
   "recovery_history": [
     {
-      "timestamp": "2026-12-26T21:53:01.577000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T21:54:01.608000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T21:55:01.592000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T21:56:01.674000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T21:57:01.620000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T21:58:01.640000+00:00",
-      "from": "ACTIVE_RESEARCH",
-      "to": "WAITING_FOR_COMPUTATION",
-      "reason": "running_local_jobs_1",
-      "action": "none"
-    },
-    {
-      "timestamp": "2026-12-26T22:25:02.028000+00:00",
-      "from": "WAITING_FOR_COMPUTATION",
+      "timestamp": "2026-12-31T04:51:02.344000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
       "to": "ACTIVE_RESEARCH",
       "reason": "session_running",
       "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:25:02.028000+00:00",
-      "event": "recovery_verified_active"
+      "timestamp": "2026-12-31T04:56:02.303000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:26:01.936000+00:00",
-      "event": "recovery_verified_active"
+      "timestamp": "2026-12-31T04:57:02.408000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:27:01.991000+00:00",
-      "event": "recovery_verified_active"
+      "timestamp": "2026-12-31T05:09:02.395000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:28:01.979000+00:00",
-      "event": "recovery_verified_active"
+      "timestamp": "2026-12-31T05:10:02.406000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:29:02.009000+00:00",
-      "event": "recovery_verified_active"
+      "timestamp": "2026-12-31T05:18:02.457000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:30:01.973000+00:00",
-      "event": "recovery_verified_active"
+      "timestamp": "2026-12-31T05:19:02.508000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
     },
     {
-      "timestamp": "2026-12-26T22:31:01.966000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T22:32:01.983000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T22:33:02.008000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T22:34:02.115000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T22:35:02.021000+00:00",
-      "event": "recovery_verified_active"
-    },
-    {
-      "timestamp": "2026-12-26T22:36:02.009000+00:00",
+      "timestamp": "2026-12-31T05:24:01.566000+00:00",
       "from": "ACTIVE_RESEARCH",
       "to": "WAITING_FOR_COMPUTATION",
       "reason": "running_local_jobs_1",
       "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T10:38:02.412000+00:00",
+      "from": "WAITING_FOR_COMPUTATION",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T10:41:02.358000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T10:52:02.531000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T10:53:02.576000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T10:54:02.440000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T13:20:02.052000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T13:24:01.978000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T13:25:02.086000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T13:26:01.952000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_paused_requires_review:Goal not met: evidence shows no Tier-2 pass or default-on superiority (all gated panels failed, candidates default-off), and the authorized M-1 audit is complete with M0-M5 explicitly held pending owner approval, so no further progress toward the mission is permitted without that decision.",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T13:37:02.265000+00:00",
+      "from": "BLOCKED_REQUIRING_USER",
+      "to": "ACTIVE_RESEARCH",
+      "reason": "session_running",
+      "action": "none"
+    },
+    {
+      "timestamp": "2026-12-31T15:30:02.090000+00:00",
+      "from": "ACTIVE_RESEARCH",
+      "to": "BLOCKED_REQUIRING_USER",
+      "reason": "goal_reported_complete:Phase 1 manuscript+repro Critic PASS (beb019f6, gate_check ALL PASS); options memo/O0/O1 preregs and runners Critic PASSed; O0 executed on reserved seeds 20304557-20304806 with gate FAIL confirmed by Critic (spread +3.532 CI [-3.352,+10.460], c1af1bfe/44f50498); O1 screen executed under Amendment 1 with decision inconclusive_stop and Critic PASS at 0b8a14f0/9138a02c (240/240 roots, B-A +0.640 CI [-1.597,+2.898], 0.0ms overrun); AGENT_CURRENT final state committed/pushed (1516bc94), no further execution authorized without owner direction.",
+      "action": "none"
     }
   ],
   "counters": {
-    "automatic_continuations": 1,
-    "recoveries": 1,
-    "recoveries_succeeded": 85,
-    "duplicate_suppressed": 0,
+    "automatic_continuations": 22,
+    "recoveries": 22,
+    "recoveries_succeeded": 1359,
+    "duplicate_suppressed": 23,
     "unexpected_terminations": 0,
-    "context_resets": 3,
+    "context_resets": 12,
     "circuit_breaker_opens": 0
   },
   "control": {
-    "status": "active"
+    "status": "active",
+    "reason": "dashboard control: all go",
+    "updated_at": "2026-12-31T04:14:09.178828+00:00"
   },
   "last_continuation": {
-    "timestamp": "2026-12-26T16:41:02.122000+00:00",
-    "timestamp_ms": 1798303262122,
+    "timestamp": "2026-12-30T13:11:01.771000+00:00",
+    "timestamp_ms": 1798636261771,
     "kind": "resume_goal",
     "status": 204
   },
   "continuation_timestamps": [
     {
-      "timestamp_ms": 1798303262122,
+      "timestamp_ms": 1798636261771,
       "kind": "resume_goal"
     }
   ],
   "consecutive_failures": 0,
   "next_attempt_at_ms": null,
   "circuit_open_until_ms": null,
-  "awaiting_recovery_verification": true,
-  "compaction_count_seen": 3,
+  "awaiting_recovery_verification": false,
+  "compaction_count_seen": 12,
   "last_error": null
 }

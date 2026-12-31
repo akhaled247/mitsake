@@ -1,9 +1,12 @@
 # Mitsake Research Observatory
 
-Read-only, localhost-only live observability dashboard for the 24/7 Mitsake
-development thread. It needs **no inference calls**, no dependency install, no
-database, and no changes to the main agent's prompt or workflow. The main agent
-keeps producing its normal research records; the dashboard consumes them.
+Localhost-only live observability dashboard for the 24/7 Mitsake development
+thread, with a limited localhost control endpoint (`POST /api/control`:
+`all_go`, `finish_current`, `stop_all`) above the Overview heading. Control
+writes `USER_CONTROL.json` and, for stop/finish actions, uses local OpenCode
+control endpoints to pause/interrupt/cancel. It needs **no inference calls**, no
+dependency install, and no database. The main agent keeps producing its normal
+research records; the dashboard consumes them.
 
 **URL:** http://127.0.0.1:8787
 
@@ -22,14 +25,19 @@ keeps producing its normal research records; the dashboard consumes them.
     bounded local projection samples in `runtime/allowance_history.jsonl`.
   - `ProcessCollector` (10 s): read-only Win32_Process CIM query for relevant
     process names; sampled CPU delta; no termination/pruning.
-  - `ExperimentCollector` (3 s): OpenCode job rows, incremental progress JSONL
-    readers (byte offset, partial-line buffer, truncation/rotation detection),
-    preregistration/audit/freeze/exit artifacts, `EXPERIMENTS.jsonl`.
+  - `ExperimentCollector` (3 s): OpenCode job rows (DB errors preserve the last
+    snapshot instead of reporting a false idle state), direct multi-arm
+    `run main <arm>`/foreach command parsing, incremental progress JSONL
+    readers (byte offset, partial-line buffer, truncation/rotation and replaced-
+    file identity detection), newest deterministic progress selection,
+    preregistration/audit/exit/freeze artifacts with failure reasons,
+    `EXPERIMENTS.jsonl`.
   - `SupervisorCollector` (3 s): authoritative
     `docs/research/persistence/EXECUTION_STATE.json` state machine and recovery
     history.
-  - `HistoryCollector` (10 s): experiment register, latest closeout/prereg,
-    compatible condition groups, baseline champion/backlog/negative excerpts.
+  - `HistoryCollector` (10 s): experiment register (including `experiment_id`
+    alias records), latest closeout/prereg, compatible condition groups,
+    baseline champion/backlog/negative excerpts.
   - `EfficiencyCollector` (12 s): main/harness/other session token/cache
     counters from `session_v2`.
   - `FoundationHealthCollector` (60 s): read-only foundation health, production
@@ -38,23 +46,35 @@ keeps producing its normal research records; the dashboard consumes them.
   - `GitSyncCollector` (30 s): read-only local state file from
     `docs/research/workflow/git_sync.py` at
     `%LOCALAPPDATA%\Mitsake\git_sync\state.json` (or
-    `MITSAKE_GIT_SYNC_STATE_DIR`); reports branch/head/ahead/halted/error/overdue
-    and raises git-sync alerts. No network calls from the dashboard.
+    `MITSAKE_GIT_SYNC_STATE_DIR`); reports branch role, protected integration
+    branches (`main`), state head/ahead/halted/error/overdue plus live local
+    branch/HEAD, `pending_next_sync` when local commits arrived after the
+    last 30-minute sync, and `branch_changed_since_sync` when the checked-out
+    branch differs, and raises git-sync alerts. Automatic sync never pushes
+    `main`; allowlist is `develop`, `harness/*`, and explicitly designated
+    `research/*`. No network calls from the dashboard.
 - **Backend (`observability/server.py`):** stdlib `ThreadingHTTPServer` bound to
-  `127.0.0.1`; precomputed snapshots served JSON; strict read-only (POST/PUT/
-  DELETE/PATCH return 405); `/api/health`; CSP/security headers; artifact viewer
+  `127.0.0.1`; precomputed snapshots served JSON; independent per-collector
+  workers prevent a slow API/subprocess query from stalling local collectors;
+  read-only GET APIs plus a localhost-only `POST /api/control` action endpoint
+  (all other mutation methods rejected); `/api/health`;
+  HEAD/keep-alive-safe responses; CSP/security headers; artifact viewer
   restricted to `docs/research/` and `ai-vault-scrabble/AI_Vault/experiments/`
-  with 64KB limit and secret redaction.
+  with 64KB limit, secret redaction, and preserved line breaks.
 - **Frontend (`observability/static/`):** vanilla HTML/CSS/JS, dark responsive
-  layout, polls `/api/snapshot` every 3 s (incremental polling chosen over SSE to
-  avoid persistent connections while localhost polling is ~57 ms snapshot avg and
-  no LLM cost). Tabs: Overview (current experiment, latest completed, processes,
-  agent state), Experiment history (search/filter, CI chart by compatible config
-  group, outcomes, backlog/negative excerpts), Context & allowance,
-  Foundation health (identity status/drift, verified/failed/unknown/stale/
-  not_applicable counts with no composite score, blockers/restrictions, ROI,
-  remediation items/subsystems), System & provenance. All dynamic text is
-  inserted via DOM `textContent` nodes; no `innerHTML`, no external resources.
+  layout, polls `/api/snapshot` every 3 s with in-flight guard, timeout and
+  render-error rollback; refresh preserves active search focus/selection and
+  tree pane scroll positions. Home leads with the active project parsed
+  read-only from `TASK.md` (label, branch, authorized stage, held stages,
+  whitepaper link). Tabs: **Home** (Overview controls/status/live
+  processes, Context & allowance with ETA/no-runout/reset indicators, Git
+  synchronization) and **Experiment tree** (collapsible dependency tree and
+  newest-first searchable list, node
+  detail with dependency chain/children/evidence/artifact links; status
+  labels show `fail @ T{N}` for tiered failures and `stopped (pre-run)` for
+  pre-run stops). Includes the GitHub
+  commit-history link; all dynamic text uses DOM `textContent` nodes, no
+  `innerHTML`, no external resources; static/API responses are `no-store`.
 
 ## Run / stop / health
 
@@ -88,7 +108,7 @@ $action = New-ScheduledTaskAction -Execute 'C:\Windows\System32\WindowsPowerShel
   -Argument '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\GitHub\scrabble\observability\start_dashboard.ps1' `
   -WorkingDirectory 'C:\GitHub\scrabble'
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
-Register-ScheduledTask -TaskName 'Mitsake-Research-Dashboard' -Action $action -Trigger $trigger -Description 'Mitsake local read-only dashboard' -Force
+Register-ScheduledTask -TaskName 'Mitsake-Research-Dashboard' -Action $action -Trigger $trigger -Description 'Mitsake local dashboard' -Force
 # Disable/remove: schtasks /Change /TN "Mitsake-Research-Dashboard" /DISABLE ; schtasks /Delete /TN "Mitsake-Research-Dashboard" /F
 ```
 
@@ -130,15 +150,19 @@ excerpts) is displayed as source excerpts, not interpreted into new conclusions.
 
 ## Verification
 
-- 29 isolated unit/integration tests:
+- 44 isolated unit/integration tests:
   `mitsake\.venv\Scripts\python.exe -m unittest discover -s observability\tests -p "test_*.py" -v`
-  covering parsers, malformed/partial/rotated JSONL, outcomes, compatible config
-  groups, ETA stable/variable/indeterminate/complete/paused, command parsing,
-  concurrent experiments, latest completed/pending/missing records, process
-  attribution/PID reuse/start/stop/CPU, stale collector preservation, allowance
-  projection, foundation collector fixture/missing/unavailable wrapping,
-  foundation snapshot alerts/tab/status labels, git-sync state fixture/missing/overdue and blocked/error/stale alerts/UI tokens, HTTP health/security/read-only/
-  artifact restrictions, frontend JS syntax, and no hard-coded live research
-  values.
+  covering parsers, malformed/partial/rotated/replaced JSONL, outcomes,
+  compatible config groups, ETA stable/variable/indeterminate/complete/paused,
+  direct and foreach command parsing, concurrent experiments, latest
+  completed/pending/missing records, process attribution/PID reuse/start/stop/
+  CPU, stale/DB-error collector preservation, isolated collector workers,
+  allowance projection with malformed history lines, foundation collector
+  fixture/missing/unavailable wrapping, foundation snapshot alerts/tab/status
+  labels, lowercase m-panel command extraction, git-sync pending/branch-change/
+  blocked/error/stale alerts and UI tokens, progress parse/integrity failure
+  alerts, runtime DB error alerts, HTTP health/security/read-only/HEAD
+  keep-alive/artifact line-preservation, frontend robustness/syntax, and no
+  hard-coded live research values.
 - Live verification evidence and measured resource overhead:
   `observability/LIVE_VERIFICATION.md`.

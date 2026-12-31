@@ -1,0 +1,88 @@
+{
+  "schema": "mitsake-value107-tier01/v1",
+  "experiment": "VALUE-107",
+  "tier": "Tier 0 + Tier 1",
+  "decision": "inconclusive_stop",
+  "tier0": {
+    "valid_roots": 120,
+    "required_roots": 120,
+    "root_seed_min": 1855000001,
+    "root_seed_max": 1855000260,
+    "activation_rate": 1.0,
+    "switches_vs_native": 49,
+    "switch_rate_vs_native": 0.4083333333333333,
+    "select_ms_mean": 3.4820158616639674,
+    "select_ms_max": 8.970499970018864,
+    "slow_roots_gt_4500ms": 0,
+    "slow_fraction": 0.0,
+    "pass": true
+  },
+  "calibration": {
+    "roots": 120,
+    "train_roots": 60,
+    "test_roots": 60,
+    "agree_pairs": 637,
+    "all_pairs": 900,
+    "coverage": 0.7077777777777777,
+    "candidate_accuracy": 0.5902668759811617,
+    "control_accuracy": 0.5918367346938775,
+    "accuracy_gain_pooled": -0.0015698587127158659,
+    "acc_delta_per_root_mean": 0.0025122100122100077,
+    "acc_delta_ci95": [
+      -0.029254148629148633,
+      0.030679688367188356
+    ],
+    "transfer_f": 0.9935262254068414,
+    "candidate_weights": [
+      0.4668357852633296,
+      0.39996284248037456,
+      0.16718235695739794,
+      0.15527112190449324,
+      -0.020871550830982213
+    ],
+    "control_weights": [
+      0.4188914023244485,
+      0.35813670758570276,
+      0.15188673684687215,
+      0.23747648928255183,
+      -0.006064126911837253
+    ]
+  },
+  "policy_roots": 120,
+  "eval_spread_candidate": -16.495833333333334,
+  "eval_spread_control": -17.022916666666667,
+  "eval_spread_native": -16.914583333333333,
+  "delta_spread_candidate_minus_native": 0.41875,
+  "delta_spread_native_ci95": [
+    -2.0860026041666666,
+    2.8640625
+  ],
+  "delta_spread_candidate_minus_control": 0.5270833333333333,
+  "delta_spread_control_ci95": [
+    -0.7635546875,
+    2.0026041666666665
+  ],
+  "eval_mp_candidate": 0.43203125,
+  "eval_mp_control": 0.43203125,
+  "eval_mp_native": 0.42734375,
+  "delta_mp_candidate_minus_native": 0.0046875,
+  "delta_mp_ci95": [
+    -0.007552083333333333,
+    0.01771484374999943
+  ],
+  "regret_candidate": 0.09427083333333333,
+  "regret_control": 0.09427083333333333,
+  "regret_delta_candidate_minus_control": 0.0,
+  "regret_delta_ci95": [
+    -0.0078125,
+    0.00703125
+  ],
+  "regret_q25_candidate": 0.0,
+  "regret_q25_control": 0.0,
+  "regret_q25_delta": 0.0,
+  "switches_vs_control": 9,
+  "meme_spread": 2.0,
+  "promote_rule": "Tier0 pass AND acc_delta mean > 0 AND delta_spread_native mean >= +2.0 AND delta_spread_control mean > 0 AND delta_mp_native mean > 0 AND regret_delta mean <= 0 AND lower_quartile_regret delta <= 0",
+  "prune_rule": "Tier0 fail OR acc_delta CI upper < 0 OR delta_spread_native CI upper < +2.0 OR delta_spread_control CI upper < 0 OR delta_mp_native CI upper < 0 OR regret_delta CI lower > 0",
+  "elapsed_seconds": 369.41
+}

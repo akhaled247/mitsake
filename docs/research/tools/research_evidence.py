@@ -17,6 +17,7 @@ python docs/research/tools/research_evidence.py status
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -205,8 +206,49 @@ def normalize_fts(text: str) -> str:
 # Index building
 # ---------------------------------------------------------------------------
 
+def source_signature(root: Path) -> str:
+    """Cheap signature of the paths indexed by build_index; used for auto-refresh."""
+    items: list[str] = []
+    key_files = (
+        "docs/research/EXPERIMENTS.jsonl", "docs/plan/benchmark-seeds.md",
+        "ai-vault-scrabble/AI_Vault/RESEARCH_LOG.md", "ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md",
+        "docs/research/discovery/transfer_library.jsonl",
+    )
+    for relp in key_files:
+        fp = root / relp
+        if fp.is_file():
+            st = fp.stat(); items.append(f"{relp}:{st.st_mtime_ns}:{st.st_size}")
+    globs = (
+        ("ai-vault-scrabble/AI_Vault/experiments", "*.md"),
+        ("mitsake/scripts", "*.py"), ("mitsake/scrabble_engine", "*.py"),
+        ("docs/research/tools", "*.py"), ("observability", "*.py"),
+        ("docs/research/reliability/records", "*.json"),
+        ("docs/research/reliability/matrices", "*.json"),
+    )
+    for relp, pattern in globs:
+        d = root / relp
+        if not d.is_dir():
+            items.append(f"{relp}:{pattern}:0:missing")
+            continue
+        files = sorted(d.glob(pattern))
+        # Include count and digest of names/mtimes/sizes; catches additions, deletions and edits.
+        stat_list = []
+        for fp in files:
+            try:
+                st = fp.stat(); stat_list.append((fp.name, st.st_mtime_ns, st.st_size))
+            except OSError:
+                pass
+        if not stat_list:
+            items.append(f"{relp}:{pattern}:0:missing")
+            continue
+        digest = hashlib.sha256(repr(stat_list).encode("utf-8", errors="replace")).hexdigest()[:16]
+        items.append(f"{relp}:{pattern}:{len(stat_list)}:{digest}")
+    return hashlib.sha256("|".join(items).encode("utf-8", errors="replace")).hexdigest()
+
+
 def build_index(root: Path, index_path: Path) -> dict[str, Any]:
     started = time.perf_counter()
+    sig = source_signature(root)
     helper = load_discovery_helper(root)
     docs: dict[str, dict[str, Any]] = {}
     seed_rows: list[dict[str, Any]] = []
@@ -477,6 +519,7 @@ def build_index(root: Path, index_path: Path) -> dict[str, Any]:
             "docs": len(docs),
             "seed_rows": len(seed_rows),
             "parse_issues": parse_issues,
+            "source_signature": sig,
             "kinds": sorted({d["kind"] for d in docs.values()}),
         }
         for k, v in meta.items():
@@ -490,9 +533,23 @@ def build_index(root: Path, index_path: Path) -> dict[str, Any]:
     return meta
 
 
-def ensure_db(root: Path, index_path: Path) -> None:
+def ensure_db(root: Path, index_path: Path, *, auto_refresh: bool = True) -> bool:
+    """Build if missing; with auto_refresh rebuild when indexed sources changed."""
     if not index_path.is_file():
         build_index(root, index_path)
+        return True
+    if not auto_refresh:
+        return False
+    try:
+        con = sqlite3.connect(f"file:{index_path}?mode=ro", uri=True)
+        row = con.execute("select value from meta where key='source_signature'").fetchone()
+        con.close()
+        if row and row[0] == source_signature(root):
+            return False
+    except Exception:
+        pass
+    build_index(root, index_path)
+    return True
 
 
 def connect(index_path: Path) -> sqlite3.Connection:
@@ -659,12 +716,32 @@ def related_evidence(con: sqlite3.Connection, exp_raw: str, limit: int = 5) -> d
     # Related evidence docs via experiment ID/register tokens
     more = search_docs(con, f"{exp} {meta.get('mechanism') or ''}", limit=max(limit, 4))
     warnings = []
+    reconsideration = {
+        "scope": "candidate_or_cohort_on_tested_conditions",
+        "mechanism_exhausted": False,
+        "requires_material_difference_or_new_evidence": False,
+        "material_difference_options": [
+            "different representation/information state/objective",
+            "different evaluator/search architecture or training distribution",
+            "different activation or complementary mechanism combination",
+            "corrected foundational/integrity defect",
+            "different computational allocation/approximation/optimization",
+        ],
+        "note": "Historical verdict remains about the tested configuration/cohort; not automatic proof the underlying mechanism is exhausted. See docs/research/METHODOLOGY.md.",
+    }
     if status in ("no_advance", "invalid_or_aborted"):
-        warnings.append(f"closed outcome: {status}; do not retune on same cohort without fresh evidence")
+        reconsideration["requires_material_difference_or_new_evidence"] = True
+        warnings.append(
+            f"candidate/cohort closed on tested conditions ({status}); this is not mechanism exhaustion. "
+            "Do not merely retune the same configuration on the same cohort; reconsider only with a recorded "
+            "material difference (representation/objective/evaluator/activation/foundation fix/complement) "
+            "or genuinely new evidence, then use fresh independent evidence for confirmation.")
     if not meta:
         warnings.append("no structured EXPERIMENTS.jsonl record found; inspect vault artifacts")
     return {
         "ok": True, "experiment_id": exp, "status": status, "direction": target_dir,
+        "research_stage": meta.get("research_stage") or "historical_unspecified",
+        "reconsideration": reconsideration,
         "date": meta.get("date"), "hypothesis": meta.get("hypothesis"), "mechanism": meta.get("mechanism"),
         "config": meta.get("config"), "outcome": outcome,
         "outcome_class": status, "primary_metric": meta.get("primary_metric"),
@@ -701,6 +778,10 @@ def format_related(card: dict[str, Any]) -> str:
         lines.append(f"Next: {str(card['next_action'])[:220]}")
     if card.get("warnings"):
         lines.append("Warnings: " + "; ".join(card["warnings"]))
+    rec = card.get("reconsideration") or {}
+    if rec.get("scope"):
+        lines.append("Reconsideration: historical closure is candidate/cohort-scoped, not proof of mechanism exhaustion; "
+                     "material difference + fresh confirmation evidence needed (docs/research/METHODOLOGY.md).")
     if card.get("seeds"):
         lines.append("Seeds:")
         for s in card["seeds"]:
@@ -736,6 +817,9 @@ def closed_evidence(con: sqlite3.Connection, topic: str, limit: int = 6) -> list
             "artifact": (meta.get("artifact") or next((x["path"] for x in results if x["experiment_id"] == exp), ""))[:220],
             "next_action": (meta.get("next_action") or "")[:180],
             "snippet": r["snippet"][:220], "path": r["path"],
+            "research_stage": meta.get("research_stage") or "historical_unspecified",
+            "closure_scope": "candidate_or_cohort_on_tested_conditions",
+            "reconsideration_note": "Not mechanism exhaustion; material difference or new evidence may justify staged exploration/development.",
         }
         if len(by_exp) >= limit:
             break
@@ -745,11 +829,13 @@ def closed_evidence(con: sqlite3.Connection, topic: str, limit: int = 6) -> list
 def format_closed(rows: list[dict[str, Any]], topic: str) -> str:
     if not rows:
         return f"No closed/pending experiments match {topic!r}."
-    lines = [f"Closed/pending evidence matching {topic!r}:"]
+    lines = [f"Closed/pending evidence matching {topic!r} (candidate/cohort closures, not automatic mechanism exhaustion):"]
     for r in rows:
         lines.append(f"- {r['id']} [{r['outcome_class']}] {r['outcome'][:190]}")
         if r["next_action"]:
             lines.append(f"  next: {r['next_action'][:160]}")
+        if r.get("reconsideration_note"):
+            lines.append(f"  reconsideration: {r['reconsideration_note']}")
         if r["artifact"]:
             lines.append(f"  artifact: {r['artifact']}")
     return "\n".join(lines)

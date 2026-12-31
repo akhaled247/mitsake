@@ -1,0 +1,98 @@
+{
+  "schema": "mitsake-premove-both-rack-value/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "public_world_sampled_rack_action_probes_no_official_seeds_no_strength_claim",
+  "model": {
+    "path": "docs/research/discovery/premove_model/premove_both_mlp32.pt",
+    "features": "30 features: 22 public actor/board/score features plus non-actor rack KLV/face/blanks/S/vowels/distinct and leave differences",
+    "internal_validation": {
+      "baseline": {
+        "n": 23425,
+        "brier": 0.33509866280229506,
+        "logloss": 0.5114105607646933,
+        "accuracy": 0.7424119530416222
+      },
+      "model": {
+        "n": 23425,
+        "brier": 0.2990480640645105,
+        "logloss": 0.45657950009269743,
+        "accuracy": 0.7741302027748133
+      }
+    },
+    "internal_heldout": {
+      "baseline": {
+        "n": 23562,
+        "brier": 0.3266180668260971,
+        "logloss": 0.5041919974288155,
+        "accuracy": 0.7491723962312198
+      },
+      "model": {
+        "n": 23562,
+        "brier": 0.29736102697579625,
+        "logloss": 0.4602194141033257,
+        "accuracy": 0.7771411594941007
+      }
+    }
+  },
+  "action_probes": {
+    "leaf_after_max_score_reply": {
+      "mode": "leaf",
+      "roots": 64,
+      "worlds": 32,
+      "proxy_worlds": 12,
+      "elapsed_s": 106.8,
+      "changed_guard": 17,
+      "changed_unguard": 37,
+      "proxy_mp_guard_mean": 0.007161458333333333,
+      "proxy_mp_guard_ci95": [
+        -0.009114583333333332,
+        0.025390624999999997
+      ],
+      "proxy_mp_unguard_mean": 0.001302083333333334,
+      "proxy_mp_unguard_ci95": [
+        -0.02018229166666666,
+        0.024088541666666668
+      ],
+      "mean_spearman_model_vs_proxy": 0.17865688932871726,
+      "pairwise_accuracy": 0.6289592760180995,
+      "pairwise_total": 221,
+      "select_wall_ms_mean": 675.59296875,
+      "select_wall_ms_p95": 1306.1,
+      "select_wall_ms_max": 3816.75,
+      "official_seeds_used": false,
+      "strength_inference_permitted": false
+    },
+    "opponent_afterstate": {
+      "mode": "afterstate",
+      "roots": 64,
+      "worlds": 16,
+      "proxy_worlds": 8,
+      "elapsed_s": 62.9,
+      "changed_guard": 3,
+      "changed_unguard": 63,
+      "proxy_mp_guard_mean": -0.001953125,
+      "proxy_mp_guard_ci95": [
+        -0.005859375,
+        0.0
+      ],
+      "proxy_mp_unguard_mean": -0.0224609375,
+      "proxy_mp_unguard_ci95": [
+        -0.0556640625,
+        0.0078125
+      ],
+      "mean_spearman_model_vs_proxy": -0.09540305582564478,
+      "pairwise_accuracy": 0.44014084507042256,
+      "pairwise_total": 284,
+      "select_wall_ms_mean": 209.39921875,
+      "select_wall_ms_p95": 402.05,
+      "select_wall_ms_max": 1999.73,
+      "official_seeds_used": false,
+      "strength_inference_permitted": false
+    }
+  },
+  "artifacts": [
+    "PREMOVE_BOTH_ACTION_LEAF_64_2026-12-27.json",
+    "PREMOVE_BOTH_ACTION_AFTERSTATE_64_2026-12-27.json",
+    "premove_model/premove_both_mlp32.pt"
+  ]
+}

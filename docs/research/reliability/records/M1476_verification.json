@@ -1,0 +1,98 @@
+{
+  "schema": "mitsake-verification-record/v1",
+  "experiment_id": "M1476",
+  "revision": "M1476-freeze-fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee",
+  "risk_tier": 2,
+  "hypothesis": "Full depth-2 6x4 spread search with static-equity inner evaluation improves match points over the unchanged depth-1 champion on Macondo go auto",
+  "expected_mechanism": "Two-ply legacy spread rollouts over six equity roots, selecting opponent reply and own counter by static equity (score plus retained leave, with opponent-rack horizon charge) within an 1800 ms cap",
+  "competing_explanations": [
+    "Deeper rollout using static-equity reply/counter changes choices more often but degrades actual match points",
+    "Extra depth and work (2876 vs 947 ms game-total) do not compensate for evaluation/rollout mismatch",
+    "True effect is zero or negative; 100-cluster CI places upper bound near +0.01 MP"
+  ],
+  "primary_outcome": "paired cluster match points",
+  "controls": "Unchanged champion defaults; no engine changes; same fresh seeds/clocks/opponent; candidate differs by depth2 static-equity package only",
+  "acceptance_criterion": "Single-stage gate: both audits pass, paired MP delta >= +0.03, 95% CI lower > 0, mean spread delta > 0; ~80% power for true effects near +0.08 MP",
+  "stopping_rule": "Fixed 100 clusters / 200 games per arm; no interim outcome inspection",
+  "budget": "2,000 ms actor clocks, 20 ms reserve, four workers each, 2,100 ms audit ceiling",
+  "preregistered": true,
+  "verified_after_final_edit": true,
+  "claims": [
+    {
+      "text": "M1476 configuration was covered by focused tests and an outcome-blind preflight, and both 200-game arms passed independent blind audits and freeze verification.",
+      "level": "Independently verified",
+      "evidence": {
+        "command": "pytest tests/test_m220_depth2_inner_equity.py; preflight; m1476_panel_tools.py freeze/verify/audit",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1476_development_preflight.json; M1476_source_freeze.json; M1476_main_control_audit.json; M1476_main_candidate_audit.json",
+        "result": "focused 27+17 pass; preflight 17/60 changed candidate max 1057.727 ms zero >2000; freeze 207 files verified; both audits integrity_pass with zero decisions >2100 ms; Search max 1985.665/1994.783 ms; Macondo max 2010.420/2008.867 ms",
+        "revision": "M1476-freeze-fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee",
+        "exit_code": 0
+      }
+    },
+    {
+      "text": "M1476 gate failed with a negative point estimate; depth-2 static-equity route is closed on these seeds with no adoption/default change.",
+      "level": "Inconclusive",
+      "evidence": {
+        "command": "m1476_panel_tools.py analyze; consume-main",
+        "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1476_summary.json; M1476_results.md",
+        "result": "control 86-1-113 vs candidate 71-0-129; paired MP delta -0.0775 (95% CI [-0.1650,+0.0100]); spread delta -4.680 ([-19.745,+10.310]); depth2_gate_passed=false; adoption_authorized=false; 193/200 sequences differed; Search game-total 947.3 vs 2876.3 ms",
+        "revision": "M1476-freeze-fea0b50fa1c00f31f492c31a1692d3dae15cf8c5fe28bba6a49590ffcec24dee",
+        "exit_code": 0
+      }
+    }
+  ],
+  "requirements_matrix": "docs/research/reliability/matrices/M1476.json",
+  "test_discrimination": [
+    {
+      "id": "TD1",
+      "incorrect_implementation": "Running depth-2 with the wrong inner evaluator or clock/config would fail audit/route attribution.",
+      "mutant_or_defect_application": "Audit checks explicit depth 1/2, caps 2500/1800, inner_eval score/static_equity, legacy utility, max_score, equity pool, exact threshold 6, clocks.",
+      "observed_failure": "No drift: preflight and both main audits passed integrity; candidate action differed on 193/200 sequences.",
+      "reproduced": true
+    },
+    {
+      "id": "TD2",
+      "incorrect_implementation": "Promoting or retuning on M1471/M1476 small/negative results, or treating 100-cluster point estimate as positive.",
+      "mutant_or_defect_application": "Gate requires MP delta >= +0.03, CI lower > 0, spread delta > 0; observed delta -0.0775, CI [-0.1650,+0.0100], spread -4.680.",
+      "observed_failure": "gate false; no default/adoption change; route closed on these seeds.",
+      "reproduced": true
+    }
+  ],
+  "diff_audit": {
+    "base": "9a054726",
+    "unjustified_changes": [],
+    "justification_file": null
+  },
+  "regression_test_changes": [],
+  "review": {
+    "type": "independent",
+    "packet": "M1476 preregistration, preflight, freeze, 200-game arm audits, summary",
+    "findings": [
+      "The depth-2 static-equity package was active and integrity-clean but regressed match points (-0.0775) and used 3x Search time; both candidate and control passed all clock/legality/configuration audits."
+    ],
+    "reproduced_findings": []
+  },
+  "adversarial_testing": [
+    {
+      "attempt": "Distinguish underpowered/noise from real negative signal for depth-2 static equity",
+      "scope": "100 clusters / 200 games per arm; CI width 0.175 MP",
+      "result": "Point estimate -0.0775 MP; 95% CI upper +0.01 MP excludes any moderate positive effect (>+0.01); no evidence of benefit.",
+      "artifact": "ai-vault-scrabble/AI_Vault/experiments/M1476_summary.json; M1476_results.md"
+    }
+  ],
+  "statistical": {
+    "primary_metric": "paired cluster match points",
+    "effect_size": -0.0775,
+    "ci_low": -0.165,
+    "ci_high": 0.01,
+    "independent_validation_seeds": "20304456-20304555",
+    "preregistered": true,
+    "stopping_rule": "fixed 100 clusters / 200 games per arm; no interim outcomes",
+    "outcome": "rejected",
+    "confirmatory_validation": true
+  },
+  "raw_results_artifact": "ai-vault-scrabble/AI_Vault/experiments/M1476_summary.json",
+  "outcome": "rejected",
+  "implementation_accepted": true,
+  "experiment_accepted": false
+}

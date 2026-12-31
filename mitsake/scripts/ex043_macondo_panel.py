@@ -158,10 +158,145 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--search-decision-deadline-reserve-ms", type=float, default=0.0)
     parser.add_argument("--search-immediate-rackout-override", action="store_true")
     parser.add_argument(
+        "--search-terminal-rollout-eval",
+        action="store_true",
+        help="Opt in to paired public-world terminal rollout evaluation in the late bag window",
+    )
+    parser.add_argument("--search-terminal-rollout-max-bag", type=int, default=6)
+    parser.add_argument("--search-terminal-rollout-worlds", type=int, default=14)
+    parser.add_argument("--search-terminal-rollout-deadline-ms", type=float, default=1700.0)
+    parser.add_argument("--search-terminal-rollout-guard", action="store_true")
+    parser.add_argument("--search-terminal-rollout-bagless-min-tiles", type=int, default=7)
+    parser.add_argument("--search-terminal-rollout-bagless-max-tiles", type=int, default=14)
+    parser.add_argument("--search-terminal-rollout-bagless-candidates", type=int, default=24)
+    parser.add_argument("--search-terminal-rollout-bagless-opponent-replies", type=int, default=1)
+    parser.add_argument(
+        "--search-terminal-rollout-bagless-opponent-reply-aggregate",
+        choices=("min", "mean"),
+        default="min",
+    )
+    parser.add_argument("--search-bagless-wdl-certification", action="store_true")
+    parser.add_argument("--search-bagless-wdl-certification-min-tiles", type=int, default=7)
+    parser.add_argument("--search-bagless-wdl-certification-max-tiles", type=int, default=10)
+    parser.add_argument("--search-bagless-wdl-certification-margin-limit", type=int, default=30)
+    parser.add_argument(
+        "--search-bagless-wdl-certification-candidate-budget-ms",
+        type=float,
+        default=3000.0,
+    )
+    parser.add_argument(
+        "--search-exact-small-bag-enumeration-max",
+        type=int,
+        default=0,
+    )
+    parser.add_argument(
+        "--search-early-rack-board-trajectory-residual",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-early-rack-board-min-bag",
+        type=int,
+        default=20,
+    )
+    parser.add_argument(
+        "--search-early-rack-board-worlds",
+        type=int,
+        default=4,
+    )
+    parser.add_argument(
+        "--search-early-rack-board-same-rack-correction",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-early-rack-board-correction-shrink",
+        type=float,
+        default=0.25,
+    )
+    parser.add_argument(
+        "--search-learned-score-sacrifice-guard",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-reply-counter-exposure",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-bingo-access-residual",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-mlmc-turn-pair",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-g01-same-score-geometry",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a101-paired-advantage",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a102-direct-match-equity",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a104-td-afterstate",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a105-sparse-pairs",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a106-future-points",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a107-policy-distill",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a133-edge-migration",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-a141-bingo-cost",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-value104-option-value",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-recovery111-price",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-value109-event-hazards",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--search-recovery112-dupclear",
+        action="store_true",
+    )
+    parser.add_argument(
         "--search-exact-endgame-tile-threshold",
         type=int,
         default=6,
         help="Expand exact empty-bag solve to this total rack-tile threshold (EX-221)",
+    )
+    parser.add_argument(
+        "--search-exact-endgame-anytime-tiles",
+        type=int,
+        default=0,
+        help="After depth-1, spend remaining decision clock on exact bag-empty search up to this many combined rack tiles (0 disables)",
+    )
+    parser.add_argument(
+        "--search-exact-endgame-anytime-win-certificate-ms",
+        type=int,
+        default=0,
+        help="Reserve up to this many ms of the anytime bag-empty budget for a threshold complete-win fallback after the exact-spread slice (0 disables; requires anytime tiles > 0)",
     )
     parser.add_argument(
         "--search-exact-endgame-keep-completed-action",
@@ -240,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         choices=(
             "legacy", "equity_minus_reply_score", "root_playout_spread",
-            "legacy_minus_opponent_leave",
+            "legacy_minus_opponent_leave", "max_equity_reply_legacy",
         ),
         help="SearchAgent rollout_utility override (default champion legacy)",
     )
@@ -544,6 +679,24 @@ def main(argv: list[str] | None = None) -> int:
     search_cooperative_movegen_deadline = bool(args.search_cooperative_movegen_deadline)
     search_decision_deadline_reserve_ms = float(args.search_decision_deadline_reserve_ms)
     search_exact_endgame_tile_threshold = int(args.search_exact_endgame_tile_threshold)
+    search_exact_endgame_anytime_tiles = int(args.search_exact_endgame_anytime_tiles)
+    if not 0 <= search_exact_endgame_anytime_tiles <= 14:
+        parser.error("--search-exact-endgame-anytime-tiles must be between 0 and 14")
+    search_exact_endgame_anytime_win_certificate_ms = int(
+        args.search_exact_endgame_anytime_win_certificate_ms
+    )
+    if not 0 <= search_exact_endgame_anytime_win_certificate_ms <= 10000:
+        parser.error(
+            "--search-exact-endgame-anytime-win-certificate-ms must be between 0 and 10000"
+        )
+    if (
+        search_exact_endgame_anytime_win_certificate_ms > 0
+        and search_exact_endgame_anytime_tiles <= 0
+    ):
+        parser.error(
+            "--search-exact-endgame-anytime-win-certificate-ms requires "
+            "--search-exact-endgame-anytime-tiles > 0"
+        )
     search_exact_endgame_keep_completed_action = bool(args.search_exact_endgame_keep_completed_action)
     search_exact_endgame_root_order = int(args.search_exact_endgame_root_order)
     search_opponent_rack_model = str(args.search_opponent_rack_model)
@@ -565,10 +718,101 @@ def main(argv: list[str] | None = None) -> int:
     search_reject_score_sacrifice_override = not bool(args.search_allow_score_sacrifice)
     search_endgame_aware_eval = bool(args.search_endgame_aware_eval)
     search_pre_endgame_aware_eval = bool(args.search_pre_endgame_aware_eval)
+    search_terminal_rollout_eval = bool(args.search_terminal_rollout_eval)
+    search_terminal_rollout_max_bag = int(args.search_terminal_rollout_max_bag)
+    search_terminal_rollout_worlds = int(args.search_terminal_rollout_worlds)
+    search_terminal_rollout_deadline_ms = float(args.search_terminal_rollout_deadline_ms)
+    search_terminal_rollout_guard = bool(args.search_terminal_rollout_guard)
+    search_terminal_rollout_bagless_min_tiles = int(args.search_terminal_rollout_bagless_min_tiles)
+    search_terminal_rollout_bagless_max_tiles = int(args.search_terminal_rollout_bagless_max_tiles)
+    search_terminal_rollout_bagless_candidates = int(args.search_terminal_rollout_bagless_candidates)
+    search_terminal_rollout_bagless_opponent_replies = int(
+        args.search_terminal_rollout_bagless_opponent_replies
+    )
+    search_terminal_rollout_bagless_opponent_reply_aggregate = str(
+        args.search_terminal_rollout_bagless_opponent_reply_aggregate
+    )
+    search_bagless_wdl_certification = bool(args.search_bagless_wdl_certification)
+    search_bagless_wdl_certification_min_tiles = int(
+        args.search_bagless_wdl_certification_min_tiles
+    )
+    search_bagless_wdl_certification_max_tiles = int(
+        args.search_bagless_wdl_certification_max_tiles
+    )
+    search_bagless_wdl_certification_margin_limit = int(
+        args.search_bagless_wdl_certification_margin_limit
+    )
+    search_bagless_wdl_certification_candidate_budget_ms = float(
+        args.search_bagless_wdl_certification_candidate_budget_ms
+    )
+    search_exact_small_bag_enumeration_max = int(
+        args.search_exact_small_bag_enumeration_max
+    )
+    search_early_rack_board_trajectory_residual = bool(
+        args.search_early_rack_board_trajectory_residual
+    )
+    search_early_rack_board_min_bag = int(args.search_early_rack_board_min_bag)
+    search_early_rack_board_worlds = int(args.search_early_rack_board_worlds)
+    search_early_rack_board_same_rack_correction = bool(
+        args.search_early_rack_board_same_rack_correction
+    )
+    search_early_rack_board_correction_shrink = float(
+        args.search_early_rack_board_correction_shrink
+    )
+    search_learned_score_sacrifice_guard = bool(
+        args.search_learned_score_sacrifice_guard
+    )
+    search_reply_counter_exposure = bool(args.search_reply_counter_exposure)
+    search_bingo_access_residual = bool(args.search_bingo_access_residual)
+    search_mlmc_turn_pair = bool(args.search_mlmc_turn_pair)
+    search_g01_same_score_geometry = bool(args.search_g01_same_score_geometry)
+    search_a101_paired_advantage = bool(args.search_a101_paired_advantage)
+    search_a102_direct_match_equity = bool(args.search_a102_direct_match_equity)
+    search_a104_td_afterstate = bool(args.search_a104_td_afterstate)
+    search_a105_sparse_pairs = bool(args.search_a105_sparse_pairs)
+    search_a106_future_points = bool(args.search_a106_future_points)
+    search_a107_policy_distill = bool(args.search_a107_policy_distill)
+    search_a133_edge_migration = bool(args.search_a133_edge_migration)
+    search_a141_bingo_cost = bool(args.search_a141_bingo_cost)
+    search_value104_option_value = bool(args.search_value104_option_value)
+    search_recovery111_price = bool(args.search_recovery111_price)
+    search_value109_event_hazards = bool(args.search_value109_event_hazards)
+    search_recovery112_dupclear = bool(args.search_recovery112_dupclear)
+    if (
+        not 0 <= search_bagless_wdl_certification_min_tiles
+        <= search_bagless_wdl_certification_max_tiles <= 14
+    ):
+        parser.error("--search-bagless-wdl-certification tile range invalid")
+    if search_bagless_wdl_certification_margin_limit < 0:
+        parser.error("--search-bagless-wdl-certification-margin-limit must be nonnegative")
+    if search_bagless_wdl_certification_candidate_budget_ms <= 0:
+        parser.error("--search-bagless-wdl-certification-candidate-budget-ms must be positive")
+    if not 0 <= search_exact_small_bag_enumeration_max <= 6:
+        parser.error("--search-exact-small-bag-enumeration-max must be in 0..6")
+    if not 0 <= search_early_rack_board_min_bag <= 100:
+        parser.error("--search-early-rack-board-min-bag must be in 0..100")
+    if not 1 <= search_early_rack_board_worlds <= 16:
+        parser.error("--search-early-rack-board-worlds must be in 1..16")
+    if not 0.0 <= search_early_rack_board_correction_shrink <= 1.0:
+        parser.error("--search-early-rack-board-correction-shrink must be in 0..1")
+    if not 0 <= search_terminal_rollout_bagless_min_tiles <= search_terminal_rollout_bagless_max_tiles <= 14:
+        parser.error("--search-terminal-rollout-bagless tile range must satisfy 0 <= min <= max <= 14")
+    if not 1 <= search_terminal_rollout_bagless_candidates <= 64:
+        parser.error("--search-terminal-rollout-bagless-candidates must be between 1 and 64")
+    if not 1 <= search_terminal_rollout_bagless_opponent_replies <= 5:
+        parser.error("--search-terminal-rollout-bagless-opponent-replies must be between 1 and 5")
+    if not 0 <= search_terminal_rollout_max_bag <= 14:
+        parser.error("--search-terminal-rollout-max-bag must be between 0 and 14")
+    if search_terminal_rollout_worlds < 1:
+        parser.error("--search-terminal-rollout-worlds must be positive")
+    if search_terminal_rollout_deadline_ms <= 0.0:
+        parser.error("--search-terminal-rollout-deadline-ms must be positive")
     search_skip_sole_feasible_guard = bool(args.search_skip_sole_feasible_guard)
     search_candidate_pool = "equity" if args.search_candidate_pool is None else args.search_candidate_pool
     if args.search_recompute_equity_for_rank_comparisons and search_candidate_pool != "equity_score_union":
         parser.error("--search-recompute-equity-for-rank-comparisons requires --search-candidate-pool equity_score_union")
+    if search_terminal_rollout_eval and search_candidate_pool != "equity":
+        parser.error("--search-terminal-rollout-eval requires --search-candidate-pool equity")
     search_equity_lead_floor = args.search_equity_lead_floor
     search_depth2_equity_gap_max = args.search_depth2_equity_gap_max
     search_match_margin_weight = args.search_match_margin_weight
@@ -703,6 +947,8 @@ def main(argv: list[str] | None = None) -> int:
             search_cooperative_movegen_deadline=search_cooperative_movegen_deadline,
             search_decision_deadline_reserve_ms=search_decision_deadline_reserve_ms,
             search_exact_endgame_tile_threshold=search_exact_endgame_tile_threshold,
+            search_exact_endgame_anytime_tiles=search_exact_endgame_anytime_tiles,
+            search_exact_endgame_anytime_win_certificate_ms=search_exact_endgame_anytime_win_certificate_ms,
             search_exact_endgame_keep_completed_action=search_exact_endgame_keep_completed_action,
             search_exact_endgame_root_order=search_exact_endgame_root_order,
             search_opponent_rack_model=search_opponent_rack_model,
@@ -765,6 +1011,44 @@ def main(argv: list[str] | None = None) -> int:
             search_cached_equity_rank_keys=not args.search_recompute_equity_for_rank_comparisons,
             search_decision_diagnostics=args.search_decision_diagnostics,
             search_immediate_rackout_override=args.search_immediate_rackout_override,
+            search_terminal_rollout_eval=search_terminal_rollout_eval,
+            search_terminal_rollout_max_bag=search_terminal_rollout_max_bag,
+            search_terminal_rollout_worlds=search_terminal_rollout_worlds,
+            search_terminal_rollout_deadline_ms=search_terminal_rollout_deadline_ms,
+            search_terminal_rollout_guard=search_terminal_rollout_guard,
+            search_terminal_rollout_bagless_min_tiles=search_terminal_rollout_bagless_min_tiles,
+            search_terminal_rollout_bagless_max_tiles=search_terminal_rollout_bagless_max_tiles,
+            search_terminal_rollout_bagless_candidates=search_terminal_rollout_bagless_candidates,
+            search_terminal_rollout_bagless_opponent_replies=search_terminal_rollout_bagless_opponent_replies,
+            search_terminal_rollout_bagless_opponent_reply_aggregate=search_terminal_rollout_bagless_opponent_reply_aggregate,
+            search_bagless_wdl_certification=search_bagless_wdl_certification,
+            search_bagless_wdl_certification_min_tiles=search_bagless_wdl_certification_min_tiles,
+            search_bagless_wdl_certification_max_tiles=search_bagless_wdl_certification_max_tiles,
+            search_bagless_wdl_certification_margin_limit=search_bagless_wdl_certification_margin_limit,
+            search_bagless_wdl_certification_candidate_budget_ms=search_bagless_wdl_certification_candidate_budget_ms,
+            search_exact_small_bag_enumeration_max=search_exact_small_bag_enumeration_max,
+            search_early_rack_board_trajectory_residual=search_early_rack_board_trajectory_residual,
+            search_early_rack_board_min_bag=search_early_rack_board_min_bag,
+            search_early_rack_board_worlds=search_early_rack_board_worlds,
+            search_early_rack_board_same_rack_correction=search_early_rack_board_same_rack_correction,
+            search_early_rack_board_correction_shrink=search_early_rack_board_correction_shrink,
+            search_learned_score_sacrifice_guard=search_learned_score_sacrifice_guard,
+            search_reply_counter_exposure=search_reply_counter_exposure,
+            search_bingo_access_residual=search_bingo_access_residual,
+            search_mlmc_turn_pair=search_mlmc_turn_pair,
+            search_g01_same_score_geometry=search_g01_same_score_geometry,
+            search_a101_paired_advantage=search_a101_paired_advantage,
+            search_a102_direct_match_equity=search_a102_direct_match_equity,
+            search_a104_td_afterstate=search_a104_td_afterstate,
+            search_a105_sparse_pairs=search_a105_sparse_pairs,
+            search_a106_future_points=search_a106_future_points,
+            search_a107_policy_distill=search_a107_policy_distill,
+            search_a133_edge_migration=search_a133_edge_migration,
+            search_a141_bingo_cost=search_a141_bingo_cost,
+            search_value104_option_value=search_value104_option_value,
+            search_recovery111_price=search_recovery111_price,
+            search_value109_event_hazards=search_value109_event_hazards,
+            search_recovery112_dupclear=search_recovery112_dupclear,
             turn_observer=turn_observer,
             turn_observer_capture_search_rack=args.include_search_rack_in_turns,
             turn_observer_capture_macondo_rack=args.include_macondo_rack_in_turns,
@@ -857,6 +1141,44 @@ def main(argv: list[str] | None = None) -> int:
     report["search_reject_score_sacrifice_override"] = search_reject_score_sacrifice_override
     report["search_endgame_aware_eval"] = search_endgame_aware_eval
     report["search_immediate_rackout_override"] = bool(args.search_immediate_rackout_override)
+    report["search_terminal_rollout_eval"] = search_terminal_rollout_eval
+    report["search_terminal_rollout_max_bag"] = search_terminal_rollout_max_bag
+    report["search_terminal_rollout_worlds"] = search_terminal_rollout_worlds
+    report["search_terminal_rollout_deadline_ms"] = search_terminal_rollout_deadline_ms
+    report["search_terminal_rollout_guard"] = search_terminal_rollout_guard
+    report["search_terminal_rollout_bagless_min_tiles"] = search_terminal_rollout_bagless_min_tiles
+    report["search_terminal_rollout_bagless_max_tiles"] = search_terminal_rollout_bagless_max_tiles
+    report["search_terminal_rollout_bagless_candidates"] = search_terminal_rollout_bagless_candidates
+    report["search_terminal_rollout_bagless_opponent_replies"] = search_terminal_rollout_bagless_opponent_replies
+    report["search_terminal_rollout_bagless_opponent_reply_aggregate"] = search_terminal_rollout_bagless_opponent_reply_aggregate
+    report["search_bagless_wdl_certification"] = search_bagless_wdl_certification
+    report["search_bagless_wdl_certification_min_tiles"] = search_bagless_wdl_certification_min_tiles
+    report["search_bagless_wdl_certification_max_tiles"] = search_bagless_wdl_certification_max_tiles
+    report["search_bagless_wdl_certification_margin_limit"] = search_bagless_wdl_certification_margin_limit
+    report["search_bagless_wdl_certification_candidate_budget_ms"] = search_bagless_wdl_certification_candidate_budget_ms
+    report["search_exact_small_bag_enumeration_max"] = search_exact_small_bag_enumeration_max
+    report["search_early_rack_board_trajectory_residual"] = search_early_rack_board_trajectory_residual
+    report["search_early_rack_board_min_bag"] = search_early_rack_board_min_bag
+    report["search_early_rack_board_worlds"] = search_early_rack_board_worlds
+    report["search_early_rack_board_same_rack_correction"] = search_early_rack_board_same_rack_correction
+    report["search_early_rack_board_correction_shrink"] = search_early_rack_board_correction_shrink
+    report["search_learned_score_sacrifice_guard"] = search_learned_score_sacrifice_guard
+    report["search_reply_counter_exposure"] = search_reply_counter_exposure
+    report["search_bingo_access_residual"] = search_bingo_access_residual
+    report["search_mlmc_turn_pair"] = search_mlmc_turn_pair
+    report["search_g01_same_score_geometry"] = search_g01_same_score_geometry
+    report["search_a101_paired_advantage"] = search_a101_paired_advantage
+    report["search_a102_direct_match_equity"] = search_a102_direct_match_equity
+    report["search_a104_td_afterstate"] = search_a104_td_afterstate
+    report["search_a105_sparse_pairs"] = search_a105_sparse_pairs
+    report["search_a106_future_points"] = search_a106_future_points
+    report["search_a107_policy_distill"] = search_a107_policy_distill
+    report["search_a133_edge_migration"] = search_a133_edge_migration
+    report["search_a141_bingo_cost"] = search_a141_bingo_cost
+    report["search_value104_option_value"] = search_value104_option_value
+    report["search_recovery111_price"] = search_recovery111_price
+    report["search_value109_event_hazards"] = search_value109_event_hazards
+    report["search_recovery112_dupclear"] = search_recovery112_dupclear
     report["search_pre_endgame_aware_eval"] = search_pre_endgame_aware_eval
     report["search_skip_sole_feasible_guard"] = search_skip_sole_feasible_guard
     # Historical alias retained so M1322's blind audit contract remains readable.
@@ -865,6 +1187,10 @@ def main(argv: list[str] | None = None) -> int:
     report["search_native_warmup_ms"] = search_native_warmup_ms
     report["search_nwl23_klv2_loaded"] = search_nwl23_klv2_loaded
     report["search_nwl23_klv2_sha256"] = search_nwl23_klv2_sha256
+    report["search_exact_endgame_anytime_tiles"] = search_exact_endgame_anytime_tiles
+    report["search_exact_endgame_anytime_win_certificate_ms"] = (
+        search_exact_endgame_anytime_win_certificate_ms
+    )
     report["search_exact_endgame_keep_completed_action"] = search_exact_endgame_keep_completed_action
     report["search_exact_endgame_root_order"] = search_exact_endgame_root_order
     report["search_cooperative_movegen_deadline"] = search_cooperative_movegen_deadline

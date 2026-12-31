@@ -1,0 +1,75 @@
+{
+  "schema": "mitsake-value106-tier01/v1",
+  "experiment": "VALUE-106",
+  "tier": "Tier 0 + Tier 1",
+  "decision": "prune_tier1_futility",
+  "tier0": {
+    "valid_roots": 120,
+    "required_roots": 120,
+    "root_seed_min": 1850000002,
+    "root_seed_max": 1850000245,
+    "activation_rate": 1.0,
+    "switches_vs_native": 51,
+    "switch_rate_vs_native": 0.425,
+    "select_ms_mean": 486.63583749051514,
+    "select_ms_max": 2151.991799939424,
+    "slow_roots_gt_4500ms": 0,
+    "slow_fraction": 0.0,
+    "pass": true
+  },
+  "calibration": {
+    "games": 120,
+    "rows": 1977,
+    "own_mae_candidate": 17.07354602721329,
+    "own_mae_base": 25.978151303580194,
+    "own_reduction": 0.34277286217590514,
+    "opp_mae_candidate": 25.666920244848004,
+    "opp_mae_base": 25.718139031467526,
+    "opp_reduction": 0.0019915432666746612,
+    "net_mae_candidate": 29.314866909192197,
+    "net_mae_control": 29.290520031914525,
+    "mae_delta_per_game_mean": 0.02904798418892229,
+    "mae_delta_ci95": [
+      -0.03493626117040462,
+      0.09450926602449679
+    ],
+    "transfer_f": 0.9997554029840755
+  },
+  "policy_roots": 120,
+  "eval_spread_candidate": -19.6328125,
+  "eval_spread_control": -19.651041666666668,
+  "eval_spread_native": -17.788020833333334,
+  "delta_spread_candidate_minus_native": -1.8447916666666666,
+  "delta_spread_native_ci95": [
+    -4.43078125,
+    0.6448046874999989
+  ],
+  "delta_spread_candidate_minus_control": 0.018229166666666668,
+  "delta_spread_control_ci95": [
+    0.0,
+    0.0546875
+  ],
+  "eval_mp_candidate": 0.4161458333333333,
+  "eval_mp_control": 0.4161458333333333,
+  "eval_mp_native": 0.42630208333333336,
+  "delta_mp_candidate_minus_native": -0.01015625,
+  "delta_mp_ci95": [
+    -0.026302083333333334,
+    0.005989583333333334
+  ],
+  "regret_candidate": 0.11510416666666666,
+  "regret_control": 0.11510416666666666,
+  "regret_delta_candidate_minus_control": 0.0,
+  "regret_delta_ci95": [
+    0.0,
+    0.0
+  ],
+  "regret_q25_candidate": 0.0,
+  "regret_q25_control": 0.0,
+  "regret_q25_delta": 0.0,
+  "switches_vs_control": 1,
+  "meme_spread": 2.0,
+  "promote_rule": "Tier0 pass AND mae_delta mean < 0 AND delta_spread_native mean >= +2.0 AND delta_spread_control mean > 0 AND delta_mp_native mean > 0 AND regret_delta mean <= 0 AND lower_quartile_regret delta <= 0",
+  "prune_rule": "Tier0 fail OR mae_delta CI lower > 0 OR delta_spread_native CI upper < +2.0 OR delta_spread_control CI upper < 0 OR delta_mp_native CI upper < 0 OR regret_delta CI lower > 0",
+  "elapsed_seconds": 274.53
+}

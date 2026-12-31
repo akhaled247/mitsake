@@ -81,7 +81,6 @@ def test_rejects_incomplete_game_and_hidden_view_fields(fixture_data):
 def test_replay_consumer_checks_observed_play_legality(fixture_data):
     lexicon, panel, events = fixture_data
     event = copy.deepcopy(events[0])
-    event["public_view_before"]["rack"] = ["A", "T"]
     view = event["public_view_before"]
     # Build the action from the actual public view so the accepted record is reproducible.
     from scrabble_engine.m692_public_data import deserialize_view

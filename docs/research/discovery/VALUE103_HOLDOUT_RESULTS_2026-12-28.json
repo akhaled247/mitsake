@@ -1,0 +1,29 @@
+{
+  "schema": "mitsake-value103-holdout-results/v1",
+  "experiment": "VALUE-103",
+  "status": "failed",
+  "gates": {
+    "crps_lower_than_baseline": false,
+    "crps_delta_ci95_upper_lt_0": false,
+    "ranked_loss_reduction_ge_3pct_vs_common": false,
+    "transfer_f_positive": false,
+    "policy_roots_complete": false
+  },
+  "calibration": {
+    "rows": 1982,
+    "games": 120,
+    "base_crps_proxy": 39.4993388501007,
+    "cand_crps_proxy": 39.521438806547955,
+    "common_crps_proxy": 39.43900622595204,
+    "delta_candidate_minus_baseline": 0.02209995644725531,
+    "delta_ci95": [-0.014287105453056304, 0.06030206779420916],
+    "relative_reduction": -0.0005595019332127386,
+    "relative_reduction_ci95": [-0.0015186202752331894, 0.000363258544866612],
+    "relative_reduction_vs_common": -0.002090128238111393,
+    "transfer_f": -0.8453447392296051
+  },
+  "policy": {
+    "evaluated": false,
+    "reason": "frozen root band 1230200001-1230200080 contained 44/80 valid roots; band not extended after calibration outcome"
+  }
+}

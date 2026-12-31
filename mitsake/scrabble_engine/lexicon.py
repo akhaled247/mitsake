@@ -26,13 +26,21 @@ class Lexicon:
         self.path = path
         self.words: set[str] = set()
         self.root = TrieNode()
+        self._cache_token: int | None = None
         for word in words:
-            self.add(word)
+            self._insert(word, update_edges=False)
         _finalize_trie(self.root)
 
     def add(self, word: str) -> None:
-        cleaned = word.strip().upper()
-        if not 2 <= len(cleaned) <= 15 or not cleaned.isalpha():
+        """Update both traversal forms and invalidate caches on actual changes."""
+        self._insert(word, update_edges=True)
+
+    def _insert(self, word: str, *, update_edges: bool) -> None:
+        raw = word.strip()
+        if not 2 <= len(raw) <= 15 or not raw.isascii() or not raw.isalpha():
+            return
+        cleaned = raw.upper()
+        if cleaned in self.words:
             return
         self.words.add(cleaned)
         node = self.root
@@ -41,14 +49,17 @@ class Lexicon:
             if nxt is None:
                 nxt = TrieNode()
                 node.children[ch] = nxt
+                if update_edges:
+                    node.edges = tuple(sorted(node.children.items()))
             node = nxt
         node.terminal = True
+        self._cache_token = None
 
     def contains(self, word: str) -> bool:
         return word in self.words
 
     def cache_token(self) -> int:
-        """Stable for this object, never reused after it is collected.
+        """Stable for one word-set generation, never recycled across objects.
 
         ``id(self)`` is not safe: CPython can recycle the id of a dead lexicon
         into the next one, and a cache keyed by that id then keeps the old trie
@@ -144,9 +155,9 @@ def load_wordlist(path: str | Path) -> Lexicon:
         raise ValueError(f"lexicon {file_path} is not valid UTF-8: {error}") from error
     words: list[str] = []
     for line in text.splitlines():
-        word = line.strip().upper()
-        if 2 <= len(word) <= 15 and word.isalpha():
-            words.append(word)
+        word = line.strip()
+        if 2 <= len(word) <= 15 and word.isascii() and word.isalpha():
+            words.append(word.upper())
     if not words:
         raise ValueError(f"no usable words in {file_path}")
     return Lexicon(words, name=file_path.stem, path=str(file_path))

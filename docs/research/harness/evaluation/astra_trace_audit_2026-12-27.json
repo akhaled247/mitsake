@@ -1,0 +1,43 @@
+{
+  "schema": "mitsake-astra-trace-audit/v1",
+  "generated_at": "2026-12-27T19:19:35+00:00",
+  "source_rollout": "rollout-2026-12-27T12-49-18-01a2b8d5-ef4c-76f3-a2be-ca116a8f68ac.jsonl",
+  "snapshot_first_call": "2026-12-27T18:49:23.501Z",
+  "snapshot_last_call": "2026-12-27T19:19:23.443Z",
+  "exec_tool_calls": 100,
+  "tool_outputs_captured": 100,
+  "total_output_chars": 723029,
+  "mean_output_chars": 7230.3,
+  "outputs_over_15k_chars": 10,
+  "category_calls_and_output_chars": {
+    "orchestration_cli_or_log": {
+      "calls": 15,
+      "output_chars": 131637
+    },
+    "source_symbol_search": {
+      "calls": 37,
+      "output_chars": 345311
+    },
+    "git_history_diff": {
+      "calls": 39,
+      "output_chars": 325055
+    },
+    "file_read": {
+      "calls": 62,
+      "output_chars": 664560
+    },
+    "inline_python_or_runpy": {
+      "calls": 46,
+      "output_chars": 348228
+    },
+    "codex_usage_rollout": {
+      "calls": 3,
+      "output_chars": 44562
+    },
+    "support_request_files_or_cli": {
+      "calls": 8,
+      "output_chars": 63340
+    }
+  },
+  "categories_overlap_note": "A single exec call can contain several commands, so category counts are non-exclusive."
+}

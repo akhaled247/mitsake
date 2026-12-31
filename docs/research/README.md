@@ -1,57 +1,56 @@
-# Research memory overlay (autonomous Scrabble protocol)
+# Research memory and support overlay
 
-This directory is a thin, append-friendly index for the unified research protocol
-(`.opencode/skills/scrabble-autonomous-research/SKILL.md`) and persistent context/
-allowance policy (`.opencode/skills/continuous-context-management/SKILL.md`). It
-does **not** replace the existing canonical engine state or vault evidence.
+This directory indexes research memory and deterministic support. It does not
+replace engine state or vault evidence. Use the fresh-session bootstrap
+[`../../TASK.md`](../../TASK.md), root [`../../AGENTS.md`](../../AGENTS.md), and
+[`SUPPORT_MANIFEST.md`](SUPPORT_MANIFEST.md) first.
 
-## Canonical sources (read these first)
+## Canonical pointers
 
-- Live route and constraints: root `TASK.md`, `CONSTRAINTS.md`, `AGENTS.md`,
-  `docs/intent/scrabble-ai.md`, `docs/plan/mitsake-integration-efficiency-mission.md`.
-- Current route/state: `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`,
-  `docs/research/SESSION_CHECKPOINT.md` (live state/next action),
-  `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md`. Legacy
-  `CURRENT_STATE.md`/`NEXT_ACTIONS.md` are historical/skip unless tracing old work.
-- Hypotheses: `ai-vault-scrabble/AI_Vault/HYPOTHESES.md`, `HYPOTHESIS_BACKLOG.md`.
-- Experiments/evidence: `ai-vault-scrabble/AI_Vault/experiments/`,
-  `EXPERIMENT_REGISTRY.md`, `RESEARCH_LOG.md`, `DECISION_LOG.md`,
-  `CHAMPION_REGISTRY.md` (historical prose; machine identity is
-  `docs/research/foundation/PRODUCTION_IDENTITIES.json`),
-  `docs/plan/benchmark-seeds.md`. Overlay summaries under `docs/research/`
-  (`RESEARCH_STATE.md`, `RESULTS.md`, `NEGATIVE_RESULTS.md`) are derived/historical
-  snapshots, not current authority.
-- Context/hygiene/dispositions: `docs/research/context_hygiene/README.md` +
-  `CONTEXT_HYGIENE_REGISTER.json`; archives under `docs/archive/` are
-  historical data only.
-- Roadmap/lessons/literature: `RESEARCH_ROADMAP.md`, `ENGINEERING_LESSONS.md`,
-  `BUG_LEDGER.md`, `papers/`, `references/`, `RESEARCH_INDEX.md`.
+- **Operating mandate / boundaries:** `AGENTS.md`, `CONSTRAINTS.md`, owner
+  mission `docs/plan/mitsake-integration-efficiency-mission.md`.
+- **Current bootstrap/state:** `TASK.md`, `AGENT_CURRENT.md`,
+  `harness_support.py brief`; the older `SESSION_CHECKPOINT.md` and
+  `docs/archive/` are recoverable/historical state, not compulsory bootstrap.
+- **Stage methodology:** `METHODOLOGY.md` (exploration, mechanism development,
+  confirmation, promotion; stage-proportional evidence and anti-bypass).
+- **Support operations:** `SUPPORT_MANIFEST.md`, `docs/research/tools/`,
+  `docs/research/discovery/tools/`, `docs/research/reliability/`,
+  `docs/research/foundation/`, `docs/research/support/`.
+- **Evidence/identity/limits:** vault originals under
+  `ai-vault-scrabble/AI_Vault/experiments/`, `docs/research/EXPERIMENTS.jsonl`,
+  `docs/research/foundation/PRODUCTION_IDENTITIES.json`,
+  `docs/research/foundation/REMEDIATION_REGISTER.json`,
+  `ai-vault-scrabble/AI_Vault/KNOWN_LIMITATIONS.md`,
+  `docs/plan/benchmark-seeds.md`.
+- **Historical handoffs/directives:** `MAIN_SESSION_*`, `HANDOFF_TO_*`, and old
+  transition notes record past context only; they are not current instructions
+  and do not override `AGENTS.md`, `TASK.md`, or `CONSTRAINTS.md`.
+- **Skills:** active bodies under `.opencode/skills/`; provenance and activation
+  in `SKILLS_MANIFEST.md`. Load only on demand.
+- **Context hygiene:** `docs/research/context_hygiene/README.md` +
+  `CONTEXT_HYGIENE_REGISTER.json`; verified archives under `docs/archive/`.
 
-## Files here (only missing lightweight pieces; do not duplicate vault artifacts)
+## Optional memory files
 
-| File | Purpose |
+| File | Use |
 | --- | --- |
-| `RESEARCH_STATE.md` | Protocol status, objectives, baseline/best-result pointers, next actions |
-| `HYPOTHESES.md` | Pointer and prioritization rules for the canonical hypothesis backlog |
-| `EXPERIMENTS.jsonl` | Append-only structured per-experiment records (schema below) |
-| `RESULTS.md` | Pointer to validated results/uncertainty; append-only summary pointers |
-| `NEGATIVE_RESULTS.md` | Pointer/lesson index for failed or inconclusive mechanisms |
-| `RESEARCH_ROADMAP.md` | Strategic synthesis cadence and portfolio pointers |
-| `LITERATURE.md` | Verified external-source ledger pointers and template |
-| `SKILLS_MANIFEST.md` | Installed skills, provenance, audit, activation, rejections |
-| `OPENCODE_CONTEXT_MECHANISMS.md` | Verified OpenCode v2.6.7 context/compaction/cache/allowance mechanisms and limits |
-| `SESSION_CHECKPOINT.md` | Concise resumable checkpoint refreshed at phase boundaries/compaction/recovery |
-| `CONTEXT_STATE.md` / `CONTEXT_METRICS.jsonl` | Deterministic dashboard state and append-only metric snapshots |
-| `context_dashboard.py` | Stdlib/local-only monitor (reads OpenCode API + SQLite read-only; no LLM/network) |
-| `reliability/` | DeepSeek evidence register, Modulator compatibility report, tooling assessment, deterministic reliability gates/mutation probe/benchmark, templates, self-test evidence, failure records |
-| `persistence/` | Termination diagnosis, native/plugin persistence audit, OS persistence plan, deterministic supervisor, mock tests, execution state/metrics/controls |
+| `METHODOLOGY.md` | Stage contract and claim integrity |
+| `SUPPORT_MANIFEST.md` | Immediate support command manifest |
+| `EXPERIMENTS.jsonl` | Append-only structured experiment summary (derived apparatus, not raw proof) |
+| `HYPOTHESES.md` | Pointer to canonical hypothesis registers |
+| `RESULTS.md`, `NEGATIVE_RESULTS.md`, `RESEARCH_ROADMAP.md`, `RESEARCH_STATE.md` | Historical/derived overlays; verify against originals; never treat closures as unconditional bans |
+| `STAGE_AWARE_REFORM_REPORT.md`, `STAGE_AWARE_TRANSITION_2026-12-27.md` | Historical 2026-12-27 stage-aware reform; superseded by current autonomy-first bootstrap where they differ |
+| `SESSION_CHECKPOINT.md` | Older detailed checkpoint retained for recovery; not a default read |
+| `SKILLS_MANIFEST.md` | Skill provenance/consolidation notes |
+| `OPENCODE_CONTEXT_MECHANISMS.md` | Verified OpenCode context/compaction/cache behavior |
 
-## Experiment JSONL schema (minimum)
-
-Append one JSON object per line; never rewrite prior lines:
+## Append-only experiment summary schema (minimum)
 
 ```json
-{"id":"M####","date":"YYYY-MM-DD","hypothesis":"HY-### or text","mechanism":"change","code_revision":"git sha","config":"pinned config/hash","seeds":"fresh range or reserved block","command":"exact benchmark/test command","budget":"per-move and game-total compute","metrics":{"primary":"...","secondary":"..."},"uncertainty":"CI/bootstrap/SE","outcome":"accepted|rejected|inconclusive|no_claim","artifact":"path","next_action":"..."}
+{"experiment":"M####","date":"YYYY-MM-DD","hypothesis":"...","mechanism":"...","code_revision":"git sha","config":"pinned config/hash","seeds":"fresh range or local/no official seeds","command":"exact command","budget":"per-move/game-total","metrics":{"primary":"..."},"uncertainty":"CI/bootstrap/SE","outcome":"...","artifact":"path","next_action":"..."}
 ```
 
-Keep raw outputs and full logs on disk; store paths and concise summaries here.
+Raw outputs stay on disk; summaries point to original paths. Exploration and
+mechanism-development records may instead use the lightweight templates/CLI in
+`docs/research/reliability/`.

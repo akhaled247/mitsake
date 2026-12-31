@@ -1,0 +1,5405 @@
+{
+  "schema": "mitsake-tempo127-results/v1",
+  "experiment": "TEMPO-127",
+  "status": "failed",
+  "policy_evaluated": true,
+  "gates": {
+    "expired_reduction_ge_15pct": false,
+    "next2_not_lower_than_control": false,
+    "transfer_f_gt_1": true,
+    "spread_gt_static_control": false,
+    "spread_gt_native": true,
+    "paired_spread_ci_lower_gt_0": false,
+    "all_roots_complete": true
+  },
+  "holdout_roots": 60,
+  "root_seed_min": 1315891002,
+  "root_seed_max": 1315891125,
+  "transfer": {
+    "states": 120,
+    "games": 40,
+    "mse_mechanistic": 672.7972222222222,
+    "mse_static": 1391.3631872270514,
+    "mae_mechanistic": 19.712500000000002,
+    "mae_static": 30.544080687830686,
+    "transfer_f": 2.0680275442152314,
+    "gate_transfer_f_gt_1": true
+  },
+  "candidate_expired": 0.029166666666666667,
+  "control_expired": 0.025,
+  "native_expired": 0.027083333333333334,
+  "certain_expired": 0.029166666666666667,
+  "expired_reduction": -0.16666666666666663,
+  "candidate_next2": 69.71458333333334,
+  "control_next2": 70.71770833333333,
+  "native_next2": 66.95625,
+  "certain_next2": 69.71458333333334,
+  "candidate_matured": 68.35104166666666,
+  "control_matured": 69.584375,
+  "eval_spread_candidate": 5.242708333333334,
+  "eval_spread_control": 5.303125,
+  "eval_spread_certain": 5.242708333333334,
+  "eval_spread_native": 3.216666666666667,
+  "spread_candidate_minus_native": 2.0260416666666665,
+  "spread_candidate_minus_native_ci95": [
+    -1.0791666666666666,
+    5.177083333333333
+  ],
+  "spread_candidate_minus_control": -0.06041666666666667,
+  "eval_mp_candidate": 0.5078125,
+  "eval_mp_control": 0.5140625,
+  "eval_mp_certain": 0.5078125,
+  "eval_mp_native": 0.5067708333333333,
+  "bag_count_mean": 16.766666666666666,
+  "switches_vs_native": 34,
+  "switches_vs_control": 25,
+  "switches_vs_certain": 0,
+  "leave_bands": {
+    "low_lt0": {
+      "roots": 7,
+      "candidate_expired": 0.07142857142857142,
+      "control_expired": 0.017857142857142856,
+      "candidate_next2": 75.02678571428571,
+      "control_next2": 72.90178571428571,
+      "candidate_spread": 7.580357142857143,
+      "control_spread": 9.6875,
+      "native_spread": 5.241071428571429
+    },
+    "mid_0_15": {
+      "roots": 50,
+      "candidate_expired": 0.025,
+      "control_expired": 0.0275,
+      "candidate_next2": 67.56875,
+      "control_next2": 69.07,
+      "candidate_spread": 2.54375,
+      "control_spread": 2.32125,
+      "native_spread": -0.2775
+    },
+    "high_ge15": {
+      "roots": 3,
+      "candidate_expired": 0.0,
+      "control_expired": 0.0,
+      "candidate_next2": 93.08333333333333,
+      "control_next2": 93.08333333333333,
+      "candidate_spread": 44.770833333333336,
+      "control_spread": 44.770833333333336,
+      "native_spread": 56.729166666666664
+    }
+  },
+  "select_ms_mean": 2699.9798850311586,
+  "select_ms_max": 10457.190299872309,
+  "rows": [
+    {
+      "root_index": 0,
+      "game_seed": 1315891002,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 12,
+      "actor_margin": -81,
+      "initial_leave_value": 4.6,
+      "support_scores": [
+        20,
+        20,
+        15,
+        7,
+        16,
+        11
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_sizes": [
+        2,
+        3,
+        5,
+        5,
+        4,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 71.41666666666667,
+      "sel_mat_control": 68.83333333333333,
+      "sel_next2_candidate": 71.41666666666667,
+      "sel_next2_control": 68.83333333333333,
+      "cand": {
+        "spread": -102.75,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 50.4375,
+        "matured": 50.4375
+      },
+      "cert": {
+        "spread": -102.75,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 50.4375,
+        "matured": 50.4375
+      },
+      "ctrl": {
+        "spread": -67.3125,
+        "mp": 0.125,
+        "expired": 0.0,
+        "next2": 66.1875,
+        "matured": 66.1875
+      },
+      "nat": {
+        "spread": -102.75,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 50.4375,
+        "matured": 50.4375
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": -35.4375,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 2623.661699704826
+    },
+    {
+      "root_index": 1,
+      "game_seed": 1315891003,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 23,
+      "actor_margin": -60,
+      "initial_leave_value": 5.3,
+      "support_scores": [
+        27,
+        26,
+        26,
+        37,
+        34,
+        36
+      ],
+      "eligible": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        4,
+        4,
+        4,
+        2,
+        3,
+        1
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 5,
+      "sel_mat_candidate": 95.0,
+      "sel_mat_control": 95.0,
+      "sel_next2_candidate": 95.0,
+      "sel_next2_control": 95.0,
+      "cand": {
+        "spread": -35.6875,
+        "mp": 0.34375,
+        "expired": 0.0,
+        "next2": 77.4375,
+        "matured": 77.4375
+      },
+      "cert": {
+        "spread": -35.6875,
+        "mp": 0.34375,
+        "expired": 0.0,
+        "next2": 77.4375,
+        "matured": 77.4375
+      },
+      "ctrl": {
+        "spread": -35.6875,
+        "mp": 0.34375,
+        "expired": 0.0,
+        "next2": 77.4375,
+        "matured": 77.4375
+      },
+      "nat": {
+        "spread": -37.6875,
+        "mp": 0.125,
+        "expired": 0.0,
+        "next2": 78.3125,
+        "matured": 78.3125
+      },
+      "spread_candidate_minus_native": 2.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 4131.68379990384
+    },
+    {
+      "root_index": 2,
+      "game_seed": 1315891004,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 10,
+      "actor_margin": -160,
+      "initial_leave_value": 0.6999999999999997,
+      "support_scores": [
+        26,
+        22,
+        27,
+        24,
+        27,
+        19
+      ],
+      "eligible": [
+        0,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        3,
+        5,
+        2,
+        4,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 50.75,
+      "sel_mat_control": 50.75,
+      "sel_next2_candidate": 59.083333333333336,
+      "sel_next2_control": 59.083333333333336,
+      "cand": {
+        "spread": -149.5625,
+        "mp": 0.0,
+        "expired": 0.125,
+        "next2": 60.625,
+        "matured": 55.25
+      },
+      "cert": {
+        "spread": -149.5625,
+        "mp": 0.0,
+        "expired": 0.125,
+        "next2": 60.625,
+        "matured": 55.25
+      },
+      "ctrl": {
+        "spread": -149.5625,
+        "mp": 0.0,
+        "expired": 0.125,
+        "next2": 60.625,
+        "matured": 55.25
+      },
+      "nat": {
+        "spread": -149.5625,
+        "mp": 0.0,
+        "expired": 0.125,
+        "next2": 60.625,
+        "matured": 55.25
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 909.7267999313772
+    },
+    {
+      "root_index": 3,
+      "game_seed": 1315891005,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 14,
+      "actor_margin": 170,
+      "initial_leave_value": 2.6999999999999997,
+      "support_scores": [
+        18,
+        22,
+        20,
+        25,
+        15,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "kept_sizes": [
+        5,
+        4,
+        5,
+        2,
+        5,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 74.16666666666667,
+      "sel_mat_control": 50.5,
+      "sel_next2_candidate": 74.16666666666667,
+      "sel_next2_control": 50.5,
+      "cand": {
+        "spread": 200.9375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 78.875,
+        "matured": 78.875
+      },
+      "cert": {
+        "spread": 200.9375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 78.875,
+        "matured": 78.875
+      },
+      "ctrl": {
+        "spread": 184.75,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 78.9375,
+        "matured": 78.9375
+      },
+      "nat": {
+        "spread": 184.75,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 78.9375,
+        "matured": 78.9375
+      },
+      "spread_candidate_minus_native": 16.1875,
+      "spread_candidate_minus_control": 16.1875,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 2031.2519003637135
+    },
+    {
+      "root_index": 4,
+      "game_seed": 1315891007,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 15,
+      "actor_margin": 50,
+      "initial_leave_value": -4.2,
+      "support_scores": [
+        11,
+        12,
+        16,
+        15,
+        15,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        6,
+        5,
+        4,
+        4,
+        4,
+        2
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_mat_candidate": 92.25,
+      "sel_mat_control": 92.25,
+      "sel_next2_candidate": 92.25,
+      "sel_next2_control": 92.25,
+      "cand": {
+        "spread": 87.75,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 83.6875,
+        "matured": 83.6875
+      },
+      "cert": {
+        "spread": 87.75,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 83.6875,
+        "matured": 83.6875
+      },
+      "ctrl": {
+        "spread": 87.75,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 83.6875,
+        "matured": 83.6875
+      },
+      "nat": {
+        "spread": 45.5625,
+        "mp": 0.8125,
+        "expired": 0.0625,
+        "next2": 67.875,
+        "matured": 63.0
+      },
+      "spread_candidate_minus_native": 42.1875,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2610.770800150931
+    },
+    {
+      "root_index": 5,
+      "game_seed": 1315891009,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 18,
+      "actor_margin": 69,
+      "initial_leave_value": 3.5,
+      "support_scores": [
+        24,
+        23,
+        18,
+        26,
+        18,
+        14
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_sizes": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_mat_candidate": 68.16666666666667,
+      "sel_mat_control": 68.16666666666667,
+      "sel_next2_candidate": 68.16666666666667,
+      "sel_next2_control": 68.16666666666667,
+      "cand": {
+        "spread": 81.5625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 66.875,
+        "matured": 66.875
+      },
+      "cert": {
+        "spread": 81.5625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 66.875,
+        "matured": 66.875
+      },
+      "ctrl": {
+        "spread": 81.5625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 66.875,
+        "matured": 66.875
+      },
+      "nat": {
+        "spread": 61.9375,
+        "mp": 0.875,
+        "expired": 0.0,
+        "next2": 70.0,
+        "matured": 70.0
+      },
+      "spread_candidate_minus_native": 19.625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1750.0169002451003
+    },
+    {
+      "root_index": 6,
+      "game_seed": 1315891010,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 9,
+      "actor_margin": 129,
+      "initial_leave_value": 3.4999999999999996,
+      "support_scores": [
+        24,
+        28,
+        22,
+        24,
+        22,
+        14
+      ],
+      "eligible": [
+        0,
+        1,
+        3
+      ],
+      "kept_sizes": [
+        2,
+        1,
+        2,
+        4,
+        1,
+        4
+      ],
+      "candidate_index": 3,
+      "certain_index": 3,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 61.083333333333336,
+      "sel_mat_control": 46.083333333333336,
+      "sel_next2_candidate": 61.083333333333336,
+      "sel_next2_control": 53.916666666666664,
+      "cand": {
+        "spread": 153.6875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 64.625,
+        "matured": 64.625
+      },
+      "cert": {
+        "spread": 153.6875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 64.625,
+        "matured": 64.625
+      },
+      "ctrl": {
+        "spread": 136.5625,
+        "mp": 1.0,
+        "expired": 0.125,
+        "next2": 49.4375,
+        "matured": 43.6875
+      },
+      "nat": {
+        "spread": 136.5625,
+        "mp": 1.0,
+        "expired": 0.125,
+        "next2": 49.4375,
+        "matured": 43.6875
+      },
+      "spread_candidate_minus_native": 17.125,
+      "spread_candidate_minus_control": 17.125,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1370.3882000409067
+    },
+    {
+      "root_index": 7,
+      "game_seed": 1315891014,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 9,
+      "actor_margin": -122,
+      "initial_leave_value": 5.0,
+      "support_scores": [
+        21,
+        24,
+        22,
+        16,
+        15,
+        18
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_sizes": [
+        4,
+        2,
+        4,
+        4,
+        4,
+        3
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_mat_candidate": 45.75,
+      "sel_mat_control": 37.083333333333336,
+      "sel_next2_candidate": 48.75,
+      "sel_next2_control": 42.416666666666664,
+      "cand": {
+        "spread": -122.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 42.4375,
+        "matured": 42.4375
+      },
+      "cert": {
+        "spread": -122.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 42.4375,
+        "matured": 42.4375
+      },
+      "ctrl": {
+        "spread": -119.5625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 48.0,
+        "matured": 48.0
+      },
+      "nat": {
+        "spread": -122.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 42.4375,
+        "matured": 42.4375
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": -3.0625,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1533.375599887222
+    },
+    {
+      "root_index": 8,
+      "game_seed": 1315891015,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 15,
+      "actor_margin": -30,
+      "initial_leave_value": 19.200000000000003,
+      "support_scores": [
+        12,
+        14,
+        13,
+        12,
+        8,
+        11
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kept_sizes": [
+        4,
+        2,
+        5,
+        2,
+        4,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 107.33333333333333,
+      "sel_mat_control": 107.33333333333333,
+      "sel_next2_candidate": 119.75,
+      "sel_next2_control": 119.75,
+      "cand": {
+        "spread": -40.75,
+        "mp": 0.15625,
+        "expired": 0.0,
+        "next2": 77.9375,
+        "matured": 77.9375
+      },
+      "cert": {
+        "spread": -40.75,
+        "mp": 0.15625,
+        "expired": 0.0,
+        "next2": 77.9375,
+        "matured": 77.9375
+      },
+      "ctrl": {
+        "spread": -40.75,
+        "mp": 0.15625,
+        "expired": 0.0,
+        "next2": 77.9375,
+        "matured": 77.9375
+      },
+      "nat": {
+        "spread": -13.5,
+        "mp": 0.25,
+        "expired": 0.125,
+        "next2": 100.5,
+        "matured": 90.25
+      },
+      "spread_candidate_minus_native": -27.25,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 4753.5963002592325
+    },
+    {
+      "root_index": 9,
+      "game_seed": 1315891016,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 19,
+      "actor_margin": 0,
+      "initial_leave_value": 3.3,
+      "support_scores": [
+        29,
+        36,
+        31,
+        28,
+        31,
+        27
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        3,
+        5,
+        2,
+        2,
+        2,
+        3
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_mat_candidate": 87.33333333333333,
+      "sel_mat_control": 87.33333333333333,
+      "sel_next2_candidate": 87.33333333333333,
+      "sel_next2_control": 87.33333333333333,
+      "cand": {
+        "spread": 13.375,
+        "mp": 0.6875,
+        "expired": 0.0,
+        "next2": 77.9375,
+        "matured": 77.9375
+      },
+      "cert": {
+        "spread": 13.375,
+        "mp": 0.6875,
+        "expired": 0.0,
+        "next2": 77.9375,
+        "matured": 77.9375
+      },
+      "ctrl": {
+        "spread": 13.375,
+        "mp": 0.6875,
+        "expired": 0.0,
+        "next2": 77.9375,
+        "matured": 77.9375
+      },
+      "nat": {
+        "spread": 3.8125,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 65.8125,
+        "matured": 65.8125
+      },
+      "spread_candidate_minus_native": 9.5625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 4060.8374001458287
+    },
+    {
+      "root_index": 10,
+      "game_seed": 1315891021,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 19,
+      "actor_margin": -39,
+      "initial_leave_value": 1.9000000000000001,
+      "support_scores": [
+        24,
+        15,
+        22,
+        18,
+        24,
+        21
+      ],
+      "eligible": [
+        0,
+        4
+      ],
+      "kept_sizes": [
+        4,
+        5,
+        4,
+        4,
+        2,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 71.33333333333333,
+      "sel_mat_control": 71.33333333333333,
+      "sel_next2_candidate": 71.33333333333333,
+      "sel_next2_control": 71.33333333333333,
+      "cand": {
+        "spread": -22.0,
+        "mp": 0.25,
+        "expired": 0.0,
+        "next2": 86.9375,
+        "matured": 86.9375
+      },
+      "cert": {
+        "spread": -22.0,
+        "mp": 0.25,
+        "expired": 0.0,
+        "next2": 86.9375,
+        "matured": 86.9375
+      },
+      "ctrl": {
+        "spread": -22.0,
+        "mp": 0.25,
+        "expired": 0.0,
+        "next2": 86.9375,
+        "matured": 86.9375
+      },
+      "nat": {
+        "spread": -22.0,
+        "mp": 0.25,
+        "expired": 0.0,
+        "next2": 86.9375,
+        "matured": 86.9375
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1722.36829996109
+    },
+    {
+      "root_index": 11,
+      "game_seed": 1315891023,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 23,
+      "actor_margin": -20,
+      "initial_leave_value": 2.8999999999999995,
+      "support_scores": [
+        24,
+        27,
+        27,
+        33,
+        27,
+        27
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 5,
+      "sel_mat_candidate": 74.33333333333333,
+      "sel_mat_control": 72.0,
+      "sel_next2_candidate": 74.33333333333333,
+      "sel_next2_control": 72.0,
+      "cand": {
+        "spread": -21.6875,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 65.6875,
+        "matured": 65.6875
+      },
+      "cert": {
+        "spread": -21.6875,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 65.6875,
+        "matured": 65.6875
+      },
+      "ctrl": {
+        "spread": -8.9375,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 80.8125,
+        "matured": 80.8125
+      },
+      "nat": {
+        "spread": -19.3125,
+        "mp": 0.25,
+        "expired": 0.0,
+        "next2": 63.4375,
+        "matured": 63.4375
+      },
+      "spread_candidate_minus_native": -2.375,
+      "spread_candidate_minus_control": -12.75,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3265.0457001291215
+    },
+    {
+      "root_index": 12,
+      "game_seed": 1315891024,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 23,
+      "actor_margin": -109,
+      "initial_leave_value": 2.6999999999999993,
+      "support_scores": [
+        33,
+        32,
+        34,
+        28,
+        22,
+        21
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_sizes": [
+        2,
+        1,
+        3,
+        3,
+        4,
+        4
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 80.0,
+      "sel_mat_control": 64.08333333333333,
+      "sel_next2_candidate": 80.0,
+      "sel_next2_control": 64.08333333333333,
+      "cand": {
+        "spread": -91.625,
+        "mp": 0.03125,
+        "expired": 0.0,
+        "next2": 68.125,
+        "matured": 68.125
+      },
+      "cert": {
+        "spread": -91.625,
+        "mp": 0.03125,
+        "expired": 0.0,
+        "next2": 68.125,
+        "matured": 68.125
+      },
+      "ctrl": {
+        "spread": -112.0,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 75.25,
+        "matured": 75.25
+      },
+      "nat": {
+        "spread": -112.0,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 75.25,
+        "matured": 75.25
+      },
+      "spread_candidate_minus_native": 20.375,
+      "spread_candidate_minus_control": 20.375,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 2788.3915998972952
+    },
+    {
+      "root_index": 13,
+      "game_seed": 1315891026,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 8,
+      "actor_margin": -44,
+      "initial_leave_value": 3.2,
+      "support_scores": [
+        30,
+        23,
+        30,
+        39,
+        25,
+        26
+      ],
+      "eligible": [
+        0,
+        2,
+        3
+      ],
+      "kept_sizes": [
+        4,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 41.333333333333336,
+      "sel_mat_control": 41.333333333333336,
+      "sel_next2_candidate": 51.0,
+      "sel_next2_control": 51.0,
+      "cand": {
+        "spread": -24.0625,
+        "mp": 0.375,
+        "expired": 0.1875,
+        "next2": 52.0,
+        "matured": 43.5625
+      },
+      "cert": {
+        "spread": -24.0625,
+        "mp": 0.375,
+        "expired": 0.1875,
+        "next2": 52.0,
+        "matured": 43.5625
+      },
+      "ctrl": {
+        "spread": -24.0625,
+        "mp": 0.375,
+        "expired": 0.1875,
+        "next2": 52.0,
+        "matured": 43.5625
+      },
+      "nat": {
+        "spread": -24.0625,
+        "mp": 0.375,
+        "expired": 0.1875,
+        "next2": 52.0,
+        "matured": 43.5625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2099.6578000485897
+    },
+    {
+      "root_index": 14,
+      "game_seed": 1315891028,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 19,
+      "actor_margin": 71,
+      "initial_leave_value": 5.1000000000000005,
+      "support_scores": [
+        34,
+        36,
+        22,
+        22,
+        16,
+        36
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_sizes": [
+        5,
+        2,
+        3,
+        5,
+        5,
+        2
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 92.66666666666667,
+      "sel_mat_control": 71.83333333333333,
+      "sel_next2_candidate": 92.66666666666667,
+      "sel_next2_control": 71.83333333333333,
+      "cand": {
+        "spread": 112.0625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 91.3125,
+        "matured": 91.3125
+      },
+      "cert": {
+        "spread": 112.0625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 91.3125,
+        "matured": 91.3125
+      },
+      "ctrl": {
+        "spread": 119.8125,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 85.625,
+        "matured": 85.625
+      },
+      "nat": {
+        "spread": 119.8125,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 85.625,
+        "matured": 85.625
+      },
+      "spread_candidate_minus_native": -7.75,
+      "spread_candidate_minus_control": -7.75,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1622.5528996437788
+    },
+    {
+      "root_index": 15,
+      "game_seed": 1315891029,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 19,
+      "actor_margin": -113,
+      "initial_leave_value": 4.8999999999999995,
+      "support_scores": [
+        21,
+        19,
+        21,
+        20,
+        23,
+        19
+      ],
+      "eligible": [
+        0,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        3,
+        4,
+        3,
+        4,
+        2,
+        4
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 64.91666666666667,
+      "sel_mat_control": 62.0,
+      "sel_next2_candidate": 64.91666666666667,
+      "sel_next2_control": 62.0,
+      "cand": {
+        "spread": -120.0,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 59.0,
+        "matured": 59.0
+      },
+      "cert": {
+        "spread": -120.0,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 59.0,
+        "matured": 59.0
+      },
+      "ctrl": {
+        "spread": -122.0,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 53.75,
+        "matured": 53.75
+      },
+      "nat": {
+        "spread": -122.0,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 53.75,
+        "matured": 53.75
+      },
+      "spread_candidate_minus_native": 2.0,
+      "spread_candidate_minus_control": 2.0,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1929.5324999839067
+    },
+    {
+      "root_index": 16,
+      "game_seed": 1315891032,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 15,
+      "actor_margin": -41,
+      "initial_leave_value": 3.3999999999999995,
+      "support_scores": [
+        15,
+        17,
+        17,
+        22,
+        22,
+        23
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        5,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 81.41666666666667,
+      "sel_mat_control": 61.0,
+      "sel_next2_candidate": 81.41666666666667,
+      "sel_next2_control": 61.0,
+      "cand": {
+        "spread": -16.5,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 76.625,
+        "matured": 76.625
+      },
+      "cert": {
+        "spread": -16.5,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 76.625,
+        "matured": 76.625
+      },
+      "ctrl": {
+        "spread": -2.0,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 96.375,
+        "matured": 96.375
+      },
+      "nat": {
+        "spread": -16.5,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 76.625,
+        "matured": 76.625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": -14.5,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1961.2063998356462
+    },
+    {
+      "root_index": 17,
+      "game_seed": 1315891033,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 23,
+      "actor_margin": -85,
+      "initial_leave_value": 5.5,
+      "support_scores": [
+        30,
+        30,
+        25,
+        31,
+        24,
+        24
+      ],
+      "eligible": [
+        0,
+        1,
+        3
+      ],
+      "kept_sizes": [
+        3,
+        3,
+        4,
+        2,
+        3,
+        3
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 93.83333333333333,
+      "sel_mat_control": 93.83333333333333,
+      "sel_next2_candidate": 93.83333333333333,
+      "sel_next2_control": 93.83333333333333,
+      "cand": {
+        "spread": -62.6875,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 96.1875,
+        "matured": 96.1875
+      },
+      "cert": {
+        "spread": -62.6875,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 96.1875,
+        "matured": 96.1875
+      },
+      "ctrl": {
+        "spread": -62.6875,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 96.1875,
+        "matured": 96.1875
+      },
+      "nat": {
+        "spread": -62.6875,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 96.1875,
+        "matured": 96.1875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 3480.7183002121747
+    },
+    {
+      "root_index": 18,
+      "game_seed": 1315891034,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 21,
+      "actor_margin": -102,
+      "initial_leave_value": 5.5,
+      "support_scores": [
+        27,
+        30,
+        14,
+        27,
+        27,
+        27
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        3,
+        2,
+        4,
+        3,
+        3,
+        3
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_mat_candidate": 83.91666666666667,
+      "sel_mat_control": 83.91666666666667,
+      "sel_next2_candidate": 83.91666666666667,
+      "sel_next2_control": 83.91666666666667,
+      "cand": {
+        "spread": -41.9375,
+        "mp": 0.125,
+        "expired": 0.0,
+        "next2": 109.0625,
+        "matured": 109.0625
+      },
+      "cert": {
+        "spread": -41.9375,
+        "mp": 0.125,
+        "expired": 0.0,
+        "next2": 109.0625,
+        "matured": 109.0625
+      },
+      "ctrl": {
+        "spread": -41.9375,
+        "mp": 0.125,
+        "expired": 0.0,
+        "next2": 109.0625,
+        "matured": 109.0625
+      },
+      "nat": {
+        "spread": -40.375,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 88.625,
+        "matured": 88.625
+      },
+      "spread_candidate_minus_native": -1.5625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 9658.880000002682
+    },
+    {
+      "root_index": 19,
+      "game_seed": 1315891037,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 19,
+      "actor_margin": 94,
+      "initial_leave_value": 3.2,
+      "support_scores": [
+        21,
+        27,
+        19,
+        16,
+        16,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_sizes": [
+        3,
+        1,
+        5,
+        3,
+        3,
+        3
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 5,
+      "sel_mat_candidate": 102.33333333333333,
+      "sel_mat_control": 89.41666666666667,
+      "sel_next2_candidate": 102.33333333333333,
+      "sel_next2_control": 89.41666666666667,
+      "cand": {
+        "spread": 77.0625,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 79.125,
+        "matured": 79.125
+      },
+      "cert": {
+        "spread": 77.0625,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 79.125,
+        "matured": 79.125
+      },
+      "ctrl": {
+        "spread": 82.5625,
+        "mp": 0.875,
+        "expired": 0.0,
+        "next2": 88.625,
+        "matured": 88.625
+      },
+      "nat": {
+        "spread": 80.9375,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 83.375,
+        "matured": 83.375
+      },
+      "spread_candidate_minus_native": -3.875,
+      "spread_candidate_minus_control": -5.5,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 10457.190299872309
+    },
+    {
+      "root_index": 20,
+      "game_seed": 1315891042,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 20,
+      "actor_margin": 69,
+      "initial_leave_value": 1.0,
+      "support_scores": [
+        31,
+        37,
+        31,
+        30,
+        31,
+        30
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        5,
+        2,
+        4,
+        3,
+        3,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 88.08333333333333,
+      "sel_mat_control": 88.08333333333333,
+      "sel_next2_candidate": 88.08333333333333,
+      "sel_next2_control": 88.08333333333333,
+      "cand": {
+        "spread": 88.25,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 89.75,
+        "matured": 89.75
+      },
+      "cert": {
+        "spread": 88.25,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 89.75,
+        "matured": 89.75
+      },
+      "ctrl": {
+        "spread": 88.25,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 89.75,
+        "matured": 89.75
+      },
+      "nat": {
+        "spread": 88.25,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 89.75,
+        "matured": 89.75
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1778.4547000192106
+    },
+    {
+      "root_index": 21,
+      "game_seed": 1315891044,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 15,
+      "actor_margin": -102,
+      "initial_leave_value": 4.9,
+      "support_scores": [
+        19,
+        26,
+        19,
+        21,
+        14,
+        14
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kept_sizes": [
+        4,
+        1,
+        4,
+        5,
+        4,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 65.83333333333333,
+      "sel_mat_control": 53.833333333333336,
+      "sel_next2_candidate": 65.83333333333333,
+      "sel_next2_control": 53.833333333333336,
+      "cand": {
+        "spread": -85.5,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 66.0625,
+        "matured": 66.0625
+      },
+      "cert": {
+        "spread": -85.5,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 66.0625,
+        "matured": 66.0625
+      },
+      "ctrl": {
+        "spread": -93.9375,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 71.25,
+        "matured": 71.25
+      },
+      "nat": {
+        "spread": -93.9375,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 71.25,
+        "matured": 71.25
+      },
+      "spread_candidate_minus_native": 8.4375,
+      "spread_candidate_minus_control": 8.4375,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3474.322599824518
+    },
+    {
+      "root_index": 22,
+      "game_seed": 1315891048,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 17,
+      "actor_margin": 27,
+      "initial_leave_value": 1.4,
+      "support_scores": [
+        36,
+        31,
+        22,
+        36,
+        25,
+        26
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_sizes": [
+        3,
+        3,
+        6,
+        2,
+        3,
+        5
+      ],
+      "candidate_index": 3,
+      "certain_index": 3,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 61.166666666666664,
+      "sel_mat_control": 54.166666666666664,
+      "sel_next2_candidate": 61.166666666666664,
+      "sel_next2_control": 54.166666666666664,
+      "cand": {
+        "spread": 48.5,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 55.6875,
+        "matured": 55.6875
+      },
+      "cert": {
+        "spread": 48.5,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 55.6875,
+        "matured": 55.6875
+      },
+      "ctrl": {
+        "spread": 50.875,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 63.1875,
+        "matured": 63.1875
+      },
+      "nat": {
+        "spread": 50.875,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 63.1875,
+        "matured": 63.1875
+      },
+      "spread_candidate_minus_native": -2.375,
+      "spread_candidate_minus_control": -2.375,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1518.4637000784278
+    },
+    {
+      "root_index": 23,
+      "game_seed": 1315891049,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 19,
+      "actor_margin": 14,
+      "initial_leave_value": 0.8999999999999999,
+      "support_scores": [
+        16,
+        28,
+        22,
+        14,
+        23,
+        26
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        4,
+        2,
+        3,
+        5,
+        3,
+        3
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 91.91666666666667,
+      "sel_mat_control": 91.91666666666667,
+      "sel_next2_candidate": 91.91666666666667,
+      "sel_next2_control": 91.91666666666667,
+      "cand": {
+        "spread": 21.875,
+        "mp": 0.5625,
+        "expired": 0.0,
+        "next2": 78.875,
+        "matured": 78.875
+      },
+      "cert": {
+        "spread": 21.875,
+        "mp": 0.5625,
+        "expired": 0.0,
+        "next2": 78.875,
+        "matured": 78.875
+      },
+      "ctrl": {
+        "spread": 21.875,
+        "mp": 0.5625,
+        "expired": 0.0,
+        "next2": 78.875,
+        "matured": 78.875
+      },
+      "nat": {
+        "spread": 11.3125,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 69.9375,
+        "matured": 69.9375
+      },
+      "spread_candidate_minus_native": 10.5625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 4357.069000136107
+    },
+    {
+      "root_index": 24,
+      "game_seed": 1315891050,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 12,
+      "actor_margin": -123,
+      "initial_leave_value": -5.0,
+      "support_scores": [
+        22,
+        36,
+        28,
+        20,
+        29,
+        30
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        6,
+        3,
+        3,
+        4,
+        2,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 76.08333333333333,
+      "sel_mat_control": 76.08333333333333,
+      "sel_next2_candidate": 76.08333333333333,
+      "sel_next2_control": 76.08333333333333,
+      "cand": {
+        "spread": -108.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 77.125,
+        "matured": 77.125
+      },
+      "cert": {
+        "spread": -108.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 77.125,
+        "matured": 77.125
+      },
+      "ctrl": {
+        "spread": -108.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 77.125,
+        "matured": 77.125
+      },
+      "nat": {
+        "spread": -108.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 77.125,
+        "matured": 77.125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1405.8817997574806
+    },
+    {
+      "root_index": 25,
+      "game_seed": 1315891051,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 15,
+      "actor_margin": 1,
+      "initial_leave_value": 3.8,
+      "support_scores": [
+        28,
+        21,
+        29,
+        15,
+        10,
+        10
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_sizes": [
+        2,
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 80.5,
+      "sel_mat_control": 80.5,
+      "sel_next2_candidate": 80.5,
+      "sel_next2_control": 80.5,
+      "cand": {
+        "spread": -9.75,
+        "mp": 0.4375,
+        "expired": 0.0625,
+        "next2": 68.125,
+        "matured": 65.8125
+      },
+      "cert": {
+        "spread": -9.75,
+        "mp": 0.4375,
+        "expired": 0.0625,
+        "next2": 68.125,
+        "matured": 65.8125
+      },
+      "ctrl": {
+        "spread": -9.75,
+        "mp": 0.4375,
+        "expired": 0.0625,
+        "next2": 68.125,
+        "matured": 65.8125
+      },
+      "nat": {
+        "spread": -9.75,
+        "mp": 0.4375,
+        "expired": 0.0625,
+        "next2": 68.125,
+        "matured": 65.8125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 882.9090003855526
+    },
+    {
+      "root_index": 26,
+      "game_seed": 1315891053,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 11,
+      "actor_margin": -7,
+      "initial_leave_value": 4.6,
+      "support_scores": [
+        28,
+        28,
+        23,
+        23,
+        26,
+        26
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_sizes": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 37.583333333333336,
+      "sel_mat_control": 30.583333333333332,
+      "sel_next2_candidate": 37.583333333333336,
+      "sel_next2_control": 33.916666666666664,
+      "cand": {
+        "spread": 4.1875,
+        "mp": 0.65625,
+        "expired": 0.0,
+        "next2": 37.375,
+        "matured": 37.375
+      },
+      "cert": {
+        "spread": 4.1875,
+        "mp": 0.65625,
+        "expired": 0.0,
+        "next2": 37.375,
+        "matured": 37.375
+      },
+      "ctrl": {
+        "spread": 20.875,
+        "mp": 0.875,
+        "expired": 0.0,
+        "next2": 39.6875,
+        "matured": 39.6875
+      },
+      "nat": {
+        "spread": 4.1875,
+        "mp": 0.65625,
+        "expired": 0.0,
+        "next2": 37.375,
+        "matured": 37.375
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": -16.6875,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1366.3656995631754
+    },
+    {
+      "root_index": 27,
+      "game_seed": 1315891055,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 25,
+      "actor_margin": 50,
+      "initial_leave_value": -2.9000000000000004,
+      "support_scores": [
+        31,
+        37,
+        11,
+        11,
+        11,
+        12
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_sizes": [
+        6,
+        2,
+        6,
+        6,
+        6,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 107.91666666666667,
+      "sel_mat_control": 107.91666666666667,
+      "sel_next2_candidate": 107.91666666666667,
+      "sel_next2_control": 107.91666666666667,
+      "cand": {
+        "spread": 66.125,
+        "mp": 0.8125,
+        "expired": 0.0,
+        "next2": 94.1875,
+        "matured": 94.1875
+      },
+      "cert": {
+        "spread": 66.125,
+        "mp": 0.8125,
+        "expired": 0.0,
+        "next2": 94.1875,
+        "matured": 94.1875
+      },
+      "ctrl": {
+        "spread": 66.125,
+        "mp": 0.8125,
+        "expired": 0.0,
+        "next2": 94.1875,
+        "matured": 94.1875
+      },
+      "nat": {
+        "spread": 66.125,
+        "mp": 0.8125,
+        "expired": 0.0,
+        "next2": 94.1875,
+        "matured": 94.1875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2349.32279959321
+    },
+    {
+      "root_index": 28,
+      "game_seed": 1315891057,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 22,
+      "actor_margin": -45,
+      "initial_leave_value": -2.4,
+      "support_scores": [
+        26,
+        20,
+        32,
+        24,
+        15,
+        15
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_sizes": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        2
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 72.58333333333333,
+      "sel_mat_control": 72.58333333333333,
+      "sel_next2_candidate": 72.58333333333333,
+      "sel_next2_control": 72.58333333333333,
+      "cand": {
+        "spread": -69.6875,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 64.125,
+        "matured": 64.125
+      },
+      "cert": {
+        "spread": -69.6875,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 64.125,
+        "matured": 64.125
+      },
+      "ctrl": {
+        "spread": -69.6875,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 64.125,
+        "matured": 64.125
+      },
+      "nat": {
+        "spread": -69.6875,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 64.125,
+        "matured": 64.125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2090.3960997238755
+    },
+    {
+      "root_index": 29,
+      "game_seed": 1315891059,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 17,
+      "actor_margin": 25,
+      "initial_leave_value": 1.8999999999999995,
+      "support_scores": [
+        27,
+        27,
+        22,
+        33,
+        25,
+        23
+      ],
+      "eligible": [
+        0,
+        1,
+        3
+      ],
+      "kept_sizes": [
+        4,
+        5,
+        5,
+        2,
+        1,
+        1
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_mat_candidate": 88.08333333333333,
+      "sel_mat_control": 88.08333333333333,
+      "sel_next2_candidate": 88.08333333333333,
+      "sel_next2_control": 88.08333333333333,
+      "cand": {
+        "spread": 23.0,
+        "mp": 0.625,
+        "expired": 0.0,
+        "next2": 74.125,
+        "matured": 74.125
+      },
+      "cert": {
+        "spread": 23.0,
+        "mp": 0.625,
+        "expired": 0.0,
+        "next2": 74.125,
+        "matured": 74.125
+      },
+      "ctrl": {
+        "spread": 23.0,
+        "mp": 0.625,
+        "expired": 0.0,
+        "next2": 74.125,
+        "matured": 74.125
+      },
+      "nat": {
+        "spread": 41.875,
+        "mp": 0.8125,
+        "expired": 0.0625,
+        "next2": 69.0,
+        "matured": 67.375
+      },
+      "spread_candidate_minus_native": -18.875,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2730.471500195563
+    },
+    {
+      "root_index": 30,
+      "game_seed": 1315891060,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 8,
+      "actor_margin": 3,
+      "initial_leave_value": 6.5,
+      "support_scores": [
+        30,
+        33,
+        38,
+        39,
+        39,
+        35
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        4,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 37.083333333333336,
+      "sel_mat_control": 37.083333333333336,
+      "sel_next2_candidate": 53.833333333333336,
+      "sel_next2_control": 53.833333333333336,
+      "cand": {
+        "spread": 33.4375,
+        "mp": 0.75,
+        "expired": 0.4375,
+        "next2": 46.9375,
+        "matured": 24.8125
+      },
+      "cert": {
+        "spread": 33.4375,
+        "mp": 0.75,
+        "expired": 0.4375,
+        "next2": 46.9375,
+        "matured": 24.8125
+      },
+      "ctrl": {
+        "spread": 33.4375,
+        "mp": 0.75,
+        "expired": 0.4375,
+        "next2": 46.9375,
+        "matured": 24.8125
+      },
+      "nat": {
+        "spread": 33.4375,
+        "mp": 0.75,
+        "expired": 0.4375,
+        "next2": 46.9375,
+        "matured": 24.8125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1229.58799963817
+    },
+    {
+      "root_index": 31,
+      "game_seed": 1315891061,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 20,
+      "actor_margin": -60,
+      "initial_leave_value": 1.0,
+      "support_scores": [
+        32,
+        32,
+        32,
+        26,
+        32,
+        24
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        2,
+        2,
+        3,
+        2,
+        3,
+        4
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 77.58333333333333,
+      "sel_mat_control": 72.08333333333333,
+      "sel_next2_candidate": 77.58333333333333,
+      "sel_next2_control": 72.08333333333333,
+      "cand": {
+        "spread": -90.5625,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 69.5625,
+        "matured": 69.5625
+      },
+      "cert": {
+        "spread": -90.5625,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 69.5625,
+        "matured": 69.5625
+      },
+      "ctrl": {
+        "spread": -58.625,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 74.875,
+        "matured": 74.875
+      },
+      "nat": {
+        "spread": -58.625,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 74.875,
+        "matured": 74.875
+      },
+      "spread_candidate_minus_native": -31.9375,
+      "spread_candidate_minus_control": -31.9375,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 4233.648699708283
+    },
+    {
+      "root_index": 32,
+      "game_seed": 1315891067,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 11,
+      "actor_margin": 5,
+      "initial_leave_value": 2.5,
+      "support_scores": [
+        31,
+        25,
+        31,
+        26,
+        31,
+        25
+      ],
+      "eligible": [
+        0,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        3,
+        4,
+        2,
+        3,
+        3,
+        4
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_mat_candidate": 56.166666666666664,
+      "sel_mat_control": 53.5,
+      "sel_next2_candidate": 56.166666666666664,
+      "sel_next2_control": 53.5,
+      "cand": {
+        "spread": 26.1875,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 53.125,
+        "matured": 53.125
+      },
+      "cert": {
+        "spread": 26.1875,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 53.125,
+        "matured": 53.125
+      },
+      "ctrl": {
+        "spread": 18.3125,
+        "mp": 0.6875,
+        "expired": 0.0,
+        "next2": 50.75,
+        "matured": 50.75
+      },
+      "nat": {
+        "spread": 26.1875,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 53.125,
+        "matured": 53.125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 7.875,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1307.379700243473
+    },
+    {
+      "root_index": 33,
+      "game_seed": 1315891071,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 13,
+      "actor_margin": 112,
+      "initial_leave_value": 1.7999999999999998,
+      "support_scores": [
+        33,
+        33,
+        22,
+        32,
+        27,
+        21
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_sizes": [
+        3,
+        2,
+        4,
+        3,
+        2,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 54.833333333333336,
+      "sel_mat_control": 54.833333333333336,
+      "sel_next2_candidate": 58.25,
+      "sel_next2_control": 58.25,
+      "cand": {
+        "spread": 130.5625,
+        "mp": 1.0,
+        "expired": 0.0625,
+        "next2": 62.5,
+        "matured": 55.6875
+      },
+      "cert": {
+        "spread": 130.5625,
+        "mp": 1.0,
+        "expired": 0.0625,
+        "next2": 62.5,
+        "matured": 55.6875
+      },
+      "ctrl": {
+        "spread": 130.5625,
+        "mp": 1.0,
+        "expired": 0.0625,
+        "next2": 62.5,
+        "matured": 55.6875
+      },
+      "nat": {
+        "spread": 140.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 61.3125,
+        "matured": 61.3125
+      },
+      "spread_candidate_minus_native": -10.0625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1672.2690998576581
+    },
+    {
+      "root_index": 34,
+      "game_seed": 1315891073,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 20,
+      "actor_margin": -16,
+      "initial_leave_value": -4.2,
+      "support_scores": [
+        51,
+        53,
+        35,
+        36,
+        33,
+        41
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_sizes": [
+        3,
+        2,
+        5,
+        5,
+        5,
+        3
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 80.91666666666667,
+      "sel_mat_control": 73.16666666666667,
+      "sel_next2_candidate": 80.91666666666667,
+      "sel_next2_control": 73.16666666666667,
+      "cand": {
+        "spread": -2.75,
+        "mp": 0.40625,
+        "expired": 0.0,
+        "next2": 85.5,
+        "matured": 85.5
+      },
+      "cert": {
+        "spread": -2.75,
+        "mp": 0.40625,
+        "expired": 0.0,
+        "next2": 85.5,
+        "matured": 85.5
+      },
+      "ctrl": {
+        "spread": 17.8125,
+        "mp": 0.6875,
+        "expired": 0.0,
+        "next2": 76.6875,
+        "matured": 76.6875
+      },
+      "nat": {
+        "spread": 17.8125,
+        "mp": 0.6875,
+        "expired": 0.0,
+        "next2": 76.6875,
+        "matured": 76.6875
+      },
+      "spread_candidate_minus_native": -20.5625,
+      "spread_candidate_minus_control": -20.5625,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3813.9633000828326
+    },
+    {
+      "root_index": 35,
+      "game_seed": 1315891077,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 8,
+      "actor_margin": -131,
+      "initial_leave_value": 5.000000000000001,
+      "support_scores": [
+        22,
+        20,
+        24,
+        13,
+        29,
+        16
+      ],
+      "eligible": [
+        0,
+        2,
+        4
+      ],
+      "kept_sizes": [
+        2,
+        2,
+        4,
+        5,
+        4,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_mat_candidate": 53.333333333333336,
+      "sel_mat_control": 53.333333333333336,
+      "sel_next2_candidate": 53.333333333333336,
+      "sel_next2_control": 53.333333333333336,
+      "cand": {
+        "spread": -124.375,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 47.0,
+        "matured": 47.0
+      },
+      "cert": {
+        "spread": -124.375,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 47.0,
+        "matured": 47.0
+      },
+      "ctrl": {
+        "spread": -124.375,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 47.0,
+        "matured": 47.0
+      },
+      "nat": {
+        "spread": -157.5,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 37.6875,
+        "matured": 37.6875
+      },
+      "spread_candidate_minus_native": 33.125,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1141.0660003311932
+    },
+    {
+      "root_index": 36,
+      "game_seed": 1315891080,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 12,
+      "actor_margin": -17,
+      "initial_leave_value": -3.8,
+      "support_scores": [
+        25,
+        21,
+        27,
+        27,
+        18,
+        15
+      ],
+      "eligible": [
+        0,
+        2,
+        3
+      ],
+      "kept_sizes": [
+        5,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 58.666666666666664,
+      "sel_mat_control": 58.666666666666664,
+      "sel_next2_candidate": 58.666666666666664,
+      "sel_next2_control": 58.666666666666664,
+      "cand": {
+        "spread": -13.4375,
+        "mp": 0.53125,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "cert": {
+        "spread": -13.4375,
+        "mp": 0.53125,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "ctrl": {
+        "spread": -13.4375,
+        "mp": 0.53125,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "nat": {
+        "spread": -13.4375,
+        "mp": 0.53125,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1104.8105000518262
+    },
+    {
+      "root_index": 37,
+      "game_seed": 1315891081,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 21,
+      "actor_margin": -45,
+      "initial_leave_value": 2.5,
+      "support_scores": [
+        24,
+        30,
+        22,
+        31,
+        24,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        4,
+        3,
+        4,
+        1,
+        3,
+        2
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_mat_candidate": 69.08333333333333,
+      "sel_mat_control": 69.08333333333333,
+      "sel_next2_candidate": 69.08333333333333,
+      "sel_next2_control": 69.08333333333333,
+      "cand": {
+        "spread": -27.4375,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 79.9375,
+        "matured": 79.9375
+      },
+      "cert": {
+        "spread": -27.4375,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 79.9375,
+        "matured": 79.9375
+      },
+      "ctrl": {
+        "spread": -27.4375,
+        "mp": 0.1875,
+        "expired": 0.0,
+        "next2": 79.9375,
+        "matured": 79.9375
+      },
+      "nat": {
+        "spread": -26.0625,
+        "mp": 0.25,
+        "expired": 0.0,
+        "next2": 72.0,
+        "matured": 72.0
+      },
+      "spread_candidate_minus_native": -1.375,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2559.910900425166
+    },
+    {
+      "root_index": 38,
+      "game_seed": 1315891085,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 17,
+      "actor_margin": -9,
+      "initial_leave_value": 0.5,
+      "support_scores": [
+        20,
+        24,
+        20,
+        22,
+        22,
+        20
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        3,
+        3,
+        2,
+        4,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_mat_candidate": 78.58333333333333,
+      "sel_mat_control": 78.58333333333333,
+      "sel_next2_candidate": 78.58333333333333,
+      "sel_next2_control": 78.58333333333333,
+      "cand": {
+        "spread": -8.8125,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 67.5,
+        "matured": 67.5
+      },
+      "cert": {
+        "spread": -8.8125,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 67.5,
+        "matured": 67.5
+      },
+      "ctrl": {
+        "spread": -8.8125,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 67.5,
+        "matured": 67.5
+      },
+      "nat": {
+        "spread": -21.1875,
+        "mp": 0.3125,
+        "expired": 0.0,
+        "next2": 59.25,
+        "matured": 59.25
+      },
+      "spread_candidate_minus_native": 12.375,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 4548.9791999571025
+    },
+    {
+      "root_index": 39,
+      "game_seed": 1315891087,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 23,
+      "actor_margin": -45,
+      "initial_leave_value": 2.6,
+      "support_scores": [
+        33,
+        33,
+        33,
+        21,
+        27,
+        19
+      ],
+      "eligible": [
+        0,
+        1,
+        2
+      ],
+      "kept_sizes": [
+        1,
+        1,
+        3,
+        4,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_mat_candidate": 84.91666666666667,
+      "sel_mat_control": 84.91666666666667,
+      "sel_next2_candidate": 84.91666666666667,
+      "sel_next2_control": 84.91666666666667,
+      "cand": {
+        "spread": -17.5,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 75.9375,
+        "matured": 75.9375
+      },
+      "cert": {
+        "spread": -17.5,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 75.9375,
+        "matured": 75.9375
+      },
+      "ctrl": {
+        "spread": -17.5,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 75.9375,
+        "matured": 75.9375
+      },
+      "nat": {
+        "spread": -24.0625,
+        "mp": 0.3125,
+        "expired": 0.0,
+        "next2": 74.5,
+        "matured": 74.5
+      },
+      "spread_candidate_minus_native": 6.5625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2213.403499685228
+    },
+    {
+      "root_index": 40,
+      "game_seed": 1315891089,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 9,
+      "actor_margin": 86,
+      "initial_leave_value": 4.200000000000001,
+      "support_scores": [
+        36,
+        32,
+        32,
+        32,
+        28,
+        41
+      ],
+      "eligible": [
+        0,
+        5
+      ],
+      "kept_sizes": [
+        3,
+        3,
+        3,
+        2,
+        4,
+        2
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 52.25,
+      "sel_mat_control": 52.25,
+      "sel_next2_candidate": 52.25,
+      "sel_next2_control": 52.25,
+      "cand": {
+        "spread": 97.5,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 47.5625,
+        "matured": 47.5625
+      },
+      "cert": {
+        "spread": 97.5,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 47.5625,
+        "matured": 47.5625
+      },
+      "ctrl": {
+        "spread": 97.5,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 47.5625,
+        "matured": 47.5625
+      },
+      "nat": {
+        "spread": 97.5,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 47.5625,
+        "matured": 47.5625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 838.897299952805
+    },
+    {
+      "root_index": 41,
+      "game_seed": 1315891090,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 8,
+      "actor_margin": 45,
+      "initial_leave_value": 2.3000000000000007,
+      "support_scores": [
+        21,
+        30,
+        27,
+        27,
+        22,
+        25
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        5,
+        4,
+        3,
+        4,
+        2,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_mat_candidate": 47.583333333333336,
+      "sel_mat_control": 47.583333333333336,
+      "sel_next2_candidate": 50.666666666666664,
+      "sel_next2_control": 50.666666666666664,
+      "cand": {
+        "spread": 29.375,
+        "mp": 0.625,
+        "expired": 0.375,
+        "next2": 48.125,
+        "matured": 37.625
+      },
+      "cert": {
+        "spread": 29.375,
+        "mp": 0.625,
+        "expired": 0.375,
+        "next2": 48.125,
+        "matured": 37.625
+      },
+      "ctrl": {
+        "spread": 29.375,
+        "mp": 0.625,
+        "expired": 0.375,
+        "next2": 48.125,
+        "matured": 37.625
+      },
+      "nat": {
+        "spread": 45.5625,
+        "mp": 1.0,
+        "expired": 0.125,
+        "next2": 38.25,
+        "matured": 30.5625
+      },
+      "spread_candidate_minus_native": -16.1875,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1736.3168001174927
+    },
+    {
+      "root_index": 42,
+      "game_seed": 1315891093,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 24,
+      "actor_margin": -89,
+      "initial_leave_value": 5.1,
+      "support_scores": [
+        32,
+        36,
+        28,
+        27,
+        42,
+        28
+      ],
+      "eligible": [
+        0,
+        1,
+        4
+      ],
+      "kept_sizes": [
+        4,
+        2,
+        4,
+        3,
+        3,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 4,
+      "sel_mat_candidate": 85.08333333333333,
+      "sel_mat_control": 85.08333333333333,
+      "sel_next2_candidate": 85.08333333333333,
+      "sel_next2_control": 85.08333333333333,
+      "cand": {
+        "spread": -56.3125,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 79.4375,
+        "matured": 79.4375
+      },
+      "cert": {
+        "spread": -56.3125,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 79.4375,
+        "matured": 79.4375
+      },
+      "ctrl": {
+        "spread": -56.3125,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 79.4375,
+        "matured": 79.4375
+      },
+      "nat": {
+        "spread": -67.8125,
+        "mp": 0.125,
+        "expired": 0.0,
+        "next2": 67.625,
+        "matured": 67.625
+      },
+      "spread_candidate_minus_native": 11.5,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 2093.1751001626253
+    },
+    {
+      "root_index": 43,
+      "game_seed": 1315891097,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 25,
+      "actor_margin": 115,
+      "initial_leave_value": 4.5,
+      "support_scores": [
+        21,
+        19,
+        22,
+        10,
+        13,
+        14
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_sizes": [
+        1,
+        4,
+        3,
+        3,
+        2,
+        4
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 58.333333333333336,
+      "sel_mat_control": 47.916666666666664,
+      "sel_next2_candidate": 58.333333333333336,
+      "sel_next2_control": 47.916666666666664,
+      "cand": {
+        "spread": 103.0625,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 55.5,
+        "matured": 55.5
+      },
+      "cert": {
+        "spread": 103.0625,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 55.5,
+        "matured": 55.5
+      },
+      "ctrl": {
+        "spread": 112.375,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 61.1875,
+        "matured": 61.1875
+      },
+      "nat": {
+        "spread": 112.375,
+        "mp": 0.9375,
+        "expired": 0.0,
+        "next2": 61.1875,
+        "matured": 61.1875
+      },
+      "spread_candidate_minus_native": -9.3125,
+      "spread_candidate_minus_control": -9.3125,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3650.077300146222
+    },
+    {
+      "root_index": 44,
+      "game_seed": 1315891098,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 10,
+      "actor_margin": 81,
+      "initial_leave_value": 2.8000000000000007,
+      "support_scores": [
+        22,
+        22,
+        14,
+        19,
+        13,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_sizes": [
+        2,
+        2,
+        4,
+        4,
+        5,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 59.75,
+      "sel_mat_control": 55.75,
+      "sel_next2_candidate": 59.75,
+      "sel_next2_control": 55.75,
+      "cand": {
+        "spread": 104.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 48.5625,
+        "matured": 48.5625
+      },
+      "cert": {
+        "spread": 104.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 48.5625,
+        "matured": 48.5625
+      },
+      "ctrl": {
+        "spread": 75.3125,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 52.375,
+        "matured": 52.375
+      },
+      "nat": {
+        "spread": 104.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 48.5625,
+        "matured": 48.5625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 29.3125,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1289.497600402683
+    },
+    {
+      "root_index": 45,
+      "game_seed": 1315891099,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 16,
+      "actor_margin": -24,
+      "initial_leave_value": 2.9000000000000004,
+      "support_scores": [
+        36,
+        36,
+        30,
+        34,
+        27,
+        36
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_sizes": [
+        2,
+        3,
+        3,
+        2,
+        5,
+        3
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 81.83333333333333,
+      "sel_mat_control": 70.66666666666667,
+      "sel_next2_candidate": 81.83333333333333,
+      "sel_next2_control": 70.66666666666667,
+      "cand": {
+        "spread": -0.375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 73.0625,
+        "matured": 73.0625
+      },
+      "cert": {
+        "spread": -0.375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 73.0625,
+        "matured": 73.0625
+      },
+      "ctrl": {
+        "spread": -16.4375,
+        "mp": 0.46875,
+        "expired": 0.0,
+        "next2": 75.9375,
+        "matured": 75.9375
+      },
+      "nat": {
+        "spread": -0.375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 73.0625,
+        "matured": 73.0625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 16.0625,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 1741.1798001267016
+    },
+    {
+      "root_index": 46,
+      "game_seed": 1315891102,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 25,
+      "actor_margin": -14,
+      "initial_leave_value": 3.4000000000000004,
+      "support_scores": [
+        22,
+        22,
+        36,
+        33,
+        34,
+        22
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        4,
+        1,
+        3,
+        5,
+        5,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 81.33333333333333,
+      "sel_mat_control": 66.0,
+      "sel_next2_candidate": 81.33333333333333,
+      "sel_next2_control": 66.0,
+      "cand": {
+        "spread": -4.5,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 76.1875,
+        "matured": 76.1875
+      },
+      "cert": {
+        "spread": -4.5,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 76.1875,
+        "matured": 76.1875
+      },
+      "ctrl": {
+        "spread": -29.8125,
+        "mp": 0.3125,
+        "expired": 0.0,
+        "next2": 62.9375,
+        "matured": 62.9375
+      },
+      "nat": {
+        "spread": -4.5,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 76.1875,
+        "matured": 76.1875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 25.3125,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 2524.4729998521507
+    },
+    {
+      "root_index": 47,
+      "game_seed": 1315891104,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 10,
+      "actor_margin": 104,
+      "initial_leave_value": 1.2999999999999998,
+      "support_scores": [
+        8,
+        7,
+        6,
+        20,
+        14,
+        4
+      ],
+      "eligible": [
+        0,
+        3,
+        4
+      ],
+      "kept_sizes": [
+        4,
+        4,
+        6,
+        3,
+        2,
+        6
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 67.33333333333333,
+      "sel_mat_control": 67.33333333333333,
+      "sel_next2_candidate": 67.33333333333333,
+      "sel_next2_control": 67.33333333333333,
+      "cand": {
+        "spread": 101.4375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "cert": {
+        "spread": 101.4375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "ctrl": {
+        "spread": 101.4375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "nat": {
+        "spread": 101.4375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 62.875,
+        "matured": 62.875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 925.5749001167715
+    },
+    {
+      "root_index": 48,
+      "game_seed": 1315891106,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 14,
+      "actor_margin": 105,
+      "initial_leave_value": 0.10000000000000009,
+      "support_scores": [
+        21,
+        28,
+        24,
+        23,
+        21,
+        18
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_sizes": [
+        2,
+        4,
+        4,
+        3,
+        3,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 78.33333333333333,
+      "sel_mat_control": 78.33333333333333,
+      "sel_next2_candidate": 78.33333333333333,
+      "sel_next2_control": 78.33333333333333,
+      "cand": {
+        "spread": 105.1875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 63.0625,
+        "matured": 63.0625
+      },
+      "cert": {
+        "spread": 105.1875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 63.0625,
+        "matured": 63.0625
+      },
+      "ctrl": {
+        "spread": 105.1875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 63.0625,
+        "matured": 63.0625
+      },
+      "nat": {
+        "spread": 95.375,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 59.0,
+        "matured": 59.0
+      },
+      "spread_candidate_minus_native": 9.8125,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 4198.574800044298
+    },
+    {
+      "root_index": 49,
+      "game_seed": 1315891109,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 21,
+      "actor_margin": -1,
+      "initial_leave_value": 5.8999999999999995,
+      "support_scores": [
+        30,
+        22,
+        15,
+        20,
+        32,
+        14
+      ],
+      "eligible": [
+        0,
+        4
+      ],
+      "kept_sizes": [
+        5,
+        4,
+        5,
+        3,
+        2,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 66.91666666666667,
+      "sel_mat_control": 66.91666666666667,
+      "sel_next2_candidate": 66.91666666666667,
+      "sel_next2_control": 66.91666666666667,
+      "cand": {
+        "spread": 9.9375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.5625,
+        "matured": 80.5625
+      },
+      "cert": {
+        "spread": 9.9375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.5625,
+        "matured": 80.5625
+      },
+      "ctrl": {
+        "spread": 9.9375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.5625,
+        "matured": 80.5625
+      },
+      "nat": {
+        "spread": 9.9375,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.5625,
+        "matured": 80.5625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1794.8379004374146
+    },
+    {
+      "root_index": 50,
+      "game_seed": 1315891113,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 13,
+      "actor_margin": -81,
+      "initial_leave_value": 2.8999999999999995,
+      "support_scores": [
+        9,
+        22,
+        8,
+        8,
+        10,
+        5
+      ],
+      "eligible": [
+        0,
+        1,
+        4
+      ],
+      "kept_sizes": [
+        5,
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 53.75,
+      "sel_mat_control": 53.75,
+      "sel_next2_candidate": 53.75,
+      "sel_next2_control": 53.75,
+      "cand": {
+        "spread": -68.0625,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 58.0625,
+        "matured": 58.0625
+      },
+      "cert": {
+        "spread": -68.0625,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 58.0625,
+        "matured": 58.0625
+      },
+      "ctrl": {
+        "spread": -68.0625,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 58.0625,
+        "matured": 58.0625
+      },
+      "nat": {
+        "spread": -87.3125,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 45.5,
+        "matured": 45.5
+      },
+      "spread_candidate_minus_native": 19.25,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1324.1988001391292
+    },
+    {
+      "root_index": 51,
+      "game_seed": 1315891115,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 14,
+      "actor_margin": 87,
+      "initial_leave_value": 1.5,
+      "support_scores": [
+        28,
+        26,
+        28,
+        22,
+        26,
+        27
+      ],
+      "eligible": [
+        0,
+        2
+      ],
+      "kept_sizes": [
+        1,
+        3,
+        4,
+        3,
+        4,
+        3
+      ],
+      "candidate_index": 2,
+      "certain_index": 2,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 64.0,
+      "sel_mat_control": 54.666666666666664,
+      "sel_next2_candidate": 64.0,
+      "sel_next2_control": 57.5,
+      "cand": {
+        "spread": 105.875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 67.9375,
+        "matured": 67.9375
+      },
+      "cert": {
+        "spread": 105.875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 67.9375,
+        "matured": 67.9375
+      },
+      "ctrl": {
+        "spread": 98.1875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 57.8125,
+        "matured": 57.8125
+      },
+      "nat": {
+        "spread": 98.1875,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 57.8125,
+        "matured": 57.8125
+      },
+      "spread_candidate_minus_native": 7.6875,
+      "spread_candidate_minus_control": 7.6875,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3169.781300239265
+    },
+    {
+      "root_index": 52,
+      "game_seed": 1315891117,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 18,
+      "actor_margin": -37,
+      "initial_leave_value": 2.8999999999999995,
+      "support_scores": [
+        19,
+        20,
+        18,
+        21,
+        8,
+        20
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "kept_sizes": [
+        5,
+        4,
+        5,
+        4,
+        5,
+        2
+      ],
+      "candidate_index": 5,
+      "certain_index": 5,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 68.41666666666667,
+      "sel_mat_control": 62.083333333333336,
+      "sel_next2_candidate": 68.41666666666667,
+      "sel_next2_control": 62.083333333333336,
+      "cand": {
+        "spread": -9.375,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 62.6875,
+        "matured": 62.6875
+      },
+      "cert": {
+        "spread": -9.375,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 62.6875,
+        "matured": 62.6875
+      },
+      "ctrl": {
+        "spread": -42.0,
+        "mp": 0.34375,
+        "expired": 0.0,
+        "next2": 61.0625,
+        "matured": 61.0625
+      },
+      "nat": {
+        "spread": -42.0,
+        "mp": 0.34375,
+        "expired": 0.0,
+        "next2": 61.0625,
+        "matured": 61.0625
+      },
+      "spread_candidate_minus_native": 32.625,
+      "spread_candidate_minus_control": 32.625,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3754.847700241953
+    },
+    {
+      "root_index": 53,
+      "game_seed": 1315891118,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 22,
+      "actor_margin": -34,
+      "initial_leave_value": 2.3,
+      "support_scores": [
+        18,
+        15,
+        16,
+        19,
+        13,
+        13
+      ],
+      "eligible": [
+        0,
+        3
+      ],
+      "kept_sizes": [
+        4,
+        5,
+        4,
+        1,
+        3,
+        3
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 71.91666666666667,
+      "sel_mat_control": 71.91666666666667,
+      "sel_next2_candidate": 71.91666666666667,
+      "sel_next2_control": 71.91666666666667,
+      "cand": {
+        "spread": -9.375,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 72.3125,
+        "matured": 72.3125
+      },
+      "cert": {
+        "spread": -9.375,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 72.3125,
+        "matured": 72.3125
+      },
+      "ctrl": {
+        "spread": -9.375,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 72.3125,
+        "matured": 72.3125
+      },
+      "nat": {
+        "spread": -9.375,
+        "mp": 0.375,
+        "expired": 0.0,
+        "next2": 72.3125,
+        "matured": 72.3125
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1079.811700154096
+    },
+    {
+      "root_index": 54,
+      "game_seed": 1315891119,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 19,
+      "actor_margin": -37,
+      "initial_leave_value": 3.3000000000000003,
+      "support_scores": [
+        30,
+        30,
+        22,
+        26,
+        24,
+        33
+      ],
+      "eligible": [
+        0,
+        1,
+        5
+      ],
+      "kept_sizes": [
+        5,
+        5,
+        6,
+        2,
+        3,
+        2
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 86.25,
+      "sel_mat_control": 86.25,
+      "sel_next2_candidate": 86.25,
+      "sel_next2_control": 86.25,
+      "cand": {
+        "spread": -18.75,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.1875,
+        "matured": 80.1875
+      },
+      "cert": {
+        "spread": -18.75,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.1875,
+        "matured": 80.1875
+      },
+      "ctrl": {
+        "spread": -18.75,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.1875,
+        "matured": 80.1875
+      },
+      "nat": {
+        "spread": -18.75,
+        "mp": 0.4375,
+        "expired": 0.0,
+        "next2": 80.1875,
+        "matured": 80.1875
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1283.3038000389934
+    },
+    {
+      "root_index": 55,
+      "game_seed": 1315891121,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 24,
+      "actor_margin": -90,
+      "initial_leave_value": 2.3999999999999995,
+      "support_scores": [
+        28,
+        31,
+        27,
+        28,
+        25,
+        24
+      ],
+      "eligible": [
+        0,
+        1,
+        3
+      ],
+      "kept_sizes": [
+        2,
+        3,
+        3,
+        2,
+        3,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 58.083333333333336,
+      "sel_mat_control": 52.166666666666664,
+      "sel_next2_candidate": 58.083333333333336,
+      "sel_next2_control": 52.166666666666664,
+      "cand": {
+        "spread": -125.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 60.5625,
+        "matured": 60.5625
+      },
+      "cert": {
+        "spread": -125.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 60.5625,
+        "matured": 60.5625
+      },
+      "ctrl": {
+        "spread": -92.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 76.25,
+        "matured": 76.25
+      },
+      "nat": {
+        "spread": -125.625,
+        "mp": 0.0,
+        "expired": 0.0,
+        "next2": 60.5625,
+        "matured": 60.5625
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": -33.0,
+      "switched_vs_native": false,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 3440.1258998550475
+    },
+    {
+      "root_index": 56,
+      "game_seed": 1315891122,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 25,
+      "actor_margin": -51,
+      "initial_leave_value": 22.1,
+      "support_scores": [
+        31,
+        74,
+        74,
+        74,
+        74,
+        24
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "kept_sizes": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 1,
+      "sel_mat_candidate": 103.41666666666667,
+      "sel_mat_control": 103.41666666666667,
+      "sel_next2_candidate": 103.41666666666667,
+      "sel_next2_control": 103.41666666666667,
+      "cand": {
+        "spread": 0.4375,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 100.3125,
+        "matured": 100.3125
+      },
+      "cert": {
+        "spread": 0.4375,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 100.3125,
+        "matured": 100.3125
+      },
+      "ctrl": {
+        "spread": 0.4375,
+        "mp": 0.5,
+        "expired": 0.0,
+        "next2": 100.3125,
+        "matured": 100.3125
+      },
+      "nat": {
+        "spread": 9.0625,
+        "mp": 0.5625,
+        "expired": 0.0,
+        "next2": 57.4375,
+        "matured": 57.4375
+      },
+      "spread_candidate_minus_native": -8.625,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": true,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 6060.380200389773
+    },
+    {
+      "root_index": 57,
+      "game_seed": 1315891123,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 17,
+      "actor_margin": -87,
+      "initial_leave_value": 3.8999999999999995,
+      "support_scores": [
+        22,
+        24,
+        20,
+        23,
+        30,
+        20
+      ],
+      "eligible": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "kept_sizes": [
+        3,
+        3,
+        4,
+        2,
+        2,
+        4
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 3,
+      "sel_mat_candidate": 71.75,
+      "sel_mat_control": 67.25,
+      "sel_next2_candidate": 71.75,
+      "sel_next2_control": 67.25,
+      "cand": {
+        "spread": -77.0625,
+        "mp": 0.09375,
+        "expired": 0.0,
+        "next2": 65.9375,
+        "matured": 65.9375
+      },
+      "cert": {
+        "spread": -77.0625,
+        "mp": 0.09375,
+        "expired": 0.0,
+        "next2": 65.9375,
+        "matured": 65.9375
+      },
+      "ctrl": {
+        "spread": -77.5,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 73.25,
+        "matured": 73.25
+      },
+      "nat": {
+        "spread": -85.0,
+        "mp": 0.0625,
+        "expired": 0.0,
+        "next2": 73.0,
+        "matured": 73.0
+      },
+      "spread_candidate_minus_native": 7.9375,
+      "spread_candidate_minus_control": 0.4375,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 5920.799899846315
+    },
+    {
+      "root_index": 58,
+      "game_seed": 1315891124,
+      "invalid": false,
+      "actor": 1,
+      "bag_count": 10,
+      "actor_margin": 101,
+      "initial_leave_value": -1.1,
+      "support_scores": [
+        13,
+        20,
+        28,
+        26,
+        14,
+        16
+      ],
+      "eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "kept_sizes": [
+        3,
+        3,
+        2,
+        2,
+        3,
+        3
+      ],
+      "candidate_index": 1,
+      "certain_index": 1,
+      "control_index": 0,
+      "native_index": 2,
+      "sel_mat_candidate": 56.166666666666664,
+      "sel_mat_control": 47.583333333333336,
+      "sel_next2_candidate": 61.333333333333336,
+      "sel_next2_control": 49.75,
+      "cand": {
+        "spread": 93.6875,
+        "mp": 1.0,
+        "expired": 0.5,
+        "next2": 57.6875,
+        "matured": 31.4375
+      },
+      "cert": {
+        "spread": 93.6875,
+        "mp": 1.0,
+        "expired": 0.5,
+        "next2": 57.6875,
+        "matured": 31.4375
+      },
+      "ctrl": {
+        "spread": 87.875,
+        "mp": 1.0,
+        "expired": 0.125,
+        "next2": 51.625,
+        "matured": 44.9375
+      },
+      "nat": {
+        "spread": 98.9375,
+        "mp": 0.9375,
+        "expired": 0.3125,
+        "next2": 44.125,
+        "matured": 33.3125
+      },
+      "spread_candidate_minus_native": -5.25,
+      "spread_candidate_minus_control": 5.8125,
+      "switched_vs_native": true,
+      "switched_vs_control": true,
+      "switched_vs_certain": false,
+      "select_ms": 2809.791900217533
+    },
+    {
+      "root_index": 59,
+      "game_seed": 1315891125,
+      "invalid": false,
+      "actor": 0,
+      "bag_count": 23,
+      "actor_margin": 128,
+      "initial_leave_value": 20.5,
+      "support_scores": [
+        44,
+        47,
+        33,
+        33,
+        25,
+        23
+      ],
+      "eligible": [
+        0,
+        1
+      ],
+      "kept_sizes": [
+        3,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "candidate_index": 0,
+      "certain_index": 0,
+      "control_index": 0,
+      "native_index": 0,
+      "sel_mat_candidate": 122.16666666666667,
+      "sel_mat_control": 122.16666666666667,
+      "sel_next2_candidate": 122.16666666666667,
+      "sel_next2_control": 122.16666666666667,
+      "cand": {
+        "spread": 174.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 101.0,
+        "matured": 101.0
+      },
+      "cert": {
+        "spread": 174.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 101.0,
+        "matured": 101.0
+      },
+      "ctrl": {
+        "spread": 174.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 101.0,
+        "matured": 101.0
+      },
+      "nat": {
+        "spread": 174.625,
+        "mp": 1.0,
+        "expired": 0.0,
+        "next2": 101.0,
+        "matured": 101.0
+      },
+      "spread_candidate_minus_native": 0.0,
+      "spread_candidate_minus_control": 0.0,
+      "switched_vs_native": false,
+      "switched_vs_control": false,
+      "switched_vs_certain": false,
+      "select_ms": 1823.6183999106288
+    }
+  ],
+  "transfer_rows": [
+    {
+      "game_seed": 1315895001,
+      "actor": 1,
+      "own_index": 6,
+      "y": 64.0,
+      "mech_pred": 60.666666666666664,
+      "static_pred": 53.333333333333336
+    },
+    {
+      "game_seed": 1315895001,
+      "actor": 0,
+      "own_index": 7,
+      "y": 40.0,
+      "mech_pred": 69.58333333333333,
+      "static_pred": 94.85714285714286
+    },
+    {
+      "game_seed": 1315895001,
+      "actor": 1,
+      "own_index": 7,
+      "y": 37.0,
+      "mech_pred": 51.5,
+      "static_pred": 70.85714285714286
+    },
+    {
+      "game_seed": 1315895002,
+      "actor": 0,
+      "own_index": 8,
+      "y": 60.0,
+      "mech_pred": 68.66666666666667,
+      "static_pred": 70.25
+    },
+    {
+      "game_seed": 1315895002,
+      "actor": 1,
+      "own_index": 8,
+      "y": 41.0,
+      "mech_pred": 57.833333333333336,
+      "static_pred": 86.75
+    },
+    {
+      "game_seed": 1315895002,
+      "actor": 0,
+      "own_index": 9,
+      "y": 55.0,
+      "mech_pred": 50.416666666666664,
+      "static_pred": 70.0
+    },
+    {
+      "game_seed": 1315895003,
+      "actor": 0,
+      "own_index": 6,
+      "y": 62.0,
+      "mech_pred": 74.41666666666667,
+      "static_pred": 106.66666666666667
+    },
+    {
+      "game_seed": 1315895003,
+      "actor": 1,
+      "own_index": 6,
+      "y": 67.0,
+      "mech_pred": 66.91666666666667,
+      "static_pred": 88.33333333333333
+    },
+    {
+      "game_seed": 1315895003,
+      "actor": 0,
+      "own_index": 7,
+      "y": 39.0,
+      "mech_pred": 57.666666666666664,
+      "static_pred": 101.42857142857143
+    },
+    {
+      "game_seed": 1315895004,
+      "actor": 0,
+      "own_index": 8,
+      "y": 66.0,
+      "mech_pred": 77.91666666666667,
+      "static_pred": 64.5
+    },
+    {
+      "game_seed": 1315895004,
+      "actor": 1,
+      "own_index": 8,
+      "y": 96.0,
+      "mech_pred": 66.08333333333333,
+      "static_pred": 83.0
+    },
+    {
+      "game_seed": 1315895004,
+      "actor": 0,
+      "own_index": 9,
+      "y": 64.0,
+      "mech_pred": 64.16666666666667,
+      "static_pred": 73.11111111111111
+    },
+    {
+      "game_seed": 1315895005,
+      "actor": 1,
+      "own_index": 7,
+      "y": 32.0,
+      "mech_pred": 86.58333333333333,
+      "static_pred": 88.85714285714286
+    },
+    {
+      "game_seed": 1315895005,
+      "actor": 0,
+      "own_index": 8,
+      "y": 38.0,
+      "mech_pred": 90.41666666666667,
+      "static_pred": 79.0
+    },
+    {
+      "game_seed": 1315895005,
+      "actor": 1,
+      "own_index": 8,
+      "y": 38.0,
+      "mech_pred": 68.41666666666667,
+      "static_pred": 81.5
+    },
+    {
+      "game_seed": 1315895006,
+      "actor": 1,
+      "own_index": 6,
+      "y": 99.0,
+      "mech_pred": 82.0,
+      "static_pred": 79.66666666666667
+    },
+    {
+      "game_seed": 1315895006,
+      "actor": 0,
+      "own_index": 7,
+      "y": 82.0,
+      "mech_pred": 76.08333333333333,
+      "static_pred": 107.42857142857143
+    },
+    {
+      "game_seed": 1315895006,
+      "actor": 1,
+      "own_index": 7,
+      "y": 104.0,
+      "mech_pred": 64.75,
+      "static_pred": 72.57142857142857
+    },
+    {
+      "game_seed": 1315895007,
+      "actor": 1,
+      "own_index": 6,
+      "y": 69.0,
+      "mech_pred": 64.0,
+      "static_pred": 93.0
+    },
+    {
+      "game_seed": 1315895007,
+      "actor": 0,
+      "own_index": 7,
+      "y": 83.0,
+      "mech_pred": 63.5,
+      "static_pred": 83.42857142857143
+    },
+    {
+      "game_seed": 1315895007,
+      "actor": 1,
+      "own_index": 7,
+      "y": 64.0,
+      "mech_pred": 53.5,
+      "static_pred": 86.57142857142857
+    },
+    {
+      "game_seed": 1315895008,
+      "actor": 1,
+      "own_index": 6,
+      "y": 70.0,
+      "mech_pred": 67.33333333333333,
+      "static_pred": 78.0
+    },
+    {
+      "game_seed": 1315895008,
+      "actor": 0,
+      "own_index": 7,
+      "y": 44.0,
+      "mech_pred": 73.25,
+      "static_pred": 100.28571428571429
+    },
+    {
+      "game_seed": 1315895008,
+      "actor": 1,
+      "own_index": 7,
+      "y": 78.0,
+      "mech_pred": 54.25,
+      "static_pred": 71.71428571428571
+    },
+    {
+      "game_seed": 1315895009,
+      "actor": 0,
+      "own_index": 7,
+      "y": 50.0,
+      "mech_pred": 82.75,
+      "static_pred": 114.57142857142857
+    },
+    {
+      "game_seed": 1315895009,
+      "actor": 1,
+      "own_index": 7,
+      "y": 152.0,
+      "mech_pred": 73.25,
+      "static_pred": 75.71428571428571
+    },
+    {
+      "game_seed": 1315895009,
+      "actor": 0,
+      "own_index": 8,
+      "y": 50.0,
+      "mech_pred": 80.33333333333333,
+      "static_pred": 110.5
+    },
+    {
+      "game_seed": 1315895010,
+      "actor": 0,
+      "own_index": 7,
+      "y": 54.0,
+      "mech_pred": 60.916666666666664,
+      "static_pred": 78.0
+    },
+    {
+      "game_seed": 1315895010,
+      "actor": 1,
+      "own_index": 7,
+      "y": 49.0,
+      "mech_pred": 56.416666666666664,
+      "static_pred": 116.0
+    },
+    {
+      "game_seed": 1315895010,
+      "actor": 0,
+      "own_index": 8,
+      "y": 70.0,
+      "mech_pred": 52.666666666666664,
+      "static_pred": 74.0
+    },
+    {
+      "game_seed": 1315895011,
+      "actor": 1,
+      "own_index": 6,
+      "y": 35.0,
+      "mech_pred": 69.58333333333333,
+      "static_pred": 113.33333333333333
+    },
+    {
+      "game_seed": 1315895011,
+      "actor": 0,
+      "own_index": 7,
+      "y": 36.0,
+      "mech_pred": 61.083333333333336,
+      "static_pred": 71.14285714285714
+    },
+    {
+      "game_seed": 1315895011,
+      "actor": 1,
+      "own_index": 7,
+      "y": 35.0,
+      "mech_pred": 53.833333333333336,
+      "static_pred": 100.57142857142857
+    },
+    {
+      "game_seed": 1315895012,
+      "actor": 0,
+      "own_index": 8,
+      "y": 81.0,
+      "mech_pred": 66.91666666666667,
+      "static_pred": 56.0
+    },
+    {
+      "game_seed": 1315895012,
+      "actor": 1,
+      "own_index": 8,
+      "y": 60.0,
+      "mech_pred": 64.91666666666667,
+      "static_pred": 78.5
+    },
+    {
+      "game_seed": 1315895012,
+      "actor": 0,
+      "own_index": 9,
+      "y": 52.0,
+      "mech_pred": 39.166666666666664,
+      "static_pred": 64.0
+    },
+    {
+      "game_seed": 1315895013,
+      "actor": 1,
+      "own_index": 6,
+      "y": 36.0,
+      "mech_pred": 42.833333333333336,
+      "static_pred": 112.66666666666667
+    },
+    {
+      "game_seed": 1315895013,
+      "actor": 0,
+      "own_index": 7,
+      "y": 44.0,
+      "mech_pred": 53.083333333333336,
+      "static_pred": 53.142857142857146
+    },
+    {
+      "game_seed": 1315895013,
+      "actor": 1,
+      "own_index": 7,
+      "y": 44.0,
+      "mech_pred": 48.333333333333336,
+      "static_pred": 106.85714285714286
+    },
+    {
+      "game_seed": 1315895014,
+      "actor": 0,
+      "own_index": 7,
+      "y": 73.0,
+      "mech_pred": 62.666666666666664,
+      "static_pred": 92.28571428571429
+    },
+    {
+      "game_seed": 1315895014,
+      "actor": 1,
+      "own_index": 7,
+      "y": 53.0,
+      "mech_pred": 77.66666666666667,
+      "static_pred": 102.0
+    },
+    {
+      "game_seed": 1315895014,
+      "actor": 0,
+      "own_index": 8,
+      "y": 58.0,
+      "mech_pred": 64.16666666666667,
+      "static_pred": 84.25
+    },
+    {
+      "game_seed": 1315895015,
+      "actor": 0,
+      "own_index": 7,
+      "y": 53.0,
+      "mech_pred": 71.66666666666667,
+      "static_pred": 72.57142857142857
+    },
+    {
+      "game_seed": 1315895015,
+      "actor": 1,
+      "own_index": 7,
+      "y": 62.0,
+      "mech_pred": 61.666666666666664,
+      "static_pred": 90.57142857142857
+    },
+    {
+      "game_seed": 1315895015,
+      "actor": 0,
+      "own_index": 8,
+      "y": 68.0,
+      "mech_pred": 63.916666666666664,
+      "static_pred": 79.25
+    },
+    {
+      "game_seed": 1315895016,
+      "actor": 1,
+      "own_index": 7,
+      "y": 80.0,
+      "mech_pred": 76.08333333333333,
+      "static_pred": 93.71428571428571
+    },
+    {
+      "game_seed": 1315895016,
+      "actor": 0,
+      "own_index": 8,
+      "y": 70.0,
+      "mech_pred": 71.41666666666667,
+      "static_pred": 60.5
+    },
+    {
+      "game_seed": 1315895016,
+      "actor": 1,
+      "own_index": 8,
+      "y": 77.0,
+      "mech_pred": 68.75,
+      "static_pred": 87.5
+    },
+    {
+      "game_seed": 1315895017,
+      "actor": 1,
+      "own_index": 6,
+      "y": 63.0,
+      "mech_pred": 70.41666666666667,
+      "static_pred": 97.0
+    },
+    {
+      "game_seed": 1315895017,
+      "actor": 0,
+      "own_index": 7,
+      "y": 50.0,
+      "mech_pred": 86.33333333333333,
+      "static_pred": 67.42857142857143
+    },
+    {
+      "game_seed": 1315895017,
+      "actor": 1,
+      "own_index": 7,
+      "y": 54.0,
+      "mech_pred": 61.833333333333336,
+      "static_pred": 90.57142857142857
+    },
+    {
+      "game_seed": 1315895018,
+      "actor": 1,
+      "own_index": 8,
+      "y": 82.0,
+      "mech_pred": 67.33333333333333,
+      "static_pred": 55.0
+    },
+    {
+      "game_seed": 1315895018,
+      "actor": 0,
+      "own_index": 9,
+      "y": 52.0,
+      "mech_pred": 69.91666666666667,
+      "static_pred": 67.55555555555556
+    },
+    {
+      "game_seed": 1315895018,
+      "actor": 1,
+      "own_index": 9,
+      "y": 27.0,
+      "mech_pred": 35.583333333333336,
+      "static_pred": 65.55555555555556
+    },
+    {
+      "game_seed": 1315895019,
+      "actor": 1,
+      "own_index": 7,
+      "y": 103.0,
+      "mech_pred": 89.0,
+      "static_pred": 53.142857142857146
+    },
+    {
+      "game_seed": 1315895019,
+      "actor": 0,
+      "own_index": 8,
+      "y": 112.0,
+      "mech_pred": 81.5,
+      "static_pred": 52.0
+    },
+    {
+      "game_seed": 1315895019,
+      "actor": 1,
+      "own_index": 8,
+      "y": 117.0,
+      "mech_pred": 108.25,
+      "static_pred": 54.75
+    },
+    {
+      "game_seed": 1315895020,
+      "actor": 1,
+      "own_index": 6,
+      "y": 92.0,
+      "mech_pred": 85.66666666666667,
+      "static_pred": 77.66666666666667
+    },
+    {
+      "game_seed": 1315895020,
+      "actor": 0,
+      "own_index": 7,
+      "y": 71.0,
+      "mech_pred": 80.91666666666667,
+      "static_pred": 100.0
+    },
+    {
+      "game_seed": 1315895020,
+      "actor": 1,
+      "own_index": 7,
+      "y": 98.0,
+      "mech_pred": 90.58333333333333,
+      "static_pred": 75.14285714285714
+    },
+    {
+      "game_seed": 1315895021,
+      "actor": 1,
+      "own_index": 6,
+      "y": 93.0,
+      "mech_pred": 71.08333333333333,
+      "static_pred": 84.0
+    },
+    {
+      "game_seed": 1315895021,
+      "actor": 0,
+      "own_index": 7,
+      "y": 67.0,
+      "mech_pred": 56.416666666666664,
+      "static_pred": 54.285714285714285
+    },
+    {
+      "game_seed": 1315895021,
+      "actor": 1,
+      "own_index": 7,
+      "y": 36.0,
+      "mech_pred": 63.25,
+      "static_pred": 96.0
+    },
+    {
+      "game_seed": 1315895022,
+      "actor": 1,
+      "own_index": 6,
+      "y": 78.0,
+      "mech_pred": 77.25,
+      "static_pred": 57.333333333333336
+    },
+    {
+      "game_seed": 1315895022,
+      "actor": 0,
+      "own_index": 7,
+      "y": 52.0,
+      "mech_pred": 76.41666666666667,
+      "static_pred": 93.71428571428571
+    },
+    {
+      "game_seed": 1315895022,
+      "actor": 1,
+      "own_index": 7,
+      "y": 69.0,
+      "mech_pred": 82.08333333333333,
+      "static_pred": 69.71428571428571
+    },
+    {
+      "game_seed": 1315895023,
+      "actor": 0,
+      "own_index": 8,
+      "y": 56.0,
+      "mech_pred": 62.75,
+      "static_pred": 68.0
+    },
+    {
+      "game_seed": 1315895023,
+      "actor": 1,
+      "own_index": 8,
+      "y": 48.0,
+      "mech_pred": 55.833333333333336,
+      "static_pred": 85.0
+    },
+    {
+      "game_seed": 1315895023,
+      "actor": 0,
+      "own_index": 9,
+      "y": 46.0,
+      "mech_pred": 43.333333333333336,
+      "static_pred": 65.33333333333333
+    },
+    {
+      "game_seed": 1315895024,
+      "actor": 1,
+      "own_index": 7,
+      "y": 112.0,
+      "mech_pred": 61.416666666666664,
+      "static_pred": 67.42857142857143
+    },
+    {
+      "game_seed": 1315895024,
+      "actor": 0,
+      "own_index": 8,
+      "y": 141.0,
+      "mech_pred": 90.25,
+      "static_pred": 78.75
+    },
+    {
+      "game_seed": 1315895024,
+      "actor": 1,
+      "own_index": 8,
+      "y": 0.0,
+      "mech_pred": 51.0,
+      "static_pred": 65.0
+    },
+    {
+      "game_seed": 1315895025,
+      "actor": 0,
+      "own_index": 7,
+      "y": 65.0,
+      "mech_pred": 70.08333333333333,
+      "static_pred": 67.42857142857143
+    },
+    {
+      "game_seed": 1315895025,
+      "actor": 1,
+      "own_index": 7,
+      "y": 89.0,
+      "mech_pred": 62.833333333333336,
+      "static_pred": 68.85714285714286
+    },
+    {
+      "game_seed": 1315895025,
+      "actor": 0,
+      "own_index": 8,
+      "y": 111.0,
+      "mech_pred": 73.83333333333333,
+      "static_pred": 77.5
+    },
+    {
+      "game_seed": 1315895026,
+      "actor": 0,
+      "own_index": 6,
+      "y": 41.0,
+      "mech_pred": 67.58333333333333,
+      "static_pred": 82.0
+    },
+    {
+      "game_seed": 1315895026,
+      "actor": 1,
+      "own_index": 6,
+      "y": 138.0,
+      "mech_pred": 105.0,
+      "static_pred": 124.66666666666667
+    },
+    {
+      "game_seed": 1315895026,
+      "actor": 0,
+      "own_index": 7,
+      "y": 54.0,
+      "mech_pred": 93.25,
+      "static_pred": 85.71428571428571
+    },
+    {
+      "game_seed": 1315895027,
+      "actor": 1,
+      "own_index": 7,
+      "y": 118.0,
+      "mech_pred": 86.41666666666667,
+      "static_pred": 91.14285714285714
+    },
+    {
+      "game_seed": 1315895027,
+      "actor": 0,
+      "own_index": 8,
+      "y": 82.0,
+      "mech_pred": 77.58333333333333,
+      "static_pred": 87.75
+    },
+    {
+      "game_seed": 1315895027,
+      "actor": 1,
+      "own_index": 8,
+      "y": 69.0,
+      "mech_pred": 57.583333333333336,
+      "static_pred": 85.5
+    },
+    {
+      "game_seed": 1315895028,
+      "actor": 0,
+      "own_index": 6,
+      "y": 62.0,
+      "mech_pred": 77.41666666666667,
+      "static_pred": 105.33333333333333
+    },
+    {
+      "game_seed": 1315895028,
+      "actor": 1,
+      "own_index": 6,
+      "y": 62.0,
+      "mech_pred": 74.41666666666667,
+      "static_pred": 104.33333333333333
+    },
+    {
+      "game_seed": 1315895028,
+      "actor": 0,
+      "own_index": 7,
+      "y": 63.0,
+      "mech_pred": 65.58333333333333,
+      "static_pred": 109.71428571428571
+    },
+    {
+      "game_seed": 1315895029,
+      "actor": 1,
+      "own_index": 6,
+      "y": 55.0,
+      "mech_pred": 71.25,
+      "static_pred": 97.0
+    },
+    {
+      "game_seed": 1315895029,
+      "actor": 0,
+      "own_index": 7,
+      "y": 86.0,
+      "mech_pred": 96.33333333333333,
+      "static_pred": 65.14285714285714
+    },
+    {
+      "game_seed": 1315895029,
+      "actor": 1,
+      "own_index": 7,
+      "y": 65.0,
+      "mech_pred": 79.16666666666667,
+      "static_pred": 101.42857142857143
+    },
+    {
+      "game_seed": 1315895030,
+      "actor": 1,
+      "own_index": 7,
+      "y": 35.0,
+      "mech_pred": 94.25,
+      "static_pred": 52.0
+    },
+    {
+      "game_seed": 1315895030,
+      "actor": 0,
+      "own_index": 8,
+      "y": 52.0,
+      "mech_pred": 62.25,
+      "static_pred": 61.25
+    },
+    {
+      "game_seed": 1315895030,
+      "actor": 1,
+      "own_index": 8,
+      "y": 73.0,
+      "mech_pred": 52.0,
+      "static_pred": 49.0
+    },
+    {
+      "game_seed": 1315895031,
+      "actor": 1,
+      "own_index": 7,
+      "y": 141.0,
+      "mech_pred": 118.66666666666667,
+      "static_pred": 72.28571428571429
+    },
+    {
+      "game_seed": 1315895031,
+      "actor": 0,
+      "own_index": 8,
+      "y": 56.0,
+      "mech_pred": 59.25,
+      "static_pred": 64.75
+    },
+    {
+      "game_seed": 1315895031,
+      "actor": 1,
+      "own_index": 8,
+      "y": 93.0,
+      "mech_pred": 66.91666666666667,
+      "static_pred": 69.75
+    },
+    {
+      "game_seed": 1315895032,
+      "actor": 1,
+      "own_index": 7,
+      "y": 70.0,
+      "mech_pred": 101.66666666666667,
+      "static_pred": 62.57142857142857
+    },
+    {
+      "game_seed": 1315895032,
+      "actor": 0,
+      "own_index": 8,
+      "y": 87.0,
+      "mech_pred": 89.16666666666667,
+      "static_pred": 56.5
+    },
+    {
+      "game_seed": 1315895032,
+      "actor": 1,
+      "own_index": 8,
+      "y": 47.0,
+      "mech_pred": 24.083333333333332,
+      "static_pred": 62.75
+    },
+    {
+      "game_seed": 1315895033,
+      "actor": 0,
+      "own_index": 8,
+      "y": 45.0,
+      "mech_pred": 64.83333333333333,
+      "static_pred": 56.25
+    },
+    {
+      "game_seed": 1315895033,
+      "actor": 1,
+      "own_index": 8,
+      "y": 70.0,
+      "mech_pred": 59.083333333333336,
+      "static_pred": 83.25
+    },
+    {
+      "game_seed": 1315895033,
+      "actor": 0,
+      "own_index": 9,
+      "y": 38.0,
+      "mech_pred": 73.58333333333333,
+      "static_pred": 67.77777777777777
+    },
+    {
+      "game_seed": 1315895034,
+      "actor": 0,
+      "own_index": 7,
+      "y": 48.0,
+      "mech_pred": 53.583333333333336,
+      "static_pred": 67.42857142857143
+    },
+    {
+      "game_seed": 1315895034,
+      "actor": 1,
+      "own_index": 7,
+      "y": 46.0,
+      "mech_pred": 64.25,
+      "static_pred": 97.14285714285714
+    },
+    {
+      "game_seed": 1315895034,
+      "actor": 0,
+      "own_index": 8,
+      "y": 56.0,
+      "mech_pred": 72.0,
+      "static_pred": 64.0
+    },
+    {
+      "game_seed": 1315895035,
+      "actor": 1,
+      "own_index": 7,
+      "y": 46.0,
+      "mech_pred": 74.0,
+      "static_pred": 77.42857142857143
+    },
+    {
+      "game_seed": 1315895035,
+      "actor": 0,
+      "own_index": 8,
+      "y": 130.0,
+      "mech_pred": 92.91666666666667,
+      "static_pred": 63.75
+    },
+    {
+      "game_seed": 1315895035,
+      "actor": 1,
+      "own_index": 8,
+      "y": 40.0,
+      "mech_pred": 62.833333333333336,
+      "static_pred": 79.5
+    },
+    {
+      "game_seed": 1315895036,
+      "actor": 1,
+      "own_index": 7,
+      "y": 166.0,
+      "mech_pred": 66.75,
+      "static_pred": 59.42857142857143
+    },
+    {
+      "game_seed": 1315895036,
+      "actor": 0,
+      "own_index": 8,
+      "y": 53.0,
+      "mech_pred": 77.16666666666667,
+      "static_pred": 86.0
+    },
+    {
+      "game_seed": 1315895036,
+      "actor": 1,
+      "own_index": 8,
+      "y": 129.0,
+      "mech_pred": 65.66666666666667,
+      "static_pred": 58.75
+    },
+    {
+      "game_seed": 1315895037,
+      "actor": 1,
+      "own_index": 7,
+      "y": 122.0,
+      "mech_pred": 76.91666666666667,
+      "static_pred": 67.14285714285714
+    },
+    {
+      "game_seed": 1315895037,
+      "actor": 0,
+      "own_index": 8,
+      "y": 77.0,
+      "mech_pred": 61.75,
+      "static_pred": 78.5
+    },
+    {
+      "game_seed": 1315895037,
+      "actor": 1,
+      "own_index": 8,
+      "y": 87.0,
+      "mech_pred": 66.08333333333333,
+      "static_pred": 66.75
+    },
+    {
+      "game_seed": 1315895038,
+      "actor": 1,
+      "own_index": 6,
+      "y": 63.0,
+      "mech_pred": 83.16666666666667,
+      "static_pred": 67.33333333333333
+    },
+    {
+      "game_seed": 1315895038,
+      "actor": 0,
+      "own_index": 7,
+      "y": 55.0,
+      "mech_pred": 100.0,
+      "static_pred": 86.0
+    },
+    {
+      "game_seed": 1315895038,
+      "actor": 1,
+      "own_index": 7,
+      "y": 69.0,
+      "mech_pred": 75.83333333333333,
+      "static_pred": 71.42857142857143
+    },
+    {
+      "game_seed": 1315895039,
+      "actor": 0,
+      "own_index": 6,
+      "y": 136.0,
+      "mech_pred": 93.0,
+      "static_pred": 104.66666666666667
+    },
+    {
+      "game_seed": 1315895039,
+      "actor": 1,
+      "own_index": 6,
+      "y": 87.0,
+      "mech_pred": 99.16666666666667,
+      "static_pred": 91.66666666666667
+    },
+    {
+      "game_seed": 1315895039,
+      "actor": 0,
+      "own_index": 7,
+      "y": 100.0,
+      "mech_pred": 105.25,
+      "static_pred": 101.71428571428571
+    },
+    {
+      "game_seed": 1315895040,
+      "actor": 0,
+      "own_index": 8,
+      "y": 46.0,
+      "mech_pred": 49.5,
+      "static_pred": 79.0
+    },
+    {
+      "game_seed": 1315895040,
+      "actor": 1,
+      "own_index": 8,
+      "y": 34.0,
+      "mech_pred": 48.916666666666664,
+      "static_pred": 52.25
+    },
+    {
+      "game_seed": 1315895040,
+      "actor": 0,
+      "own_index": 9,
+      "y": 43.0,
+      "mech_pred": 50.75,
+      "static_pred": 80.44444444444444
+    }
+  ],
+  "elapsed_seconds": 56.3
+}

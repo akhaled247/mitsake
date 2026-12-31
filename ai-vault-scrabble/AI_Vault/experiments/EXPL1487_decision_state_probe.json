@@ -1,0 +1,65 @@
+{
+  "exploration_id": "EXPL-1487",
+  "research_stage": "exploration",
+  "claim_scope": "exploratory_only",
+  "privileged_information": false,
+  "question": "Does the frozen M1373 candidate WDL model have zero-shot outcome signal on pre-move Macondo decision states (not only post-Search-action states)?",
+  "diagnostic": "Retrospective zero-shot evaluation on M1476 control Search decisions using pre-move public board, current rack, public owner map, scores and bag; no retraining.",
+  "model_sha256": "5b6e44851f1f50d03424999c85c7f9a26e39b9ca556edbf78d47998951143f31",
+  "input_turns_sha256": "08665397cb8db7c6b28c9b430225712526f3a77d41ce8ccdd42ab81ec31a63d4",
+  "experiment": "EXPL-1487",
+  "rows": 2412,
+  "games": 200,
+  "reconstruction_errors": 0,
+  "metrics": {
+    "mean_wdl_logloss": 0.591090977191925,
+    "wdl_accuracy": 0.7072968490878938,
+    "mean_brier": 0.38157488448726834,
+    "constant_prior_logloss": 0.711483574939042,
+    "constant_prior_brier": 0.49694830160969616,
+    "class_counts_loss_draw_win": [
+      1349,
+      11,
+      1052
+    ],
+    "mean_prob_loss_draw_win": [
+      0.6612382531166077,
+      0.004602116532623768,
+      0.3341590166091919
+    ],
+    "by_phase": {
+      "0": {
+        "rows": 281,
+        "logloss": 0.3406975269317627,
+        "accuracy": 0.8825622775800712,
+        "brier": 0.18963922357821228
+      },
+      "1-6": {
+        "rows": 213,
+        "logloss": 0.45114779472351074,
+        "accuracy": 0.8215962441314554,
+        "brier": 0.26799063686895475
+      },
+      "7-14": {
+        "rows": 198,
+        "logloss": 0.5531129837036133,
+        "accuracy": 0.7828282828282829,
+        "brier": 0.31467791255343575
+      },
+      "15-30": {
+        "rows": 383,
+        "logloss": 0.5781048536300659,
+        "accuracy": 0.7493472584856397,
+        "brier": 0.3618922683663363
+      },
+      "31+": {
+        "rows": 1337,
+        "logloss": 0.6753555536270142,
+        "accuracy": 0.6290201944652206,
+        "brier": 0.4555549950896329
+      }
+    }
+  },
+  "official_seeds_used": false,
+  "strength_inference_permitted": false
+}

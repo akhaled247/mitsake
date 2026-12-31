@@ -1,0 +1,46 @@
+{
+  "schema": "mitsake-a109-training-evidence/v1",
+  "stage": "train",
+  "freeze": "docs/research/discovery/A109_MODEL_FREEZE_2026-12-28.json",
+  "training": {
+    "rows": 6180,
+    "priors": {
+      "own": [
+        0.0354368932038835,
+        0.7718446601941747,
+        0.19271844660194173
+      ],
+      "rival": [
+        0.03333333333333333,
+        0.7726537216828478,
+        0.19401294498381877
+      ]
+    },
+    "own_label_counts": [
+      219,
+      4770,
+      1191
+    ],
+    "rival_label_counts": [
+      206,
+      4775,
+      1199
+    ]
+  },
+  "seed_bands": {
+    "train_start": 9250000001,
+    "train_games": 400,
+    "calib_start": 9250100001,
+    "calib_games": 120,
+    "root_start": 9250200001,
+    "root_max": 9250200240,
+    "roots": 60,
+    "selection_start": 9250300001,
+    "selection_worlds": 12,
+    "eval_start": 9250400001,
+    "eval_worlds": 16,
+    "agent_start": 9250500001,
+    "bootstrap_seed": 9250600001
+  },
+  "elapsed_seconds": 24.23
+}

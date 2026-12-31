@@ -1,0 +1,59 @@
+{
+  "schema": "mitsake-a190-tier01/v1",
+  "experiment": "A190",
+  "tier": "Tier 0 + Tier 1",
+  "decision": "inconclusive_stop",
+  "tier0": {
+    "valid_roots": 120,
+    "required_roots": 120,
+    "root_seed_min": 1825000001,
+    "root_seed_max": 1825000235,
+    "activation_rate": 1.0,
+    "switches_vs_native": 46,
+    "switch_rate_vs_native": 0.38333333333333336,
+    "select_ms_mean": 0.2761724987067282,
+    "select_ms_max": 2.8446000069379807,
+    "slow_roots_gt_4500ms": 0,
+    "slow_fraction": 0.0,
+    "pass": true
+  },
+  "policy_roots": 120,
+  "eval_spread_candidate": -20.734375,
+  "eval_spread_control": -20.734375,
+  "eval_spread_native": -23.6578125,
+  "delta_spread_candidate_minus_native": 2.9234375,
+  "delta_spread_native_ci95": [
+    0.34009114583333333,
+    5.608346354166666
+  ],
+  "delta_spread_candidate_minus_control": 0.0,
+  "delta_spread_control_ci95": [
+    0.0,
+    0.0
+  ],
+  "eval_mp_candidate": 0.4122395833333333,
+  "eval_mp_control": 0.4122395833333333,
+  "eval_mp_native": 0.4046875,
+  "delta_mp_candidate_minus_native": 0.007552083333333333,
+  "delta_mp_ci95": [
+    -0.00625,
+    0.021354166666666667
+  ],
+  "isolated_candidate": 0.946875,
+  "isolated_control": 0.946875,
+  "isolated_delta_candidate_minus_control": 0.0,
+  "isolated_delta_ci95": [
+    0.0,
+    0.0
+  ],
+  "isolated_q25_candidate": 0.625,
+  "isolated_q25_control": 0.625,
+  "isolated_q25_delta": 0.0,
+  "match_candidate": 1.2583333333333333,
+  "match_control": 1.2583333333333333,
+  "switches_vs_control": 0,
+  "meme_spread": 2.0,
+  "promote_rule": "Tier0 pass AND isolated_delta mean < 0 AND delta_spread_native mean >= +2.0 AND delta_spread_control mean > 0 AND delta_mp_native mean > 0 AND lower_quartile_isolated delta <= 0",
+  "prune_rule": "Tier0 fail OR isolated_delta CI lower > 0 OR delta_spread_native CI upper < +2.0 OR delta_spread_control CI upper < 0 OR delta_mp_native CI upper < 0",
+  "elapsed_seconds": 50.17
+}

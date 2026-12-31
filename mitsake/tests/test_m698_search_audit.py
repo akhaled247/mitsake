@@ -2,7 +2,6 @@ from fractions import Fraction
 
 import pytest
 
-from scrabble_engine.game import Game
 from scrabble_engine.lexicon import Lexicon
 from scrabble_engine.m675_exact_search import (
     SearchBudget,
@@ -13,11 +12,12 @@ from scrabble_engine.m675_exact_search import (
 from scrabble_engine.m681_oracle import fixed_action_value as physical_oracle
 from scrabble_engine.m698_search_audit import fixed_action_value
 from scrabble_engine.tiles import Tile
+from tests.abstract_inventory import repeated_a_game
 
 
 def _small_public_fixture():
     lexicon = Lexicon(["A" * n for n in range(2, 16)])
-    game = Game(lexicon, seed=698)
+    game = repeated_a_game(lexicon, seed=698, other="B")
     game.board.grid = [[None for _ in range(15)] for _ in range(15)]
     for row in range(6):
         game.board.grid[row] = [Tile("A") for _ in range(15)]

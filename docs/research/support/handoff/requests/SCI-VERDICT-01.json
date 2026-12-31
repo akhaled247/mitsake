@@ -1,0 +1,14 @@
+{
+  "acceptance_criteria": "Require explicit promotion or adoption evidence and reference for positive flags. Distinguish candidate accepted by an API from adopted by the owner. Original decisions override tags. No reassignment to harmful on gate failure alone.",
+  "created_at": "2026-12-27T13:41:48.836481+00:00",
+  "expected_output": "Bounded correction table and refreshed briefing when available. Keep missing results missing.",
+  "priority": "high",
+  "request_id": "SCI-VERDICT-01",
+  "required_operation": "Audit the original disposition against the accepted/adopted label. Partition actual adoption, local qualification, rejected, integrity stop and unknown. Add contradiction checks to harness verification and flag stale outputs.",
+  "resource_restrictions": "Local deterministic work only under C:/GitHub. No games, new seeds, embargoed data, network, new dependencies, paid inference, controller changes, engine edits or promotion. No changes to originals. Respect existing ownership.",
+  "response": null,
+  "scientific_question": "Do the recorded adoption flags denote actual promotion?",
+  "scope": "Audit 16 accepted_or_adopted_recorded rows in the 13:36 UTC snapshot, first M1408 rejected, M1356 failed activation, EX270 failed clock, M1324 preflight only. Also M1482 changed 32/48 vs insufficient_activation. Assume provisional tags only.",
+  "status": "pending",
+  "updated_at": "2026-12-27T13:41:48.836481+00:00"
+}

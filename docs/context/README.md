@@ -12,8 +12,9 @@ original artifacts. Authority order and untrusted-data rules are in root
 | --- | --- | --- |
 | Owner mission/objective | `docs/plan/mitsake-integration-efficiency-mission.md` | owner directive |
 | Hard gates / validation / adoption | `CONSTRAINTS.md` | policy |
-| Agent authority / roles / VCS | `AGENTS.md` + `docs/research/workflow/VERSION_CONTROL_POLICY.md` | policy; hooks enforce VCS |
-| Current research task | `TASK.md` | concise routing; historical snapshot in archive |
+| Agent authority / roles / VCS | `AGENTS.md` + `docs/research/workflow/VERSION_CONTROL_POLICY.md` | autonomy-first mandate; hooks enforce VCS |
+| Current research task/bootstrap | `TASK.md` | concise fresh-session start; historical snapshot in archive |
+| Support capability map | `docs/research/SUPPORT_MANIFEST.md` | intent → validated deterministic invocation; `harness_support.py verify` |
 | Current routing summary | `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md` | concise; no diaries |
 | Load / skip policy | `ai-vault-scrabble/AI_Vault/AGENT_LOAD_RULES.md` | bootstrap + skip map |
 | Live operational state / next action | `docs/research/SESSION_CHECKPOINT.md` + `docs/research/persistence/EXECUTION_STATE.json` | main-owned/refreshed at boundaries; verify before acting |
@@ -35,9 +36,11 @@ summaries must state their source and freshness, and must not override originals
 
 Follow `AGENT_LOAD_RULES.md`: read root `AGENTS.md` (auto-loaded), `TASK.md`,
 `ai-vault-scrabble/AI_Vault/AGENT_CURRENT.md`, `AGENT_LOAD_RULES.md`,
-`CONSTRAINTS.md`, and the live checkpoint pointer; then only named evidence for
-the current question. Keep default bootstrap small; do not load full archives,
-bulk logs, full experiment tree, or all skill bodies.
+`CONSTRAINTS.md`, and use `docs/research/SUPPORT_MANIFEST.md` / `harness_support.py brief`
+for state and tools; then only named evidence for the current question. The old
+`docs/research/SESSION_CHECKPOINT.md` is recoverable history, not a compulsory
+bootstrap read. Keep default bootstrap small; do not load full archives, bulk
+logs, full experiment tree, or all skill bodies.
 
 ## Experiment catalog
 

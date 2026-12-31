@@ -1,0 +1,106 @@
+{
+  "schema": "mitsake-value110-tier01/v1",
+  "experiment": "VALUE-110",
+  "tier": "Tier 0 + Tier 1",
+  "decision": "prune_tier1_futility",
+  "tier0": {
+    "valid_roots": 120,
+    "required_roots": 120,
+    "root_seed_min": 1869000001,
+    "root_seed_max": 1869000253,
+    "activation_rate": 1.0,
+    "switches_vs_native": 79,
+    "switch_rate_vs_native": 0.6583333333333333,
+    "select_ms_mean": 426.06442916439846,
+    "select_ms_max": 2082.8954000025988,
+    "slow_roots_gt_4500ms": 0,
+    "slow_fraction": 0.0,
+    "pass": true
+  },
+  "calibration": {
+    "transfer": {
+      "states": 1328,
+      "mse": {
+        "cand": 6069.244287441132,
+        "global": 5935.511364368297,
+        "unshrunk": 5934.564594999932,
+        "legacy": 6939.549698795181
+      },
+      "mae": {
+        "cand": 59.90586284805502,
+        "global": 59.256176554853965,
+        "unshrunk": 59.2369458119333,
+        "legacy": 64.62650602409639
+      },
+      "transfer_f_global": 0.9779654736670325,
+      "transfer_f_unshrunk": 0.977809479061522,
+      "gate_transfer_f_gt_1": false
+    },
+    "rare_roots": 12,
+    "novelty_q90": 1.4234574887156932,
+    "novelty_mean": 1.1509179391063256,
+    "rare_regret_candidate": 26.223958333333332,
+    "rare_regret_global_matched": 26.651041666666668,
+    "rare_regret_reduction": 0.016025014657025688,
+    "rare_delta_mean": -0.4270833333333333,
+    "rare_delta_ci95": [
+      -3.71875,
+      2.4375
+    ],
+    "alphas": [
+      1.0,
+      1.0,
+      0.9546686929977656,
+      0.8709727942036998,
+      0.8424248996756369
+    ],
+    "alpha0": 0.9508248562349374,
+    "global_matched_alpha": 0.85,
+    "candidate_switch_rate": 0.6083333333333333,
+    "global_matched_switch_rate": 0.6
+  },
+  "policy_roots": 120,
+  "eval_spread_candidate": -20.374479166666667,
+  "eval_spread_control": -21.0765625,
+  "eval_spread_native": -17.805208333333333,
+  "delta_spread_candidate_minus_native": -2.5692708333333334,
+  "delta_spread_native_ci95": [
+    -6.154205729166667,
+    0.935507812499992
+  ],
+  "delta_spread_candidate_minus_control": 0.7020833333333333,
+  "delta_spread_control_ci95": [
+    -0.31928385416666666,
+    2.046888020833332
+  ],
+  "eval_mp_candidate": 0.4078125,
+  "eval_mp_control": 0.4127604166666667,
+  "eval_mp_native": 0.41770833333333335,
+  "delta_mp_candidate_minus_native": -0.009895833333333333,
+  "delta_mp_ci95": [
+    -0.027604166666666666,
+    0.0078125
+  ],
+  "regret_candidate": 20.470833333333335,
+  "regret_control": 21.172916666666666,
+  "regret_delta_candidate_minus_control": -0.7020833333333333,
+  "regret_delta_ci95": [
+    -2.0468880208333333,
+    0.31928385416666555
+  ],
+  "regret_q25_candidate": 2.0,
+  "regret_q25_control": 4.4375,
+  "regret_q25_delta": -2.4375,
+  "rare_regret_candidate": 26.223958333333332,
+  "rare_regret_control": 26.651041666666668,
+  "rare_delta_mean": -0.4270833333333333,
+  "rare_delta_ci95": [
+    -3.71875,
+    2.4375
+  ],
+  "switches_vs_control": 13,
+  "meme_spread": 2.0,
+  "promote_rule": "Tier0 pass AND rare_delta mean < 0 AND delta_spread_native mean >= +2.0 AND delta_spread_control mean > 0 AND delta_mp_native mean > 0 AND overall_regret_delta mean <= 0 AND lower_quartile_overall_regret delta <= 0",
+  "prune_rule": "Tier0 fail OR rare_delta CI lower > 0 OR delta_spread_native CI upper < +2.0 OR delta_spread_control CI upper < 0 OR delta_mp_native CI upper < 0 OR overall_regret_delta CI lower > 0",
+  "elapsed_seconds": 334.86
+}

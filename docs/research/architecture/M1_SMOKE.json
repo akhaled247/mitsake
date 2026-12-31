@@ -1,0 +1,29 @@
+{
+  "schema": "mitsake-m1-smoke/v1",
+  "games": 20,
+  "types": {
+    "bingo": 2,
+    "classical": 12,
+    "exchange": 2,
+    "defensive": 2,
+    "noisy": 1,
+    "greedy": 1
+  },
+  "snapshots": 59,
+  "labeled_positions": 30,
+  "data_sha256": "f7564d613628a4878b880766d3a96ac048213d91b1df88eec6d85075bbf617e5",
+  "checks": {
+    "T1_snapshot_whitelist_all": true,
+    "T1_snapshots_checked": 59,
+    "T2_public_invariance_unseen_order_sample500": true,
+    "T2_note": "root/action features have no history inputs, so history-truncation invariance holds by construction (schema has no history fields)",
+    "T3_pass_exchange_masks_full": true,
+    "T4_split_disjoint_by_game_seed": true,
+    "split_game_counts": {
+      "1": 2,
+      "0": 9,
+      "2": 1
+    }
+  },
+  "elapsed_s": 167.71121089998633
+}

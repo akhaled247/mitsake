@@ -1,0 +1,13 @@
+{
+  "schema": "mitsake-threat-spatial-training/v1",
+  "states": 420,
+  "rows": 2520,
+  "features": "4x15x15 spatial planes (before occupancy, after occupancy, placed tiles, premium squares) plus 45 group-centered scalar features",
+  "target": "group-centered mean opponent max-score reply over 24 sampled public racks",
+  "validation": {
+    "centered_rmse": 2.9711649417877197,
+    "pairwise_acc": 0.599502487562189,
+    "pairs": 1206
+  },
+  "model": "docs/research/discovery/threat_model/threat_model_spatial_centered.pt"
+}

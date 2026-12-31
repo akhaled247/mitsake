@@ -20,7 +20,7 @@ Goal (`docs/intent/scrabble-ai.md`, mission): strongest open-source engine on **
 | Internal heuristic (`run_strength_panel.py`, paired pre-screen) | Guardrail / keep-revert | Champion promotion; Win Rate vs Macondo |
 | Position diagnostics (`search-diagnostics`) | Mechanism/time on frozen states | Whole-game strength |
 
-If **TASK / AGENT_CURRENT** names a frozen-position diagnostic, **that slice** is **not** a strength court — do not start games for it. When those files (or a new prereg they name) authorize an external panel, this skill applies.
+Read `docs/research/METHODOLOGY.md`. If **TASK / AGENT_CURRENT** names a frozen-position diagnostic, **that slice** is **not** an official strength court — do not start confirmatory/official-seed games for it. Exploratory/development local diagnostic probes are allowed under the methodology when explicitly labeled and isolated; confirmation requires the new prospective prereg/authorized route and fresh independent seeds. Proxy screens are diagnostic/exploratory evidence unless their predictive validity is supported; confirmation failures are candidate/cohort-scoped, not automatic mechanism exhaustion.
 
 ## Matching (mandatory)
 

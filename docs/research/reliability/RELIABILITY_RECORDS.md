@@ -7,6 +7,7 @@ review findings, reproduced counterexamples, false positives, benchmark trials.
 | Date | Kind | Observation / intervention | Evidence | Disposition |
 | --- | --- | --- | --- | --- |
 | 2026-12-26 | policy-install | DeepSeek reliability skill + deterministic gate/mutation/diff/benchmark scripts installed; Modulator inspected but not activated; evidence register created. | `docs/research/reliability/` | Active policy; plugin requires explicit authorization (Node upgrade + global config + dependency decision). |
+| 2026-12-27 | policy-stage-reform | Added stage-aware methodology; reliability_gate check-record now accepts lightweight exploration/mechanism-development provenance and rejects confirmation/promotion flags, statistics, official seeds, high claim levels, seed overlap/held-out contamination; strict confirmation/promotion and legacy records preserved. | `docs/research/METHODOLOGY.md`; `docs/research/reliability/reliability_gate.py`; `docs/research/tools/tests/test_research_stages.py`; `docs/research/harness/evaluation/stage_aware_reform_results.json` | Active; deterministic 11/11 stage eval + tests pass. |
 | 2026-12-26 | tool-self-test | Reliability gate rejected stale evidence/incomplete matrix; diff audit flagged deleted test/assertions; mutation probe detected 1 mutant and let 1 equivalent survive; benchmark scorer computed metrics on synthetic responses. | `docs/research/reliability/SELF_TEST_EVIDENCE.md` | Toolkit functional; not a model-strength result. |
 
 ## Observed model failure log (project-local)

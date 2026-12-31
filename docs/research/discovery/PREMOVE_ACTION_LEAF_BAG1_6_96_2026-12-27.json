@@ -1,0 +1,5444 @@
+{
+  "schema": "mitsake-premove-leaf-action-probe/v1",
+  "stage": "exploration_mechanism_development",
+  "claim_scope": "local_proxy_development_no_official_seeds_no_strength_claim",
+  "model": "C:\\Users\\abdul\\AppData\\Local\\Temp\\opencode\\premove_mlp32.pt",
+  "model_meta": {
+    "feature_names": [
+      "z",
+      "margin100",
+      "bag100",
+      "sigma50",
+      "bag0",
+      "bag<=6",
+      "bag<=14",
+      "empties225",
+      "anchors50",
+      "empty_tw8",
+      "empty_dw16",
+      "occ_rows15",
+      "occ_cols15",
+      "lenrack7",
+      "face40",
+      "leavev20",
+      "blanks",
+      "S2",
+      "vowels7",
+      "distinct7",
+      "score_me500",
+      "score_opp500"
+    ],
+    "seed": 12,
+    "epochs": 24,
+    "train_rows": 196346
+  },
+  "config": {
+    "roots": 96,
+    "leaf_worlds": 4,
+    "proxy_worlds": 8,
+    "root_seed_start": 917050000,
+    "min_bag": 1,
+    "max_bag": 6,
+    "selection_world_base": 917350000,
+    "proxy_world_base": 917450000,
+    "agent_seed_base": 917250000,
+    "candidate_pool": "equity top6 plus control if absent",
+    "opponent_reply": "native_best_play max immediate score; static_pick fallback",
+    "guard": "chosen raw score >= champion control raw score else control"
+  },
+  "summary": {
+    "roots": 96,
+    "changed_unguarded": 63,
+    "changed_guarded": 27,
+    "guard_kept_control_count": 36,
+    "proxy_mp_delta_mean": -0.004557291666666667,
+    "proxy_mp_delta_ci95": [
+      -0.018229166666666668,
+      0.011067708333333334
+    ],
+    "proxy_spread_delta_mean": 0.265625,
+    "proxy_spread_delta_ci95": [
+      -1.6197916666666667,
+      2.1640625
+    ],
+    "proxy_mp_delta_unguarded_mean": -0.020833333333333332,
+    "proxy_mp_delta_unguarded_ci95": [
+      -0.046223958333333336,
+      0.0032552083333333335
+    ],
+    "proxy_spread_delta_unguarded_mean": -2.0299479166666665,
+    "proxy_spread_delta_unguarded_ci95": [
+      -5.053385416666667,
+      0.9166666666666666
+    ],
+    "select_wall_ms": {
+      "mean": 208.9310416666667,
+      "p95": 425.862,
+      "max": 1430.893
+    },
+    "selection_worlds": 4,
+    "proxy_worlds": 8,
+    "official_seeds_used": false,
+    "strength_inference_permitted": false
+  },
+  "rows": [
+    {
+      "root_index": 0,
+      "seed": 917050000,
+      "bag": 4,
+      "margin": -39,
+      "actor": 0,
+      "control_score": 14,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            3,
+            "N",
+            false
+          ],
+          [
+            4,
+            4,
+            "E",
+            false
+          ],
+          [
+            4,
+            5,
+            "A",
+            false
+          ],
+          [
+            4,
+            6,
+            "T",
+            false
+          ],
+          [
+            4,
+            8,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006146,
+        0.005943,
+        0.011338,
+        0.011596,
+        0.011502,
+        0.011414
+      ],
+      "unguarded_score": 9,
+      "guarded_score": 14,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 119.693,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": 17.625,
+      "champion_wall_ms": 20.166
+    },
+    {
+      "root_index": 1,
+      "seed": 917050001,
+      "bag": 4,
+      "margin": 50,
+      "actor": 0,
+      "control_score": 26,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            5,
+            "N",
+            false
+          ],
+          [
+            13,
+            5,
+            "X",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.034523,
+        0.030698,
+        0.034535,
+        0.027444,
+        0.032318,
+        0.027255
+      ],
+      "unguarded_score": 26,
+      "guarded_score": 26,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 86.504,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 5.625,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 5.625,
+      "champion_wall_ms": 19.236
+    },
+    {
+      "root_index": 2,
+      "seed": 917050002,
+      "bag": 3,
+      "margin": 34,
+      "actor": 0,
+      "control_score": 33,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            1,
+            "A",
+            false
+          ],
+          [
+            1,
+            1,
+            "W",
+            false
+          ],
+          [
+            2,
+            1,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.016363,
+        0.015792,
+        0.016188,
+        0.015205,
+        0.016336,
+        0.019371
+      ],
+      "unguarded_score": 25,
+      "guarded_score": 33,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 194.626,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -5.875,
+      "champion_wall_ms": 31.518
+    },
+    {
+      "root_index": 3,
+      "seed": 917050003,
+      "bag": 5,
+      "margin": -109,
+      "actor": 1,
+      "control_score": 22,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            3,
+            "C",
+            false
+          ],
+          [
+            2,
+            3,
+            "N",
+            false
+          ],
+          [
+            3,
+            3,
+            "N",
+            false
+          ],
+          [
+            4,
+            3,
+            "E",
+            false
+          ],
+          [
+            5,
+            3,
+            "R",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.007726,
+        0.007661,
+        0.00841,
+        0.007476,
+        0.007169,
+        0.007579
+      ],
+      "unguarded_score": 32,
+      "guarded_score": 32,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 173.239,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": -5.5,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -5.5,
+      "champion_wall_ms": 26.194
+    },
+    {
+      "root_index": 4,
+      "seed": 917050004,
+      "bag": 6,
+      "margin": 116,
+      "actor": 1,
+      "control_score": 42,
+      "champion_selected": [
+        "play",
+        [
+          [
+            14,
+            10,
+            "D",
+            false
+          ],
+          [
+            14,
+            11,
+            "H",
+            false
+          ],
+          [
+            14,
+            12,
+            "O",
+            false
+          ],
+          [
+            14,
+            13,
+            "L",
+            false
+          ],
+          [
+            14,
+            14,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.063701,
+        0.06515,
+        0.061769,
+        0.064446,
+        0.061116,
+        0.064069
+      ],
+      "unguarded_score": 41,
+      "guarded_score": 42,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 134.54,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.5,
+      "champion_wall_ms": 22.729
+    },
+    {
+      "root_index": 5,
+      "seed": 917050005,
+      "bag": 1,
+      "margin": -199,
+      "actor": 1,
+      "control_score": 23,
+      "champion_selected": [
+        "play",
+        [
+          [
+            6,
+            2,
+            "R",
+            false
+          ],
+          [
+            7,
+            2,
+            "E",
+            false
+          ],
+          [
+            8,
+            2,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.005022,
+        0.005294,
+        0.004824,
+        0.004814,
+        0.00481,
+        0.005245
+      ],
+      "unguarded_score": 27,
+      "guarded_score": 27,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 269.865,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": -0.5,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -0.5,
+      "champion_wall_ms": 33.452
+    },
+    {
+      "root_index": 6,
+      "seed": 917050006,
+      "bag": 3,
+      "margin": -205,
+      "actor": 0,
+      "control_score": 24,
+      "champion_selected": [
+        "play",
+        [
+          [
+            2,
+            2,
+            "E",
+            false
+          ],
+          [
+            2,
+            3,
+            "Z",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.003608,
+        0.003466,
+        0.004522,
+        0.00493,
+        0.004952,
+        0.004888
+      ],
+      "unguarded_score": 6,
+      "guarded_score": 24,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 160.965,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 1.875,
+      "champion_wall_ms": 161.767
+    },
+    {
+      "root_index": 7,
+      "seed": 917050007,
+      "bag": 6,
+      "margin": -96,
+      "actor": 0,
+      "control_score": 18,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            8,
+            "U",
+            false
+          ],
+          [
+            5,
+            8,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006327,
+        0.000501,
+        0.006521,
+        0.000504,
+        0.006135,
+        0.006194
+      ],
+      "unguarded_score": 8,
+      "guarded_score": 18,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 525.842,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 9.5,
+      "champion_wall_ms": 233.683
+    },
+    {
+      "root_index": 8,
+      "seed": 917050008,
+      "bag": 6,
+      "margin": 15,
+      "actor": 0,
+      "control_score": 28,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            4,
+            "X",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.024383,
+        0.017675,
+        0.015037,
+        0.015037,
+        0.020471,
+        0.015365
+      ],
+      "unguarded_score": 28,
+      "guarded_score": 28,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 121.229,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 67.29
+    },
+    {
+      "root_index": 9,
+      "seed": 917050009,
+      "bag": 5,
+      "margin": -21,
+      "actor": 1,
+      "control_score": 21,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            10,
+            "L",
+            false
+          ],
+          [
+            1,
+            10,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.014887,
+        0.013459,
+        0.013061,
+        0.012605,
+        0.016164,
+        0.014362
+      ],
+      "unguarded_score": 12,
+      "guarded_score": 21,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 172.816,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.375,
+      "proxy_spread_delta_unguarded": -36.875,
+      "champion_wall_ms": 20.893
+    },
+    {
+      "root_index": 10,
+      "seed": 917050010,
+      "bag": 4,
+      "margin": 35,
+      "actor": 0,
+      "control_score": 29,
+      "champion_selected": [
+        "play",
+        [
+          [
+            12,
+            0,
+            "E",
+            false
+          ],
+          [
+            12,
+            1,
+            "E",
+            false
+          ],
+          [
+            12,
+            2,
+            "W",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.02209,
+        0.021719,
+        0.024974,
+        0.017086,
+        0.022015,
+        0.021317
+      ],
+      "unguarded_score": 35,
+      "guarded_score": 35,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 125.323,
+      "proxy_mp_delta": -0.25,
+      "proxy_spread_delta": -32.875,
+      "proxy_mp_delta_unguarded": -0.25,
+      "proxy_spread_delta_unguarded": -32.875,
+      "champion_wall_ms": 33.651
+    },
+    {
+      "root_index": 11,
+      "seed": 917050011,
+      "bag": 6,
+      "margin": 54,
+      "actor": 0,
+      "control_score": 72,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            0,
+            "Q",
+            false
+          ],
+          [
+            13,
+            0,
+            "A",
+            false
+          ],
+          [
+            14,
+            0,
+            "D",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.039057,
+        0.038255,
+        0.033605,
+        0.022572,
+        0.03221,
+        0.020938
+      ],
+      "unguarded_score": 72,
+      "guarded_score": 72,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 177.851,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 62.09
+    },
+    {
+      "root_index": 12,
+      "seed": 917050012,
+      "bag": 3,
+      "margin": -24,
+      "actor": 0,
+      "control_score": 29,
+      "champion_selected": [
+        "play",
+        [
+          [
+            3,
+            0,
+            "V",
+            false
+          ],
+          [
+            3,
+            1,
+            "I",
+            false
+          ],
+          [
+            3,
+            2,
+            "L",
+            false
+          ],
+          [
+            3,
+            3,
+            "L",
+            false
+          ],
+          [
+            3,
+            4,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.012843,
+        0.012316,
+        0.011232,
+        0.011544,
+        0.011455,
+        0.01168
+      ],
+      "unguarded_score": 29,
+      "guarded_score": 29,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 178.069,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 30.913
+    },
+    {
+      "root_index": 13,
+      "seed": 917050013,
+      "bag": 3,
+      "margin": -56,
+      "actor": 1,
+      "control_score": 22,
+      "champion_selected": [
+        "play",
+        [
+          [
+            12,
+            5,
+            "P",
+            false
+          ],
+          [
+            12,
+            6,
+            "A",
+            false
+          ],
+          [
+            12,
+            7,
+            "N",
+            false
+          ],
+          [
+            12,
+            8,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010866,
+        0.009873,
+        0.009965,
+        0.010626,
+        0.010392,
+        0.010721
+      ],
+      "unguarded_score": 22,
+      "guarded_score": 22,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 82.984,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 18.326
+    },
+    {
+      "root_index": 14,
+      "seed": 917050014,
+      "bag": 4,
+      "margin": -126,
+      "actor": 0,
+      "control_score": 37,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            11,
+            "H",
+            false
+          ],
+          [
+            11,
+            12,
+            "O",
+            false
+          ],
+          [
+            11,
+            13,
+            "W",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.007136,
+        0.007123,
+        0.00708,
+        0.006781,
+        0.006783,
+        0.006933
+      ],
+      "unguarded_score": 37,
+      "guarded_score": 37,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 180.692,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 28.277
+    },
+    {
+      "root_index": 15,
+      "seed": 917050015,
+      "bag": 3,
+      "margin": -21,
+      "actor": 0,
+      "control_score": 22,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            2,
+            "D",
+            false
+          ],
+          [
+            5,
+            2,
+            "I",
+            false
+          ],
+          [
+            6,
+            2,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.013244,
+        0.011777,
+        0.012338,
+        0.012961,
+        0.013402,
+        0.012912
+      ],
+      "unguarded_score": 20,
+      "guarded_score": 22,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 127.447,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -9.125,
+      "champion_wall_ms": 20.767
+    },
+    {
+      "root_index": 16,
+      "seed": 917050016,
+      "bag": 5,
+      "margin": 108,
+      "actor": 1,
+      "control_score": 70,
+      "champion_selected": [
+        "play",
+        [
+          [
+            2,
+            7,
+            "E",
+            false
+          ],
+          [
+            2,
+            8,
+            "N",
+            false
+          ],
+          [
+            2,
+            9,
+            "L",
+            false
+          ],
+          [
+            2,
+            10,
+            "A",
+            false
+          ],
+          [
+            2,
+            11,
+            "R",
+            false
+          ],
+          [
+            2,
+            12,
+            "G",
+            false
+          ],
+          [
+            2,
+            14,
+            "R",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.529016,
+        0.044792,
+        0.037567,
+        0.041032,
+        0.28357,
+        0.033514
+      ],
+      "unguarded_score": 70,
+      "guarded_score": 70,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 338.485,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 167.732
+    },
+    {
+      "root_index": 17,
+      "seed": 917050017,
+      "bag": 6,
+      "margin": 70,
+      "actor": 1,
+      "control_score": 27,
+      "champion_selected": [
+        "play",
+        [
+          [
+            10,
+            14,
+            "D",
+            false
+          ],
+          [
+            11,
+            14,
+            "E",
+            false
+          ],
+          [
+            12,
+            14,
+            "L",
+            false
+          ],
+          [
+            13,
+            14,
+            "E",
+            false
+          ],
+          [
+            14,
+            14,
+            "D",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.028221,
+        0.027885,
+        0.027613,
+        0.027002,
+        0.026517,
+        0.033088
+      ],
+      "unguarded_score": 14,
+      "guarded_score": 27,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 136.268,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": -5.25,
+      "champion_wall_ms": 91.164
+    },
+    {
+      "root_index": 18,
+      "seed": 917050019,
+      "bag": 5,
+      "margin": -56,
+      "actor": 1,
+      "control_score": 12,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            8,
+            "I",
+            false
+          ],
+          [
+            5,
+            8,
+            "O",
+            false
+          ],
+          [
+            6,
+            8,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010806,
+        0.01181,
+        0.011037,
+        0.011175,
+        0.010771,
+        0.011073
+      ],
+      "unguarded_score": 17,
+      "guarded_score": 17,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 176.519,
+      "proxy_mp_delta": -0.1875,
+      "proxy_spread_delta": -10.875,
+      "proxy_mp_delta_unguarded": -0.1875,
+      "proxy_spread_delta_unguarded": -10.875,
+      "champion_wall_ms": 26.551
+    },
+    {
+      "root_index": 19,
+      "seed": 917050020,
+      "bag": 6,
+      "margin": 71,
+      "actor": 1,
+      "control_score": 14,
+      "champion_selected": [
+        "play",
+        [
+          [
+            2,
+            6,
+            "D",
+            false
+          ],
+          [
+            2,
+            7,
+            "U",
+            false
+          ],
+          [
+            2,
+            8,
+            "L",
+            false
+          ],
+          [
+            2,
+            9,
+            "L",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.026893,
+        0.026407,
+        0.028068,
+        0.027148,
+        0.032056,
+        0.032186
+      ],
+      "unguarded_score": 16,
+      "guarded_score": 16,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 79.554,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 11.375,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 11.375,
+      "champion_wall_ms": 23.302
+    },
+    {
+      "root_index": 20,
+      "seed": 917050021,
+      "bag": 5,
+      "margin": -75,
+      "actor": 0,
+      "control_score": 13,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            12,
+            "E",
+            false
+          ],
+          [
+            6,
+            12,
+            "G",
+            false
+          ],
+          [
+            7,
+            12,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.009128,
+        0.009162,
+        0.009159,
+        0.009084,
+        0.00912,
+        0.00881
+      ],
+      "unguarded_score": 10,
+      "guarded_score": 13,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 173.409,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": -18.25,
+      "champion_wall_ms": 15.517
+    },
+    {
+      "root_index": 21,
+      "seed": 917050022,
+      "bag": 6,
+      "margin": 84,
+      "actor": 1,
+      "control_score": 27,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            5,
+            "J",
+            false
+          ],
+          [
+            5,
+            6,
+            "E",
+            false
+          ],
+          [
+            5,
+            7,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.039569,
+        0.038628,
+        0.046034,
+        0.031796,
+        0.032095,
+        0.029455
+      ],
+      "unguarded_score": 26,
+      "guarded_score": 27,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 151.043,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 31.25,
+      "champion_wall_ms": 24.897
+    },
+    {
+      "root_index": 22,
+      "seed": 917050023,
+      "bag": 6,
+      "margin": 56,
+      "actor": 0,
+      "control_score": 16,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            9,
+            "O",
+            false
+          ],
+          [
+            1,
+            10,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.030399,
+        0.029656,
+        0.029763,
+        0.029991,
+        0.024535,
+        0.030849
+      ],
+      "unguarded_score": 18,
+      "guarded_score": 18,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 142.357,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": -30.5,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -30.5,
+      "champion_wall_ms": 23.397
+    },
+    {
+      "root_index": 23,
+      "seed": 917050025,
+      "bag": 3,
+      "margin": 4,
+      "actor": 1,
+      "control_score": 10,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            2,
+            "E",
+            false
+          ],
+          [
+            2,
+            2,
+            "U",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.014376,
+        0.015093,
+        0.014358,
+        0.014404,
+        0.013935,
+        0.013943
+      ],
+      "unguarded_score": 10,
+      "guarded_score": 10,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 134.454,
+      "proxy_mp_delta": -0.25,
+      "proxy_spread_delta": -11.75,
+      "proxy_mp_delta_unguarded": -0.25,
+      "proxy_spread_delta_unguarded": -11.75,
+      "champion_wall_ms": 17.602
+    },
+    {
+      "root_index": 24,
+      "seed": 917050026,
+      "bag": 3,
+      "margin": -163,
+      "actor": 1,
+      "control_score": 12,
+      "champion_selected": [
+        "play",
+        [
+          [
+            12,
+            6,
+            "D",
+            false
+          ],
+          [
+            12,
+            10,
+            "D",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006483,
+        0.006743,
+        0.00651,
+        0.006481,
+        0.006632,
+        0.006581
+      ],
+      "unguarded_score": 14,
+      "guarded_score": 14,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 63.481,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 12.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 12.0,
+      "champion_wall_ms": 21.831
+    },
+    {
+      "root_index": 25,
+      "seed": 917050027,
+      "bag": 6,
+      "margin": 75,
+      "actor": 1,
+      "control_score": 16,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            0,
+            "O",
+            false
+          ],
+          [
+            5,
+            1,
+            "V",
+            false
+          ],
+          [
+            5,
+            2,
+            "U",
+            false
+          ],
+          [
+            5,
+            3,
+            "L",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.030488,
+        0.031056,
+        0.031495,
+        0.036763,
+        0.034034,
+        0.034
+      ],
+      "unguarded_score": 12,
+      "guarded_score": 16,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 99.367,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -12.625,
+      "champion_wall_ms": 34.096
+    },
+    {
+      "root_index": 26,
+      "seed": 917050028,
+      "bag": 5,
+      "margin": -97,
+      "actor": 1,
+      "control_score": 30,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            13,
+            "I",
+            false
+          ],
+          [
+            1,
+            14,
+            "Z",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.007573,
+        0.008978,
+        0.00774,
+        0.005903,
+        0.00751,
+        0.007971
+      ],
+      "unguarded_score": 30,
+      "guarded_score": 30,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 77.407,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 30.093
+    },
+    {
+      "root_index": 27,
+      "seed": 917050029,
+      "bag": 6,
+      "margin": -182,
+      "actor": 0,
+      "control_score": 36,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            13,
+            "R",
+            false
+          ],
+          [
+            9,
+            13,
+            "E",
+            false
+          ],
+          [
+            10,
+            13,
+            "L",
+            false
+          ],
+          [
+            11,
+            13,
+            "I",
+            false
+          ],
+          [
+            12,
+            13,
+            "Q",
+            false
+          ],
+          [
+            13,
+            13,
+            "U",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.004059,
+        0.002579,
+        0.004947,
+        0.005051,
+        0.005126,
+        0.005004
+      ],
+      "unguarded_score": 28,
+      "guarded_score": 36,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 172.006,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -31.625,
+      "champion_wall_ms": 32.818
+    },
+    {
+      "root_index": 28,
+      "seed": 917050030,
+      "bag": 6,
+      "margin": 30,
+      "actor": 1,
+      "control_score": 14,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            9,
+            "E",
+            false
+          ],
+          [
+            11,
+            10,
+            "U",
+            false
+          ],
+          [
+            11,
+            12,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.017722,
+        0.019364,
+        0.020087,
+        0.019758,
+        0.018024,
+        0.016921
+      ],
+      "unguarded_score": 14,
+      "guarded_score": 14,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 280.333,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 130.707
+    },
+    {
+      "root_index": 29,
+      "seed": 917050031,
+      "bag": 4,
+      "margin": -70,
+      "actor": 0,
+      "control_score": 21,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            4,
+            "A",
+            false
+          ],
+          [
+            0,
+            5,
+            "U",
+            false
+          ],
+          [
+            0,
+            6,
+            "T",
+            false
+          ],
+          [
+            0,
+            7,
+            "O",
+            false
+          ],
+          [
+            0,
+            8,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010396,
+        0.010209,
+        0.010499,
+        0.009933,
+        0.010149,
+        0.009938
+      ],
+      "unguarded_score": 21,
+      "guarded_score": 21,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 132.622,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": -14.875,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -14.875,
+      "champion_wall_ms": 21.598
+    },
+    {
+      "root_index": 30,
+      "seed": 917050032,
+      "bag": 2,
+      "margin": -71,
+      "actor": 0,
+      "control_score": 37,
+      "champion_selected": [
+        "play",
+        [
+          [
+            6,
+            14,
+            "P",
+            false
+          ],
+          [
+            7,
+            14,
+            "O",
+            false
+          ],
+          [
+            8,
+            14,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010668,
+        0.011198,
+        0.011765,
+        0.011323,
+        0.011323,
+        0.012059
+      ],
+      "unguarded_score": 38,
+      "guarded_score": 38,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 194.584,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": -1.75,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -1.75,
+      "champion_wall_ms": 26.165
+    },
+    {
+      "root_index": 31,
+      "seed": 917050033,
+      "bag": 5,
+      "margin": 63,
+      "actor": 0,
+      "control_score": 26,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            0,
+            "E",
+            false
+          ],
+          [
+            13,
+            0,
+            "O",
+            false
+          ],
+          [
+            14,
+            0,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.032493,
+        0.02979,
+        0.03053,
+        0.031615,
+        0.031619,
+        0.028476
+      ],
+      "unguarded_score": 26,
+      "guarded_score": 26,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 158.804,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 33.611
+    },
+    {
+      "root_index": 32,
+      "seed": 917050034,
+      "bag": 6,
+      "margin": 17,
+      "actor": 0,
+      "control_score": 33,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            3,
+            "R",
+            false
+          ],
+          [
+            12,
+            3,
+            "E",
+            false
+          ],
+          [
+            13,
+            3,
+            "E",
+            false
+          ],
+          [
+            14,
+            3,
+            "K",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.020866,
+        0.020876,
+        0.01984,
+        0.019157,
+        0.018956,
+        0.02204
+      ],
+      "unguarded_score": 22,
+      "guarded_score": 33,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 153.135,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": 6.125,
+      "champion_wall_ms": 34.431
+    },
+    {
+      "root_index": 33,
+      "seed": 917050035,
+      "bag": 6,
+      "margin": -25,
+      "actor": 1,
+      "control_score": 31,
+      "champion_selected": [
+        "play",
+        [
+          [
+            9,
+            11,
+            "A",
+            false
+          ],
+          [
+            10,
+            11,
+            "B",
+            false
+          ],
+          [
+            11,
+            11,
+            "R",
+            false
+          ],
+          [
+            12,
+            11,
+            "U",
+            false
+          ],
+          [
+            13,
+            11,
+            "P",
+            false
+          ],
+          [
+            14,
+            11,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.01159,
+        0.01281,
+        0.012294,
+        0.01195,
+        0.011791,
+        0.01254
+      ],
+      "unguarded_score": 33,
+      "guarded_score": 33,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 245.487,
+      "proxy_mp_delta": 0.125,
+      "proxy_spread_delta": 2.875,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": 2.875,
+      "champion_wall_ms": 27.975
+    },
+    {
+      "root_index": 34,
+      "seed": 917050036,
+      "bag": 6,
+      "margin": 78,
+      "actor": 1,
+      "control_score": 33,
+      "champion_selected": [
+        "play",
+        [
+          [
+            7,
+            0,
+            "C",
+            false
+          ],
+          [
+            7,
+            1,
+            "H",
+            false
+          ],
+          [
+            7,
+            2,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.049244,
+        0.048411,
+        0.046505,
+        0.049364,
+        0.036423,
+        0.034215
+      ],
+      "unguarded_score": 31,
+      "guarded_score": 33,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 173.413,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 16.125,
+      "champion_wall_ms": 17.481
+    },
+    {
+      "root_index": 35,
+      "seed": 917050037,
+      "bag": 2,
+      "margin": -86,
+      "actor": 1,
+      "control_score": 14,
+      "champion_selected": [
+        "play",
+        [
+          [
+            9,
+            10,
+            "G",
+            false
+          ],
+          [
+            10,
+            10,
+            "U",
+            false
+          ],
+          [
+            11,
+            10,
+            "I",
+            false
+          ],
+          [
+            12,
+            10,
+            "D",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.007461,
+        0.00707,
+        0.006986,
+        0.007292,
+        0.00715,
+        0.007198
+      ],
+      "unguarded_score": 14,
+      "guarded_score": 14,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 111.06,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 26.176
+    },
+    {
+      "root_index": 36,
+      "seed": 917050038,
+      "bag": 6,
+      "margin": 8,
+      "actor": 1,
+      "control_score": 46,
+      "champion_selected": [
+        "play",
+        [
+          [
+            3,
+            1,
+            "R",
+            false
+          ],
+          [
+            3,
+            2,
+            "E",
+            false
+          ],
+          [
+            3,
+            3,
+            "X",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.025022,
+        0.024207,
+        0.025281,
+        0.029096,
+        0.014365,
+        0.019012
+      ],
+      "unguarded_score": 44,
+      "guarded_score": 46,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 96.388,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.375,
+      "proxy_spread_delta_unguarded": -49.375,
+      "champion_wall_ms": 32.271
+    },
+    {
+      "root_index": 37,
+      "seed": 917050039,
+      "bag": 4,
+      "margin": 14,
+      "actor": 1,
+      "control_score": 72,
+      "champion_selected": [
+        "play",
+        [
+          [
+            2,
+            1,
+            "S",
+            false
+          ],
+          [
+            2,
+            2,
+            "M",
+            false
+          ],
+          [
+            2,
+            3,
+            "O",
+            false
+          ],
+          [
+            2,
+            4,
+            "G",
+            true
+          ],
+          [
+            2,
+            5,
+            "G",
+            false
+          ],
+          [
+            2,
+            6,
+            "I",
+            false
+          ],
+          [
+            2,
+            7,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.027611,
+        0.027611,
+        0.031055,
+        0.018936,
+        0.013009,
+        0.013613
+      ],
+      "unguarded_score": 67,
+      "guarded_score": 72,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 1062.618,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 12.625,
+      "champion_wall_ms": 39.721
+    },
+    {
+      "root_index": 38,
+      "seed": 917050040,
+      "bag": 4,
+      "margin": 62,
+      "actor": 0,
+      "control_score": 14,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            13,
+            "A",
+            false
+          ],
+          [
+            6,
+            13,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.023484,
+        0.023524,
+        0.025373,
+        0.023726,
+        0.023763,
+        0.024404
+      ],
+      "unguarded_score": 14,
+      "guarded_score": 14,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 183.203,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 62.553
+    },
+    {
+      "root_index": 39,
+      "seed": 917050041,
+      "bag": 5,
+      "margin": -96,
+      "actor": 0,
+      "control_score": 54,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            0,
+            "H",
+            false
+          ],
+          [
+            0,
+            1,
+            "A",
+            false
+          ],
+          [
+            0,
+            2,
+            "T",
+            false
+          ],
+          [
+            0,
+            4,
+            "O",
+            false
+          ],
+          [
+            0,
+            5,
+            "X",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.007327,
+        0.008959,
+        0.009382,
+        0.009171,
+        0.008809,
+        0.008951
+      ],
+      "unguarded_score": 42,
+      "guarded_score": 54,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 395.766,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.25,
+      "proxy_spread_delta_unguarded": -16.875,
+      "champion_wall_ms": 106.737
+    },
+    {
+      "root_index": 40,
+      "seed": 917050042,
+      "bag": 3,
+      "margin": 31,
+      "actor": 1,
+      "control_score": 37,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            0,
+            "C",
+            false
+          ],
+          [
+            11,
+            1,
+            "O",
+            false
+          ],
+          [
+            11,
+            3,
+            "N",
+            false
+          ],
+          [
+            11,
+            4,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.023229,
+        0.017693,
+        0.019103,
+        0.023074,
+        0.02114,
+        0.018064
+      ],
+      "unguarded_score": 37,
+      "guarded_score": 37,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 277.484,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 35.992
+    },
+    {
+      "root_index": 41,
+      "seed": 917050043,
+      "bag": 4,
+      "margin": -42,
+      "actor": 1,
+      "control_score": 88,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            4,
+            "L",
+            true
+          ],
+          [
+            4,
+            5,
+            "A",
+            false
+          ],
+          [
+            4,
+            6,
+            "I",
+            false
+          ],
+          [
+            4,
+            7,
+            "C",
+            false
+          ],
+          [
+            4,
+            8,
+            "I",
+            false
+          ],
+          [
+            4,
+            9,
+            "S",
+            false
+          ],
+          [
+            4,
+            10,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.02166,
+        0.02066,
+        0.018537,
+        0.016523,
+        0.016131,
+        0.008477
+      ],
+      "unguarded_score": 88,
+      "guarded_score": 88,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 1250.39,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 76.485
+    },
+    {
+      "root_index": 42,
+      "seed": 917050044,
+      "bag": 4,
+      "margin": 7,
+      "actor": 0,
+      "control_score": 39,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            14,
+            "Q",
+            false
+          ],
+          [
+            1,
+            14,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.016929,
+        0.018188,
+        0.014752,
+        0.014203,
+        0.014146,
+        0.014983
+      ],
+      "unguarded_score": 44,
+      "guarded_score": 44,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 213.284,
+      "proxy_mp_delta": -0.125,
+      "proxy_spread_delta": -35.5,
+      "proxy_mp_delta_unguarded": -0.125,
+      "proxy_spread_delta_unguarded": -35.5,
+      "champion_wall_ms": 150.555
+    },
+    {
+      "root_index": 43,
+      "seed": 917050045,
+      "bag": 4,
+      "margin": -120,
+      "actor": 0,
+      "control_score": 17,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            4,
+            "C",
+            false
+          ],
+          [
+            5,
+            4,
+            "L",
+            false
+          ],
+          [
+            6,
+            4,
+            "I",
+            false
+          ],
+          [
+            7,
+            4,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006926,
+        0.007731,
+        0.006907,
+        0.007272,
+        0.006758,
+        0.00687
+      ],
+      "unguarded_score": 13,
+      "guarded_score": 17,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 77.253,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 1.25,
+      "champion_wall_ms": 17.75
+    },
+    {
+      "root_index": 44,
+      "seed": 917050047,
+      "bag": 4,
+      "margin": -110,
+      "actor": 1,
+      "control_score": 15,
+      "champion_selected": [
+        "play",
+        [
+          [
+            7,
+            3,
+            "A",
+            false
+          ],
+          [
+            8,
+            3,
+            "M",
+            false
+          ],
+          [
+            9,
+            3,
+            "U",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006427,
+        0.006452,
+        0.006329,
+        0.006322,
+        0.006231,
+        0.006451
+      ],
+      "unguarded_score": 11,
+      "guarded_score": 15,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 92.23,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -4.5,
+      "champion_wall_ms": 24.465
+    },
+    {
+      "root_index": 45,
+      "seed": 917050048,
+      "bag": 4,
+      "margin": 43,
+      "actor": 1,
+      "control_score": 12,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            10,
+            "T",
+            false
+          ],
+          [
+            11,
+            11,
+            "U",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.022143,
+        0.02148,
+        0.022386,
+        0.021221,
+        0.026532,
+        0.022445
+      ],
+      "unguarded_score": 26,
+      "guarded_score": 26,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 216.4,
+      "proxy_mp_delta": 0.0625,
+      "proxy_spread_delta": 25.875,
+      "proxy_mp_delta_unguarded": 0.0625,
+      "proxy_spread_delta_unguarded": 25.875,
+      "champion_wall_ms": 48.654
+    },
+    {
+      "root_index": 46,
+      "seed": 917050049,
+      "bag": 5,
+      "margin": -54,
+      "actor": 0,
+      "control_score": 45,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            2,
+            "B",
+            false
+          ],
+          [
+            5,
+            2,
+            "I",
+            false
+          ],
+          [
+            6,
+            2,
+            "Z",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010817,
+        0.010379,
+        0.010287,
+        0.00776,
+        0.009251,
+        0.010223
+      ],
+      "unguarded_score": 45,
+      "guarded_score": 45,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 142.084,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 26.924
+    },
+    {
+      "root_index": 47,
+      "seed": 917050050,
+      "bag": 3,
+      "margin": -155,
+      "actor": 0,
+      "control_score": 18,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            1,
+            "T",
+            false
+          ],
+          [
+            5,
+            2,
+            "O",
+            false
+          ],
+          [
+            5,
+            3,
+            "Q",
+            false
+          ],
+          [
+            5,
+            5,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.005705,
+        0.005855,
+        0.006065,
+        0.005275,
+        0.005426,
+        0.005325
+      ],
+      "unguarded_score": 24,
+      "guarded_score": 24,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 131.116,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 34.375,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 34.375,
+      "champion_wall_ms": 24.337
+    },
+    {
+      "root_index": 48,
+      "seed": 917050051,
+      "bag": 6,
+      "margin": -13,
+      "actor": 0,
+      "control_score": 16,
+      "champion_selected": [
+        "play",
+        [
+          [
+            3,
+            4,
+            "V",
+            false
+          ],
+          [
+            4,
+            4,
+            "E",
+            false
+          ],
+          [
+            5,
+            4,
+            "R",
+            false
+          ],
+          [
+            6,
+            4,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.01553,
+        0.014195,
+        0.017709,
+        0.015604,
+        0.01459,
+        0.014906
+      ],
+      "unguarded_score": 7,
+      "guarded_score": 16,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 176.188,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.625,
+      "proxy_spread_delta_unguarded": -30.5,
+      "champion_wall_ms": 45.365
+    },
+    {
+      "root_index": 49,
+      "seed": 917050052,
+      "bag": 6,
+      "margin": -61,
+      "actor": 1,
+      "control_score": 42,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            7,
+            "S",
+            false
+          ],
+          [
+            1,
+            7,
+            "H",
+            false
+          ],
+          [
+            2,
+            7,
+            "R",
+            false
+          ],
+          [
+            3,
+            7,
+            "I",
+            false
+          ],
+          [
+            5,
+            7,
+            "K",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.012163,
+        0.012294,
+        0.010385,
+        0.009543,
+        0.01107,
+        0.013192
+      ],
+      "unguarded_score": 36,
+      "guarded_score": 42,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 165.908,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.125,
+      "proxy_spread_delta_unguarded": -10.5,
+      "champion_wall_ms": 28.908
+    },
+    {
+      "root_index": 50,
+      "seed": 917050053,
+      "bag": 4,
+      "margin": -50,
+      "actor": 0,
+      "control_score": 26,
+      "champion_selected": [
+        "play",
+        [
+          [
+            10,
+            4,
+            "V",
+            false
+          ],
+          [
+            11,
+            4,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.008431,
+        0.008274,
+        0.008437,
+        0.009577,
+        0.007768,
+        0.005181
+      ],
+      "unguarded_score": 19,
+      "guarded_score": 26,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 425.862,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": 20.0,
+      "champion_wall_ms": 143.198
+    },
+    {
+      "root_index": 51,
+      "seed": 917050054,
+      "bag": 6,
+      "margin": -199,
+      "actor": 1,
+      "control_score": 20,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            12,
+            "E",
+            false
+          ],
+          [
+            1,
+            12,
+            "R",
+            false
+          ],
+          [
+            2,
+            12,
+            "R",
+            false
+          ],
+          [
+            5,
+            12,
+            "L",
+            false
+          ],
+          [
+            6,
+            12,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006038,
+        0.006003,
+        0.00607,
+        0.008849,
+        0.00896,
+        0.008365
+      ],
+      "unguarded_score": 18,
+      "guarded_score": 20,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 103.288,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -34.5,
+      "champion_wall_ms": 13.706
+    },
+    {
+      "root_index": 52,
+      "seed": 917050055,
+      "bag": 5,
+      "margin": -72,
+      "actor": 0,
+      "control_score": 29,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            1,
+            "J",
+            false
+          ],
+          [
+            5,
+            2,
+            "E",
+            false
+          ],
+          [
+            5,
+            4,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.008803,
+        0.007869,
+        0.009521,
+        0.008301,
+        0.008007,
+        0.008718
+      ],
+      "unguarded_score": 29,
+      "guarded_score": 29,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 140.017,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 36.907
+    },
+    {
+      "root_index": 53,
+      "seed": 917050056,
+      "bag": 3,
+      "margin": -133,
+      "actor": 0,
+      "control_score": 30,
+      "champion_selected": [
+        "play",
+        [
+          [
+            3,
+            3,
+            "H",
+            false
+          ],
+          [
+            3,
+            4,
+            "I",
+            false
+          ],
+          [
+            3,
+            5,
+            "P",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.002913,
+        0.003412,
+        0.00456,
+        0.003269,
+        0.003322,
+        0.004522
+      ],
+      "unguarded_score": 23,
+      "guarded_score": 30,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 221.477,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -8.375,
+      "champion_wall_ms": 152.021
+    },
+    {
+      "root_index": 54,
+      "seed": 917050057,
+      "bag": 3,
+      "margin": -88,
+      "actor": 1,
+      "control_score": 21,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            2,
+            "V",
+            false
+          ],
+          [
+            8,
+            3,
+            "I",
+            false
+          ],
+          [
+            8,
+            4,
+            "M",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.008973,
+        0.008881,
+        0.009459,
+        0.008722,
+        0.008437,
+        0.009012
+      ],
+      "unguarded_score": 24,
+      "guarded_score": 24,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 84.15,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 12.625,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 12.625,
+      "champion_wall_ms": 25.426
+    },
+    {
+      "root_index": 55,
+      "seed": 917050058,
+      "bag": 6,
+      "margin": 70,
+      "actor": 1,
+      "control_score": 23,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            14,
+            "O",
+            false
+          ],
+          [
+            6,
+            14,
+            "B",
+            false
+          ],
+          [
+            7,
+            14,
+            "O",
+            false
+          ],
+          [
+            8,
+            14,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.031389,
+        0.025784,
+        0.02838,
+        0.030465,
+        0.03111,
+        0.024495
+      ],
+      "unguarded_score": 23,
+      "guarded_score": 23,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 125.661,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 19.807
+    },
+    {
+      "root_index": 56,
+      "seed": 917050059,
+      "bag": 5,
+      "margin": 80,
+      "actor": 1,
+      "control_score": 25,
+      "champion_selected": [
+        "play",
+        [
+          [
+            10,
+            9,
+            "O",
+            false
+          ],
+          [
+            10,
+            10,
+            "P",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.041326,
+        0.037598,
+        0.035852,
+        0.035068,
+        0.034361,
+        0.032749
+      ],
+      "unguarded_score": 25,
+      "guarded_score": 25,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 127.508,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 25.886
+    },
+    {
+      "root_index": 57,
+      "seed": 917050061,
+      "bag": 2,
+      "margin": 53,
+      "actor": 0,
+      "control_score": 35,
+      "champion_selected": [
+        "play",
+        [
+          [
+            14,
+            7,
+            "P",
+            false
+          ],
+          [
+            14,
+            8,
+            "I",
+            false
+          ],
+          [
+            14,
+            9,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.030563,
+        0.02549,
+        0.032579,
+        0.029428,
+        0.026855,
+        0.026101
+      ],
+      "unguarded_score": 38,
+      "guarded_score": 38,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 181.69,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 8.375,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 8.375,
+      "champion_wall_ms": 40.195
+    },
+    {
+      "root_index": 58,
+      "seed": 917050062,
+      "bag": 3,
+      "margin": -18,
+      "actor": 0,
+      "control_score": 30,
+      "champion_selected": [
+        "play",
+        [
+          [
+            12,
+            1,
+            "K",
+            false
+          ],
+          [
+            12,
+            2,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.014907,
+        0.014288,
+        0.014274,
+        0.014422,
+        0.013389,
+        0.012883
+      ],
+      "unguarded_score": 30,
+      "guarded_score": 30,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 95.949,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 35.752
+    },
+    {
+      "root_index": 59,
+      "seed": 917050063,
+      "bag": 3,
+      "margin": -71,
+      "actor": 1,
+      "control_score": 42,
+      "champion_selected": [
+        "play",
+        [
+          [
+            13,
+            5,
+            "Z",
+            false
+          ],
+          [
+            13,
+            6,
+            "E",
+            false
+          ],
+          [
+            13,
+            7,
+            "R",
+            false
+          ],
+          [
+            13,
+            8,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.01021,
+        0.010164,
+        0.00918,
+        0.009776,
+        0.006329,
+        0.008571
+      ],
+      "unguarded_score": 41,
+      "guarded_score": 42,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 153.284,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -7.25,
+      "champion_wall_ms": 27.895
+    },
+    {
+      "root_index": 60,
+      "seed": 917050064,
+      "bag": 4,
+      "margin": 70,
+      "actor": 1,
+      "control_score": 19,
+      "champion_selected": [
+        "play",
+        [
+          [
+            12,
+            6,
+            "C",
+            false
+          ],
+          [
+            12,
+            7,
+            "O",
+            false
+          ],
+          [
+            12,
+            8,
+            "V",
+            false
+          ],
+          [
+            12,
+            9,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.034456,
+        0.033292,
+        0.033574,
+        0.036298,
+        0.035887,
+        0.033027
+      ],
+      "unguarded_score": 18,
+      "guarded_score": 19,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 85.653,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -4.75,
+      "champion_wall_ms": 19.662
+    },
+    {
+      "root_index": 61,
+      "seed": 917050065,
+      "bag": 5,
+      "margin": -152,
+      "actor": 1,
+      "control_score": 33,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            7,
+            "K",
+            false
+          ],
+          [
+            1,
+            7,
+            "L",
+            false
+          ],
+          [
+            2,
+            7,
+            "I",
+            false
+          ],
+          [
+            3,
+            7,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006601,
+        0.006586,
+        0.006287,
+        0.006448,
+        0.006376,
+        0.006268
+      ],
+      "unguarded_score": 33,
+      "guarded_score": 33,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 111.96,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 35.189
+    },
+    {
+      "root_index": 62,
+      "seed": 917050066,
+      "bag": 6,
+      "margin": 138,
+      "actor": 1,
+      "control_score": 22,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            9,
+            "O",
+            false
+          ],
+          [
+            6,
+            9,
+            "U",
+            false
+          ],
+          [
+            7,
+            9,
+            "T",
+            false
+          ],
+          [
+            8,
+            9,
+            "S",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.05967,
+        0.048497,
+        0.056747,
+        0.056815,
+        0.049887,
+        0.047543
+      ],
+      "unguarded_score": 22,
+      "guarded_score": 22,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 96.776,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 21.745
+    },
+    {
+      "root_index": 63,
+      "seed": 917050067,
+      "bag": 5,
+      "margin": -183,
+      "actor": 0,
+      "control_score": 66,
+      "champion_selected": [
+        "play",
+        [
+          [
+            9,
+            1,
+            "V",
+            false
+          ],
+          [
+            10,
+            1,
+            "O",
+            false
+          ],
+          [
+            12,
+            1,
+            "D",
+            false
+          ],
+          [
+            13,
+            1,
+            "O",
+            false
+          ],
+          [
+            14,
+            1,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.004937,
+        0.005557,
+        0.005393,
+        0.005452,
+        0.005516,
+        0.005437
+      ],
+      "unguarded_score": 24,
+      "guarded_score": 66,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 115.682,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -24.125,
+      "champion_wall_ms": 27.332
+    },
+    {
+      "root_index": 64,
+      "seed": 917050068,
+      "bag": 4,
+      "margin": 97,
+      "actor": 0,
+      "control_score": 24,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            9,
+            "A",
+            false
+          ],
+          [
+            11,
+            10,
+            "B",
+            false
+          ],
+          [
+            11,
+            11,
+            "R",
+            false
+          ],
+          [
+            11,
+            12,
+            "U",
+            false
+          ],
+          [
+            11,
+            13,
+            "P",
+            false
+          ],
+          [
+            11,
+            14,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.039263,
+        0.035259,
+        0.035584,
+        0.036227,
+        0.033803,
+        0.034884
+      ],
+      "unguarded_score": 24,
+      "guarded_score": 24,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 243.183,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 26.06
+    },
+    {
+      "root_index": 65,
+      "seed": 917050069,
+      "bag": 4,
+      "margin": -15,
+      "actor": 1,
+      "control_score": 18,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            9,
+            "U",
+            false
+          ],
+          [
+            9,
+            9,
+            "P",
+            false
+          ],
+          [
+            11,
+            9,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.016559,
+        0.014641,
+        0.016055,
+        0.016178,
+        0.01459,
+        0.014241
+      ],
+      "unguarded_score": 18,
+      "guarded_score": 18,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 92.977,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 20.098
+    },
+    {
+      "root_index": 66,
+      "seed": 917050070,
+      "bag": 2,
+      "margin": -35,
+      "actor": 1,
+      "control_score": 18,
+      "champion_selected": [
+        "play",
+        [
+          [
+            2,
+            1,
+            "V",
+            false
+          ],
+          [
+            2,
+            2,
+            "A",
+            false
+          ],
+          [
+            2,
+            3,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010377,
+        0.011791,
+        0.010788,
+        0.010212,
+        0.009923,
+        0.009539
+      ],
+      "unguarded_score": 21,
+      "guarded_score": 21,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 345.424,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": -1.75,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -1.75,
+      "champion_wall_ms": 180.303
+    },
+    {
+      "root_index": 67,
+      "seed": 917050071,
+      "bag": 2,
+      "margin": -13,
+      "actor": 1,
+      "control_score": 51,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            4,
+            "M",
+            false
+          ],
+          [
+            0,
+            5,
+            "Y",
+            false
+          ],
+          [
+            0,
+            6,
+            "X",
+            false
+          ],
+          [
+            0,
+            7,
+            "O",
+            false
+          ],
+          [
+            0,
+            8,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.018169,
+        0.012373,
+        0.015168,
+        0.016251,
+        0.010245,
+        0.010424
+      ],
+      "unguarded_score": 51,
+      "guarded_score": 51,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 192.543,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 27.243
+    },
+    {
+      "root_index": 68,
+      "seed": 917050072,
+      "bag": 3,
+      "margin": -70,
+      "actor": 1,
+      "control_score": 33,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            7,
+            "T",
+            false
+          ],
+          [
+            1,
+            7,
+            "W",
+            false
+          ],
+          [
+            3,
+            7,
+            "R",
+            false
+          ],
+          [
+            4,
+            7,
+            "P",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.009877,
+        0.010471,
+        0.010723,
+        0.009226,
+        0.009856,
+        0.009701
+      ],
+      "unguarded_score": 39,
+      "guarded_score": 39,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 297.395,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 3.125,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 3.125,
+      "champion_wall_ms": 37.994
+    },
+    {
+      "root_index": 69,
+      "seed": 917050073,
+      "bag": 4,
+      "margin": -22,
+      "actor": 1,
+      "control_score": 58,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            1,
+            "J",
+            false
+          ],
+          [
+            2,
+            1,
+            "O",
+            false
+          ],
+          [
+            4,
+            1,
+            "K",
+            false
+          ],
+          [
+            5,
+            1,
+            "Y",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.015569,
+        0.01499,
+        0.013683,
+        0.014003,
+        0.014162,
+        0.014258
+      ],
+      "unguarded_score": 58,
+      "guarded_score": 58,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 170.577,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 29.661
+    },
+    {
+      "root_index": 70,
+      "seed": 917050074,
+      "bag": 3,
+      "margin": -4,
+      "actor": 1,
+      "control_score": 17,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            3,
+            "C",
+            false
+          ],
+          [
+            1,
+            4,
+            "U",
+            false
+          ],
+          [
+            1,
+            5,
+            "T",
+            false
+          ],
+          [
+            1,
+            6,
+            "L",
+            false
+          ],
+          [
+            1,
+            7,
+            "E",
+            false
+          ],
+          [
+            1,
+            8,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.009511,
+        0.009485,
+        0.008157,
+        0.009412,
+        0.009282,
+        0.008505
+      ],
+      "unguarded_score": 17,
+      "guarded_score": 17,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 194.98,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 8.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 8.0,
+      "champion_wall_ms": 157.077
+    },
+    {
+      "root_index": 71,
+      "seed": 917050075,
+      "bag": 3,
+      "margin": 42,
+      "actor": 1,
+      "control_score": 18,
+      "champion_selected": [
+        "play",
+        [
+          [
+            14,
+            8,
+            "L",
+            false
+          ],
+          [
+            14,
+            9,
+            "I",
+            false
+          ],
+          [
+            14,
+            10,
+            "E",
+            false
+          ],
+          [
+            14,
+            11,
+            "R",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.022796,
+        0.022796,
+        0.022796,
+        0.022796,
+        0.024031,
+        0.022806
+      ],
+      "unguarded_score": 22,
+      "guarded_score": 22,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 132.418,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 6.25,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 6.25,
+      "champion_wall_ms": 35.172
+    },
+    {
+      "root_index": 72,
+      "seed": 917050076,
+      "bag": 4,
+      "margin": -27,
+      "actor": 1,
+      "control_score": 30,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            1,
+            "Q",
+            false
+          ],
+          [
+            2,
+            1,
+            "A",
+            false
+          ],
+          [
+            3,
+            1,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.015094,
+        0.015824,
+        0.015059,
+        0.014595,
+        0.013629,
+        0.01361
+      ],
+      "unguarded_score": 28,
+      "guarded_score": 30,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 99.994,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.3125,
+      "proxy_spread_delta_unguarded": -6.25,
+      "champion_wall_ms": 23.549
+    },
+    {
+      "root_index": 73,
+      "seed": 917050077,
+      "bag": 4,
+      "margin": -30,
+      "actor": 0,
+      "control_score": 30,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            14,
+            "C",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "B",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.011275,
+        0.011913,
+        0.011824,
+        0.01224,
+        0.010605,
+        0.011837
+      ],
+      "unguarded_score": 30,
+      "guarded_score": 30,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 140.872,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 27.006
+    },
+    {
+      "root_index": 74,
+      "seed": 917050078,
+      "bag": 6,
+      "margin": -8,
+      "actor": 0,
+      "control_score": 29,
+      "champion_selected": [
+        "play",
+        [
+          [
+            12,
+            2,
+            "O",
+            false
+          ],
+          [
+            12,
+            3,
+            "D",
+            false
+          ],
+          [
+            12,
+            4,
+            "O",
+            false
+          ],
+          [
+            12,
+            6,
+            "A",
+            false
+          ],
+          [
+            12,
+            7,
+            "N",
+            false
+          ],
+          [
+            12,
+            8,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.014334,
+        0.014775,
+        0.014516,
+        0.01538,
+        0.017147,
+        0.013691
+      ],
+      "unguarded_score": 16,
+      "guarded_score": 29,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 165.138,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": -0.25,
+      "proxy_spread_delta_unguarded": -34.25,
+      "champion_wall_ms": 21.065
+    },
+    {
+      "root_index": 75,
+      "seed": 917050079,
+      "bag": 6,
+      "margin": 54,
+      "actor": 0,
+      "control_score": 31,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            0,
+            "H",
+            false
+          ],
+          [
+            11,
+            1,
+            "O",
+            false
+          ],
+          [
+            11,
+            3,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.03142,
+        0.029717,
+        0.030388,
+        0.027264,
+        0.024722,
+        0.027212
+      ],
+      "unguarded_score": 31,
+      "guarded_score": 31,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 130.978,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 24.825
+    },
+    {
+      "root_index": 76,
+      "seed": 917050080,
+      "bag": 3,
+      "margin": -74,
+      "actor": 0,
+      "control_score": 74,
+      "champion_selected": [
+        "play",
+        [
+          [
+            5,
+            14,
+            "E",
+            false
+          ],
+          [
+            6,
+            14,
+            "N",
+            false
+          ],
+          [
+            7,
+            14,
+            "A",
+            false
+          ],
+          [
+            8,
+            14,
+            "T",
+            true
+          ],
+          [
+            9,
+            14,
+            "I",
+            false
+          ],
+          [
+            10,
+            14,
+            "O",
+            false
+          ],
+          [
+            11,
+            14,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.014709,
+        0.014642,
+        0.014435,
+        0.014365,
+        0.012839,
+        0.012663
+      ],
+      "unguarded_score": 74,
+      "guarded_score": 74,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 1430.893,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 55.071
+    },
+    {
+      "root_index": 77,
+      "seed": 917050081,
+      "bag": 6,
+      "margin": -171,
+      "actor": 1,
+      "control_score": 31,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            12,
+            "W",
+            false
+          ],
+          [
+            9,
+            12,
+            "O",
+            false
+          ],
+          [
+            10,
+            12,
+            "N",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006196,
+        0.006184,
+        0.006297,
+        0.006099,
+        0.006108,
+        0.006086
+      ],
+      "unguarded_score": 31,
+      "guarded_score": 31,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 359.759,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 29.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 29.0,
+      "champion_wall_ms": 195.406
+    },
+    {
+      "root_index": 78,
+      "seed": 917050082,
+      "bag": 4,
+      "margin": 18,
+      "actor": 0,
+      "control_score": 36,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            0,
+            "W",
+            false
+          ],
+          [
+            12,
+            0,
+            "E",
+            false
+          ],
+          [
+            13,
+            0,
+            "A",
+            false
+          ],
+          [
+            14,
+            0,
+            "R",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.018875,
+        0.01656,
+        0.019557,
+        0.019557,
+        0.019475,
+        0.016285
+      ],
+      "unguarded_score": 36,
+      "guarded_score": 36,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 336.747,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 30.847
+    },
+    {
+      "root_index": 79,
+      "seed": 917050083,
+      "bag": 2,
+      "margin": 173,
+      "actor": 0,
+      "control_score": 26,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            10,
+            "U",
+            false
+          ],
+          [
+            11,
+            11,
+            "Y",
+            false
+          ],
+          [
+            11,
+            12,
+            "I",
+            false
+          ],
+          [
+            11,
+            13,
+            "N",
+            false
+          ],
+          [
+            11,
+            14,
+            "G",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.071875,
+        0.068742,
+        0.072398,
+        0.072658,
+        0.066581,
+        0.069879
+      ],
+      "unguarded_score": 24,
+      "guarded_score": 26,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 171.766,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -15.0,
+      "champion_wall_ms": 17.517
+    },
+    {
+      "root_index": 80,
+      "seed": 917050084,
+      "bag": 4,
+      "margin": -7,
+      "actor": 0,
+      "control_score": 74,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            7,
+            "A",
+            false
+          ],
+          [
+            1,
+            8,
+            "I",
+            false
+          ],
+          [
+            1,
+            9,
+            "R",
+            false
+          ],
+          [
+            1,
+            10,
+            "S",
+            false
+          ],
+          [
+            1,
+            11,
+            "O",
+            false
+          ],
+          [
+            1,
+            12,
+            "M",
+            false
+          ],
+          [
+            1,
+            13,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.017902,
+        0.019509,
+        0.015305,
+        0.012683,
+        0.013547,
+        0.012926
+      ],
+      "unguarded_score": 72,
+      "guarded_score": 74,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 369.243,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.125,
+      "proxy_spread_delta_unguarded": -3.25,
+      "champion_wall_ms": 92.753
+    },
+    {
+      "root_index": 81,
+      "seed": 917050085,
+      "bag": 5,
+      "margin": -16,
+      "actor": 0,
+      "control_score": 16,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            1,
+            "R",
+            false
+          ],
+          [
+            8,
+            2,
+            "Y",
+            false
+          ],
+          [
+            8,
+            3,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.015467,
+        0.017298,
+        0.015467,
+        0.014908,
+        0.019545,
+        0.020135
+      ],
+      "unguarded_score": 13,
+      "guarded_score": 16,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 135.756,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 12.75,
+      "champion_wall_ms": 21.909
+    },
+    {
+      "root_index": 82,
+      "seed": 917050086,
+      "bag": 5,
+      "margin": 143,
+      "actor": 0,
+      "control_score": 33,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            10,
+            "W",
+            false
+          ],
+          [
+            11,
+            11,
+            "A",
+            false
+          ],
+          [
+            11,
+            13,
+            "E",
+            false
+          ],
+          [
+            11,
+            14,
+            "D",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.061651,
+        0.060186,
+        0.064723,
+        0.059644,
+        0.0631,
+        0.059388
+      ],
+      "unguarded_score": 33,
+      "guarded_score": 33,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 234.083,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 1.375,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 1.375,
+      "champion_wall_ms": 23.365
+    },
+    {
+      "root_index": 83,
+      "seed": 917050087,
+      "bag": 4,
+      "margin": -171,
+      "actor": 0,
+      "control_score": 68,
+      "champion_selected": [
+        "play",
+        [
+          [
+            7,
+            0,
+            "Z",
+            false
+          ],
+          [
+            8,
+            0,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.00724,
+        0.006408,
+        0.006782,
+        0.006519,
+        0.005964,
+        0.006352
+      ],
+      "unguarded_score": 68,
+      "guarded_score": 68,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 175.52,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 23.958
+    },
+    {
+      "root_index": 84,
+      "seed": 917050088,
+      "bag": 4,
+      "margin": -30,
+      "actor": 1,
+      "control_score": 29,
+      "champion_selected": [
+        "play",
+        [
+          [
+            6,
+            1,
+            "C",
+            false
+          ],
+          [
+            7,
+            1,
+            "R",
+            false
+          ],
+          [
+            8,
+            1,
+            "I",
+            false
+          ],
+          [
+            9,
+            1,
+            "P",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.014841,
+        0.012907,
+        0.011629,
+        0.016154,
+        0.012756,
+        0.013993
+      ],
+      "unguarded_score": 32,
+      "guarded_score": 32,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 118.481,
+      "proxy_mp_delta": -0.1875,
+      "proxy_spread_delta": 0.875,
+      "proxy_mp_delta_unguarded": -0.1875,
+      "proxy_spread_delta_unguarded": 0.875,
+      "champion_wall_ms": 31.481
+    },
+    {
+      "root_index": 85,
+      "seed": 917050089,
+      "bag": 6,
+      "margin": -1,
+      "actor": 1,
+      "control_score": 27,
+      "champion_selected": [
+        "play",
+        [
+          [
+            4,
+            10,
+            "F",
+            false
+          ],
+          [
+            4,
+            11,
+            "I",
+            false
+          ],
+          [
+            4,
+            12,
+            "E",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.01133,
+        0.015547,
+        0.013224,
+        0.013784,
+        0.012945,
+        0.022302
+      ],
+      "unguarded_score": 43,
+      "guarded_score": 43,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 500.946,
+      "proxy_mp_delta": 0.5,
+      "proxy_spread_delta": 28.0,
+      "proxy_mp_delta_unguarded": 0.5,
+      "proxy_spread_delta_unguarded": 28.0,
+      "champion_wall_ms": 33.104
+    },
+    {
+      "root_index": 86,
+      "seed": 917050090,
+      "bag": 5,
+      "margin": 184,
+      "actor": 1,
+      "control_score": 16,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            13,
+            "B",
+            false
+          ],
+          [
+            1,
+            13,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.076738,
+        0.074338,
+        0.064154,
+        0.075221,
+        0.070152,
+        0.068936
+      ],
+      "unguarded_score": 16,
+      "guarded_score": 16,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 158.187,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 29.887
+    },
+    {
+      "root_index": 87,
+      "seed": 917050091,
+      "bag": 6,
+      "margin": 121,
+      "actor": 0,
+      "control_score": 30,
+      "champion_selected": [
+        "play",
+        [
+          [
+            0,
+            14,
+            "N",
+            false
+          ],
+          [
+            1,
+            14,
+            "O",
+            false
+          ],
+          [
+            2,
+            14,
+            "W",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.057715,
+        0.055681,
+        0.059962,
+        0.056548,
+        0.051831,
+        0.053972
+      ],
+      "unguarded_score": 33,
+      "guarded_score": 33,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 225.56,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 3.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 3.0,
+      "champion_wall_ms": 34.123
+    },
+    {
+      "root_index": 88,
+      "seed": 917050092,
+      "bag": 2,
+      "margin": -110,
+      "actor": 1,
+      "control_score": 14,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            5,
+            "V",
+            false
+          ],
+          [
+            1,
+            6,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.005548,
+        0.005251,
+        0.005108,
+        0.003143,
+        0.005082,
+        0.005739
+      ],
+      "unguarded_score": 8,
+      "guarded_score": 14,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 200.358,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -2.875,
+      "champion_wall_ms": 99.863
+    },
+    {
+      "root_index": 89,
+      "seed": 917050093,
+      "bag": 6,
+      "margin": 123,
+      "actor": 1,
+      "control_score": 43,
+      "champion_selected": [
+        "play",
+        [
+          [
+            6,
+            0,
+            "V",
+            false
+          ],
+          [
+            7,
+            0,
+            "A",
+            false
+          ],
+          [
+            8,
+            0,
+            "V",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.057627,
+        0.052481,
+        0.04956,
+        0.051428,
+        0.048239,
+        0.050479
+      ],
+      "unguarded_score": 43,
+      "guarded_score": 43,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 95.762,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 24.315
+    },
+    {
+      "root_index": 90,
+      "seed": 917050094,
+      "bag": 5,
+      "margin": -29,
+      "actor": 0,
+      "control_score": 10,
+      "champion_selected": [
+        "play",
+        [
+          [
+            1,
+            13,
+            "U",
+            false
+          ],
+          [
+            2,
+            13,
+            "G",
+            false
+          ],
+          [
+            3,
+            13,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.010721,
+        0.011084,
+        0.011031,
+        0.010945,
+        0.010807,
+        0.011012
+      ],
+      "unguarded_score": 12,
+      "guarded_score": 12,
+      "changed_unguarded": true,
+      "changed_guarded": true,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 82.942,
+      "proxy_mp_delta": -0.125,
+      "proxy_spread_delta": -21.375,
+      "proxy_mp_delta_unguarded": -0.125,
+      "proxy_spread_delta_unguarded": -21.375,
+      "champion_wall_ms": 16.472
+    },
+    {
+      "root_index": 91,
+      "seed": 917050095,
+      "bag": 5,
+      "margin": 71,
+      "actor": 0,
+      "control_score": 32,
+      "champion_selected": [
+        "play",
+        [
+          [
+            9,
+            13,
+            "B",
+            false
+          ],
+          [
+            9,
+            14,
+            "I",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.047584,
+        0.044025,
+        0.03364,
+        0.033681,
+        0.031617,
+        0.032356
+      ],
+      "unguarded_score": 32,
+      "guarded_score": 32,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 93.269,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 25.59
+    },
+    {
+      "root_index": 92,
+      "seed": 917050096,
+      "bag": 5,
+      "margin": -53,
+      "actor": 1,
+      "control_score": 17,
+      "champion_selected": [
+        "play",
+        [
+          [
+            13,
+            7,
+            "O",
+            false
+          ],
+          [
+            13,
+            8,
+            "A",
+            false
+          ],
+          [
+            13,
+            9,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.008703,
+        0.009359,
+        0.009062,
+        0.008993,
+        0.008986,
+        0.009036
+      ],
+      "unguarded_score": 13,
+      "guarded_score": 17,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 187.482,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 19.25,
+      "champion_wall_ms": 32.093
+    },
+    {
+      "root_index": 93,
+      "seed": 917050097,
+      "bag": 3,
+      "margin": -150,
+      "actor": 0,
+      "control_score": 22,
+      "champion_selected": [
+        "play",
+        [
+          [
+            3,
+            10,
+            "A",
+            false
+          ],
+          [
+            3,
+            11,
+            "R",
+            false
+          ],
+          [
+            3,
+            12,
+            "V",
+            false
+          ],
+          [
+            3,
+            13,
+            "O",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.006289,
+        0.006325,
+        0.006503,
+        0.006035,
+        0.006286,
+        0.005901
+      ],
+      "unguarded_score": 17,
+      "guarded_score": 22,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 139.001,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": -10.125,
+      "champion_wall_ms": 15.785
+    },
+    {
+      "root_index": 94,
+      "seed": 917050098,
+      "bag": 3,
+      "margin": -73,
+      "actor": 0,
+      "control_score": 27,
+      "champion_selected": [
+        "play",
+        [
+          [
+            8,
+            2,
+            "Z",
+            false
+          ],
+          [
+            8,
+            3,
+            "A",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.009794,
+        0.008508,
+        0.008604,
+        0.008249,
+        0.008436,
+        0.008695
+      ],
+      "unguarded_score": 27,
+      "guarded_score": 27,
+      "changed_unguarded": false,
+      "changed_guarded": false,
+      "guard_override_kept_control": false,
+      "select_wall_ms": 69.168,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 0.0,
+      "champion_wall_ms": 14.691
+    },
+    {
+      "root_index": 95,
+      "seed": 917050099,
+      "bag": 2,
+      "margin": -49,
+      "actor": 0,
+      "control_score": 28,
+      "champion_selected": [
+        "play",
+        [
+          [
+            11,
+            0,
+            "B",
+            false
+          ],
+          [
+            11,
+            1,
+            "E",
+            false
+          ],
+          [
+            11,
+            3,
+            "E",
+            false
+          ],
+          [
+            11,
+            4,
+            "F",
+            false
+          ],
+          [
+            11,
+            5,
+            "T",
+            false
+          ]
+        ],
+        []
+      ],
+      "candidate_count": 6,
+      "model_means": [
+        0.011616,
+        0.012834,
+        0.011824,
+        0.012712,
+        0.011967,
+        0.010809
+      ],
+      "unguarded_score": 26,
+      "guarded_score": 28,
+      "changed_unguarded": true,
+      "changed_guarded": false,
+      "guard_override_kept_control": true,
+      "select_wall_ms": 191.236,
+      "proxy_mp_delta": 0.0,
+      "proxy_spread_delta": 0.0,
+      "proxy_mp_delta_unguarded": 0.0,
+      "proxy_spread_delta_unguarded": 12.875,
+      "champion_wall_ms": 21.592
+    }
+  ]
+}

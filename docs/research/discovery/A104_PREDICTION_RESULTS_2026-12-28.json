@@ -1,0 +1,40 @@
+{
+  "schema": "mitsake-a104-prediction-results/v1",
+  "experiment": "A104",
+  "status": "failed_prediction_and_insufficient_roots",
+  "prediction": {
+    "rows": 1982,
+    "games": 120,
+    "mse_candidate": 10425.234018327144,
+    "mse_margin_control": 6712.726784495962,
+    "mse_base_td": 13962.721829649534,
+    "mse_supervised_base": 6296.234305190967,
+    "rmse_candidate": 102.104035269558,
+    "rmse_margin_control": 81.93123204551462,
+    "rmse_base_td": 118.16396163657316,
+    "rmse_supervised_base": 79.34881413852993,
+    "candidate_minus_margin_mse": 3712.507233831181,
+    "candidate_minus_margin_ci95": [
+      2046.0239579755746,
+      5603.564385879854
+    ],
+    "candidate_minus_base_td_mse": -3537.487811322391,
+    "candidate_minus_base_td_ci95": [
+      -4617.265063879301,
+      -2590.466521130801
+    ],
+    "candidate_minus_supervised_mse": 4128.999713136177,
+    "candidate_minus_supervised_ci95": [
+      2450.1934839706214,
+      6033.13000883786
+    ]
+  },
+  "root_seed_band": [
+    9200200001,
+    9200200160
+  ],
+  "valid_root_count": 66,
+  "required_roots": 80,
+  "gate_prediction_mse_lower_than_margin": false,
+  "gate_prediction_ci_upper_lt_0": false
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +9,23 @@
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">♜</span>
-        <div>
-          <h1>Mitsake Research Observatory</h1>
-          <div id="session-line" class="muted small">Loading session…</div>
-        </div>
+      <div class="title-row">
+        <h1>Mitsake Research Observatory</h1>
+        <a class="repo-link" href="https://github.com/akhaled247/mitsake/commits/neural-reset" target="_blank" rel="noopener noreferrer" aria-label="GitHub commits" title="GitHub commits on neural-reset">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.2.48-2.66-.53-2.83-1.02-.1-.25-.53-1.02-.91-1.23-.31-.17-.75-.58-.01-.59.68-.01 1.16.62 1.32.88.78 1.31 2.03.94 2.53.72.08-.56.31-.94.56-1.16-1.97-.22-4.04-.99-4.04-4.38 0-.97.35-1.76.92-2.38-.09-.23-.4-1.15.09-2.39 0 0 .75-.24 2.46.92.71-.2 1.47-.3 2.23-.3s1.52.1 2.23.3c1.71-1.17 2.46-.92 2.46-.92.49 1.24.18 2.16.09 2.39.57.62.92 1.41.92 2.38 0 3.4-2.08 4.16-4.06 4.38.32.28.6.82.6 1.66 0 1.2-.01 2.17-.01 2.47 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
       </div>
+      <div id="session-line" class="session-line muted"></div>
       <div class="top-meta">
-        <div id="state-pill" class="badge neutral">LOADING</div>
-        <div id="goal-pill" class="badge neutral">goal …</div>
-        <div id="supervisor-pill" class="badge neutral">supervisor …</div>
-        <div class="small muted" id="updated-line">—</div>
+        <span id="state-pill" class="badge neutral">LOADING</span>
+        <span id="goal-pill" class="badge neutral">goal -</span>
+        <span id="supervisor-pill" class="badge neutral">supervisor -</span>
+        <span id="updated-line" class="muted small">-</span>
       </div>
     </header>
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-tab="overview">Overview</button>
-      <button class="tab" data-tab="history">Experiment history</button>
-      <button class="tab" data-tab="efficiency">Context &amp; allowance</button>
-      <button class="tab" data-tab="foundation">Foundation health</button>
-      <button class="tab" data-tab="system">System &amp; provenance</button>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard views">
+      <button class="tab active" data-view="home" role="tab" aria-selected="true" tabindex="0">Home</button>
+      <button class="tab" data-view="tree" role="tab" aria-selected="false" tabindex="-1">Experiment tree</button>
     </nav>
     <div id="alerts" class="alerts"></div>
     <main id="content"></main>
@@ -40,7 +37,14 @@
         <button id="modal-close" class="btn">Close</button>
       </div>
       <div id="modal-path" class="small muted"></div>
-      <pre id="modal-body" class="artifact-body"></pre>
+      <div class="modal-tools">
+        <input id="modal-find" type="search" placeholder="Find in artifact..." aria-label="Find in artifact">
+        <button id="modal-find-prev" class="btn" type="button">Prev</button>
+        <button id="modal-find-next" class="btn" type="button">Next</button>
+        <span id="modal-find-count" class="tiny muted" aria-live="polite"></span>
+        <button id="modal-wrap" class="btn active" type="button" aria-pressed="true">Wrap</button>
+      </div>
+      <div id="modal-body" class="artifact-body" tabindex="0"></div>
     </div>
   </div>
   <script src="/app.js"></script>

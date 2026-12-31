@@ -27,8 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_STATE_DIR = Path(__file__).resolve().parent
-DEFAULT_SERVICE = Path(os.environ.get("OPENCODE_SERVICE_JSON", r"C:\GitHub\opencode-free-setup\state\opencode\service.json"))
-DEFAULT_DB = Path(os.environ.get("OPENCODE_DB", r"C:\GitHub\opencode-free-setup\data\opencode\opencode.db"))
+DEFAULT_SERVICE = Path(os.environ.get("OPENCODE_SERVICE_JSON", str(Path.home() / ".local" / "state" / "opencode" / "service.json")))
+DEFAULT_DB = Path(os.environ.get("OPENCODE_DB", str(Path.home() / ".local" / "share" / "opencode" / "opencode.db")))
 DEFAULT_CHECKPOINT = ROOT / "docs" / "research" / "SESSION_CHECKPOINT.md"
 CONTROL_FILE = "USER_CONTROL.json"
 STATE_FILE = "EXECUTION_STATE.json"
@@ -203,7 +203,7 @@ def load_control(state_dir: Path):
     ctrl = load_json(state_dir / CONTROL_FILE, {"status": "active"})
     if not isinstance(ctrl, dict):
         ctrl = {"status": "active"}
-    if ctrl.get("status") not in ("active", "paused", "stopped"):
+    if ctrl.get("status") not in ("active", "paused", "stopped", "finish_current"):
         ctrl["status"] = "active"
     return ctrl
 
@@ -357,6 +357,10 @@ def inspect(ctx, prev_state):
     if is_active:
         updated = ((snap.get("session") or {}).get("time") or {}).get("updated")
         idle_ms = (now - updated) if updated else 0
+        if control.get("status") == "finish_current":
+            snap["state"] = "ACTIVE_RESEARCH"
+            snap["reason"] = "user_control_finish_current: session_running"
+            return snap
         if updated and idle_ms > ctx["stall_timeout"] * 1000:
             snap["state"] = "RECOVERING"
             snap["reason"] = f"busy_no_persisted_activity_{round(idle_ms/1000)}s"
@@ -377,7 +381,13 @@ def inspect(ctx, prev_state):
             snap["reason"] = f"background_job_stale_{snap['job_age_hours']}h_inspect_process"
         else:
             snap["state"] = "WAITING_FOR_COMPUTATION"
-            snap["reason"] = f"running_local_jobs_{len(jobs)}"
+            snap["reason"] = (f"user_control_finish_current: running_local_jobs_{len(jobs)}"
+                              if control.get("status") == "finish_current"
+                              else f"running_local_jobs_{len(jobs)}")
+        return snap
+    if control.get("status") == "finish_current":
+        snap["state"] = "STOPPED"
+        snap["reason"] = "user_control_finish_current_complete: stopped after current job"
         return snap
     if snap["inbox_pending"]:
         snap["state"] = "READY_TO_CONTINUE"
@@ -678,15 +688,15 @@ def main():
     ap.add_argument("--db", default=str(DEFAULT_DB))
     ap.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR))
     ap.add_argument("--checkpoint-file", default=str(DEFAULT_CHECKPOINT))
-    ap.add_argument("--action", choices=["status", "tick", "loop", "pause", "resume", "stop"], default="status")
+    ap.add_argument("--action", choices=["status", "tick", "loop", "pause", "resume", "stop", "finish_current"], default="status")
     ap.add_argument("--reason", default="")
     ap.add_argument("--act", action="store_true", help="execute continuation/goal-resume actions")
     ap.add_argument("--resume-goal", action="store_true", help="allow native paused-goal resume attempt")
     ap.add_argument("--allow-goal-resume", action="store_true", help="second explicit gate for goal resume command")
     ap.add_argument("--renew-goal-limits", action="store_true", help="allow safe /goal resume renewal for paused round-limit goals")
     ap.add_argument("--ensure-service", action="store_true", help="start OpenCode background service if local API unavailable")
-    ap.add_argument("--opencode-cmd", default=r"C:\GitHub\opencode-free-setup\opencode.cmd")
-    ap.add_argument("--opencode-config-dir", default=r"C:\GitHub\opencode-free-setup\config")
+    ap.add_argument("--opencode-cmd", default=str(Path(os.environ.get("APPDATA", str(Path.home() / "AppData" / "Roaming"))) / "npm" / "opencode.cmd"))
+    ap.add_argument("--opencode-config-dir", default=str(Path.home() / ".config" / "opencode"))
     ap.add_argument("--service-wait-seconds", type=int, default=30)
     ap.add_argument("--interval", type=int, default=45)
     ap.add_argument("--max-ticks", type=int, default=0)
@@ -709,8 +719,9 @@ def main():
     state_dir = Path(args.state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.action in ("pause", "resume", "stop"):
-        status = {"pause": "paused", "resume": "active", "stop": "stopped"}[args.action]
+    if args.action in ("pause", "resume", "stop", "finish_current"):
+        status = {"pause": "paused", "resume": "active", "stop": "stopped",
+                  "finish_current": "finish_current"}[args.action]
         apply_control(state_dir, status, args.reason or f"user_{args.action}")
         return 0
     if not args.session:
