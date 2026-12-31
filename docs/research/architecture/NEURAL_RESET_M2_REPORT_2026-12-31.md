@@ -40,7 +40,8 @@ after seeing outcomes.
 
 Test absolutes: selected MAE 20.06 / RMSE 25.91; NDCG@5 0.73235
 (tuned 0.73013, static 0.72977); top-1 0.19003 (tuned 0.19426, static
-0.19595). Val→test ranking generalization is essentially flat: the
+0.19595). NDCG denominators: IDCG=0 excluded 3/1187 test positions
+(denominator 1184) and 1/1186 val positions, per preregistration. Val→test ranking generalization is essentially flat: the
 learned models barely move ranking over the tuned classical score
 despite large margin-scale fit gains — consistent with the M-1 recall
 finding that within-shortlist ordering headroom over static equity is
