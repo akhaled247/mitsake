@@ -97,26 +97,69 @@ def _cluster(args):
                 "cpu_s": float(time.process_time() - cpu0)}
 
 
+WAVE = 25
+CPU_CAP_S = 2 * 3600.0
+WALL_CAP_S = 3600.0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed-start", type=int, default=RESERVED_START)
     ap.add_argument("--clusters", type=int, default=250)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--smoke", action="store_true", help="local-seed smoke only; official runs must use the reserved block exactly")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
+    if args.smoke:
+        if args.clusters > 4:
+            ap.error("--smoke caps clusters at 4")
+    else:
+        if args.seed_start != RESERVED_START or args.clusters > 250 or args.seed_start + args.clusters - 1 > RESERVED_START + 249:
+            ap.error("official runs must use reserved block 20304557-20304806 exactly (use --smoke for local seeds)")
     wall0 = time.perf_counter()
     tasks = [(i, args.seed_start + i) for i in range(args.clusters)]
     rows = []
+    stopped_reason = None
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        for f in as_completed([pool.submit(_cluster, t) for t in tasks]):
-            rows.append(f.result())
+        for wave_start in range(0, len(tasks), WAVE):
+            wave = tasks[wave_start:wave_start + WAVE]
+            for f in as_completed([pool.submit(_cluster, t) for t in wave]):
+                rows.append(f.result())
+            done = len(rows)
+            invalid_n = sum(1 for r in rows if r.get("invalid"))
+            max_over = max((r.get("max_overrun_ms", 0.0) for r in rows if not r.get("invalid")), default=0.0)
+            cpu_sum = sum(r.get("cpu_s", 0.0) for r in rows)
+            wall_now = time.perf_counter() - wall0
+            if max_over > 1.0:
+                stopped_reason = f"clock_gate_overrun_{max_over:.3f}ms_gt_1ms"
+                break
+            if done >= 20 and invalid_n / done > 0.02:
+                stopped_reason = f"invalid_rate_{invalid_n}/{done}_gt_2pct"
+                break
+            if cpu_sum > CPU_CAP_S or wall_now > WALL_CAP_S:
+                stopped_reason = f"cap_breach_cpu_{cpu_sum:.0f}s_wall_{wall_now:.0f}s"
+                break
+            # projection check: linear extrapolation to full cluster count
+            if done >= WAVE and not args.smoke:
+                proj_cpu = cpu_sum * args.clusters / done
+                if proj_cpu > CPU_CAP_S:
+                    stopped_reason = f"projection_cpu_{proj_cpu:.0f}s_gt_cap_after_{done}_clusters"
+                    break
     rows.sort(key=lambda r: r["cluster"])
     valid = [r for r in rows if not r.get("invalid")]
     dsp = np.array([r["delta_spread"] for r in valid])
     dmp = np.array([r["delta_mp"] for r in valid])
     rng = np.random.default_rng(BOOT_SEED)
-    boots_s = np.array([float(np.mean(rng.choice(dsp, size=len(dsp), replace=True))) for _ in range(2000)]) if len(dsp) else np.array([])
-    boots_m = np.array([float(np.mean(rng.choice(dmp, size=len(dmp), replace=True))) for _ in range(2000)]) if len(dmp) else np.array([])
+    def _boot(vals):
+        if not len(vals):
+            return np.array([])
+        out = []
+        for _ in range(10):
+            idx = rng.integers(0, len(vals), size=(2000, len(vals)))
+            out.append(vals[idx].mean(axis=1))
+        return np.concatenate(out)
+    boots_s = _boot(dsp)
+    boots_m = _boot(dmp)
     out = {
         "schema": "mitsake-o0-panel/v1",
         "seed_start": args.seed_start, "clusters_requested": args.clusters,
@@ -124,11 +167,17 @@ def main() -> None:
         "invalid": [r for r in rows if r.get("invalid")],
         "delta_spread_b_minus_a_mean": float(np.mean(dsp)) if len(dsp) else None,
         "delta_spread_sd": float(np.std(dsp, ddof=1)) if len(dsp) > 1 else None,
-        "delta_spread_ci95_cluster_boot2000": [float(np.percentile(boots_s, 2.5)), float(np.percentile(boots_s, 97.5))] if len(boots_s) else None,
+        "delta_spread_ci95_cluster_boot20000": [float(np.percentile(boots_s, 2.5)), float(np.percentile(boots_s, 97.5))] if len(boots_s) else None,
         "delta_mp_b_minus_a_mean": float(np.mean(dmp)) if len(dmp) else None,
         "delta_mp_sd": float(np.std(dmp, ddof=1)) if len(dmp) > 1 else None,
-        "delta_mp_ci95_cluster_boot2000": [float(np.percentile(boots_m, 2.5)), float(np.percentile(boots_m, 97.5))] if len(boots_m) else None,
+        "delta_mp_ci95_cluster_boot20000": [float(np.percentile(boots_m, 2.5)), float(np.percentile(boots_m, 97.5))] if len(boots_m) else None,
         "max_overrun_ms": float(max((r["max_overrun_ms"] for r in valid), default=0.0)),
+        "clock_gate_pass": bool(max((r["max_overrun_ms"] for r in valid), default=0.0) <= 1.0),
+        "invalid_rate": float(len(rows) - len(valid)) / len(rows) if rows else None,
+        "stopped_reason": stopped_reason,
+        "clusters_completed": len(rows),
+        "caps": {"cpu_core_hours": CPU_CAP_S / 3600.0, "wall_minutes": WALL_CAP_S / 60.0, "wave_clusters": WAVE},
+        "cpu_core_hours_worker_sum": float(sum(r.get("cpu_s", 0.0) for r in rows)) / 3600.0,
         "cpu_seconds_worker_sum": float(sum(r.get("cpu_s", 0.0) for r in rows)),
         "wall_seconds": float(time.perf_counter() - wall0),
         "decisions_total": int(sum(r.get("decisions", 0) for r in valid)),
