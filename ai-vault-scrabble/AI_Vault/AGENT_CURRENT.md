@@ -45,8 +45,11 @@ research diary.
   pre-run (154/240 roots in original band), Amendment 1 extended band
   to 1880000600; amended screen executed once: B−A spread +0.640 CI
   [−1.597,+2.898], decision inconclusive_stop, no panel
-  (`NEURAL_RESET_O1_SCREEN_REPORT_2026-12-31.md`, results PASS pending
-  Critic). Peer messages default `--delivery steer` on
+  (`NEURAL_RESET_O1_SCREEN_REPORT_2026-12-31.md`, Critic PASS at
+  0b8a14f0/9138a02c). O1 stops inconclusive (no panel/retry/reuse);
+  O0 closed deep-classical; Option H halted; O2/O3 held absent new
+  prereg + Critic PASS (+owner direction on scope change). No further
+  execution authorized. Peer messages default `--delivery steer` on
   thread neural-reset-dev-critic.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
