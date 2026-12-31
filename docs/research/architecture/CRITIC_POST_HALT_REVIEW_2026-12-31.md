@@ -137,3 +137,24 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
   confirmation ranked first; O1 held behind O0; material difference and
   power/false-promotion rule verified). O1/O0 execution remains held:
   O0 preregistration has not yet been submitted for Critic PASS.
+
+## O0 preregistration gate (Development commit dce202a7)
+
+- **O0 deeper-classical confirmation preregistration: PASS.**
+  Arms frozen (B depth-2/cand12/trials8 vs A champion depth-1/cand6/trials4,
+  identical 1000 ms deadline/100 ms reserve/guard; flags/configs only, no
+  engine changes); 250 clusters x 2 seat-swapped games, common-deal CRN-lite
+  coupling documented; primary paired cluster spread with predeclared
+  CI-lower>0 promotion rule and fixed sample (MDE ~+10 at pilot SD 56.3);
+  MP secondary (not gated); overrun >1 ms fails clock gate; exclusions and
+  stop rules predeclared; budget cap 2.0 core-h / 60 wall-min with metered
+  process_time+wall; explicit post-PASS path (separate Macondo-anchor panel +
+  adoption authority; no H2H strength claim) and FAIL closure.
+- Seed allocation acceptable: official block 20304557-20304806 (250 seeds)
+  reserved in docs/plan/benchmark-seeds.md under M1487 as
+  RESERVED_NOT_INVOKED before invocation; next unused now 20304807; no
+  collision with old-tree nodes or other reserved blocks; no reassignment
+  needed. No M2b/M3/Phase2/RL or old-tree involvement.
+- O0 execution is authorized only after the runner/flags implementation is
+  written and submitted for Critic verification before invoking the reserved
+  block; results/report then require Critic PASS. O1 remains held behind O0.
