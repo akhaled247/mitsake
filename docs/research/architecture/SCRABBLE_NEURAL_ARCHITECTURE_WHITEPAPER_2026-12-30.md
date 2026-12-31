@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30  
 **Revision:** 2.2 — resolves the five Major findings from the ACCEPT-WITH-RESERVATIONS review of Revision 2.1  
-**Status:** Proposal only; **M-1 may be executed now; M0–M5 remain HELD pending owner approval after M-1**.  
+**Status:** Approved; owner approved all M stages (M-1 through M5) on 2026-12-30 under the gates, budgets, and stop rules of this document.  
 **Scope:** Reset architecture, paper viability, compute/power accounting, and staged gates for Scrabble.
 
 ## 0. Changes in Revision 2.2
@@ -58,9 +58,10 @@ win rate"); Phase 1 completeness; Phase 2 algorithmic fixes; M-1 gate before bra
 
 ## 1. Executive Summary
 
-**Recommendation:** execute **only M-1 (diagnostic/legal/licensing/baseline audit)** now.
-**M0–M5 remain HELD** until the owner reviews M-1 and explicitly approves M0; do not open the
-`neural-reset` branch or M1–M5 before then.
+**Authorization:** owner approved all M stages (M-1 through M5) on 2026-12-30. Proceed
+stage-by-stage under the gates, budgets, and stop rules in this document, with Dev<->Critic
+agreement before advancing; escalate only for stop rules, legal/license/restricted-asset
+decisions, unauthorized external compute/dependencies, or unresolved disagreement.
 
 If M-1 supports a reset:
 
@@ -341,12 +342,12 @@ throughput and capped before running.
 | Milestone | Work | Explicit gate / cap |
 |---|---|---|
 | **M-1** (3–5 days; authorized now) | 18-failure full audit + missingness/multiplicity; shortlist recall; Rust module audit; KLV2/ENABLE1/license/Macondo-ENABLE1 compatibility; baseline throughput/panel; rules/coupling freeze; exact-endgame edge cases | Written taxonomy/stats/headroom/license/rules report; if bug fix before ML; if top-K recall ≥98% and negligible spread loss, root-Q has no headroom → revise plan before M1 |
-| **M0** (held pending M-1 + owner approval) | Reuse/verify Rust core; measure legal moves/s, 2-ply sims/s, latency, memory, 1/N threads; 50–100 cluster H2H pilot SD; reference panel; feature-cache latency; exact-endgame audit | Parity/clock/edge-case tests pass; measured throughput/core-hour model; signed budget; no Phase 2 |
-| **M1** (held) | 20k self-play games + 50k-position×K=16×W=8 labels + features/action masks/pre-endgame/exchange/pass; storage/hash/rollback | ≥20,000 games; labels/caps ≤48 core-hours M1; ≤20 GB/track; leakage/schema tests; per-track |
-| **M2** (held) | Ridge/bilinear Q(s,a) primary; L2-logistic win-prob; tuned classical baseline; optional NNUE #2 | ≥2% relative margin MAE/RMSE + ≥0.5% top-1/NDCG vs tuned baseline; Brier ≥1% + calibration 0.9–1.1 if logistic gated; ≤96 core-hours total M1+M2, ≤4 sweeps, ≤7 days; model ≤200 KB, ≤5,000 DOF, eval ≤5–10 µs (NNUE ≤20 µs incl. per-candidate features) |
-| **M3** (held) | Option 1 Q ranking/pruning to K=16/32 with same rollout budget; matched-clock H2H dev panels; exact endgame unchanged | Lock δ before dev seeds after M0 pilot; provisional +10 spread/477 clusters at 1 s or revised by headroom; beats classical baseline; external Macondo confirmation only if passed, with approved budget; else stop/pivot |
-| **M4** (conditional held) | Phase 2 SMC/SO-IS-MCTS/neural model only after M3 + ablations | Belief likelihood/ESS tests, kept/exchange propagation; chance widening; CPU latency; ablation gain over H; else stop |
-| **M5** (conditional held) | RL league/Pareto confirmation | Powered predeclared confirmation + named-hardware Pareto; else negative-results paper |
+| **M0** (authorized) | Reuse/verify Rust core; measure legal moves/s, 2-ply sims/s, latency, memory, 1/N threads; 50–100 cluster H2H pilot SD; reference panel; feature-cache latency; exact-endgame audit | Parity/clock/edge-case tests pass; measured throughput/core-hour model; signed budget; no Phase 2 |
+| **M1** (authorized) | 20k self-play games + 50k-position×K=16×W=8 labels + features/action masks/pre-endgame/exchange/pass; storage/hash/rollback | ≥20,000 games; labels/caps ≤48 core-hours M1; ≤20 GB/track; leakage/schema tests; per-track |
+| **M2** (authorized) | Ridge/bilinear Q(s,a) primary; L2-logistic win-prob; tuned classical baseline; optional NNUE #2 | ≥2% relative margin MAE/RMSE + ≥0.5% top-1/NDCG vs tuned baseline; Brier ≥1% + calibration 0.9–1.1 if logistic gated; ≤96 core-hours total M1+M2, ≤4 sweeps, ≤7 days; model ≤200 KB, ≤5,000 DOF, eval ≤5–10 µs (NNUE ≤20 µs incl. per-candidate features) |
+| **M3** (authorized) | Option 1 Q ranking/pruning to K=16/32 with same rollout budget; matched-clock H2H dev panels; exact endgame unchanged | Lock δ before dev seeds after M0 pilot; provisional +10 spread/477 clusters at 1 s or revised by headroom; beats classical baseline; external Macondo confirmation only if passed, with approved budget; else stop/pivot |
+| **M4** (authorized, conditional on M3) | Phase 2 SMC/SO-IS-MCTS/neural model only after M3 + ablations | Belief likelihood/ESS tests, kept/exchange propagation; chance widening; CPU latency; ablation gain over H; else stop |
+| **M5** (authorized, conditional on M4) | RL league/Pareto confirmation | Powered predeclared confirmation + named-hardware Pareto; else negative-results paper |
 
 **Stop rules:** no M0 without owner approval; no Phase 2/RL if M2/M3 fails; no silent cap
 expansion; no external GPU/paid compute; no claim from underpowered panels; if headroom
@@ -369,8 +370,8 @@ absent, adjust target/pivot before spending.
 
 ## 10. Open Owner Decisions
 
-1. Approve execution of M-1 now (this revision requests M-1 only); approve M0 only after
-   reviewing M-1.
+1. All M stages (M-1 through M5) approved 2026-12-30; proceed under whitepaper gates/budgets
+   with Critic<->Development agreement.
 2. Confirm legal/licensing status for KLV2/NWL23, ENABLE1 open track, and Macondo logs; approve
    Track A now and Track B gating if ENABLE1/Macondo compatibility/license clears.
 3. Confirm CPU-only budgets (per-track caps; no GPU assumed) and whether any external GPU

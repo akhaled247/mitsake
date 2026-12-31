@@ -24,14 +24,13 @@ claim new old-queue nodes or execute unapproved old research.
   `origin`). Use explicit-path Conventional Commits with **no co-authors or AI
   attribution**; never `git add -A`, amend, reset, force-push, or alter unrelated
   dirty research/runtime files. Push branch commits (or ensure git sync does).
-- **Current authorized stage:** **M-1 only** (whitepaper Sections 4 and 8):
-  full post-mortem of all 18 Tier-2 failures (spread/MP, SD/MDE, missingness,
-  multiplicity/winner's curse); root-shortlist-recall headroom on 500-1,000
-  positions; baseline inventory (KLV2 usage, Rust throughput, baseline panel
-  numbers, `ismcts.rs`/`mccfr.rs` maturity, exact-endgame edge cases); protocol/
-  license freeze (NWL23/KLV2 local-only, ENABLE1/Macondo compatibility). Record
-  the M-1 report in the repo and report to owner. **M0-M5 remain held** until
-  owner approval after M-1.
+- **Milestone authorization (owner, 2026-12-30):** **all M stages are approved**
+  (M-1 through M5) under the whitepaper's gates, budgets, stop rules, and safety
+  constraints. Proceed stage-by-stage with Dev<->Critic agreement; no per-
+  milestone owner pause is required. M-1 is complete; after Critic PASS, start
+  M0 and continue M1-M5 when each gate is met. Escalate only for whitepaper stop
+  rules, legal/license or restricted-asset decisions, external GPU/paid compute
+  or new dependencies (not authorized), or unresolved Dev/Critic disagreement.
 - **Whitepaper model:** Option H first (ridge/bilinear root Q(s,a) inside fast
   classical search; Track A KLV2-fair local first; Track B only after license
   gate). Follow whitepaper budgets, stop rules, and public-information/leakage
