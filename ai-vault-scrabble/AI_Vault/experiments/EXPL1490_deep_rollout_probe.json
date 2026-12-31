@@ -1,0 +1,936 @@
+{
+  "exploration_id": "EXPL-1490",
+  "research_stage": "exploration",
+  "claim_scope": "exploratory_only",
+  "question": "Does depth-6 static-equity rollout fit the 2,000 ms decision clock on fresh local roots, and how often does it change the champion action?",
+  "diagnostic": "Fresh public-only Greedy-prefix roots; champion depth-1 6x4; depth-2 and depth-6 static-equity 6x4; direct native search with same 1,800 ms cap; no outcomes, Macondo, or official seeds.",
+  "roots": 24,
+  "local_seeds": [
+    915500101,
+    915500102,
+    915500103,
+    915500104,
+    915500105,
+    915500106,
+    915500107,
+    915500108,
+    915500109,
+    915500110,
+    915500111,
+    915500112,
+    915500113,
+    915500114,
+    915500115,
+    915500116,
+    915500117,
+    915500118,
+    915500119,
+    915500120,
+    915500121,
+    915500122,
+    915500123,
+    915500124
+  ],
+  "timing": {
+    "champion": {
+      "mean_ms": 91.382,
+      "median_ms": 73.579,
+      "p95_ms": 145.475,
+      "max_ms": 343.77,
+      "over_2000": 0,
+      "over_2050": 0,
+      "over_2100": 0
+    },
+    "depth2": {
+      "mean_ms": 300.873,
+      "median_ms": 253.086,
+      "p95_ms": 604.019,
+      "max_ms": 1013.3,
+      "over_2000": 0,
+      "over_2050": 0,
+      "over_2100": 0
+    },
+    "depth6": {
+      "mean_ms": 961.718,
+      "median_ms": 946.653,
+      "p95_ms": 1363.698,
+      "max_ms": 1787.505,
+      "over_2000": 0,
+      "over_2050": 0,
+      "over_2100": 0
+    }
+  },
+  "depth6_changed_vs_champion": 5,
+  "depth6_changed_vs_depth2": 3,
+  "depth6_cap_hits": 1,
+  "depth2_cap_hits": 0,
+  "elapsed_seconds": 32.51,
+  "official_seeds_used": false,
+  "strength_inference_permitted": false,
+  "rows": [
+    {
+      "root_index": 0,
+      "seed": 915500101,
+      "bag": 68,
+      "champion_ms": 73.342,
+      "depth2_ms": 293.237,
+      "depth6_ms": 976.813,
+      "champion_key": "82290ec528dcf97a",
+      "depth2_key": "82290ec528dcf97a",
+      "depth6_key": "82290ec528dcf97a",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 30,
+      "depth2_score": 30,
+      "depth6_score": 30,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 1,
+      "seed": 915500102,
+      "bag": 67,
+      "champion_ms": 343.77,
+      "depth2_ms": 280.196,
+      "depth6_ms": 988.189,
+      "champion_key": "b66c6fd57eba44a1",
+      "depth2_key": "b66c6fd57eba44a1",
+      "depth6_key": "b66c6fd57eba44a1",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 29,
+      "depth2_score": 29,
+      "depth6_score": 29,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 2,
+      "seed": 915500103,
+      "bag": 69,
+      "champion_ms": 83.935,
+      "depth2_ms": 604.019,
+      "depth6_ms": 916.493,
+      "champion_key": "db0e6d4570241ede",
+      "depth2_key": "db0e6d4570241ede",
+      "depth6_key": "db0e6d4570241ede",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 90,
+      "depth2_score": 90,
+      "depth6_score": 90,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 3,
+      "seed": 915500104,
+      "bag": 75,
+      "champion_ms": 63.024,
+      "depth2_ms": 143.061,
+      "depth6_ms": 758.931,
+      "champion_key": "3de2626d1eeb299b",
+      "depth2_key": "3de2626d1eeb299b",
+      "depth6_key": "3de2626d1eeb299b",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 28,
+      "depth2_score": 28,
+      "depth6_score": 28,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 4,
+      "seed": 915500105,
+      "bag": 73,
+      "champion_ms": 98.303,
+      "depth2_ms": 212.514,
+      "depth6_ms": 981.525,
+      "champion_key": "88c8639d33ce5f3a",
+      "depth2_key": "207da069d1d94ca5",
+      "depth6_key": "207da069d1d94ca5",
+      "depth6_changed_vs_champion": true,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 25,
+      "depth2_score": 21,
+      "depth6_score": 21,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 5,
+      "seed": 915500106,
+      "bag": 72,
+      "champion_ms": 73.276,
+      "depth2_ms": 359.662,
+      "depth6_ms": 886.422,
+      "champion_key": "67baadfe24da4fcd",
+      "depth2_key": "67baadfe24da4fcd",
+      "depth6_key": "67baadfe24da4fcd",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 36,
+      "depth2_score": 36,
+      "depth6_score": 36,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 6,
+      "seed": 915500107,
+      "bag": 73,
+      "champion_ms": 93.501,
+      "depth2_ms": 217.553,
+      "depth6_ms": 1363.698,
+      "champion_key": "058c69059dcc3afc",
+      "depth2_key": "058c69059dcc3afc",
+      "depth6_key": "058c69059dcc3afc",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 34,
+      "depth2_score": 34,
+      "depth6_score": 34,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 7,
+      "seed": 915500108,
+      "bag": 71,
+      "champion_ms": 43.028,
+      "depth2_ms": 136.256,
+      "depth6_ms": 405.615,
+      "champion_key": "3bd6b588a3b41928",
+      "depth2_key": "3bd6b588a3b41928",
+      "depth6_key": "3bd6b588a3b41928",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 22,
+      "depth2_score": 22,
+      "depth6_score": 22,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 8,
+      "seed": 915500109,
+      "bag": 73,
+      "champion_ms": 80.557,
+      "depth2_ms": 255.71,
+      "depth6_ms": 861.05,
+      "champion_key": "e874d982db350d78",
+      "depth2_key": "e874d982db350d78",
+      "depth6_key": "e874d982db350d78",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 32,
+      "depth2_score": 32,
+      "depth6_score": 32,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 9,
+      "seed": 915500110,
+      "bag": 72,
+      "champion_ms": 117.468,
+      "depth2_ms": 203.818,
+      "depth6_ms": 1036.385,
+      "champion_key": "7f8f5a1438910d49",
+      "depth2_key": "7f8f5a1438910d49",
+      "depth6_key": "7f8f5a1438910d49",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 22,
+      "depth2_score": 22,
+      "depth6_score": 22,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 10,
+      "seed": 915500111,
+      "bag": 69,
+      "champion_ms": 135.97,
+      "depth2_ms": 296.638,
+      "depth6_ms": 1283.116,
+      "champion_key": "40558356c6ddbd9a",
+      "depth2_key": "40558356c6ddbd9a",
+      "depth6_key": "40558356c6ddbd9a",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 44,
+      "depth2_score": 44,
+      "depth6_score": 44,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 11,
+      "seed": 915500112,
+      "bag": 73,
+      "champion_ms": 31.208,
+      "depth2_ms": 136.725,
+      "depth6_ms": 528.495,
+      "champion_key": "26f622dbf7ad470c",
+      "depth2_key": "5ea6f1211533fd86",
+      "depth6_key": "21146dad998a8278",
+      "depth6_changed_vs_champion": true,
+      "depth6_changed_vs_depth2": true,
+      "champion_score": 35,
+      "depth2_score": 28,
+      "depth6_score": 29,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 12,
+      "seed": 915500113,
+      "bag": 74,
+      "champion_ms": 192.751,
+      "depth2_ms": 250.461,
+      "depth6_ms": 828.548,
+      "champion_key": "ea6c4e94f4e4cd7e",
+      "depth2_key": "a3c91f97782e3867",
+      "depth6_key": "a3c91f97782e3867",
+      "depth6_changed_vs_champion": true,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 30,
+      "depth2_score": 28,
+      "depth6_score": 28,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 13,
+      "seed": 915500114,
+      "bag": 73,
+      "champion_ms": 145.475,
+      "depth2_ms": 285.959,
+      "depth6_ms": 1345.168,
+      "champion_key": "1c4f04da2a515d3f",
+      "depth2_key": "1c4f04da2a515d3f",
+      "depth6_key": "1c4f04da2a515d3f",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 11,
+      "depth2_score": 11,
+      "depth6_score": 11,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 14,
+      "seed": 915500115,
+      "bag": 73,
+      "champion_ms": 43.748,
+      "depth2_ms": 245.14,
+      "depth6_ms": 795.975,
+      "champion_key": "c0057616f05e8893",
+      "depth2_key": "f5b9dc0d709ec80f",
+      "depth6_key": "2f7d3a37c05c3d38",
+      "depth6_changed_vs_champion": true,
+      "depth6_changed_vs_depth2": true,
+      "champion_score": 18,
+      "depth2_score": 24,
+      "depth6_score": 24,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 15,
+      "seed": 915500116,
+      "bag": 72,
+      "champion_ms": 99.73,
+      "depth2_ms": 894.873,
+      "depth6_ms": 1555.095,
+      "champion_key": "277700a665b7f896",
+      "depth2_key": "277700a665b7f896",
+      "depth6_key": "277700a665b7f896",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 28,
+      "depth2_score": 28,
+      "depth6_score": 28,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 16,
+      "seed": 915500117,
+      "bag": 73,
+      "champion_ms": 35.869,
+      "depth2_ms": 270.453,
+      "depth6_ms": 1057.04,
+      "champion_key": "bfc5c9ce2fc3c772",
+      "depth2_key": "bfc5c9ce2fc3c772",
+      "depth6_key": "4d5432237a24ddf7",
+      "depth6_changed_vs_champion": true,
+      "depth6_changed_vs_depth2": true,
+      "champion_score": 29,
+      "depth2_score": 29,
+      "depth6_score": 29,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 17,
+      "seed": 915500118,
+      "bag": 74,
+      "champion_ms": 117.635,
+      "depth2_ms": 1013.3,
+      "depth6_ms": 1787.505,
+      "champion_key": "3a55c35d8ed531ca",
+      "depth2_key": "3a55c35d8ed531ca",
+      "depth6_key": "3a55c35d8ed531ca",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 87,
+      "depth2_score": 87,
+      "depth6_score": 87,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": true,
+          "depth2_trials_full": 19,
+          "depth2_trials_fallback_depth1": 5,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 18,
+      "seed": 915500119,
+      "bag": 70,
+      "champion_ms": 54.009,
+      "depth2_ms": 293.64,
+      "depth6_ms": 1175.277,
+      "champion_key": "1504c70a9c86b8b4",
+      "depth2_key": "1504c70a9c86b8b4",
+      "depth6_key": "1504c70a9c86b8b4",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 24,
+      "depth2_score": 24,
+      "depth6_score": 24,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 19,
+      "seed": 915500120,
+      "bag": 67,
+      "champion_ms": 64.754,
+      "depth2_ms": 158.929,
+      "depth6_ms": 799.35,
+      "champion_key": "fe644023f5fc10c2",
+      "depth2_key": "fe644023f5fc10c2",
+      "depth6_key": "fe644023f5fc10c2",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 33,
+      "depth2_score": 33,
+      "depth6_score": 33,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 20,
+      "seed": 915500121,
+      "bag": 73,
+      "champion_ms": 27.686,
+      "depth2_ms": 165.934,
+      "depth6_ms": 450.432,
+      "champion_key": "f68331ca9317e71c",
+      "depth2_key": "f68331ca9317e71c",
+      "depth6_key": "f68331ca9317e71c",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 27,
+      "depth2_score": 27,
+      "depth6_score": 27,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 21,
+      "seed": 915500122,
+      "bag": 70,
+      "champion_ms": 58.131,
+      "depth2_ms": 130.92,
+      "depth6_ms": 537.719,
+      "champion_key": "c1eca680731a0cac",
+      "depth2_key": "c1eca680731a0cac",
+      "depth6_key": "c1eca680731a0cac",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 21,
+      "depth2_score": 21,
+      "depth6_score": 21,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 22,
+      "seed": 915500123,
+      "bag": 72,
+      "champion_ms": 73.817,
+      "depth2_ms": 101.4,
+      "depth6_ms": 713.278,
+      "champion_key": "0308b4b1896fd73a",
+      "depth2_key": "0308b4b1896fd73a",
+      "depth6_key": "0308b4b1896fd73a",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 41,
+      "depth2_score": 41,
+      "depth6_score": 41,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    },
+    {
+      "root_index": 23,
+      "seed": 915500124,
+      "bag": 74,
+      "champion_ms": 42.183,
+      "depth2_ms": 270.556,
+      "depth6_ms": 1049.118,
+      "champion_key": "75b19c5bcb850084",
+      "depth2_key": "75b19c5bcb850084",
+      "depth6_key": "75b19c5bcb850084",
+      "depth6_changed_vs_champion": false,
+      "depth6_changed_vs_depth2": false,
+      "champion_score": 11,
+      "depth2_score": 11,
+      "depth6_score": 11,
+      "stats": {
+        "champion": {
+          "cap_hit": false,
+          "depth2_trials_full": 0,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth2": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        },
+        "depth6": {
+          "cap_hit": false,
+          "depth2_trials_full": 24,
+          "depth2_trials_fallback_depth1": 0,
+          "completed_trials": 24
+        }
+      }
+    }
+  ]
+}
