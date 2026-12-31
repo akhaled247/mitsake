@@ -12,9 +12,13 @@ relative Brier improvement and calibration slope 0.9–1.1; ≤4 sweeps;
 
 Frozen M1 npz (12,000 positions; split_code 0=train 9,627 / 1=val 1,186 /
 2=test 1,187; game-seed disjoint, Critic-verified). Only Cmask=1
-candidates are used. No refitting on val/test; hyperparameter selection
-among the ≤4 preregistered sweeps uses val only; test is touched once
-per sweep config for the gate metrics (clustered CIs by game_seed).
+candidates are used. No refitting on val/test. **Selection rule (single
+test look):** the sweep is selected on val only (primary val metric:
+NDCG@5 as defined below, tie-break higher top-1, then lower config
+index); test metrics are computed **once, for the selected sweep and the
+baselines only** — no other sweep's test metrics are computed, so there
+is exactly one test look at the selected configuration. Clustered CIs
+by game_seed accompany every test number.
 
 ## Sweeps (exactly 4 model configurations, no further tuning)
 
@@ -30,22 +34,33 @@ unpenalized, sample weights = candidate mask.
   ridge alpha=10 on all blocks). DOF ≈298.
 - **S3 — bilinear ridge r=16:** as S2 with r=16, alpha=30. DOF ≈562.
 - **S4 — linear ridge + logistic win head:** S1 ridge for margin;
-  L2-logistic (C=1.0, saga/lbfgs via sklearn if available, else
-  closed-form Newton implemented in-script — availability checked and
-  recorded) on [root, action] for win prob (tie=0.5 handled as sample
-  weight split? No: logistic trained on sign(margin) with ties dropped,
-  probability calibrated by Platt scaling fit on val).
+  win-probability head trained on the stored **Ywin soft labels**
+  (fractional win rate over W=8 worlds, tie=0.5) with an in-script
+  Newton logistic solver (L2 λ=1.0 on non-intercept weights; sklearn
+  is absent from the venv, so no external solver is used) minimizing
+  soft-label cross-entropy −[y·log p + (1−y)·log(1−p)] on
+  [root, action] features; Platt scaling (single-feature logistic on
+  val logits) fit on val and applied to test. Baseline win-prob model
+  for the Brier gate: identical Newton logistic on the classical
+  subset features [equity/50, score/50, leave_after/20] only.
 
 Each sweep is one config; selecting the best sweep by val top-1/NDCG is
 the only selection. No additional sweeps after seeing test.
 
 ## Baselines (frozen, comparison targets)
 
-- **Static-equity top-1:** score = action feature `equity/50`.
-- **Tuned classical shortlist:** ridge (alpha=10) on classical subset
-  features only [equity/50, score/50, leave_after/20] fit on train —
-  the tuned classical ranking baseline (no root/state features, no
-  bilinear terms).
+- **Default heuristic (named):** the deployed classical shortlist
+  ranking — score = action feature `equity/50` (static-equity top-1,
+  the champion court's candidate ordering).
+- **Tuned classical shortlist-weight baseline (mandated tuning):**
+  SPSA tuning of weights w over [equity/50, score/50, leave_after/20,
+  bias] maximizing val NDCG@5 ("fast simulations" = the labeled val
+  split; no new rollouts), deterministic seed 1878100002, 200 SPSA
+  iterations, perturbation c_k = 0.05/(1+k)^0.101, step a_k =
+  0.10/(1+k+A)^0.602 with A=20 (standard gains, recorded verbatim in
+  the training script). Init w=(1,0,0,0). Tuned weights reported.
+  The gate comparison is against this tuned baseline; the default
+  heuristic is reported descriptively.
 - **Train-mean:** constant train mean margin (MAE/RMSE floor).
 
 ## Metrics and gate (test split, game_seed-clustered bootstrap)
@@ -53,26 +68,40 @@ the only selection. No additional sweeps after seeing test.
 Bootstrap over test game seeds (883 games, 20,000 resamples, seed
 1878100001) for all CIs.
 
+Gate criteria are **point estimates on test** for the single selected
+sweep (clustered CIs reported alongside; no CI-lower-bound condition):
+
 - Primary: relative margin MAE and RMSE improvement of selected sweep
-  vs tuned classical baseline (gate: both ≥2% relative, CI reported).
+  vs tuned classical baseline — gate: **both ≥2% relative**.
 - Ranking: top-1 accuracy (argmax predicted vs argmax label mean among
-  Cmask candidates) and NDCG@5 (gain = label mean − per-position min
-  label mean, clipped ≥0; DCG over predicted ranking) — gate ≥0.5%
-  relative improvement over tuned baseline on both (top-1 relative %
-  and NDCG relative %).
-- Win head (S4 only, if selected or reported): Brier vs tuned-baseline
-  prob (logistic on classical subset) ≥1% relative improvement;
-  calibration slope on test ∈ [0.9, 1.1] (logistic recalibration of
-  logit(pred) on test outcomes, slope reported with clustered CI).
-- No regression in calibration (ECE reported descriptively).
+  Cmask candidates; predicted ties broken by candidate index) and
+  NDCG@5 — gate: **≥0.5% relative improvement over tuned baseline on
+  both**. NDCG definition (per position): gains g_i = max(0, Ymean_i −
+  min_j Ymean_j) over Cmask candidates; DCG@5 = Σ_{r=1..5} g_{π(r)} /
+  log2(r+1) over the predicted ranking π (stable tie-break by candidate
+  index); IDCG@5 from gains sorted descending; NDCG = DCG/IDCG (0 if
+  IDCG=0, excluded positions counted and reported); metric = mean over
+  positions.
+- Win head: **mandatory gate iff S4 is the selected sweep** — Brier
+  vs tuned-baseline prob (Newton logistic on classical subset, above)
+  ≥1% relative improvement AND calibration slope on test ∈ [0.9, 1.1]
+  (logistic recalibration of logit(pred) against Ywin soft outcomes).
+  If S4 is not selected, win-head numbers are descriptive only.
+- ECE reported descriptively (no calibration-regression gate).
 
 ## Latency / size / Rust plan
 
-- Model size: float32 params ×4 B (S1 ≈0.2 KB, S2 ≈1.3 KB, S3 ≈2.4 KB)
-  — all ≤200 KB; DOF ≤5,000 enforced by construction above.
-- Inference latency: numpy per-candidate dot-product latency measured
-  batch=1 and batch=16 (target ≤5–10 µs/candidate linear) — reported,
-  not gated in M2.
+- Model size: float32 params ×4 B (S1 34 params ≈0.14 KB, S2 298 ≈1.19 KB,
+  S3 562 ≈2.25 KB) — all ≤200 KB; DOF ≤5,000 enforced by construction.
+- Inference latency **gated**: warmed numpy float32 inference per
+  candidate (dot products incl. bilinear terms, features precomputed)
+  measured at batch=1 (2,000 reps) and batch=16 (500 reps): mean
+  per-candidate latency must be **≤10 µs** in both modes for the
+  selected sweep. Scope note for owner/Critic waiver confirmation:
+  the gate covers model inference math only; end-to-end Python feature
+  extraction (3.75 ms/call, M0 probe) cannot meet any µs budget and is
+  owned by the M3 Rust/cache integration (≤1 ms/turn root cache +
+  ≤5–10 µs/candidate in-Rust targets from §5.1, gated again at M3).
 - Feature-cache requirement carried from M0 probe (Python
   post_reply_features 3.75 ms/call): M3 integration must compute root
   features once per turn in Rust (≤1 ms/turn cache budget) and
@@ -84,11 +113,12 @@ Bootstrap over test game seeds (883 games, 20,000 resamples, seed
 
 CPU time metered via time.process_time() plus wall time reported
 separately (per Critic M1 note). Fits are closed-form numpy on
-9,627×16 rows — expected <1 core-hour total. **Cap: M2 ≤8 core-hours**
-(inside the ≤96 M1+M2 whitepaper cap given M1 modeled ≈31–32 core-h,
-wall×8 upper bound 42.1 core-h). Stop-and-report if exceeded.
-Local CPU only, no new dependencies (sklearn used only if already in
-venv; otherwise in-script Newton logistic — recorded in report).
+9,627×16 rows — expected <1 core-hour total. **Caps: M2 ≤8 core-hours,
+≤7 calendar days execution window** (inside the ≤96 M1+M2 whitepaper
+cap given M1 modeled ≈31–32 core-h, wall×8 upper bound 42.1 core-h).
+Stop-and-report if exceeded. Local CPU only, no new dependencies
+(sklearn is absent from the venv, verified at M1; logistic uses the
+in-script Newton solver above).
 
 ## Stop rules
 
