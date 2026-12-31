@@ -406,6 +406,46 @@ def estimate_axxx_completion(nodes, now_ms):
     return out
 
 
+def parse_active_project(task_text, whitepaper_text=""):
+    """Parse active-project fields from TASK.md (+ whitepaper H1 subtitle).
+
+    Read-only derivation from repo text; missing fields stay None so the
+    dashboard can label them unavailable instead of inventing claims.
+    """
+    s = str(task_text or "")
+    m = re.search(r"primary project is now the \*\*([^*]+)\*\*", s, re.I)
+    name = m.group(1).strip() if m else None
+    m = (re.search(r"\*\*Branch:\*\*[^`\n]*`([^`]+)`", s)
+         or re.search(r"\*\*Branch/worktree:\*\*\s*`([^`]+)`", s))
+    branch = m.group(1).strip() if m else None
+    m = re.search(r"Current authorized stage:\*\*\s*\*\*([^*]+)\*\*", s)
+    stage = m.group(1).strip() if m else None
+    m = re.search(r"\*\*(M0-M5 remain held)\*\*", s, re.I)
+    held = m.group(1).strip() if m else None
+    if not held:
+        m = re.search(r"(M0[-\u2013]M5 remain[s]? HELD)", str(whitepaper_text or ""), re.I)
+        held = re.sub(r"[\u2013]", "-", m.group(1).strip()) if m else None
+    m = re.search(r"`(docs/research/architecture/[^`\s]+\.md)`", s)
+    whitepaper_path = m.group(1) if m else None
+    subtitle = None
+    for line in str(whitepaper_text or "").splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            if ": " in title:
+                subtitle = re.sub(r"\s*\(Revision[^)]*\)\s*$", "", title.rsplit(": ", 1)[-1]).strip() or None
+            break
+    label = None
+    if name and subtitle:
+        label = f"{name[:1].upper() + name[1:]} / {subtitle}"
+    elif subtitle:
+        label = subtitle
+    elif name:
+        label = name[:1].upper() + name[1:]
+    return {"name": name, "label": label, "subtitle": subtitle, "branch": branch,
+            "authorized_stage": stage, "held": held, "whitepaper_path": whitepaper_path,
+            "source": "TASK.md"}
+
+
 def extract_experiment_ids_from_command(command):
     if not command:
         return {"base_ids": [], "arm_ids": [], "arms": [], "script_base_ids": []}

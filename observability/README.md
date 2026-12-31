@@ -64,12 +64,15 @@ research records; the dashboard consumes them.
 - **Frontend (`observability/static/`):** vanilla HTML/CSS/JS, dark responsive
   layout, polls `/api/snapshot` every 3 s with in-flight guard, timeout and
   render-error rollback; refresh preserves active search focus/selection and
-  tree pane scroll positions. Tabs: **Home** (Overview controls/status/live
+  tree pane scroll positions. Home leads with the active project parsed
+  read-only from `TASK.md` (label, branch, authorized stage, held stages,
+  whitepaper link). Tabs: **Home** (Overview controls/status/live
   processes, Context & allowance with ETA/no-runout/reset indicators, Git
-  synchronization) and **Experiment tree** (collapsible dependency tree and
-  newest-first searchable list, node detail with dependency chain/children/
-  evidence/artifact links; status labels show `fail @ T{N}` for tiered
-  failures and `stopped (pre-run)` for pre-run stops). Includes the GitHub
+  synchronization) and **Legacy tree** (the suspended historical Experiment
+  tree — collapsible dependency tree and newest-first searchable list, node
+  detail with dependency chain/children/evidence/artifact links; status
+  labels show `fail @ T{N}` for tiered failures and `stopped (pre-run)` for
+  pre-run stops). Includes the GitHub
   commit-history link; all dynamic text uses DOM `textContent` nodes, no
   `innerHTML`, no external resources; static/API responses are `no-store`.
 

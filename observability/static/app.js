@@ -337,6 +337,28 @@
     }
   }
 
+  function renderActiveProject() {
+    const ap = S.snapshot?.active_project;
+    const card = h('section', { class: 'card active-project' });
+    if (!ap || (!ap.label && !ap.name)) {
+      card.appendChild(h('h2', null, 'Active project'));
+      card.appendChild(h('div', { class: 'muted small' }, 'Active project information unavailable (TASK.md not parsed).'));
+      return card;
+    }
+    card.appendChild(h('div', { class: 'card-head' },
+      h('div', null,
+        h('h2', { class: 'card-title' }, ap.label || ap.name),
+        h('div', { class: 'card-sub' }, `active project · sourced read-only from ${ap.source || 'TASK.md'}`)),
+      ap.whitepaper_path ? evidenceButton(ap.whitepaper_path, 'View whitepaper') : null));
+    card.appendChild(kv([
+      ['Branch', ap.branch],
+      ['Authorized stage', ap.authorized_stage],
+      ['Held', ap.held],
+      ['Whitepaper', ap.whitepaper_path ? evidenceButton(ap.whitepaper_path, 'View whitepaper') : null],
+    ], true));
+    return card;
+  }
+
   function renderStatusStrip() {
     const snap = S.snapshot;
     if (!snap) return h('div', { class: 'status-strip' }, h('span', { class: 'muted small' }, 'Loading status…'));
@@ -380,7 +402,7 @@
       ? `Estimate: ${ax.method || ''}; rate ${ax.rate_per_day ?? '?'} terminal/day over ${ax.window_days ?? '?'}d (${ax.terminal_axxx}/${ax.total_axxx} terminal). Tree updated_at may reflect bulk seeding.`
       : 'No A### nodes in experiment tree yet.';
     return h('section', { class: 'status-strip', 'aria-label': 'At a glance' },
-      kpiItem('All A experiments', axValue, false, null, axTitle),
+      kpiItem('All A experiments (legacy)', axValue, false, null, axTitle ? axTitle + ' Legacy suspended queue — historical only.' : axTitle),
       kpiItem('Supervisor', sup.healthy ? 'healthy' : 'stale/unavailable', !sup.healthy),
       kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90,
         kpiSpark(S.trends.context, `Context utilization percent since page load (latest ${ctx.utilization_pct ?? '?'}%)`)),
@@ -1436,16 +1458,17 @@
     const root = h('div', { class: 'tree-view' });
     const head = h('div', { class: 'tree-toolbar' },
       h('div', null,
-        h('h2', { class: 'page-title', style: 'margin-bottom:4px' }, 'Experiment tree'),
-        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes ? updated ${S.tree.tree_updated_at || 'unknown'} ? fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading experiment tree...')));
+        h('h2', { class: 'page-title', style: 'margin-bottom:4px' }, 'Legacy Experiment tree (suspended)'),
+        h('div', { class: 'tiny' }, 'Suspended historical record only — not the active work queue. Active project is shown on Home.'),
+        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes · updated ${S.tree.tree_updated_at || 'unknown'} · fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading legacy experiment tree...')));
     if (!S.tree && !S.treeError) {
       root.appendChild(head);
-      root.appendChild(h('div', { class: 'card muted' }, 'Loading experiment tree...'));
+      root.appendChild(h('div', { class: 'card muted' }, 'Loading legacy experiment tree...'));
       return root;
     }
     if (!S.tree) {
       root.appendChild(head);
-      root.appendChild(h('div', { class: 'card alert bad' }, 'Unable to load experiment tree: ' + S.treeError));
+      root.appendChild(h('div', { class: 'card alert bad' }, 'Unable to load legacy experiment tree: ' + S.treeError));
       root.appendChild(h('button', { class: 'btn', onclick: () => fetchTree() }, 'Retry'));
       return root;
     }
@@ -1543,6 +1566,7 @@
       contentNode.appendChild(renderTreeView());
       updateTreeTransform();
     } else {
+      contentNode.appendChild(renderActiveProject());
       contentNode.appendChild(renderStatusStrip());
       contentNode.appendChild(renderSectionNav());
       const sections = [

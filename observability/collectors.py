@@ -25,7 +25,7 @@ from parsers import (
     attribution_for_process, classify_outcome, config_signature_key, excerpt,
     extract_experiment_ids_from_command, extract_experiment_record, extract_metrics,
     estimate_axxx_completion, eta_from_completion_times, first_heading, iso_from_ms, iso_from_ns,
-    outcome_tone, parse_chunked_panel_run, parse_closeout_markdown, parse_job_command_features,
+    outcome_tone, parse_active_project, parse_chunked_panel_run, parse_closeout_markdown, parse_job_command_features,
     parse_jsonl_objects, parse_preregistration, process_category, redact,
     split_markdown_sections,
 )
@@ -38,6 +38,7 @@ VAULT = ROOT / "ai-vault-scrabble" / "AI_Vault"
 EXPERIMENTS_DIR = VAULT / "experiments"
 EXPERIMENTS_JSONL = RESEARCH_DIR / "EXPERIMENTS.jsonl"
 EXPERIMENT_TREE_PATH = RESEARCH_DIR / "orchestration" / "experiment_tree.json"
+TASK_MD = ROOT / "TASK.md"
 CHECKPOINT = RESEARCH_DIR / "SESSION_CHECKPOINT.md"
 HISTORY_BACKLOG = VAULT / "HYPOTHESIS_BACKLOG.md"
 NEGATIVE_RESULTS = RESEARCH_DIR / "NEGATIVE_RESULTS.md"
@@ -869,6 +870,23 @@ class ExperimentCollector(BaseCollector):
         nodes = list((tree.get("nodes") or {}).values()) if isinstance(tree, dict) else []
         return estimate_axxx_completion(nodes, now_ms())
 
+    def _active_project(self):
+        txt, err, _ = self.json_cache.read(TASK_MD, max_bytes=100_000)
+        if err or txt is None:
+            out = parse_active_project("")
+            out["available"] = False
+            out["error"] = str(err)[:200]
+            return out
+        meta = parse_active_project(txt)
+        whitepaper_text = ""
+        if meta.get("whitepaper_path"):
+            wtxt, werr, _ = self.json_cache.read(ROOT / meta["whitepaper_path"], max_bytes=4096)
+            if not werr and wtxt:
+                whitepaper_text = wtxt
+        out = parse_active_project(txt, whitepaper_text)
+        out["available"] = bool(out.get("name") or out.get("label"))
+        return out
+
     def _checkpoint_text(self):
         txt, err, _ = self.json_cache.read(CHECKPOINT, max_bytes=500_000)
         return txt or ""
@@ -1225,6 +1243,7 @@ class ExperimentCollector(BaseCollector):
             "checkpoint": cp_fields,
             "between_experiments": len(active) == 0,
             "axxx_completion": self._axxx_completion(),
+            "active_project": self._active_project(),
             "known_jobs_error": jerr,
             "records_issues": rec_issues,
             "collected_at": iso_from_ms(now_ms()),
@@ -1875,6 +1894,7 @@ class DashboardService:
             "current_experiment": active[0] if active else None,
             "between_experiments": between,
             "axxx_completion": expdata.get("axxx_completion"),
+            "active_project": expdata.get("active_project"),
             "current_checkpoint": expdata.get("checkpoint") or {},
             "latest_completed": latest,
             "latest_validated_improvements": history.get("latest_validated_improvements") or [],

@@ -152,6 +152,64 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(c["id"], "M9009"); self.assertEqual(c["outcome_class"], "Failed"); self.assertIn("NO STRENGTH INFERENCE", c["outcome"])
 
 
+class ActiveProjectTests(unittest.TestCase):
+    TASK_FIXTURE = (
+        "## 0. Active project: neural reset (owner directive, 2026-12-30)\n"
+        "The primary project is now the **neural reset** specified in\n"
+        "[`docs/research/architecture/TEST_WHITEPAPER.md`](docs/research/architecture/TEST_WHITEPAPER.md).\n"
+        "- **Branch:** develop on `test-branch` (created from current HEAD).\n"
+        "- **Current authorized stage:** **M-1 only** (whitepaper Sections 4 and 8).\n"
+        "  Record the report. **M0-M5 remain held** until owner approval after M-1.\n"
+    )
+    WHITE_PAPER_FIXTURE = "# Mitsake Neural Reset Whitepaper: Low-End Learned Evaluation First (Revision 2.2)\n"
+    EXPECTED = {
+        "name": "neural reset",
+        "label": "Neural reset / Low-End Learned Evaluation First",
+        "branch": "test-branch",
+        "authorized_stage": "M-1 only",
+        "held": "M0-M5 remain held",
+        "whitepaper_path": "docs/research/architecture/TEST_WHITEPAPER.md",
+    }
+
+    def test_parse_active_project_from_task_and_whitepaper(self):
+        out = parsers.parse_active_project(self.TASK_FIXTURE, self.WHITE_PAPER_FIXTURE)
+        for key, expected in self.EXPECTED.items():
+            self.assertEqual(out[key], expected, key)
+        self.assertEqual(out["source"], "TASK.md")
+        empty = parsers.parse_active_project("")
+        self.assertIsNone(empty["label"])
+        self.assertIsNone(empty["branch"])
+
+    def test_active_project_collector_and_snapshot(self):
+        d = mk_temp()
+        (d / "TASK.md").write_text(self.TASK_FIXTURE, encoding="utf-8")
+        wp = d / "docs" / "research" / "architecture"
+        wp.mkdir(parents=True)
+        (wp / "TEST_WHITEPAPER.md").write_text(self.WHITE_PAPER_FIXTURE, encoding="utf-8")
+        cfg = collectors.ServiceConfig(); cfg.root = d
+        coll = collectors.ExperimentCollector(cfg, collectors.DirCache(d, ttl=0), collectors.JsonFileCache(ttl=0))
+        with mock.patch.object(collectors, "TASK_MD", d / "TASK.md"), \
+             mock.patch.object(collectors, "ROOT", d):
+            out = coll._active_project()
+        self.assertTrue(out["available"])
+        self.assertEqual(out["label"], self.EXPECTED["label"])
+        self.assertEqual(out["branch"], "test-branch")
+        snap = SnapshotRobustnessTests._snap({"experiments": {
+            "active_experiments": [], "active_project": {"label": "Neural reset / X", "branch": "neural-reset"}}})
+        self.assertEqual(snap["active_project"]["branch"], "neural-reset")
+
+    def test_active_project_and_legacy_tree_ui_tokens(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
+        index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
+        for token in ("renderActiveProject", "active_project", "View whitepaper",
+                      "Legacy Experiment tree (suspended)", "Suspended historical record only",
+                      "All A experiments (legacy)", "data-view=\"tree\""):
+            self.assertIn(token, app + index)
+        self.assertIn(">Legacy tree<", index)
+        self.assertIn(".active-project", css)
+
+
 class PredictionDateTests(unittest.TestCase):
     def test_axxx_completion_estimator_trailing_and_fallback(self):
         from datetime import datetime, timedelta, timezone
