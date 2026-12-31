@@ -94,10 +94,14 @@ def main() -> None:
                     rec["total"] = (time.perf_counter() - t0) * 1000.0
             finish_ms.append(rec["finish"]); total_ms.append(rec["total"])
             by_stratum.setdefault(st, []).append(rec["finish"])
+    pos_by_stratum = {}
+    for st, _v in views:
+        pos_by_stratum[st] = pos_by_stratum.get(st, 0) + 1
     out = {
         "schema": "mitsake-m1-rollout-probe/v2",
         "positions": len(views),
-        "positions_by_stratum": {k: len(v) for k, v in by_stratum.items()},
+        "positions_by_stratum": pos_by_stratum,
+        "finishes_by_stratum": {k: len(v) for k, v in by_stratum.items()},
         "worlds_per_position": WORLDS,
         "warmup_finishes_discarded": 10,
         "order_randomized": True,

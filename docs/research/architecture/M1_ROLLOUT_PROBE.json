@@ -2,6 +2,12 @@
   "schema": "mitsake-m1-rollout-probe/v2",
   "positions": 60,
   "positions_by_stratum": {
+    "opening": 15,
+    "midgame": 15,
+    "preendgame_8_20": 15,
+    "late_lt8": 15
+  },
+  "finishes_by_stratum": {
     "opening": 60,
     "midgame": 60,
     "preendgame_8_20": 60,
@@ -12,23 +18,23 @@
   "order_randomized": true,
   "finish_only": {
     "n": 240,
-    "mean_ms": 52.44584123720415,
-    "p50_ms": 48.99069992825389,
-    "p95_ms": 115.26300013065338,
-    "max_ms": 221.1358998902142
+    "mean_ms": 51.56856751612698,
+    "p50_ms": 50.511099863797426,
+    "p95_ms": 110.5430000461638,
+    "max_ms": 197.1056996844709
   },
   "construct_plus_finish": {
     "n": 240,
-    "mean_ms": 53.283254571336634,
-    "p50_ms": 52.6439999230206,
-    "p95_ms": 112.28929972276092,
-    "max_ms": 195.26980025693774
+    "mean_ms": 51.54965457622893,
+    "p50_ms": 50.389999989420176,
+    "p95_ms": 109.55880023539066,
+    "max_ms": 177.04649968072772
   },
   "finish_only_by_stratum_mean_ms": {
-    "late_lt8": 13.558689978284141,
-    "midgame": 76.7954299847285,
-    "opening": 91.15717667154968,
-    "preendgame_8_20": 28.272068314254284
+    "late_lt8": 12.533166732949516,
+    "midgame": 76.14113333790253,
+    "opening": 90.94541501253843,
+    "preendgame_8_20": 26.654554981117446
   },
   "note": "start states are phase-stratified public views from static-equity prefixes; budget rate uses max(finish-only, construct+finish) means"
 }

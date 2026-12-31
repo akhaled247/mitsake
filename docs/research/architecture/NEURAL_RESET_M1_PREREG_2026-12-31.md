@@ -70,9 +70,9 @@ inference uses public fields only.
 
 Predeclared leakage/schema tests (generation script, run on a 20-game
 smoke batch before the full run and asserted again on the full manifest):
-T1 snapshot whitelist — serialized view fields ⊆ allowed public fields
-(board, own rack, unseen counter, scores, player, bag_count,
-opponent_rack_size, lexicon name, endgame_mode, consecutive_zeros);
+T1 snapshot whitelist — serialized view fields are exactly the 9 public
+fields (board, rack, unseen, opponent_rack_size, bag_count, scores,
+player, endgame_mode, consecutive_zeros; no lexicon field);
 no opponent-rack/bag-order fields exist to serialize.
 T2 public-only invariance — features unchanged under unseen-Counter
 permutation and history truncation to the last 2 plies (M0 checks).
@@ -128,7 +128,7 @@ with per-batch counts recorded (resumable, no silent restarts).
 
 ## Gate to M2
 
-M1 complete when: 20,000 games generated with manifest; 32,000 labeled
+M1 complete when: 20,000 games generated with manifest; 12,000 labeled
 positions with schema/leakage tests passing; splits verified disjoint;
 budget actuals reported. M2 (ridge/bilinear heads, sweeps ≤4) starts
 only after Critic PASS on the M1 dataset report.

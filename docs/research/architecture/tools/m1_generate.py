@@ -559,7 +559,7 @@ def main() -> None:
         "data_sha256": _data_sha(snaps, labeled),
         "checks": checks, "elapsed_s": time.perf_counter() - t0,
     }
-    (ARCH / "M1_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (ARCH / "M1_MANIFEST.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))
 
 
