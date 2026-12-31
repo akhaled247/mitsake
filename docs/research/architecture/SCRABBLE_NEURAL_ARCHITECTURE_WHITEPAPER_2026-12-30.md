@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30  
 **Revision:** 2.2 — resolves the five Major findings from the ACCEPT-WITH-RESERVATIONS review of Revision 2.1  
-**Status:** Approved; owner approved all M stages (M-1 through M5) on 2026-12-30 under the gates, budgets, and stop rules of this document.  
+**Status:** Approved M stages; **Option H Phase 1 HALTED 2026-12-31** per M2b Step 0 predeclared exit rule (owner accepted Step 0 evidence; no M2b Steps 1–2, no M3, no further cycles without explicit owner re-approval).  
 **Scope:** Reset architecture, paper viability, compute/power accounting, and staged gates for Scrabble.
 
 ## 0. Changes in Revision 2.2

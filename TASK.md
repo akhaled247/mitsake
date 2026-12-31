@@ -31,6 +31,11 @@ claim new old-queue nodes or execute unapproved old research.
   M0 and continue M1-M5 when each gate is met. Escalate only for whitepaper stop
   rules, legal/license or restricted-asset decisions, external GPU/paid compute
   or new dependencies (not authorized), or unresolved Dev/Critic disagreement.
+  **Option H Phase 1 is HALTED (owner accepted Step 0, 2026-12-31):** Step 0
+  diagnostics triggered the predeclared halt rule (teacher split-half top-1
+  agreement 0.22 < 0.70; M2 linear/nonlinear/objective diagnostics flat).
+  **No M2b Steps 1-2, no M3, and no further Option H cycles without explicit
+  owner re-approval.** Preserve all evidence and await owner direction.
   **Section 10 Owner Decisions resolved:** Track A local NWL23/KLV2 approved
   (no restricted release); Track B open-lexicon/ENABLE1 feasibility approved
   conditional on license verification and Macondo ENABLE1 compatibility; CPU-

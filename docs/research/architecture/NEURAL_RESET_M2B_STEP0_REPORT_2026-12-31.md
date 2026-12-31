@@ -77,6 +77,10 @@ replayed train positions verified against M1 npz root features
 
 ## Exit decision (predeclared rule applied)
 
+**Owner decision (2026-12-31): Step 0 evidence fully accepted; Option H Phase 1
+remains halted. No M2b Steps 1–2, no M3, and no further cycles without explicit
+owner re-approval.**
+
 Per plan §2-D3: "If either fails, halt Option H Phase 1; do not generate
 M2b labels." Agreement fails decisively. **Option H Phase 1 is halted.**
 No M2b labels will be generated, no M3 work starts, and no further M2x

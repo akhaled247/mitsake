@@ -1,11 +1,10 @@
 # Neural Reset M2b Plan — Revision 2 (Review Response)
 
 **Date:** 2026-12-31  
-**Status:** **M2b Steps 1–2 are HELD.** Only **Step 0 + three diagnostics** (val/train and small
-probe only, **≤1 core-hour total**, zero test access, zero new 20k games) are authorized now.
-Steps 1–2 require the Step 0 exit decision + a separate frozen preregistration + Critic PASS.
-**Single-attempt cap:** at most one M2b cycle; no M2c/M2d drift without halting Option H Phase 1
-or explicit owner re-approval.
+**Status:** **HALTED — Option H Phase 1 is halted (owner accepted Step 0 evidence, 2026-12-31).**
+Step 0 diagnostics met the predeclared halt rule (teacher split-half top-1 agreement 0.22 < 0.70;
+M2 linear/nonlinear/objective diagnostics flat). **No M2b Steps 1–2, no M3, and no further
+cycles without explicit owner re-approval.** Preserve all evidence.
 
 ## 1. Why this revision exists
 
@@ -123,8 +122,9 @@ following fixed properties (no post-hoc edits):
 - If M2b fails: halt Option H Phase 1, write negative-results/methods report, choose Phase 2
   or negative-results paper; no further M2x cycles.
 
-## 4. Immediate next action
+## 4. Exit decision and current action
 
-Development runs **Step 0 D1–D3 only** (≤1 core-hour, no test access, no new dataset), commits
-the diagnostic report/scripts on `neural-reset`; Critic verifies independently and returns
-PASS/REVISE/REJECT. Steps 1–2 stay held until then.
+Step 0 D1–D3 are complete and accepted (owner, 2026-12-31); see
+`NEURAL_RESET_M2B_STEP0_REPORT_2026-12-31.md`, `M2B_D12.json`, and `M2B_D3.json`.
+**No further action is authorized.** Do not generate M2b labels, start M3, or open another
+Option H cycle without explicit owner re-approval.

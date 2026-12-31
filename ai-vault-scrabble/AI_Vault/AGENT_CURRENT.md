@@ -25,6 +25,12 @@ research diary.
   `docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md`,
   on branch `neural-reset`. The old experiment-tree queue is superseded and
   preserved as historical evidence; do not claim new old-queue nodes. Owner approved **all M stages (M-1 through M5)** and the Section 10 owner decisions (strength + feasible-paper changes: Track A local; Track B open-lexicon feasibility subject to ENABLE1 license/Macondo compatibility; CPU-only budgets; power/target/headroom; baseline semantics; pre-endgame/exchange features). No external GPU/paid compute/new dependencies; no restricted-asset release. M-1 complete; proceed M0-M5 under whitepaper gates with Dev<->Critic agreement, no per-milestone owner pause. Commit explicit paths on `neural-reset` with no co-authors or AI attribution.
+- **Option H Phase 1 HALTED (owner accepted Step 0, 2026-12-31):** M2b Step 0
+  diagnostics met the predeclared halt condition (teacher split-half top-1
+  agreement 0.22 < 0.70; M2 linear/nonlinear/objective diagnostics flat).
+  **No M2b Steps 1-2, no M3, and no further cycles without explicit owner
+  re-approval.** Preserve artifacts; await owner direction (e.g., Phase 2 or
+  negative-results/methods paper only on explicit go).
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
