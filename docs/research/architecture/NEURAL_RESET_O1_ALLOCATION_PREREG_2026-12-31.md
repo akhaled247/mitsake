@@ -41,11 +41,14 @@ cooperative movegen, equity pool, exact endgame ≤6.
 
 ## Screen
 
-- Roots: first 240 valid in `1880000001-1880000300` (fresh seeds,
-  verified unused — an earlier draft band in the 1876xxxx range
-  collided with m0_probes.py game seeds and is replaced; static prefixes
-  plies cycling `(3,5,7,9,11,13)`; bag>=20, opponent rack>0, ≥2
-  guard-feasible top-six plays — Tier-1 screen discipline).
+- Roots: first 240 valid in `1880000001-1880000600` per Amendment 1
+  (below; originally `...-1880000300`, extended after attempt 1 found
+  only 154 valid roots in the 300-seed band). Fresh seeds, verified
+  unused — an earlier draft band in the 1876xxxx range collided with
+  m0_probes.py game seeds and is replaced; static prefixes plies
+  cycling `(3,5,7,9,11,13)` by valid-root index; bag>=20, opponent
+  rack>0, ≥2 guard-feasible top-six plays (score ≥ equity-top score,
+  engine guard semantics) — Tier-1 screen discipline).
 - Each arm chooses on the root view (agent seeds derived per root/arm,
   recorded in tool). Evaluation: 16 common public worlds/root
   `1880100001 + root_index*16 + w`; terminal spread/MP under static
@@ -89,3 +92,20 @@ Screen ≤1 core-hour (240 roots × 3 chooses × ≤1 s deadline + evals
 ≈ ≤15 min wall at 8 workers expected; measured process_time + wall
 recorded).
 Stop-and-report if exceeded. No engine code changes; flags only.
+
+## Amendment 1 (2026-12-31, Critic PASS at 09d5c4e8)
+
+Attempt 1 (frozen invocation, runner PASSed at 29b8b9b0) halted in the
+parent root prefilter before any arm chose: only 154 valid roots in
+`1880000001-1880000300` (~50% yield; 147 tied-floor guard-feasible
+failures, 5 bag<20). No chooses, eval worlds, outcomes, or results
+file (`NEURAL_RESET_O1_SCREEN_ATTEMPT1_REPORT_2026-12-31.md`).
+Amendment accepted: root band extended — first 240 valid roots in
+`1880000001-1880000600` (extension 1880000301-1880000600 verified
+unused; Critic independent scan found 305 valid/600). Plies cycling
+by valid-root index frozen as implemented. All other elements
+(arms, eval seeds, bootstrap seed, gates/power, exact-0ms clock,
+≤1 core-hour cap) unchanged. Diagnostic scan recorded here and in
+the attempt report; unscored band reuse allowed since no outcomes
+were observed. Runner scan limit updated to 600 and resubmitted for
+implementation PASS before rerun.

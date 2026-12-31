@@ -1,6 +1,7 @@
 """O1 simulation-budget allocation screen (flags/configs only, no engine changes).
 
-Per NEURAL_RESET_O1_ALLOCATION_PREREG_2026-12-31.md: 240 root positions,
+Per NEURAL_RESET_O1_ALLOCATION_PREREG_2026-12-31.md (Amendment 1:
+first 240 valid roots in 1880000001-1880000600): 240 root positions,
 arms A (depth-2 uniform allocation), B (identical + sequential halving),
 C (depth-1 champion court reference). Each arm chooses on the root view;
 chosen moves are evaluated over 16 common worlds (terminal spread/MP,
@@ -31,7 +32,7 @@ from scrabble_engine.native_bridge import _ensure_trie, native_rank_search_candi
 from scrabble_engine.terminal_rollout import finish_terminal_world, make_public_world, static_equity_continuation  # noqa: E402
 
 ROOT_START = 1880000001
-ROOT_MAX = 1880000300
+ROOT_MAX = 1880000600
 ROOTS = 240
 EVAL_START = 1880100001
 EVAL_WORLDS = 16
@@ -159,7 +160,7 @@ def main() -> None:
     lex = _lexicon()
     tasks = []
     seed = seed_start
-    max_seed = seed_start + (300 if not args.smoke else 4000)
+    max_seed = seed_start + (600 if not args.smoke else 4000)
     while len(tasks) < args.roots and seed < max_seed:
         idx = len(tasks)
         plies = PREFIX_PLIES[idx % len(PREFIX_PLIES)]
