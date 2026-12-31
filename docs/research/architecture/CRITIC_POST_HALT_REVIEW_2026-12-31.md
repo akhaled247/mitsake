@@ -218,3 +218,13 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
   (ROOT_MAX/max_seed) and commit Amendment 1 record; submit new runner sha
   for Critic implementation check; rerun exact frozen invocation only after
   PASS. Reduced-roots alternative rejected (preserves prereg power).
+
+## O1 Amendment 1 runner implementation gate (commit d245bf18)
+
+- **PASS.** `tools/o1_screen.py` sha256
+  `aacae8bf6926f7a7f828c64c8e2ea41197c5ae07e23366d30fc5cb4b58fa2b76`.
+  Diff vs prior PASSed runner is only Amendment 1: `ROOT_MAX`
+  1880000300->1880000600, official root-scan limit 300->600, docstring;
+  arms/eval/bootstrap/gates/0ms clock/cap unchanged. Prereg Amendment 1
+  recorded. Smoke exit 0; O1_SCREEN_RESULTS absent; frozen invocation
+  authorized exactly once.
