@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-31T02:39:06+00:00",
+  "updated_at": "2026-12-31T02:39:22+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5380,7 +5380,7 @@
       "kind": "experiment",
       "title": "Predict whether duplicated letters clear together",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "running",
       "hypothesis": "mitsake/scrabble_engine/refill_expectation.py (exact_refill_expectation), mitsake/scrabble_native/src/evaluate.rs (leave_value), mitsake/scrabble_native/src/search.rs (search_choose_legacy). Trigger when two or more copies of the same natural letter. Count usable joint exits vs forced sequential dumps. Weight future duplicate draws by multiplicity and compare to a static duplicate penalty.",
       "branch_reason": "E01 used a next-score residual and E04 rewarded access. Test the duration and opportunity cost of a rack constraint across repeated disposals, residualized against KLV. Main failure risk is that good doubles may have high bingo value and no disposal cost.",
       "gate": "Inherit ROOT. H at bag >=20, fixed board cohort, score floor and initial leave value bands. Replace only the corresponding leave component. Follow three own turns with common public draws, include misses and intervening replies. Cut retained duplicate-turns 10% at fixed draw count. Require F for transfer. Retain A112 gate. Fresh disjoint local development vs frozen control, shorter duplicate runs and positive margin, parity and clean matched clocks.",
@@ -5393,7 +5393,7 @@
       ],
       "children": [],
       "created_at": "2026-12-28T14:04:59+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-31T02:39:22+00:00"
     },
     "RECOVERY-113": {
       "id": "RECOVERY-113",
@@ -32474,6 +32474,12 @@
       "node": "VALUE-110",
       "action": "update",
       "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1869000001-1869000253), activation 100%, switches 79/120=65.8%"
+    },
+    {
+      "at": "2026-12-31T02:39:22+00:00",
+      "node": "RECOVERY-112",
+      "action": "update",
+      "detail": "status=running"
     }
   ]
 }
