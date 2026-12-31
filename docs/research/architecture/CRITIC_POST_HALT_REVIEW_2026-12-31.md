@@ -59,6 +59,15 @@ Required fixes before PASS:
    copies; add `repo_copy` mappings), then regenerate `M1_PANEL_POSTMORTEM.json`
    and update README hashes. Document temp corpus provenance as secondary.
 
+5. **Hardware wording (blocking claim accuracy):** Abstract says "low-end
+   CPU"; the whitepaper §7.3 target is a mid-tier Ryzen 7 PRO 8840HS and
+   explicitly says to test a named lower-end CPU before any low-end claim.
+   Replace with "CPU-only mid-tier host (Ryzen 7 PRO 8840HS)" or equivalent;
+   reserve "low-end/compact" for the tiny learned evaluator.
+6. **Deeper-search description:** M0 pilot arm B differed in depth (1→2),
+   candidates (6→12), and trials (4→8); call it deeper/wider classical search,
+   not "search depth" alone.
+
 Minor: clarify in Sec 3.1 that 6 tiered-era promotions = 5 completed + RECOVERY-112
 aborted, plus 6 pre-tiered gated verdicts (M1 report wording); label the
 +0.29/position rescue number as a positive-diff-only upper-bound estimate.

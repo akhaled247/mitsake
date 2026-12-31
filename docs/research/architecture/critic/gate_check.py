@@ -53,6 +53,10 @@ def main():
     klv2_ok = bool(re.search(r"KLV2[- ]derived|derived[^.\n]*KLV2", combined, re.I))
     results.append(check("KLV2-derived feature local-only disclosure", klv2_ok))
 
+    # 4b. hardware claim accuracy (whitepaper 7.3: host is mid-tier, not low-end)
+    hw_ok = ("low-end CPU" not in man) and ("Ryzen 7 PRO 8840HS" in combined or "mid-tier" in combined)
+    results.append(check("hardware wording: mid-tier host, no untested low-end CPU claim", hw_ok))
+
     # 5. Repo-reproducible 18-panel post-mortem
     pm = json.loads((ARCH / "M1_PANEL_POSTMORTEM.json").read_text())
     dev = [p for p in pm["panels"] if p["kind"] != "gated_tier2_160"]
