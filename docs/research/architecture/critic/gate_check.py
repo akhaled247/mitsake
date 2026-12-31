@@ -49,9 +49,10 @@ def main():
     scale_ok = ("ranking score" in man or "scale" in man) and ("post-hoc" in man or "addendum" in man)
     results.append(check("M2 ranking-scale baseline caveat + post-hoc ridge disclosure", scale_ok))
 
-    # 4. KLV2-derived feature disclosure
-    klv2_ok = bool(re.search(r"KLV2[- ]derived|derived[^.\n]*KLV2", combined, re.I))
-    results.append(check("KLV2-derived feature local-only disclosure", klv2_ok))
+    # 4. KLV2-derived feature disclosure (must be in manuscript and package README)
+    klv2_man = bool(re.search(r"KLV2[- ]derived|derived[^.\n]*KLV2", man, re.I | re.S))
+    klv2_rep = bool(re.search(r"KLV2[- ]derived|derived[^.\n]*KLV2", rep, re.I | re.S))
+    results.append(check("KLV2-derived feature local-only disclosure (manuscript+README)", klv2_man and klv2_rep))
 
     # 4b. hardware claim accuracy (whitepaper 7.3: host is mid-tier, not low-end)
     hw_ok = ("low-end CPU" not in man) and ("Ryzen 7 PRO 8840HS" in combined or "mid-tier" in combined)
@@ -64,6 +65,18 @@ def main():
     temp_dep = "C:\\Users" in panels_src or "AppData" in panels_src
     results.append(check("18-panel post-mortem repo-reproducible (no temp reliance)",
                          (not temp_dep) and all(dev_repo), f"dev repo_copy={sum(1 for x in dev_repo if x)}/{len(dev_repo)} temp_dep={temp_dep}"))
+    # 5b. clean-repo regeneration of the committed post-mortem JSON
+    import importlib.util
+    import os
+    os.environ.pop("M1_PANEL_TEMP_ROOT", None)
+    spec = importlib.util.spec_from_file_location("m1_panels_critic", ARCH / "tools" / "m1_panels.py")
+    mp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mp)
+    clean_panels = [mp.record(d, "gated_tier2_160") for d in mp.GATED]
+    clean_panels += [mp.record(d, "dev_ge40") for d in mp.DEV]
+    clean_ok = (clean_panels == pm["panels"]) and (pm.get("aborted", {}).get("chunk_jsons_present") is None)
+    results.append(check("clean-repo regeneration equals committed M1_PANEL_POSTMORTEM panels/aborted",
+                         clean_ok, "run without M1_PANEL_TEMP_ROOT must reproduce artifact content"))
 
     # 6. Options prior evidence
     prior_tokens = ["M-749", "M-758", "M-759", "M-1481", "RECONSIDERATION"]
@@ -84,8 +97,12 @@ def main():
     power_ok = bool(re.search(r"false[- ]promotion|null pass|winner.s curse|screen power|power calculation", opt + "\n" + pre, re.I))
     results.append(check("O1 screen power / false-promotion plan", power_ok))
 
-    # 9. seed collision
-    results.append(check("O1 roots avoid m0_probes seed range 1876000001+", "1876000001" not in pre))
+    # 9. seed collision: active root seed block must not reuse m0_probes range
+    roots_m = re.search(r"Roots:[^\n]*?(\d{10})", pre)
+    root_seed = roots_m.group(1) if roots_m else ""
+    results.append(check("O1 roots avoid m0_probes seed range 1876000001+",
+                         bool(root_seed) and not root_seed.startswith("187600"),
+                         f"active_root_seed={root_seed or 'UNPARSED'}"))
 
     # 10. O2/O3 prior negative evidence matrix
     o2_ok = ("posterior" in opt.lower() and ("prior" in opt.lower() or "negative" in opt.lower()))
