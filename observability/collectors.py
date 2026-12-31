@@ -570,7 +570,19 @@ class ProcessCollector(BaseCollector):
         txt = (r.stdout or "").strip()
         if not txt:
             return []
-        obj = json.loads(txt)
+        # Windows PowerShell 5.1 ConvertTo-Json can emit raw C0 control
+        # characters inside CommandLine strings (for example from process
+        # arguments containing control bytes). Strict JSON rejects these even
+        # though PowerShell produced a single valid object; tolerate raw
+        # control characters inside strings rather than failing the collector.
+        try:
+            obj = json.loads(txt, strict=False)
+        except json.JSONDecodeError:
+            cleaned = "".join(
+                (f"\\u{ord(c):04x}" if ord(c) < 32 and c not in "\t\n\r" else c)
+                for c in txt
+            )
+            obj = json.loads(cleaned, strict=False)
         return obj if isinstance(obj, list) else [obj]
 
     @staticmethod

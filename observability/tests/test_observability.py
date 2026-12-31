@@ -306,6 +306,16 @@ class Tier2ChunkTests(unittest.TestCase):
         self.assertIsNone(parsers.parse_chunked_panel_run(
             "python early_rack_board_panel_dev.py --clusters 160"))
 
+    def test_process_collector_tolerates_raw_control_chars_from_powershell_json(self):
+        pc = collectors.ProcessCollector(collectors.ServiceConfig())
+        raw = '[{"ProcessId": 99, "ParentProcessId": 1, "Name": "python.exe", "CommandLine": "python tool.py --x=\x01\x02", "WorkingSetSize": 1, "UserModeTime": 0, "KernelModeTime": 0}]'
+        fake = mock.Mock(returncode=0, stdout=raw, stderr="")
+        with mock.patch("collectors.subprocess.run", return_value=fake):
+            rows = pc._query()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["ProcessId"], 99)
+        self.assertIn("\x01", rows[0]["CommandLine"])
+
     def test_process_collector_counts_completed_chunks(self):
         d = mk_temp()
         for i in range(3):

@@ -20,9 +20,11 @@ ROOT = Path(__file__).resolve().parents[4]
 TEMP = Path(r"C:\Users\abdul\AppData\Local\Temp\opencode")
 OUT = ROOT / "docs" / "research" / "architecture" / "M1_PANEL_POSTMORTEM.json"
 
-# The 18-failure set: 11 gated 160-cluster Tier-2 panels + 7 additional
-# >=40-cluster dev panels that produced no adoption. Provenance dirs are
-# the temp panel dirs; repo copies exist for the 11 gated panels.
+# The 18-failure set: exactly the tree tier==2 fail nodes at HEAD -
+# 11 gated 160-cluster Tier-2 panels + E01/E02/E03/O02/E04/S02/G01.
+# (An earlier partial G01 summary at g01_geometry_160, 20 pairs, is the
+# same G01 effort and is NOT counted separately; see report missingness.)
+# Provenance dirs are the temp panel dirs; repo copies exist for gated panels.
 GATED = [
     "a101_panel_full", "a102_panel_full", "a104_panel_full",
     "a105_panel_full", "a106_panel_full", "a107_panel_full",
@@ -30,9 +32,9 @@ GATED = [
     "recovery111_panel", "value109_panel",
 ]
 DEV = [
-    "e04_bingo_access_160", "g01_geometry_160", "g01_panel_1009000001",
-    "o02_counter_exposure_160", "s02_mlmc_160",
-    "early_same_rack_panel_64", "learned_guard_panel_40",
+    "early_rack_board_panel_40", "early_same_rack_panel_64",
+    "learned_guard_panel_40", "o02_counter_exposure_160",
+    "e04_bingo_access_160", "s02_mlmc_160", "g01_panel_1009000001",
 ]
 NODE_OF = {
     "a101_panel_full": "A101", "a102_panel_full": "A102",
@@ -41,13 +43,13 @@ NODE_OF = {
     "a133_panel_full": "A133", "a141_panel_full": "A141",
     "value104_panel": "VALUE-104", "recovery111_panel": "RECOVERY-111",
     "value109_panel": "VALUE-109",
-    "e04_bingo_access_160": "E04-bingo-access",
-    "g01_geometry_160": "G01-geometry-partial",
-    "g01_panel_1009000001": "G01-geometry",
-    "o02_counter_exposure_160": "O02-counter-exposure-partial",
-    "s02_mlmc_160": "S02-mlmc",
-    "early_same_rack_panel_64": "early-same-rack",
-    "learned_guard_panel_40": "learned-guard",
+    "e04_bingo_access_160": "E04",
+    "g01_panel_1009000001": "G01",
+    "o02_counter_exposure_160": "O02",
+    "s02_mlmc_160": "S02",
+    "early_same_rack_panel_64": "E02",
+    "learned_guard_panel_40": "E03",
+    "early_rack_board_panel_40": "E01",
 }
 REPO_COPIES = {
     "A101": "docs/research/discovery/A101_FULL_PANEL_RESULTS_2026-12-28.json",

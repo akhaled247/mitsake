@@ -4,32 +4,39 @@
 2026-12-30 stopping the old experiment-tree program. Branch
 `neural-reset`. No M0-M5 work started. Companion artifacts:
 `M1_PANEL_POSTMORTEM.json` (tools/m1_panels.py), `M1_RECALL_AUDIT.json`
-(tools/m1_recall.py), `M1_THROUGHPUT.json` (tools/m1_throughput.py) in this
-directory. All measurements below are recomputed from raw artifacts or
-fresh local runs on this host; nothing here is a strength claim.
+(tools/m1_recall.py), `M1_RECALL_ADDENDUM.json` (tools/m1_recall_addendum.py),
+`M1_THROUGHPUT.json` + `M1_THROUGHPUT2.json` (tools/m1_throughput.py,
+tools/m1_throughput2.py) in this directory. All measurements below are
+recomputed from raw artifacts or fresh local runs on this host; nothing
+here is a strength claim.
 
 **Headline:** no gated Tier-2 panel has ever passed (11/11 failed, mostly
 on the spread-CI gate with CIs crossing zero); the evidence is consistent
 with null effects at the achieved power (observed MDEs ≈0.09 MP / ≈17
 spread at 160 clusters), with 3 panels showing significant harm. Static
 top-6 shortlist recall against a deep classical oracle is 95.2% overall
-(87.5% in openings), 97.7% at top-10 and 99.0% at top-20, with mean
-static-equity loss ≈0.27 when the oracle is dropped by top-10 ≈1.95
-points — headroom for root-Q is therefore mainly within-shortlist ordering
-(and openings), not drop-rescue at K≥20. One pre-existing telemetry defect
-(VALUE-104, since fixed) and two abandoned incomplete panels are the only
-audit anomalies; clocks were clean in all gated panels.
+(87.5% in openings), 97.7% at top-10 and 99.0% at top-20 — but dropped
+oracle winners show no terminal-spread value (mean spread loss@10
+−23.5, i.e. oracle picks are worse than best-in-top10), so headroom for
+root-Q is within-shortlist ordering, not drop-rescue. (Static-equity
+losses are a separate proxy: 0.27 mean over all positions, 1.95
+conditional on dropped@10.) One pre-existing telemetry defect
+(VALUE-104, since fixed), one clock-gate stop (O02) and the aborted
+RECOVERY-112 panel are the only audit anomalies; clocks were clean in
+all gated panels.
 
 ## 1. Eighteen-failure post-mortem
 
-Scope reconciliation: the whitepaper's "18 failures" = the 11 gated
-160-cluster Tier-2 panels below plus 7 additional ≥40-cluster dev panels
-that produced no adoption (E04, G01 x2 incl. one partial, O02 partial,
-S02, early-same-rack, learned-guard). A twelfth gated panel
-(RECOVERY-112) was aborted mid-run by the owner redirect (47/80 chunk
-files, no summary) and is excluded. Raw sources: temp panel
-`summary.json` files (46 found in the local temp corpus) and repo copies
-for the 11 gated panels (`*_FULL_PANEL_RESULTS_*`, `*_TIER2_RESULTS_*`).
+Scope (corrected after Critic REVISE): the 18 failures are exactly the
+tree `tier==2` fail nodes at HEAD — E01, E02, E03, O02, E04, S02, G01 plus
+the 11 gated 160-cluster panels. (An earlier partial G01 summary,
+20 pairs in `g01_geometry_160`, is the same G01 effort later completed at
+160 pairs and is not counted separately; it is noted under missingness.
+A twelfth gated panel, RECOVERY-112, was aborted mid-run by the owner
+redirect (47/80 chunk files, no summary) and is excluded.) Raw sources:
+temp panel `summary.json` files (46 found in the local temp corpus) and
+repo copies for the gated panels (`*_FULL_PANEL_RESULTS_*`,
+`*_TIER2_RESULTS_*`).
 MDE = 2.80·SD/√pairs (whitepaper §7.2). Cluster SDs: MP from summary
 `delta_mp_cluster_sd`; spread SD recomputed from per-cluster rows `dsp`.
 
@@ -46,13 +53,13 @@ MDE = 2.80·SD/√pairs (whitepaper §7.2). Cluster SDs: MP from summary
 | VALUE-104 (gated) | 160 | +0.0313 [-0.033,+0.095] | 0.417 | 0.092 | +6.09 [-5.22,+17.39] | 73.2 | 16.2 | 0.378 |
 | RECOVERY-111 (gated) | 160 | -0.0188 [-0.047,+0.009] | 0.185 | 0.041 | -1.37 [-6.61,+3.88] | 34.2 | 7.6 | 0.425 |
 | VALUE-109 (gated) | 160 | +0.0578 [-0.005,+0.122] | 0.412 | 0.091 | +8.62 [-3.43,+20.76] | 78.3 | 17.3 | 0.347 |
-| E04-bingo-access (dev) | 160 | -0.0266 [-0.069,+0.014] | 0.265 | 0.059 | -2.57 [-9.48,+4.36] | 44.8 | 9.9 | 0.384 |
-| G01-geometry-partial (dev) | 20 | +0.0000 [-0.100,+0.100] | 0.229 | 0.144 | -11.98 [-37.67,+13.25] | 59.4 | 37.2 | 0.400 |
-| G01-geometry (dev) | 160 | -0.0031 [-0.045,+0.039] | 0.273 | 0.060 | +1.66 [-6.35,+9.91] | 52.1 | 11.5 | 0.420 |
-| O02-counter-exposure-partial (dev) | 60 | +0.0125 [-0.058,+0.079] | 0.270 | 0.098 | +1.87 [-10.54,+14.11] | 48.6 | 17.6 | 0.363 |
-| S02-mlmc (dev) | 160 | -0.0047 [-0.066,+0.056] | 0.391 | 0.087 | -4.57 [-14.61,+5.40] | 64.7 | 14.3 | 0.367 |
-| early-same-rack (dev) | 64 | +0.0117 [-0.055,+0.082] | 0.280 | 0.098 | -2.89 [-15.31,+9.41] | 51.6 | 18.1 | 0.375 |
-| learned-guard (dev) | 40 | -0.0875 [-0.188,+0.013] | 0.318 | 0.141 | -31.73 [-46.16,-18.24] | 45.1 | 20.0 | 0.400 |
+| E01 (dev) | 40 | -0.0500 [-0.1875,+0.0875] | 0.436 | 0.193 | -6.06 [-29.74,+16.49] | 75.3 | 33.3 | 0.388 |
+| E02 (dev) | 64 | +0.0117 [-0.0547,+0.0820] | 0.280 | 0.098 | -2.89 [-15.31,+9.41] | 51.6 | 18.1 | 0.375 |
+| E03 (dev) | 40 | -0.0875 [-0.1875,+0.0125] | 0.318 | 0.141 | -31.73 [-46.16,-18.24] | 45.1 | 20.0 | 0.400 |
+| O02 (dev) | 60 | +0.0125 [-0.0583,+0.0792] | 0.270 | 0.098 | +1.87 [-10.54,+14.11] | 48.6 | 17.6 | 0.363 |
+| E04 (dev) | 160 | -0.0266 [-0.0688,+0.0141] | 0.265 | 0.059 | -2.57 [-9.48,+4.36] | 44.8 | 9.9 | 0.384 |
+| S02 (dev) | 160 | -0.0047 [-0.0656,+0.0563] | 0.391 | 0.087 | -4.57 [-14.61,+5.40] | 64.7 | 14.3 | 0.367 |
+| G01 (dev) | 160 | -0.0031 [-0.0453,+0.0391] | 0.273 | 0.060 | +1.66 [-6.35,+9.91] | 52.1 | 11.5 | 0.420 |
 
 Taxonomy:
 
@@ -64,13 +71,16 @@ Taxonomy:
   arm-identical, giving MDEs 0.041 / 7.6). Do not call this a "wall": the
   panels were powered only for effects ≥ ~9 MP points / ~17 spread points.
 - **Significant harm (3):** A107 (both metrics CI < 0), A106 (spread CI
-  upper < 0), learned-guard (spread CI < 0). These mechanisms are worse
+  upper < 0), E03 learned-guard (spread CI < 0). These mechanisms are worse
   than control, not merely unproven.
-- **Incomplete/abandoned (3 incl. aborted):** G01-geometry-partial
-  (20/160 pairs, 10 chunk files, empty stderr — abandoned, not failed
-  chunks), O02 (60/160, 30 chunk files, empty stderr), RECOVERY-112
-  (47 chunk files at redirect, no summary). No chunk-level error
-  signatures were found in the partial panels' stderr logs (all empty).
+- **Incomplete/clock-stopped (3 incl. aborted):** O02 stopped at 60/160
+  pairs on its predeclared clock gate (max overrun 2.456 ms > 1 ms bound;
+  activation 7.99% would have passed) — a gate stop, not merely an
+  abandoned run; an earlier partial G01 summary (20 pairs, base seed
+  1009000013, empty stderr) is the same G01 effort later completed at
+  160 pairs and is not a separate failure; RECOVERY-112 aborted at
+  redirect (47 chunk files, no summary). No chunk-level error signatures
+  were found in the partial panels' stderr logs (all empty).
 - **Missingness:** in the 18-set every summary parses MP. In the full
   46-summary temp corpus, 25 older small panels lack
   `delta_mp_cluster_sd` (older runner version) but still carry
@@ -85,11 +95,17 @@ Taxonomy:
   max overrun reaches 3.627 ms (small early panels) — above the 1 ms
   gated-protocol bound but immaterial at their sizes; no gated verdict
   was affected.
-- **Multiplicity / winner's curse:** under the tiered protocol 94
-  screens closed (tree census at redirect: 39 inconclusive, 31 stopped,
-  9 blocked, 14 fail incl. Tier-2 verdicts, 1 running-aborted). Six
-  promotions reached Tier-2 panels (A133, A141, VALUE-104, RECOVERY-111,
-  VALUE-109 completed; RECOVERY-112 aborted). A promotion leg such as
+- **Multiplicity / winner's curse:** HEAD tree census: 955 nodes —
+  838 proposed, 117 non-proposed (39 inconclusive, 35 stopped, 12 blocked,
+  27 fail = 18 tier-2 + 9 other, 2 success, 1 excluded, 1 running =
+  RECOVERY-112 aborted). Tiered-era screens (A≥108 + VALUE/RECOVERY
+  prefixes) closed: 94 (39 inconclusive, 31 stopped, 9 blocked, 14 fail,
+  1 running-aborted). Clarifying promotion accounting: the 11 gated
+  panels comprise 6 pre-tiered full-panel-directive verdicts
+  (A101/A102/A104/A105/A106/A107) plus 5 completed Tier-1 promotions
+  (A133, A141, VALUE-104, RECOVERY-111, VALUE-109); RECOVERY-112 was a
+  6th promotion, aborted mid-panel. So 6 promotions from ~94 tiered
+  screens, not 11. A promotion leg such as
   "Tier-1 spread vs native ≥ +2.0" with Tier-1 SE ≈2.5–3 has a per-node
   null pass probability of roughly 20–25% before the other (correlated)
   legs; across ~94 screens several promotions are expected by chance
@@ -109,13 +125,18 @@ provisional 0.36–0.45 MP range (exact range recorded in
 
 ## 2. Shortlist-recall / search-headroom audit
 
-600 fresh positions (200/stratum: bag>70, bag 21–70, bag 8–20) from
-static-equity games `1872000001+`; static ranking =
+600 fresh positions (200/stratum: bag>70, bag 21–70, bag 8–20; 200 game
+seeds × up to 3 stratified positions per seed — pseudoreplication handled
+below) from static-equity games `1872000001+`; static ranking =
 `native_rank_search_candidates(candidates=50, pool="equity")`; oracle =
 SearchAgent(candidates=50, trials=16, rollout_depth=2, champion court
-otherwise, 5 s deadline). Full rows in `M1_RECALL_AUDIT.json`.
+otherwise, 5 s deadline). Full rows in `M1_RECALL_AUDIT.json`; seed-clustered
+CIs and spread-loss addendum in `M1_RECALL_ADDENDUM.json`.
 Oracle mean choose time ≈2.52 s/position (audit-only cost, not a
-play-clock claim).
+play-clock claim). Note recall@50 is near-mechanical: the oracle's own
+candidate pool is the same static top-50 generation, so only
+exchange/pass oracle picks (2 positions) can fall outside it; recall@50
+is reported for completeness, not as headroom evidence.
 
 | Stratum | n | R@6 | R@10 | R@20 | R@30 | R@50 | Not in top50 | Equity loss if dropped@10 (mean) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -124,21 +145,31 @@ play-clock claim).
 | Pre-endgame (8–20) | 200 | 0.995 | 0.995 | 1.000 | 1.000 | 1.000 | 0 | 5.41 (n=1) |
 | **Overall** | **600** | **0.952** | **0.977** | **0.990** | **0.992** | **0.997** | **2** | **1.95** |
 
+Seed-clustered 95% CIs (200 clusters): recall@10 0.977 [0.963, 0.988],
+@16 0.988 [0.980, 0.997], @20 0.990 [0.982, 0.997], @30 0.992
+[0.983, 0.998]. Spread-loss addendum (14 positions dropped@10; 12 with a
+play oracle, evaluated over 16 common worlds): mean loss@10
+(oracle spread − best-in-top10 spread) = **−23.5** — the dropped oracle
+winners are *worse* than the best static-top10 move under terminal
+static-continuation evaluation in 10 of 12 cases (only 2 positive:
++9.94, +0.25). Static-equity loss figures are a separate, smaller-scale
+proxy: overall mean equity loss vs top-1 = 0.27 points, conditional on
+being dropped from top-10 = 1.95 points (do not conflate the two).
+
 Reading against the §8 gate ("recall ≥98% with negligible spread loss →
 root-Q Option 1 has no headroom"): at the champion's K=6 the deep winner
-is dropped in 4.8% of positions (12.5% of openings), so shortlist
-headroom exists at current K, concentrated in openings where many moves
-are near-tied in static equity (mean equity loss when dropped from top-10
-is only ≈1.95 equity points overall; overall mean equity loss vs top-1
-is 0.27). At the M3-proposed K=16/32, recall is 98.8%/99.2% — a
-pruning-to-K root-Q would rarely *rescue* dropped winners beyond static
-top-K; its value would be ordering within the shortlist. Caveat: the
-"oracle" is itself classical depth-2 search, not ground truth; recall
-measures agreement between two classical procedures, and the openings
-gap may partly reflect oracle noise among near-ties rather than static
-ranking error. Recommendation for M0/M3 scoping (owner decision): treat
-within-shortlist ordering + opening positions as the headroom hypothesis,
-not drop-rescue at K≥20.
+is dropped in 4.8% of positions (12.5% of openings), but the spread-loss
+addendum shows those dropped winners carry no eval-spread value — they
+are oracle noise among near-ties, not missed value. At the M3-proposed
+K=16/32, recall is 98.8%/99.2% with clustered CIs excluding 97%.
+Conclusion: drop-rescue headroom is negligible at every K≥10 and small
+even at K=6 once spread (not equity) loss is measured; any root-Q value
+must come from ordering *within* the shortlist. Caveat: the "oracle" is
+itself classical depth-2 search and the spread eval is static
+continuation — a different oracle/eval could disagree, which is exactly
+what an M0 discriminating test should check. Recommendation for M0/M3
+scoping (owner decision): treat within-shortlist ordering as the headroom
+hypothesis; do not budget for drop-rescue beyond static top-10.
 
 ## 3. Baseline inventory
 
@@ -167,10 +198,20 @@ contain many local `temp-*.klv2` artifacts under `.tools/macondo-v1.0.8`.
 Legal-move throughput from the rank calls ≈997 returned moves/s at K=6
 and ≈9,176/s at K=50 (the rank call generates/scores the full legal set
 internally; returned-count/time is a lower-bound proxy, not a pure
-movegen benchmark). Depth-2 choose ≈1.5 chooses/s in this subset
-configuration — M0 should measure proper 2-ply simulations/s inside
-search diagnostics rather than via choose() latency. RSS was not captured
-(psutil unavailable in the venv); record in M0.
+movegen benchmark — no pure-movegen native entry point exists, so M0
+should add one or instrument search diagnostics).
+
+Addendum (`M1_THROUGHPUT2.json`, tools/m1_throughput2.py): peak RSS of
+the measurement process **364 MB** (PowerShell PeakWorkingSet64; psutil
+absent from the venv and the psapi call fails on this host — method
+recorded). K=1 rank-call latency mean 7.05 ms (p50 3.75 ms) — no faster
+than K=6/K=50, confirming generation+scoring dominates and returned-count
+rates are proxies. Depth-2 choose (candidates=12, trials=8 config):
+mean 766 ms; **simulations/s from SearchStats.simulations ≈165/s mean**
+(per-position range 55–488/s) — the first direct 2-ply throughput number,
+still config-specific. Thread scaling for the rank path is nil:
+rank50 mean 8.30 ms with RAYON_NUM_THREADS=1 vs 8.08 ms default
+(single-threaded per call; panel parallelism is process-level).
 
 **ismcts.rs / mccfr.rs maturity.** `ismcts.rs` (2.8 KB) is only the
 subset-armed UCB1 statistics helper (93 lines, 2 unit tests); the actual
@@ -228,26 +269,36 @@ Decisions recorded for M0 (owner approval still required to proceed):
   releases under M0+ until the owner records the Track A terms.
 - **ENABLE1 (Track B candidate):** `enable1.txt` is tracked with an
   attribution file stating public-domain origin with credit and warning
-  that ENABLE ≠ CSW24. Macondo v1.0.8 locally ships only NWL23 lexica
-  (`data/lexica/NWL23.wmp`, `gaddag/NWL23.kwg`); no ENABLE1 Macondo
-  lexicon is installed, so "Macondo runs ENABLE1 cleanly" is **unverified**
+  that ENABLE ≠ CSW24. Quantified drift (verified locally from the
+  in-tree files): NWL23 = 212,868 unique words, ENABLE1 = 172,823;
+  NWL-only = 40,532 words (spread across lengths 2–21, largest blocks at
+  9 and 16–18 letters), ENABLE-only = 487 words, intersection = 172,336.
+  Any cross-lexicon strength claim must disclose that ~19% of NWL23
+  vocabulary is absent from ENABLE1. Macondo v1.0.8 locally ships only
+  NWL23 lexica (`data/lexica/NWL23.wmp`, `gaddag/NWL23.kwg`); no ENABLE1
+  Macondo lexicon is installed, so "Macondo runs ENABLE1 cleanly" is
+  **unverified**
   — Track B's Macondo-confirmation leg is blocked until an ENABLE1
   Macondo lexicon asset is present and a smoke panel passes legality
-  checks. ENABLE1-vs-NWL23 rules drift (word-list differences) must be
-  quantified before any cross-lexicon claim (word-count/legality diff is
-  an M0 task, not done here).
+  checks. (Word-list drift is now quantified above; legality-drift
+  *behavioral* differences in play remain an M0 smoke-test task.)
 - **Macondo/Quackle logs:** no external engine logs are used anywhere in
-  this audit; panel JSONs are our own runner outputs. Keep that freeze:
-  no external logs or restricted tables in training/release until cleared.
+  this audit; panel JSONs are our own runner outputs. Local assets:
+  Macondo v1.0.8 unpacked tree contains no license/log-use terms file
+  (only the binary tree, weights, and NWL23 lexica); Quackle is not
+  installed locally at all (`.tools` holds magpie/wolges/cgp-helper
+  instead). Freeze: no Macondo/Quackle logs or restricted tables in
+  training/release until owner/legal clearance is recorded.
 
 ## 5. Taxonomy and recommendation
 
 Failure taxonomy across the 18: (i) null-at-achieved-power (majority),
-(ii) actively harmful mechanisms (A106/A107/learned-guard),
-(iii) incomplete/abandoned runs (2 dev panels + RECOVERY-112 aborted),
+(ii) actively harmful mechanisms (A106/A107/E03),
+(iii) clock-gate stop (O02, 2.456 ms > bound at 60/160 pairs) and
+abandoned RECOVERY-112 (no verdict),
 (iv) one telemetry-wiring defect (VALUE-104 activation, fixed; no verdict
-affected). No clock failures in gated panels; no seed-reuse or leakage
-anomalies found in the audited artifacts.
+affected). No clock failures in gated panels (all max overrun 0.0 ms);
+no seed-reuse or leakage anomalies found in the audited artifacts.
 
 Defects found that should be fixed before ML (M0 entry conditions, owner
 to approve): none blocking in engine code. The VALUE-104 diagnostics
@@ -255,11 +306,12 @@ omission is already fixed (95fa7bbb) and later hooks include diagnostics
 tests. Open items for owner decision at the M-1 gate: (a) NWL23-in-git
 licensing posture for any external release; (b) Track B ENABLE1 Macondo
 asset/legal clearance; (c) M3 headroom framing — recall@16/32 ≥98.8%
-suggests root-Q value is ordering within shortlist plus openings, not
-drop-rescue; (d) confirmation sizing must use H2H pilot SDs from M0, not
+and negative spread loss for dropped winners suggest root-Q value is
+ordering within shortlist, not drop-rescue; (d) confirmation sizing must use H2H pilot SDs from M0, not
 the Macondo-anchor SDs above (whitepaper §7.1), and 160-cluster panels
 should not be repeated as confirmation instruments.
 
 **Gate statement:** M-1 deliverables are complete (this report +
-`M1_PANEL_POSTMORTEM.json`, `M1_RECALL_AUDIT.json`, `M1_THROUGHPUT.json` +
+`M1_PANEL_POSTMORTEM.json`, `M1_RECALL_AUDIT.json`,
+`M1_RECALL_ADDENDUM.json`, `M1_THROUGHPUT.json`, `M1_THROUGHPUT2.json` +
 tools). M0-M5 remain held pending owner approval.

@@ -850,8 +850,160 @@
       "summary_keys_total": 275
     },
     {
+      "panel_dir": "early_rack_board_panel_40",
+      "node": "E01",
+      "kind": "dev_ge40",
+      "repo_copy": null,
+      "pairs": 40,
+      "rows": 40,
+      "chunk_jsons_present": 10,
+      "base_seed": 993000033,
+      "deadline_ms": 5000,
+      "reserve_ms": null,
+      "official_seeds_used": false,
+      "delta_mp_mean": -0.05,
+      "delta_mp_ci95": [
+        -0.1875,
+        0.0875
+      ],
+      "delta_mp_sd": 0.43559567231962915,
+      "mde_mp_observed": 0.19284642488193443,
+      "delta_spread_mean": -6.0625,
+      "delta_spread_ci95": [
+        -29.7375,
+        16.4875
+      ],
+      "delta_spread_sd_from_rows": 75.26944654594807,
+      "mde_spread_observed": 33.32320450276854,
+      "cand_mp_mean": 0.3375,
+      "ctrl_mp_mean": 0.3875,
+      "cand_spread_mean": -26.3625,
+      "ctrl_spread_mean": -20.3,
+      "max_overrun_ms": 0.0,
+      "activation_fields": {},
+      "missing_keys": [],
+      "summary_keys_total": 32
+    },
+    {
+      "panel_dir": "early_same_rack_panel_64",
+      "node": "E02",
+      "kind": "dev_ge40",
+      "repo_copy": null,
+      "pairs": 64,
+      "rows": 64,
+      "chunk_jsons_present": 16,
+      "base_seed": 994000057,
+      "deadline_ms": 5000,
+      "reserve_ms": null,
+      "official_seeds_used": false,
+      "delta_mp_mean": 0.01171875,
+      "delta_mp_ci95": [
+        -0.0546875,
+        0.08203125
+      ],
+      "delta_mp_sd": 0.2797025329603657,
+      "mde_mp_observed": 0.09789588653612798,
+      "delta_spread_mean": -2.890625,
+      "delta_spread_ci95": [
+        -15.3125,
+        9.4140625
+      ],
+      "delta_spread_sd_from_rows": 51.57599330422498,
+      "mde_spread_observed": 18.05159765647874,
+      "cand_mp_mean": 0.38671875,
+      "ctrl_mp_mean": 0.375,
+      "cand_spread_mean": -20.703125,
+      "ctrl_spread_mean": -17.8125,
+      "max_overrun_ms": 3.627,
+      "activation_fields": {
+        "cand_corr_active_total": 1023
+      },
+      "missing_keys": [],
+      "summary_keys_total": 43
+    },
+    {
+      "panel_dir": "learned_guard_panel_40",
+      "node": "E03",
+      "kind": "dev_ge40",
+      "repo_copy": null,
+      "pairs": 40,
+      "rows": 40,
+      "chunk_jsons_present": 10,
+      "base_seed": 998000033,
+      "deadline_ms": 5000,
+      "reserve_ms": null,
+      "official_seeds_used": false,
+      "delta_mp_mean": -0.0875,
+      "delta_mp_ci95": [
+        -0.1875,
+        0.0125
+      ],
+      "delta_mp_sd": 0.3179965327983858,
+      "mde_mp_observed": 0.14078306643510713,
+      "delta_spread_mean": -31.725,
+      "delta_spread_ci95": [
+        -46.1625,
+        -18.2375
+      ],
+      "delta_spread_sd_from_rows": 45.135827772601544,
+      "mde_spread_observed": 19.982482777390747,
+      "cand_mp_mean": 0.3125,
+      "ctrl_mp_mean": 0.4,
+      "cand_spread_mean": -25.175,
+      "ctrl_spread_mean": 6.55,
+      "max_overrun_ms": 0.0,
+      "activation_fields": {
+        "cand_corr_active_total": 0,
+        "cand_guard_fallbacks_total": 0
+      },
+      "missing_keys": [],
+      "summary_keys_total": 48
+    },
+    {
+      "panel_dir": "o02_counter_exposure_160",
+      "node": "O02",
+      "kind": "dev_ge40",
+      "repo_copy": null,
+      "pairs": 60,
+      "rows": 60,
+      "chunk_jsons_present": 30,
+      "base_seed": 1002000053,
+      "deadline_ms": 5000,
+      "reserve_ms": null,
+      "official_seeds_used": false,
+      "delta_mp_mean": 0.0125,
+      "delta_mp_ci95": [
+        -0.058333333333333334,
+        0.07916666666666666
+      ],
+      "delta_mp_sd": 0.27006355184270664,
+      "mde_mp_observed": 0.09762215294574644,
+      "delta_spread_mean": 1.8666666666666667,
+      "delta_spread_ci95": [
+        -10.541666666666666,
+        14.108333333333333
+      ],
+      "delta_spread_sd_from_rows": 48.573190159386144,
+      "mde_spread_observed": 17.558161278883727,
+      "cand_mp_mean": 0.375,
+      "ctrl_mp_mean": 0.3625,
+      "cand_spread_mean": -14.675,
+      "ctrl_spread_mean": -16.541666666666668,
+      "max_overrun_ms": 2.456,
+      "activation_fields": {
+        "cand_corr_active_total": 0,
+        "cand_guard_fallbacks_total": 0,
+        "cand_ce_active_total": 964,
+        "cand_ce_fallbacks_total": 0,
+        "ctrl_ce_active_total": 0,
+        "cand_ce_root_switch_rate_eligible": 0.07987551867219916
+      },
+      "missing_keys": [],
+      "summary_keys_total": 62
+    },
+    {
       "panel_dir": "e04_bingo_access_160",
-      "node": "E04-bingo-access",
+      "node": "E04",
       "kind": "dev_ge40",
       "repo_copy": null,
       "pairs": 160,
@@ -895,35 +1047,35 @@
       "summary_keys_total": 81
     },
     {
-      "panel_dir": "g01_geometry_160",
-      "node": "G01-geometry-partial",
+      "panel_dir": "s02_mlmc_160",
+      "node": "S02",
       "kind": "dev_ge40",
       "repo_copy": null,
-      "pairs": 20,
-      "rows": 20,
-      "chunk_jsons_present": 10,
-      "base_seed": 1009000013,
+      "pairs": 160,
+      "rows": 160,
+      "chunk_jsons_present": 80,
+      "base_seed": 1006000157,
       "deadline_ms": 5000,
       "reserve_ms": 250.0,
       "official_seeds_used": false,
-      "delta_mp_mean": 0.0,
+      "delta_mp_mean": -0.0046875,
       "delta_mp_ci95": [
-        -0.1,
-        0.1
+        -0.065625,
+        0.05625
       ],
-      "delta_mp_sd": 0.22941573387056177,
-      "mde_mp_observed": 0.14363696929192157,
-      "delta_spread_mean": -11.975,
+      "delta_mp_sd": 0.39100728149535774,
+      "mde_mp_observed": 0.08655315138651569,
+      "delta_spread_mean": -4.565625,
       "delta_spread_ci95": [
-        -37.675,
-        13.25
+        -14.6125,
+        5.396875
       ],
-      "delta_spread_sd_from_rows": 59.380458197874106,
-      "mde_spread_observed": 37.17804749834872,
-      "cand_mp_mean": 0.4,
-      "ctrl_mp_mean": 0.4,
-      "cand_spread_mean": -26.625,
-      "ctrl_spread_mean": -14.65,
+      "delta_spread_sd_from_rows": 64.70256383562027,
+      "mde_spread_observed": 14.322523052110029,
+      "cand_mp_mean": 0.3625,
+      "ctrl_mp_mean": 0.3671875,
+      "cand_spread_mean": -21.40625,
+      "ctrl_spread_mean": -16.840625,
       "max_overrun_ms": 0.0,
       "activation_fields": {
         "cand_corr_active_total": 0,
@@ -933,23 +1085,19 @@
         "ctrl_ce_active_total": 0,
         "cand_ba_active_total": 0,
         "cand_ba_fallbacks_total": 0,
-        "cand_mlmc_active_total": 0,
-        "cand_mlmc_fallbacks_total": 0,
+        "cand_mlmc_active_total": 2526,
+        "cand_mlmc_fallbacks_total": 2,
         "ctrl_mlmc_active_total": 0,
-        "cand_g01_active_total": 314,
-        "cand_g01_fallbacks_total": 0,
-        "cand_g01_switch_rate_eligible": 0.07961783439490445,
-        "ctrl_g01_active_total": 0,
-        "cand_mlmc_switch_rate_eligible": null,
+        "cand_mlmc_switch_rate_eligible": 0.2557403008709422,
         "cand_ba_switch_rate_eligible": null,
         "cand_ce_root_switch_rate_eligible": null
       },
       "missing_keys": [],
-      "summary_keys_total": 121
+      "summary_keys_total": 100
     },
     {
       "panel_dir": "g01_panel_1009000001",
-      "node": "G01-geometry",
+      "node": "G01",
       "kind": "dev_ge40",
       "repo_copy": null,
       "pairs": 160,
@@ -999,172 +1147,6 @@
       },
       "missing_keys": [],
       "summary_keys_total": 121
-    },
-    {
-      "panel_dir": "o02_counter_exposure_160",
-      "node": "O02-counter-exposure-partial",
-      "kind": "dev_ge40",
-      "repo_copy": null,
-      "pairs": 60,
-      "rows": 60,
-      "chunk_jsons_present": 30,
-      "base_seed": 1002000053,
-      "deadline_ms": 5000,
-      "reserve_ms": null,
-      "official_seeds_used": false,
-      "delta_mp_mean": 0.0125,
-      "delta_mp_ci95": [
-        -0.058333333333333334,
-        0.07916666666666666
-      ],
-      "delta_mp_sd": 0.27006355184270664,
-      "mde_mp_observed": 0.09762215294574644,
-      "delta_spread_mean": 1.8666666666666667,
-      "delta_spread_ci95": [
-        -10.541666666666666,
-        14.108333333333333
-      ],
-      "delta_spread_sd_from_rows": 48.573190159386144,
-      "mde_spread_observed": 17.558161278883727,
-      "cand_mp_mean": 0.375,
-      "ctrl_mp_mean": 0.3625,
-      "cand_spread_mean": -14.675,
-      "ctrl_spread_mean": -16.541666666666668,
-      "max_overrun_ms": 2.456,
-      "activation_fields": {
-        "cand_corr_active_total": 0,
-        "cand_guard_fallbacks_total": 0,
-        "cand_ce_active_total": 964,
-        "cand_ce_fallbacks_total": 0,
-        "ctrl_ce_active_total": 0,
-        "cand_ce_root_switch_rate_eligible": 0.07987551867219916
-      },
-      "missing_keys": [],
-      "summary_keys_total": 62
-    },
-    {
-      "panel_dir": "s02_mlmc_160",
-      "node": "S02-mlmc",
-      "kind": "dev_ge40",
-      "repo_copy": null,
-      "pairs": 160,
-      "rows": 160,
-      "chunk_jsons_present": 80,
-      "base_seed": 1006000157,
-      "deadline_ms": 5000,
-      "reserve_ms": 250.0,
-      "official_seeds_used": false,
-      "delta_mp_mean": -0.0046875,
-      "delta_mp_ci95": [
-        -0.065625,
-        0.05625
-      ],
-      "delta_mp_sd": 0.39100728149535774,
-      "mde_mp_observed": 0.08655315138651569,
-      "delta_spread_mean": -4.565625,
-      "delta_spread_ci95": [
-        -14.6125,
-        5.396875
-      ],
-      "delta_spread_sd_from_rows": 64.70256383562027,
-      "mde_spread_observed": 14.322523052110029,
-      "cand_mp_mean": 0.3625,
-      "ctrl_mp_mean": 0.3671875,
-      "cand_spread_mean": -21.40625,
-      "ctrl_spread_mean": -16.840625,
-      "max_overrun_ms": 0.0,
-      "activation_fields": {
-        "cand_corr_active_total": 0,
-        "cand_guard_fallbacks_total": 0,
-        "cand_ce_active_total": 0,
-        "cand_ce_fallbacks_total": 0,
-        "ctrl_ce_active_total": 0,
-        "cand_ba_active_total": 0,
-        "cand_ba_fallbacks_total": 0,
-        "cand_mlmc_active_total": 2526,
-        "cand_mlmc_fallbacks_total": 2,
-        "ctrl_mlmc_active_total": 0,
-        "cand_mlmc_switch_rate_eligible": 0.2557403008709422,
-        "cand_ba_switch_rate_eligible": null,
-        "cand_ce_root_switch_rate_eligible": null
-      },
-      "missing_keys": [],
-      "summary_keys_total": 100
-    },
-    {
-      "panel_dir": "early_same_rack_panel_64",
-      "node": "early-same-rack",
-      "kind": "dev_ge40",
-      "repo_copy": null,
-      "pairs": 64,
-      "rows": 64,
-      "chunk_jsons_present": 16,
-      "base_seed": 994000057,
-      "deadline_ms": 5000,
-      "reserve_ms": null,
-      "official_seeds_used": false,
-      "delta_mp_mean": 0.01171875,
-      "delta_mp_ci95": [
-        -0.0546875,
-        0.08203125
-      ],
-      "delta_mp_sd": 0.2797025329603657,
-      "mde_mp_observed": 0.09789588653612798,
-      "delta_spread_mean": -2.890625,
-      "delta_spread_ci95": [
-        -15.3125,
-        9.4140625
-      ],
-      "delta_spread_sd_from_rows": 51.57599330422498,
-      "mde_spread_observed": 18.05159765647874,
-      "cand_mp_mean": 0.38671875,
-      "ctrl_mp_mean": 0.375,
-      "cand_spread_mean": -20.703125,
-      "ctrl_spread_mean": -17.8125,
-      "max_overrun_ms": 3.627,
-      "activation_fields": {
-        "cand_corr_active_total": 1023
-      },
-      "missing_keys": [],
-      "summary_keys_total": 43
-    },
-    {
-      "panel_dir": "learned_guard_panel_40",
-      "node": "learned-guard",
-      "kind": "dev_ge40",
-      "repo_copy": null,
-      "pairs": 40,
-      "rows": 40,
-      "chunk_jsons_present": 10,
-      "base_seed": 998000033,
-      "deadline_ms": 5000,
-      "reserve_ms": null,
-      "official_seeds_used": false,
-      "delta_mp_mean": -0.0875,
-      "delta_mp_ci95": [
-        -0.1875,
-        0.0125
-      ],
-      "delta_mp_sd": 0.3179965327983858,
-      "mde_mp_observed": 0.14078306643510713,
-      "delta_spread_mean": -31.725,
-      "delta_spread_ci95": [
-        -46.1625,
-        -18.2375
-      ],
-      "delta_spread_sd_from_rows": 45.135827772601544,
-      "mde_spread_observed": 19.982482777390747,
-      "cand_mp_mean": 0.3125,
-      "ctrl_mp_mean": 0.4,
-      "cand_spread_mean": -25.175,
-      "ctrl_spread_mean": 6.55,
-      "max_overrun_ms": 0.0,
-      "activation_fields": {
-        "cand_corr_active_total": 0,
-        "cand_guard_fallbacks_total": 0
-      },
-      "missing_keys": [],
-      "summary_keys_total": 48
     }
   ],
   "aborted": {
