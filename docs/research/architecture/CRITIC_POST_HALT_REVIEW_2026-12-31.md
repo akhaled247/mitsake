@@ -187,3 +187,19 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
   prereg was already PASSed (material difference accepted); next permitted
   step is O1 runner implementation gate (<=1 core-h screen; no panel until
   screen promotes and a separate panel prereg/signed budget earns PASS).
+
+## O1 screen runner implementation gate (commit 29b8b9b0)
+
+- **O1 screen runner implementation: PASS.** File
+  `docs/research/architecture/tools/o1_screen.py` sha256
+  `bc4a2e2f58da97afd89435674efd8958ba2fd84395da3e58bb007be10544782a`.
+  Arms A/B/C and flags match prereg; roots 1880000001-300 (first 240 valid,
+  plies cycling 3..13, bag>=20, opp rack>0, >=2 guard-feasible top-six);
+  16 common eval worlds 1880100001+idx*16+w; terminal static-continuation
+  spread/MP; 20,000 cluster-bootstrap seed 1880200001; promotion/prune logic
+  matches CI-lower>=+2.0, B-C>0, B-A MP>0; official guard requires roots==240;
+  smoke caps <=4 and uses disjoint local bands; wave-40 stop on any
+  overrun>0 (exact 0ms clock gate), 1 core-h cap/projection, partial JSON;
+  clock_gate_pass recorded and forbids promotion; parent prefilter CPU
+  metered separately. Exact frozen invocation authorized; no O1 panel
+  without separate prereg + signed budget + Critic PASS.
