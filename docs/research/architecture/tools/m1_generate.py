@@ -1,20 +1,16 @@
 """M1 self-play generation + counterfactual labeling (Track A, NWL23 local).
 
-Implements NEURAL_RESET_M1_PREREG_2026-12-31.md:
-- 20,000 self-play games, frozen opponent mix (classical court seats +
-  greedy/defensive/bingo/exchange-heavy/noisy archetypes, epsilon=0.10
-  within classical-classical games), snapshot sampling of classical-seat
-  decisions (serialized public views only).
-- Labels: stratified subsample of positions; K<=16 deterministic unique
-  candidates (static top-10 + ranks 11-12 + 2 exploratory from ranks
-  13-50 + best legal exchange + exactly one pass); W=8 common worlds per
-  position; terminal spread under static continuation.
-- Public-only feature schema (root + per-action, pass/exchange masks).
-- Leakage/schema self-tests T1-T4 (run in --smoke mode and asserted in
-  --full mode at manifest build).
+Implements NEURAL_RESET_M1_PREREG_2026-12-31.md as revised after Critic
+review: randomized classical seat per game, deterministic snapshot order
+(sorted by game_seed, ply, actor before subsampling/labeling), logged
+opponent type + epsilon propensities, dedicated defensive-blocker
+archetype, complete manifest (seeds, config hashes, pool/quota counts),
+T1-T4 leakage/schema checks, int8 split codes (no object arrays).
 
 Modes:
-  --smoke   20 games + labels for 30 positions + T1-T4 checks -> M1_SMOKE.json
+  --smoke   20 games + labels for 30 positions + T1-T4 -> M1_SMOKE.json
+            (includes data_sha256 over canonical snapshots+labels for
+            rerun-determinism verification, excluding elapsed time)
   --full    full generation + labels + manifest (after Critic PASS)
 """
 from __future__ import annotations
@@ -36,7 +32,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "mitsake"))
 
-from scrabble_engine.agents import GreedyAgent, HeuristicAgent, RandomAgent, SearchAgent  # noqa: E402
+from scrabble_engine.agents import GreedyAgent, RandomAgent, SearchAgent  # noqa: E402
 from scrabble_engine.board import PREMIUMS  # noqa: E402
 from scrabble_engine.evaluate import equity, leave_value, remaining_letters  # noqa: E402
 from scrabble_engine.game import Game  # noqa: E402
@@ -45,6 +41,7 @@ from scrabble_engine.klv2_reader import ensure_rust_klv2  # noqa: E402
 from scrabble_engine.m692_public_data import deserialize_view, serialize_view  # noqa: E402
 from scrabble_engine.moves import Move, generate_plays  # noqa: E402
 from scrabble_engine.native_bridge import _ensure_trie, native_best_play, native_rank_search_candidates  # noqa: E402
+from scrabble_engine.tiles import LETTER_VALUES  # noqa: E402
 from scrabble_engine.terminal_rollout import finish_terminal_world, make_public_world, static_equity_continuation  # noqa: E402
 
 ARCH = ROOT / "docs" / "research" / "architecture"
@@ -54,7 +51,8 @@ SNAP_P = 0.15
 LABEL_WORLD_BASE = 1879000001
 WORLDS = 8
 K_TARGET = 16
-LABEL_POSITIONS = 32000
+LABEL_POSITIONS = 12000
+EPSILON = 0.10
 
 ROOT_FEATURES = [
     "margin/50", "sqrt_unseen/10", "margin_x_sqrt_unseen", "bag/100",
@@ -70,6 +68,28 @@ ACTION_FEATURES = [
 ]
 EXCLUDED_DUP = {"S", "E", "?"}
 
+COURT_CONFIG = {
+    "candidates": 6, "trials": 4, "rollout_depth": 1, "rollout_depth_ms_cap": 2500.0,
+    "exact_endgame": True, "exact_endgame_tile_threshold": 6,
+    "candidate_pool": "equity", "reply_eval": "max_score",
+    "rollout_utility": "legacy", "reject_score_sacrifice_override": True,
+    "total_decision_deadline_ms": 1000.0,
+    "search_decision_deadline_reserve_ms": 100.0,
+    "search_cooperative_movegen_deadline": True,
+}
+ARCHETYPE_CONFIGS = {
+    "classical": {"agent": "SearchAgent", **COURT_CONFIG, "epsilon": EPSILON},
+    "greedy": {"agent": "GreedyAgent"},
+    "defensive": {"agent": "DefensiveBlocker", "score": "leave_value(remaining) - 2.0*premium_exposure", "pool": "static_top6"},
+    "bingo": {"agent": "BingoHunter", "key": "(tiles_placed, score) over generate_plays"},
+    "exchange": {"agent": "ExchangeHeavy", "rule": "bag>=7 and best_score<25 and rng<0.7 -> exchange most-duplicated letter (<=3 tiles), else classical"},
+    "noisy": {"agent": "RandomAgent", "mode": "plays"},
+}
+
+
+def _sha(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
 
 def _lexicon():
     lex = get_cached_lexicon(str(default_lexicon_path()))
@@ -79,16 +99,7 @@ def _lexicon():
 
 
 def _court(seed):
-    return SearchAgent(
-        seed=seed, candidates=6, trials=4, rollout_depth=1,
-        rollout_depth_ms_cap=2500.0, exact_endgame=True,
-        exact_endgame_tile_threshold=6, candidate_pool="equity",
-        reply_eval="max_score", rollout_utility="legacy",
-        reject_score_sacrifice_override=True,
-        total_decision_deadline_ms=1000.0,
-        search_decision_deadline_reserve_ms=100.0,
-        search_cooperative_movegen_deadline=True,
-    )
+    return SearchAgent(seed=seed, **COURT_CONFIG)
 
 
 def _dup_excess(tokens):
@@ -104,8 +115,32 @@ class _BingoHunter:
     def choose(self, view):
         plays = [m for m in generate_plays(view.board, view.rack, view.lexicon) if m.kind == "play"]
         if not plays:
-            return _court(0).choose(view)
+            return Move(kind="pass")
         return max(plays, key=lambda m: (len(m.placements), int(m.score)))
+
+
+class _DefensiveBlocker:
+    """Argmax over static top-6 of leave_value(remaining) - 2.0 * premium exposure."""
+
+    def choose(self, view):
+        support = [m for m in native_rank_search_candidates(view, candidates=6, candidate_pool="equity") if m.kind == "play"]
+        if not support:
+            return Move(kind="pass")
+        occupied = {(r, c) for r in range(15) for c in range(15) if view.board.grid[r][c] is not None}
+
+        def score(m):
+            rem = remaining_letters(view.rack, m.placements)
+            cells = {(int(p.row), int(p.col)) for p in m.placements}
+            exposure = 0
+            for (r, c) in cells:
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = r + dr, c + dc
+                    if 0 <= nr < 15 and 0 <= nc < 15 and (nr, nc) not in occupied and (nr, nc) not in cells:
+                        if PREMIUMS[nr][nc] in ("DL", "TL", "DW", "TW"):
+                            exposure += 1
+            return float(leave_value(rem, lexicon_name=view.lexicon.name)) - 2.0 * exposure
+
+        return max(support, key=lambda m: (score(m), -int(m.score)))
 
 
 def _exchange_heavy(view, rng, court):
@@ -125,37 +160,40 @@ def _play_game(args):
     seed, game_type = args
     lex = _lexicon()
     rng = random.Random(seed ^ 0x4D31)
-    court0 = _court(seed * 10 + 1)
-    court1 = _court(seed * 10 + 2)
+    classical_seat = rng.randrange(2) if game_type != "classical" else -1  # -1 = both seats classical
+    courts = {0: _court(seed * 10 + 1), 1: _court(seed * 10 + 2)}
     greedy = GreedyAgent()
-    defensive = HeuristicAgent()
+    defensive = _DefensiveBlocker()
     bingo = _BingoHunter()
     noisy = RandomAgent(seed=seed * 10 + 3, mode="plays")
 
-    def classical_choose(agent, view, seat):
-        if game_type == "classical" and rng.random() < 0.10:
+    def is_classical(seat):
+        return game_type == "classical" or seat == classical_seat
+
+    def classical_choose(seat, view):
+        if game_type == "classical" and rng.random() < EPSILON:
             support = native_rank_search_candidates(view, candidates=6, candidate_pool="equity")
             plays = [m for m in support if m.kind == "play"]
             if len(plays) >= 2:
                 floor = int(plays[0].score)
                 elig = [m for m in plays if int(m.score) >= floor]
                 if len(elig) >= 2:
-                    return rng.choice(elig)
-        return agent.choose(view)
+                    return rng.choice(elig), True, 1.0 / len(elig)
+        return courts[seat].choose(view), False, None
 
     def choose_for(seat, view):
-        is_classical_seat = seat == 0 or game_type == "classical"
-        if is_classical_seat:
-            return classical_choose(court0 if seat == 0 else court1, view, seat)
+        if is_classical(seat):
+            move, eps, prop = classical_choose(seat, view)
+            return move, eps, prop
         if game_type == "greedy":
-            return greedy.choose(view)
+            return greedy.choose(view), False, None
         if game_type == "defensive":
-            return defensive.choose(view)
+            return defensive.choose(view), False, None
         if game_type == "bingo":
-            return bingo.choose(view)
+            return bingo.choose(view), False, None
         if game_type == "exchange":
-            return _exchange_heavy(view, rng, court1)
-        return noisy.choose(view)
+            return _exchange_heavy(view, rng, courts[seat]), False, None
+        return noisy.choose(view), False, None
 
     game = Game.new(lex, seed=seed)
     snapshots = []
@@ -163,19 +201,21 @@ def _play_game(args):
     while not game.over:
         view = game.public_view()
         seat = int(view.player)
-        is_classical = seat == 0 or game_type == "classical"
-        if is_classical and int(view.opponent_rack_size) >= 1 and rng.random() < SNAP_P:
+        move, eps, prop = choose_for(seat, view)
+        if is_classical(seat) and int(view.opponent_rack_size) >= 1 and rng.random() < SNAP_P:
             hist = list(game.history)[-2:]
             snapshots.append({
                 "game_seed": int(seed), "ply": int(ply), "actor": seat,
                 "bag": int(view.bag_count), "view": serialize_view(view),
                 "history_tail": [{"player": int(h.get("player", -1)), "score": int(h.get("score", 0))} for h in hist],
+                "opp_type": game_type, "classical_seat": int(classical_seat),
+                "epsilon": bool(eps), "propensity": prop,
             })
-        game.apply(choose_for(seat, view))
+        game.apply(move)
         ply += 1
         if ply > 300:
             raise RuntimeError("game too long")
-    return {"seed": int(seed), "type": game_type, "snapshots": snapshots}
+    return {"seed": int(seed), "type": game_type, "classical_seat": int(classical_seat), "snapshots": snapshots}
 
 
 def _game_type(rng: random.Random) -> str:
@@ -230,7 +270,7 @@ def _action_features(view, move) -> list[float]:
     if move.kind == "play":
         eq = float(equity(view.board, view.rack, move, lexicon_name=view.lexicon.name)) / 50.0
         rem = remaining_letters(view.rack, move.placements)
-        placed = [p for p in move.placements]
+        placed = list(move.placements)
         hooks = 0
         occupied = {(r, c) for r in range(15) for c in range(15) if view.board.grid[r][c] is not None}
         cells = {(int(p.row), int(p.col)) for p in placed}
@@ -241,7 +281,6 @@ def _action_features(view, move) -> list[float]:
                 if 0 <= nr < 15 and 0 <= nc < 15 and (nr, nc) not in occupied:
                     hooks += 1
         premium = sum(1 for p in placed if PREMIUMS[int(p.row)][int(p.col)] in ("DL", "TL", "DW", "TW"))
-        from scrabble_engine.tiles import LETTER_VALUES
         face = sum(int(LETTER_VALUES.get(str(p.letter).upper(), 0)) for p in placed if not bool(p.is_blank))
         return [is_play, is_pass, is_exch, eq, float(move.score) / 50.0,
                 len(placed) / 7.0, 1.0 if len(placed) == 7 else 0.0, 0.0,
@@ -256,7 +295,6 @@ def _action_features(view, move) -> list[float]:
         return [is_play, is_pass, is_exch, 0.0, 0.0, 0.0, 0.0, len(move.exchange) / 7.0,
                 float(leave_value(rem, lexicon_name=view.lexicon.name)) / 20.0,
                 float(_dup_excess(rem)) / 7.0, 0.0, 0.0, 0.0]
-    # pass: spatial fields zeroed with masks set (never masquerade as empty board)
     return [is_play, is_pass, is_exch, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
 
@@ -360,64 +398,87 @@ def _stratum(bag):
 
 
 def _subsample(snaps, target):
-    floors = {"opening": 3000, "midgame": 8000, "preendgame_8_20": 4000, "late_lt8": 2000}
+    floors = {"opening": 1500, "midgame": 4500, "preendgame_8_20": 2500, "late_lt8": 1000}
     by = {}
     for s in snaps:
         by.setdefault(_stratum(int(s["bag"])), []).append(s)
-    chosen, chosen_ids = [], set()
     rng = random.Random(1878100001)
-    for st, pool in by.items():
+    for pool in by.values():
         rng.shuffle(pool)
+    chosen, chosen_ids, quotas = [], set(), {}
+    for st, pool in by.items():
         take = pool[: min(len(pool), floors.get(st, 0))]
+        quotas[st] = {"pool": len(pool), "floor_take": len(take)}
         for s in take:
             chosen.append(s); chosen_ids.add(id(s))
-    rest = [s for s in snaps if id(s) not in chosen_ids]
-    rng.shuffle(rest)
-    chosen.extend(rest[: max(0, target - len(chosen))])
-    return chosen[:target]
+    remaining_target = max(0, target - len(chosen))
+    if remaining_target:
+        # proportional allocation by pool remainder (largest-remainder)
+        rem_by = {st: [s for s in pool if id(s) not in chosen_ids] for st, pool in by.items()}
+        total_rem = sum(len(v) for v in rem_by.values()) or 1
+        raw = {st: remaining_target * len(v) / total_rem for st, v in rem_by.items()}
+        alloc = {st: int(raw[st]) for st in rem_by}
+        leftover = remaining_target - sum(alloc.values())
+        for st in sorted(rem_by, key=lambda k: raw[k] - alloc[k], reverse=True)[:leftover]:
+            alloc[st] += 1
+        for st, pool in rem_by.items():
+            take = pool[: alloc[st]]
+            quotas[st]["remainder_take"] = len(take)
+            for s in take:
+                chosen.append(s); chosen_ids.add(id(s))
+    for st in by:
+        quotas[st].setdefault("remainder_take", 0)
+        quotas[st]["achieved"] = quotas[st]["floor_take"] + quotas[st]["remainder_take"]
+    chosen.sort(key=lambda s: (int(s["game_seed"]), int(s["ply"]), int(s["actor"])))
+    return chosen[:target], quotas
 
 
-def _split_of(seed):
+def _split_code(seed):
     h = int.from_bytes(hashlib.sha256(str(seed).encode()).digest()[:8], "little") % 10
-    return "train" if h < 8 else ("val" if h == 8 else "test")
+    return 0 if h < 8 else (1 if h == 8 else 2)  # 0 train, 1 val, 2 test
 
 
-def _checks(snaps, labeled):
+def _checks(snaps, labeled, chosen):
     import copy as _copy
     from collections import Counter as _Counter
     allowed = {"board", "rack", "unseen", "opponent_rack_size", "bag_count", "scores", "player", "endgame_mode", "consecutive_zeros"}
-    t1 = all(set(s["view"].keys()) == allowed for s in snaps[:200])
+    t1 = all(set(s["view"].keys()) == allowed for s in snaps)
     lex = _lexicon()
     t2 = True
-    for snap in snaps[:30]:
+    for snap in chosen[:500]:
         v = deserialize_view(snap["view"], lex)
-        h = snap["history_tail"]
         f1 = _root_features(v)
         v2 = _copy.copy(v)
         v2.unseen = _Counter({k: v.unseen[k] for k in reversed(list(v.unseen.keys()))})
         t2 = t2 and (_root_features(v2) == f1)
+    idx = {n: i for i, n in enumerate(ACTION_FEATURES)}
+    spatial_zero = ["tiles_placed/7", "bingo_flag", "hooks_created/20", "premium_used/7", "face_sum_played/50"]
     t3 = True
     for lab in labeled:
         for c in lab["candidates"]:
             f = c["cand_feats"]
-            idx = {n: i for i, n in enumerate(ACTION_FEATURES)}
             if c["kind"] == "pass":
-                t3 = t3 and f[idx["is_pass"]] == 1.0 and f[idx["is_exchange"]] == 0.0 and f[idx["tiles_placed/7"]] == 0.0
+                ok = f[idx["is_pass"]] == 1.0 and f[idx["is_exchange"]] == 0.0 and all(f[idx[k]] == 0.0 for k in spatial_zero + ["score/50", "exchange_size/7"])
             elif c["kind"] == "exchange":
-                t3 = t3 and f[idx["is_exchange"]] == 1.0 and f[idx["is_pass"]] == 0.0
+                ok = f[idx["is_exchange"]] == 1.0 and f[idx["is_pass"]] == 0.0 and all(f[idx[k]] == 0.0 for k in spatial_zero + ["score/50"])
             else:
-                t3 = t3 and f[idx["is_play"]] == 1.0
+                ok = f[idx["is_play"]] == 1.0 and f[idx["is_pass"]] == 0.0 and f[idx["is_exchange"]] == 0.0
+            t3 = t3 and ok
     splits = {}
     for lab in labeled:
-        splits.setdefault(_split_of(lab["game_seed"]), set()).add(lab["game_seed"])
-    names = list(splits)
-    t4 = all(
-        splits[a].isdisjoint(splits[b])
-        for i, a in enumerate(names) for b in names[i + 1:]
-    )
-    return {"T1_snapshot_whitelist": bool(t1), "T2_public_invariance_unseen_order": bool(t2),
-            "T3_pass_exchange_masks": bool(t3), "T4_split_disjoint_by_game_seed": bool(t4),
-            "split_game_counts": {k: len(v) for k, v in splits.items()}}
+        splits.setdefault(_split_code(lab["game_seed"]), set()).add(lab["game_seed"])
+    names = sorted(splits)
+    t4 = all(splits[a].isdisjoint(splits[b]) for i, a in enumerate(names) for b in names[i + 1:])
+    return {"T1_snapshot_whitelist_all": bool(t1), "T1_snapshots_checked": len(snaps),
+            "T2_public_invariance_unseen_order_sample500": bool(t2),
+            "T2_note": "root/action features have no history inputs, so history-truncation invariance holds by construction (schema has no history fields)",
+            "T3_pass_exchange_masks_full": bool(t3), "T4_split_disjoint_by_game_seed": bool(t4),
+            "split_game_counts": {str(k): len(v) for k, v in splits.items()}}
+
+
+def _data_sha(snaps, labeled):
+    canon = json.dumps({"s": snaps, "l": labeled}, sort_keys=True).encode()
+    return hashlib.sha256(canon).hexdigest()
 
 
 def main() -> None:
@@ -429,33 +490,33 @@ def main() -> None:
     tasks = []
     for i in range(n_games):
         seed = GAME_SEED0 + i
-        tasks.append((seed, _game_type(random.Random(seed ^ 0x51)))
-    )
+        tasks.append((seed, _game_type(random.Random(seed ^ 0x51))))
     snaps, type_counts = [], Counter()
     with ProcessPoolExecutor(max_workers=8) as pool:
         for f in as_completed([pool.submit(_play_game, t) for t in tasks]):
             r = f.result()
             type_counts[r["type"]] += 1
             snaps.extend(r["snapshots"])
+    snaps.sort(key=lambda s: (int(s["game_seed"]), int(s["ply"]), int(s["actor"])))
+    eps_counts = {"epsilon_decisions_in_snapshots": int(sum(1 for s in snaps if s.get("epsilon")))}
     print(f"games={n_games} types={dict(type_counts)} snapshots={len(snaps)} elapsed={time.perf_counter()-t0:.1f}s", flush=True)
     if args.smoke:
-        chosen = _subsample(snaps, 30)
-        labeled = []
-        for i, s in enumerate(chosen):
-            labeled.append(_label_task((i, s)))
+        chosen, quotas = _subsample(snaps, 30)
+        labeled = [_label_task((i, s)) for i, s in enumerate(chosen)]
         out = {"schema": "mitsake-m1-smoke/v1", "games": n_games, "types": dict(type_counts),
                "snapshots": len(snaps), "labeled_positions": len(labeled),
-               "checks": _checks(snaps, labeled), "elapsed_s": time.perf_counter() - t0}
+               "data_sha256": _data_sha(snaps, labeled),
+               "checks": _checks(snaps, labeled, chosen), "elapsed_s": time.perf_counter() - t0}
         (ARCH / "M1_SMOKE.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(out, indent=2))
         return
-    chosen = _subsample(snaps, LABEL_POSITIONS)
+    chosen, quotas = _subsample(snaps, LABEL_POSITIONS)
     labeled = []
     with ProcessPoolExecutor(max_workers=8) as pool:
         for f in as_completed([pool.submit(_label_task, (i, s)) for i, s in enumerate(chosen)]):
             labeled.append(f.result())
     labeled.sort(key=lambda r: r["pos_index"])
-    checks = _checks(snaps, labeled)
+    checks = _checks(snaps, labeled, chosen)
     n_pos = len(labeled)
     root_dim, act_dim = len(ROOT_FEATURES), len(ACTION_FEATURES)
     Xroot = np.zeros((n_pos, root_dim), dtype=np.float32)
@@ -464,10 +525,16 @@ def main() -> None:
     Ywin = np.zeros((n_pos, K_TARGET), dtype=np.float32)
     Yvar = np.zeros((n_pos, K_TARGET), dtype=np.float32)
     Cmask = np.zeros((n_pos, K_TARGET), dtype=np.float32)
-    splits = np.empty(n_pos, dtype=object)
+    split_code = np.zeros(n_pos, dtype=np.int8)
+    game_seed_arr = np.zeros(n_pos, dtype=np.int64)
+    ply_arr = np.zeros(n_pos, dtype=np.int64)
+    bag_arr = np.zeros(n_pos, dtype=np.int64)
     for i, lab in enumerate(labeled):
         Xroot[i] = lab["root_feats"]
-        splits[i] = _split_of(lab["game_seed"])
+        split_code[i] = _split_code(lab["game_seed"])
+        game_seed_arr[i] = lab["game_seed"]
+        ply_arr[i] = lab["ply"]
+        bag_arr[i] = lab["bag"]
         for j, c in enumerate(lab["candidates"][:K_TARGET]):
             Xact[i, j] = c["cand_feats"]
             Ymean[i, j] = c["mean_margin"]
@@ -475,19 +542,25 @@ def main() -> None:
             Yvar[i, j] = c["var_margin"]
             Cmask[i, j] = 1.0
     npz_path = ARCH / "m1_labels.npz"
-    np.savez_compressed(npz_path, Xroot=Xroot, Xact=Xact, Ymean=Ymean, Ywin=Ywin, Yvar=Yvar, Cmask=Cmask, splits=splits)
-    payload_hash = hashlib.sha256(npz_path.read_bytes()).hexdigest()
-    seed_hash = hashlib.sha256(json.dumps(sorted({int(s["game_seed"]) for s in snaps})).encode()).hexdigest()
+    np.savez_compressed(npz_path, Xroot=Xroot, Xact=Xact, Ymean=Ymean, Ywin=Ywin, Yvar=Yvar,
+                        Cmask=Cmask, split_code=split_code, game_seed=game_seed_arr,
+                        ply=ply_arr, bag=bag_arr)
+    pool_by_stratum = Counter(_stratum(int(s["bag"])) for s in snaps)
     manifest = {
         "schema": "mitsake-m1-manifest/v1", "track": "A", "games": n_games,
-        "game_types": dict(type_counts), "snapshots": len(snaps),
+        "game_seeds": [GAME_SEED0 + i for i in range(n_games)],
+        "game_types": dict(type_counts), **eps_counts,
+        "archetype_config_sha256": {k: _sha(v) for k, v in ARCHETYPE_CONFIGS.items()},
+        "snapshots": len(snaps), "snapshot_pool_by_stratum": dict(pool_by_stratum),
+        "strata_quotas": quotas,
         "labeled_positions": n_pos, "K_target": K_TARGET, "W": WORLDS,
         "root_features": ROOT_FEATURES, "action_features": ACTION_FEATURES,
-        "npz_sha256": payload_hash, "game_seed_set_sha256": seed_hash,
+        "npz_sha256": hashlib.sha256(npz_path.read_bytes()).hexdigest(),
+        "data_sha256": _data_sha(snaps, labeled),
         "checks": checks, "elapsed_s": time.perf_counter() - t0,
     }
     (ARCH / "M1_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in manifest.items()}, indent=2))
+    print(json.dumps(manifest, indent=2))
 
 
 if __name__ == "__main__":

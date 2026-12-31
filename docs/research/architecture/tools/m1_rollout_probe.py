@@ -1,14 +1,15 @@
-"""M1 rollout-cost probe (backs the M1 label budget).
+"""M1 rollout-cost probe v2 (backs the M1 label budget).
 
-Start states: 40 midgame public views reached by static-equity prefixes
-(plies cycling 10/20/30) from seeds 1877000001+. For each position and
-5 world seeds: (a) finish_terminal_world only (world constructed before
-timing), (b) construct+apply+finish total (the label-generation path).
-Reports mean/p50/p95 for both. Single process.
+Start states: phase-stratified public views (first position per bag
+stratum per game: opening bag>70, midgame 21-70, pre-endgame 8-20,
+late bag<8) from static-equity prefixes, 15 positions/stratum.
+Warm-up finishes are discarded. Finish-only vs construct+finish are
+measured in randomized order per trial to remove order bias.
 """
 from __future__ import annotations
 
 import json
+import random
 import statistics
 import sys
 import time
@@ -24,6 +25,25 @@ from scrabble_engine.native_bridge import _ensure_trie  # noqa: E402
 from scrabble_engine.terminal_rollout import finish_terminal_world, make_public_world, static_equity_continuation  # noqa: E402
 
 OUT = ROOT / "docs" / "research" / "architecture" / "M1_ROLLOUT_PROBE.json"
+PER_STRATUM = 15
+WORLDS = 4
+
+
+def _lexicon():
+    lex = get_cached_lexicon(str(default_lexicon_path()))
+    _ensure_trie(lex)
+    ensure_rust_klv2(lex.name)
+    return lex
+
+
+def _stratum(bag):
+    if bag > 70:
+        return "opening"
+    if bag >= 21:
+        return "midgame"
+    if bag >= 8:
+        return "preendgame_8_20"
+    return "late_lt8"
 
 
 def _stats(vals):
@@ -35,40 +55,56 @@ def _stats(vals):
 
 
 def main() -> None:
-    lex = get_cached_lexicon(str(default_lexicon_path()))
-    _ensure_trie(lex)
-    ensure_rust_klv2(lex.name)
-    views = []
+    lex = _lexicon()
+    views = []  # (stratum, view)
+    counts = {}
     seed = 1877000001
-    while len(views) < 40 and seed < 1877000001 + 5000:
+    while len(views) < 4 * PER_STRATUM and seed < 1877000001 + 20000:
         game = Game.new(lex, seed=seed)
-        plies = (10, 20, 30)[len(views) % 3]
-        ok = True
-        for _ in range(plies):
-            if game.over:
-                ok = False
-                break
+        seen = set()
+        while not game.over:
+            v = game.public_view()
+            st = _stratum(int(v.bag_count))
+            if st not in seen and counts.get(st, 0) < PER_STRATUM:
+                seen.add(st)
+                counts[st] = counts.get(st, 0) + 1
+                views.append((st, v))
             game.apply(static_equity_continuation(game))
-        if ok and not game.over:
-            views.append(game.public_view())
         seed += 1
+    # warm-up (discarded)
+    for i in range(10):
+        g = make_public_world(views[i % len(views)][1], 1877100001 + i)
+        finish_terminal_world(g)
+    rng = random.Random(1877200001)
     finish_ms, total_ms = [], []
-    for i, v in enumerate(views):
-        for w in range(5):
-            ws = 1877100001 + i * 5 + w
-            g = make_public_world(v, ws)
-            t0 = time.perf_counter(); finish_terminal_world(g); finish_ms.append((time.perf_counter() - t0) * 1000.0)
-            t0 = time.perf_counter()
-            g2 = make_public_world(v, ws)
-            finish_terminal_world(g2)
-            total_ms.append((time.perf_counter() - t0) * 1000.0)
+    by_stratum = {}
+    for i, (st, v) in enumerate(views):
+        for w in range(WORLDS):
+            ws = 1877100001 + i * WORLDS + w
+            order = ["finish", "total"] if rng.random() < 0.5 else ["total", "finish"]
+            rec = {}
+            for kind in order:
+                if kind == "finish":
+                    g = make_public_world(v, ws)
+                    t0 = time.perf_counter(); finish_terminal_world(g); rec["finish"] = (time.perf_counter() - t0) * 1000.0
+                else:
+                    t0 = time.perf_counter()
+                    g2 = make_public_world(v, ws)
+                    finish_terminal_world(g2)
+                    rec["total"] = (time.perf_counter() - t0) * 1000.0
+            finish_ms.append(rec["finish"]); total_ms.append(rec["total"])
+            by_stratum.setdefault(st, []).append(rec["finish"])
     out = {
-        "schema": "mitsake-m1-rollout-probe/v1",
+        "schema": "mitsake-m1-rollout-probe/v2",
         "positions": len(views),
-        "worlds_per_position": 5,
+        "positions_by_stratum": {k: len(v) for k, v in by_stratum.items()},
+        "worlds_per_position": WORLDS,
+        "warmup_finishes_discarded": 10,
+        "order_randomized": True,
         "finish_only": _stats(finish_ms),
         "construct_plus_finish": _stats(total_ms),
-        "note": "start states are midgame public views (plies 10/20/30); construct time is make_public_world only (candidate apply is ~free in label path accounting)",
+        "finish_only_by_stratum_mean_ms": {k: float(statistics.fmean(v)) for k, v in sorted(by_stratum.items())},
+        "note": "start states are phase-stratified public views from static-equity prefixes; budget rate uses max(finish-only, construct+finish) means",
     }
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))

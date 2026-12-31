@@ -16,32 +16,38 @@ of §5.4 — no learned checkpoints exist yet, so "classical" = frozen
 champion depth-1 court, 1000 ms deadline/100 ms reserve as in M0 pilot):
 60% classical-vs-classical (within these, ε=0.10 of classical decisions
 choose uniformly among guard-feasible alternatives, propensity logged),
-10% classical-vs-greedy-score, 10% classical-vs-defensive (HeuristicAgent
-leave-based), 10% classical-vs-bingo-hunter (max tiles placed, then
-score), 5% classical-vs-exchange-heavy (exchange when best score <25
-with p=0.7, else classical), 5% classical-vs-noisy (RandomAgent plays).
-Seats randomized per game. Fresh seeds `1878000001-1878020000`.
+10% classical-vs-greedy-score, 10% classical-vs-defensive (dedicated
+blocker: argmax over static top-6 of leave_value(remaining) −
+2.0 × newly-opened premium exposure), 10% classical-vs-bingo-hunter
+(max tiles placed, then score), 5% classical-vs-exchange-heavy
+(exchange when best score <25 with p=0.7, else classical-call),
+5% classical-vs-noisy (RandomAgent plays). The classical seat is
+randomized per game (seed-derived); snapshots record opponent type,
+classical seat, epsilon flag and propensity (1/k when epsilon fires).
+Fresh seeds `1878000001-1878020000`.
 During generation, classical-seat decisions are snapshot-sampled with
-p=0.15 (serialized public view + actor + bag stratum); snapshots are the
-label-position pool. Storage: views are small JSON dicts; total ≪1 GB.
+p=0.15 (serialized public view + actor + bag stratum + history tail +
+type/propensity log); snapshots are sorted by (game_seed, ply, actor)
+before subsampling so the dataset is run-order independent. Storage:
+views are small JSON dicts; total ≪1 GB.
 
 ## Labels (sized by measured rollout cost)
 
-Committed probe (`M1_ROLLOUT_PROBE.json`, tools/m1_rollout_probe.py):
-200 midgame finishes from 40 static-prefix positions (plies 10/20/30),
-5 worlds each — finish-only **22.9 ms mean** (p50 12.9 ms), construct+
-finish 18.1 ms mean (world construction before timing in the finish-only
-arm; label path constructs per candidate×world, so the finish-only
-figure is the conservative budget rate). The whitepaper target
-50,000×K16×W8 = 6.4M rollouts ≈41 core-hours at 22.9 ms would leave no
-margin inside the 48 core-hour M1 cap after self-play, so per §5.4's
-reduce-before-proceeding rule the label set is sized at
-**32,000 positions × K=16 × W=8 = 4.096M rollouts ≈26 core-hours**:
+Committed probe v2 (`M1_ROLLOUT_PROBE.json`, tools/m1_rollout_probe.py):
+240 finishes from 60 phase-stratified positions (15/stratum; opening /
+midgame / pre-endgame / late by bag), warm-up discarded, measurement
+order randomized — finish-only **52.4 ms mean** overall (opening
+91.2 ms, midgame 76.8 ms, pre-endgame 28.3 ms, late 13.6 ms);
+construct+finish 53.3 ms. (The earlier midgame-only probe read 22.9 ms;
+phase-matching more than doubles the rate because opening completions
+are long.) Per §5.4's reduce-before-proceeding rule the label set is
+therefore sized at **12,000 positions × K=16 × W=8 = 1.536M rollouts**:
 stratified subsample of the snapshot pool by bag phase with minimum
-floors — opening (bag>70) ≥3,000, midgame (21–70) ≥8,000, pre-endgame
-(8–20) ≥4,000, late (bag<8) ≥2,000 (each floor min(pool availability,
-floor); shortfalls recorded in manifest), remainder allocated
-proportionally to pool availability; exact achieved quotas in manifest.
+floors — opening ≥1,500, midgame ≥4,500, pre-endgame ≥2,500, late
+≥1,000 (each floor min(pool availability, floor); shortfalls recorded
+in manifest), remainder allocated proportionally to pool remainder
+(largest-remainder). Expected label cost at probe stratum rates
+≈25 core-hours (cap 30, table below); exact achieved quotas in manifest.
 Candidates per position (deterministic, unique by move key, K target 16):
 static ranks 1–10 from `native_rank_search_candidates(candidates=50,
 pool="equity")` plays-only, then static ranks 11–12, then 2 exploratory
@@ -110,7 +116,7 @@ writes data only, no engine changes).
 |---|---:|---:|
 | Self-play 20,000 games (pilot-derived: 23.9 decisions/game × 63 ms) | ≈8.4 core-h | 12 core-h |
 | Snapshot storage/serialization | <0.5 core-h | 1 core-h |
-| Labels 32,000×16×8 × 22.9 ms (M1_ROLLOUT_PROBE.json) | ≈26 core-h | 30 core-h |
+| Labels 12,000×16×8, phase-matched probe rates (M1_ROLLOUT_PROBE.json v2) | ≈25 core-h | 30 core-h |
 | Feature extraction for labels | <1 core-h | 2 core-h |
 | **M1 total** | **≈36 core-h** | **48 core-h** |
 
