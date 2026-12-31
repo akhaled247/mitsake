@@ -35,7 +35,12 @@ claim new old-queue nodes or execute unapproved old research.
   diagnostics triggered the predeclared halt rule (teacher split-half top-1
   agreement 0.22 < 0.70; M2 linear/nonlinear/objective diagnostics flat).
   **No M2b Steps 1-2, no M3, and no further Option H cycles without explicit
-  owner re-approval.** Preserve all evidence and await owner direction.
+  owner re-approval.** Preserve all evidence. **Post-halt continuation goals
+  active (owner-directed, 2026-12-31):** Development completes the
+  publication-quality Phase 1 negative-results/methods paper and reproducibility
+  package, then proposes and pursues the highest-EV permitted strength direction
+  under Critic gating and METHODOLOGY; Critic independently verifies and gates
+  both. No restricted-asset release; Track B remains license-gated.
   **Section 10 Owner Decisions resolved:** Track A local NWL23/KLV2 approved
   (no restricted release); Track B open-lexicon/ENABLE1 feasibility approved
   conditional on license verification and Macondo ENABLE1 compatibility; CPU-
