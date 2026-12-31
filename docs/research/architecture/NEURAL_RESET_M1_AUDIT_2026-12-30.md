@@ -95,10 +95,12 @@ Taxonomy:
   cumulative keys were missing from `search_diagnostics.py` (fixed
   post-panel, commit 95fa7bbb; later hooks include diagnostics wiring).
 - **Clocks/audit anomalies:** all 11 gated panels: max overrun 0.0 ms,
-  flag-only arm differences verified in chunk JSONs. Among dev panels,
-  max overrun reaches 3.627 ms (small early panels) — above the 1 ms
-  gated-protocol bound but immaterial at their sizes; no gated verdict
-  was affected.
+  flag-only arm differences verified in chunk JSONs. Among the completed
+  dev panels, max overrun reaches 3.627 ms (small early panels) — above
+  the 1 ms gated-protocol bound, but those panels completed and their
+  (null) verdicts are unaffected in kind. O02 is distinct: its 2.456 ms
+  overrun breached its own predeclared clock gate and stopped the panel
+  at 60/160 pairs (see taxonomy above).
 - **Multiplicity / winner's curse:** working-tree census (the tree file
   carries uncommitted concurrent-session updates; HEAD differs slightly:
   839 proposed / 116 non-proposed / RECOVERY-112 still `proposed` at HEAD
@@ -175,7 +177,7 @@ positions the oracle beats the static top-1 pick by +11.4 mean spread —
 so dropped winners are not pure noise — but at a 2.3% drop rate the
 expected overall gain from perfect drop-rescue is only ≈+0.29
 spread/position, concentrated in openings. At the M3-proposed K=16/32,
-recall is 98.8%/99.2% (clustered CIs above 98%), so drop-rescue beyond
+recall is 98.8%/99.2% (clustered CI lower bounds ≥98%), so drop-rescue beyond
 static top-16 has negligible expected value; any root-Q value must come
 primarily from ordering *within* the shortlist. Caveat: the "oracle" is
 itself classical depth-2 search and the spread eval is static
@@ -328,8 +330,11 @@ omission is already fixed (95fa7bbb) and later hooks include diagnostics
 tests. Open items for owner decision at the M-1 gate: (a) NWL23-in-git
 licensing posture for any external release; (b) Track B ENABLE1 Macondo
 asset/legal clearance; (c) M3 headroom framing — recall@16/32 ≥98.8%
-and negative spread loss for dropped winners suggest root-Q value is
-ordering within shortlist, not drop-rescue; (d) confirmation sizing must use H2H pilot SDs from M0, not
+with a small positive opening-concentrated drop-rescue term (+11.4 mean
+spread on dropped@10 winners, ≈+0.29/position overall) suggests root-Q
+value is primarily ordering within shortlist, with drop-rescue a
+secondary term at champion K=6 and negligible beyond static top-16;
+(d) confirmation sizing must use H2H pilot SDs from M0, not
 the Macondo-anchor SDs above (whitepaper §7.1), and 160-cluster panels
 should not be repeated as confirmation instruments.
 
