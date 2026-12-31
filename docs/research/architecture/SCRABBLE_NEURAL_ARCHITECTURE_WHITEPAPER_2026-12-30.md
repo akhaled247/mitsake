@@ -1,63 +1,66 @@
-# Mitsake Neural Reset Whitepaper: Low-End Learned Evaluation First (Revision 2.1)
+# Mitsake Neural Reset Whitepaper: Low-End Learned Evaluation First (Revision 2.2)
 
 **Date:** 2026-12-30  
-**Revision:** 2.1 — review-response patch for the THOROUGH review of Revision 2  
-**Status:** Proposal only; **no `neural-reset` branch, engine reset, or M1–M5 work is authorized yet**.  
+**Revision:** 2.2 — resolves the five Major findings from the ACCEPT-WITH-RESERVATIONS review of Revision 2.1  
+**Status:** Proposal only; **M-1 may be executed now; M0–M5 remain HELD pending owner approval after M-1**.  
 **Scope:** Reset architecture, paper viability, compute/power accounting, and staged gates for Scrabble.
 
-## 0. Changes from Revision 2
+## 0. Changes in Revision 2.2
 
-This revision preserves the Option H-first pivot but fixes the review's remaining blockers before
-any branch work:
+1. **M1/M2 target recipe and model heads locked:** candidate-level Monte Carlo labels with exact
+   K=16, W=8, 50,000 sampled positions from 20,000 self-play games; ridge/Huber expected-margin
+   head + L2-logistic win-probability head with calibration; quantile/pinball removed from
+   Phase 1; explicit parameter-DOF cap, storage cap, and core-hour budget.
+2. **Shortlist recall and search integration fixed:** M-1/M0 measure classical root shortlist
+   recall and deep-search headroom; Phase 1 locks **Option 1** — Q(s,a) ranks/prunes to fixed
+   K and reallocates the same simulation budget; final move is the existing classical
+   simulation winner among evaluated candidates (no direct Q blending). A tuned classical
+   shortlist-weight baseline is required; if shortlist headroom is absent, M3 target/plan
+   pivots rather than chasing an unreachable +10 spread.
+3. **External confirmation accounting corrected:** head-to-head panels (2 games/cluster) are
+   distinguished from Macondo-anchor panels (4 games/cluster); both core-hour tables are
+   explicit, CPU-seconds include both players/threads, and M0 runs a 50–100 cluster
+   head-to-head pilot to measure the true H2H paired SD instead of reusing anchor SDs.
+4. **Track A/B budgets and Track B bootstrapper defined:** Track A runs first; Track B is gated
+   on M-1 license/ENABLE1-Macondo compatibility and separately budgeted. Caps are per executed
+   track, not silently doubled. Track B learns additive + pairwise tile leave values from a
+   specified simulation-rollout bootstrapper.
+5. **Phase 2 particle memory fixed:** kept-vs-drawn SMC propagation retains the particle's
+   prior kept rack; exchange subsets are sampled per particle; backward pool resampling is
+   only an ESS-zero rescue.
+6. **Minor fixes:** N=9 null-max/missingness correction (P(max≥+0.0578)≈31%; M-1 audits why 9
+   summaries lacked MP); cached root features vs per-candidate timing clarified; bilinear
+   effective DOF ≤5,000; storage pins K=16; Section 1 approval scope matches M-1-only;
+   ENABLE1/Macondo compatibility and exact-endgame edge cases added to M-1/M0; thermal/clock/
+   power logging; opponent-mix ratios; action-type feature masks and drift tests.
 
-1. **Evaluation compute is budgeted:** head-to-head duplicate pairs for internal comparisons
-   (2 games/cluster instead of 4-game anchor panels), explicit core-hour/wall-hour tables,
-   faster dev clocks, predeclared sequential/alpha-spending options, and variance-efficient
-   continuous spread screening with MP confirmation explicitly sized.
-2. **KLV2 is treated as an experimental factor, not silently banned:** M-1 confirms current
-   baseline KLV2 use (verified in code: `evaluate.leave_value`/`klv2_leave` on NWL23). Two
-   labeled tracks: (a) fair local ablation where both baseline and Option H use identical KLV2
-   access, and (b) clean-room track with no KLV2 on a legally cleared open lexicon (repo has
-   ENABLE1 + attribution; license review pending).
-3. **Phase 1 locks one model order:** ridge/bilinear linear evaluator first (cache-resident,
-   ≤200 KB), compact int16 NNUE second only if the linear model plateaus; no dense MLP/CNN at
-   leaves without evidence. Call site is fixed: M2 primary is **root action scoring Q(s,a)**
-   over generated legal candidates with feature-extraction time included.
-4. **Statistics are corrected:** "Known wall" becomes "Inconclusive (historical panels
-   underpowered; M-1 pending)"; `~9.3` MDE is corrected to **percentage points of win rate**;
-   M-1 must report all 18 trials with multiplicity/winner's-curse analysis.
-5. **Phase 2 algorithmic defects are fixed:** rack-conditioned backward/proposal particle
-   sampling (no bingo particle death), per-particle bag history on exchanges, explicit
-   SO-IS-MCTS chance-node widening/draw abstraction, and in-process cancellation threads (no
-   inference-process IPC on the latency path).
-6. **Phase 1 completeness:** pre-endgame features, pass/exchange encoding, quantization plan,
-   checkpoint/rollback, thread pinning, timeout fallback, action-value vs state-value cleanup,
-   and distributional-to-search backup rules are moved into Phase 1 itself.
+**Prior Revision 2.1 changes retained:** Option H tiny-evaluator-first; KLV2 Track A/B;
+core-hour/wall-hour budgets; statistical wording fixes ("Inconclusive", "percentage points of
+win rate"); Phase 1 completeness; Phase 2 algorithmic fixes; M-1 gate before branch.
 
-**Verified repository facts used below**
+**Verified repository facts**
 - Current machine is CPU-only: AMD Ryzen 7 PRO 8840HS (8 physical cores / 16 logical threads),
   28 GB RAM, Radeon 780M iGPU, `torch 2.14.0+cpu`, CUDA unavailable. iGPU ROCm/Vulkan is out of
   scope; this APU is mid-tier, not a low-end claim target.
 - Existing Rust modules include `movegen.rs`, `gaddag.rs`, `endgame.rs`, `fast_endgame.rs`,
   `bag_empty_id_exact.rs`, `search.rs`, `ismcts.rs`, `mccfr.rs`, `board.rs`, `evaluate.rs`,
-  `rules.rs`, etc. `ismcts.rs`/`mccfr.rs` are referenced by `lib.rs` and at least one opt-in
-  test; their production maturity/parity is **unverified** and is an M-1/M0 item.
-- Current Protocol P panel design: candidate and control arms each play Macondo Zig v1.0.8 +
-  NWL23 at 5 s/250 ms, 2 seat-swapped games per arm per seed (160 clusters = 320 games/arm,
-  640 total). This is an anchor design, not head-to-head; internal comparisons should use
-  head-to-head 2 games/cluster.
-- Provisional 18 Tier-2 failure summaries: 9 parse MP deltas (mean +0.0069, median +0.0125,
-  6 positive/3 negative) and 12 parse spread deltas (mean −0.87, median +1.56, 7 positive/5
-  negative); older summaries lack metrics and must be extracted from raw panel JSONs in M-1.
-  The top MP point estimate (+0.0578) is near the expected maximum from 18 null trials at
-  SE≈0.033 (+0.059), so it cannot be treated as evidence of a real edge without M-1
-  multiplicity analysis.
+  `rules.rs`, etc. `ismcts.rs`/`mccfr.rs` are referenced by `lib.rs`/tests but production
+  maturity/parity is unverified (M-1/M0 audit).
+- Current Protocol P: candidate and control arms each play Macondo Zig v1.0.8 + NWL23 at
+  5 s/250 ms, 2 seat-swapped games per arm per seed (160 clusters = 320 games/arm, 640 total).
+  This is an anchor design; internal comparisons should use head-to-head 2 games/cluster.
+- Verified baseline uses KLV2 on NWL23 (`evaluate.leave_value` → `klv2_leave`).
+- Provisional 18 Tier-2 failure summary: only **9** parse MP deltas (mean +0.0069, median
+  +0.0125, 6 positive/3 negative) and 12 parse spread deltas (mean −0.87, median +1.56,
+  7 positive/5 negative). Other summaries lack metrics/older schema/crashes — M-1 must extract
+  all raw panel JSONs and classify missingness. Under N=9 null trials at SE≈0.033, median max
+  ≈+0.048 and P(max≥+0.0578)≈31% (consistent with noise; not evidence of an edge).
 
 ## 1. Executive Summary
 
-**Recommendation:** open **only M-1 (diagnostic/legal/licensing/baseline audit)** and M0
-(reuse/verify the Rust core and measure baseline throughput). Do **not** open the M1–M5 neural
-branch until M-1 fixes the KLV2/model/statistics questions.
+**Recommendation:** execute **only M-1 (diagnostic/legal/licensing/baseline audit)** now.
+**M0–M5 remain HELD** until the owner reviews M-1 and explicitly approves M0; do not open the
+`neural-reset` branch or M1–M5 before then.
 
 If M-1 supports a reset:
 
@@ -78,274 +81,302 @@ output is a negative-results/methods paper, not a strength claim.
 | Property | Implication |
 |---|---|
 | Two-player zero-sum imperfect information | Hidden opponent rack and bag order; exact posterior intractable (~10^9 labeled initial racks); use particle beliefs and public-information policy. |
-| Stochastic chance | Belief-weighted worlds, variance-reduced training targets, and explicit bag/exchange dynamics. |
+| Stochastic chance | Belief-weighted worlds, variance-reduced training targets, explicit bag/exchange dynamics. |
 | Huge branching factor | Fast Rust move generation plus candidate scoring/ranking; never raw-move softmax. |
 | Hard rules | Lexicon/board/cross-word/hooks/blanks/exchange/pass/challenge/6-scoreless-turn/seat-swap rules are deterministic constraints. |
 | Long horizon/high variance | Distributional/quantile value and calibration; avoid single-sample scalar overfitting. |
 | Phases | Opening/midgame, **pre-endgame** (bag≤7; rack tracking/tile blocking/out-in-two), bag-empty exact endgame. |
 | Low-end CPU target | Cache-resident tiny models, Rust inference, fixed threads/power profile; no GPU at play time. |
-| Restricted assets | NWL23/KLV2 local-only; ENABLE1 present with attribution but license clearance pending. |
+| Restricted assets | NWL23/KLV2 local-only; ENABLE1 present with attribution, license pending; ENABLE1 vs NWL23 rules drift must be checked. |
 
 Prior-work correction: **Brian Sheppard** created Maven (Scrabble); **Matt Ginsberg** created
-GIB (Bridge). A focused Scrabble/word-game AI literature check remains required before any
-novelty claim.
+GIB (Bridge). A focused Scrabble/word-game AI literature check remains required for novelty.
 
 ## 3. Architecture Choices and Paper Viability
 
 | Option | Strength outlook | Feasibility (CPU-only) | Paper viability |
 |---|---|---|---|
-| A. Classical search/heuristics (current direction) | **Inconclusive**: historical 160-cluster panels are underpowered; 18 Tier-2 failures not yet diagnosed | High (existing code) | Low/medium: negative-results or methods only |
+| A. Classical search/heuristics | **Inconclusive** (historical panels underpowered; pending M-1) | High (existing code) | Low/medium: negative-results or methods only |
 | B. Pure supervised CNN/DNN move predictor | Weak without search | Low–medium | Low |
 | C. Perfect-info AlphaZero/MuZero clone | Wrong POMDP/chance model | Medium | Low |
 | D. Vanilla RL (PPO/DQN) on raw moves | Sample-inefficient | Very low | Low–medium |
 | E. Pure CFR/NFSP/ReBeL | Right theory, expensive | Low initially | High risk/high novelty follow-up |
 | F. LLM/token policy | Slow, expensive, weak legality/geometry | Low | Low |
-| **H. Cache-resident tiny learned evaluator inside fast classical search** | Best first test; isolates evaluation gain; ceiling unknown | **High** on current CPU | Medium–high if Pareto/ablations land; mandatory baseline |
+| **H. Cache-resident tiny learned evaluator inside fast classical search** | Best first test; ceiling unknown | **High** on current CPU | Medium–high if Pareto/ablations land |
 | G. Belief-aware SO-IS-MCTS + compact neural ranker/value/opponent model | Higher ceiling after H plateau | Medium, conditional | High conditional; high engineering risk |
 | G′. 5–20M board CNN at every leaf | Unproven; fails CPU latency/throughput | Low | Not recommended |
 
 **Decision:** H first; G/G′ only after H passes M3 and ablations. No 5–20M leaf CNN is approved.
 
-## 4. M-1 Prerequisite Audit (M-1 may proceed immediately; 3–5 days)
+## 4. M-1 Prerequisite Audit (may proceed immediately; 3–5 days)
 
-No branch work before M-1 produces:
-1. **Failure post-mortem of all 18 Tier-2 failures** from raw panel JSONs/artifacts: per-panel
-   MP/spread, SD, MDE, sign/magnitude, clock/audit anomalies, and multiple-testing/winner's
-   curse analysis. Do not classify the outcome as a "wall" or "real hidden edge" before this.
-2. **Baseline inventory:** verify current classical Mitsake roadmap:
-   - KLV2 usage is real (`evaluate.leave_value` calls `klv2_leave` on NWL23); document every
-     baseline path that uses KLV2/heuristic leave fallback.
-   - Measure current Rust throughput on Ryzen 7 PRO 8840HS: legal moves/s, movegen latency,
-     2-ply simulation/s, search latency/move, memory; benchmark 1-thread and fixed-N-thread.
-   - Record baseline MP/spread vs Macondo Zig at 5 s/250 ms from existing fresh artifacts
-     (recent control arms ~0.36–0.45 MP in cited panels; verify before using as fact) and
-     clarify what "M3 beats classical baseline" means vs. "competitive with Macondo."
-   - Audit `ismcts.rs`/`mccfr.rs` maturity and parity; decide reuse vs. prototype for Phase 2.
-3. **Protocol freeze:** lexicon(s), challenge rule (engine-vs-engine legal GADGAG play assumes
-   no phonies; void/double immaterial unless human/bluffing is in scope; document and freeze),
-   six-scoreless-turn rule, seat-swap/pairing, and bag/RNG coupling. Define exactly what one
-   cluster is and whether common random numbers couple bag draws between arms.
-4. **Legal/licensing:** verify NWL23/KLV2 local-use terms, ENABLE1 license, Macondo/Quackle log
-   use terms, and whether trained weights can be released; no external engine logs or
-   restricted tables enter training/release until cleared.
+M-1 must produce:
+1. **Full 18-failure post-mortem** from raw panel JSONs/artifacts: per-panel MP/spread, SD,
+   MDE, sign/magnitude, clock/audit anomalies, missingness reasons (especially the 9 summaries
+   without parsed MP), and multiplicity/winner's-curse analysis. Do not call the result a
+   "wall" or a "real hidden edge" before this.
+2. **Shortlist recall / search-headroom audit:** on 500–1,000 representative fresh positions
+   (stratified by phase), compare classical static top-K shortlist (K=10/20/30/50) against a
+   wide/deep classical search winner; report recall and spread delta, and whether static top-K
+   drops the deeper winner. This determines whether root Q(s,a) has meaningful headroom.
+3. **Baseline inventory:** verify baseline KLV2 usage paths; measure Rust throughput on the
+   Ryzen 7 PRO 8840HS (legal moves/s, movegen latency, 2-ply simulations/s, search latency/
+   move, memory; 1-thread and fixed-N); record baseline MP/spread vs Macondo Zig from fresh
+   artifacts (recent control arms cited as roughly 0.36–0.45 MP at 5 s/250 ms — verify exact
+   values and record raw JSON); audit `ismcts.rs`/`mccfr.rs` maturity/parity; verify exact
+   endgame edge cases (`bag_empty_id_exact.rs`, `fast_endgame.rs`, `endgame.rs`: pass-out,
+   6-scoreless-turn, rack-penalty tie-breaks, exact vs interrupted status).
+4. **Protocol/license freeze:** lexicon(s), challenge rule (engine-vs-engine legal GADGAG bots
+   assume no phonies; void/double immaterial unless human/bluffing enters scope; document),
+   6-scoreless-turn rule, seat-swap/pairing, bag/RNG coupling/common-random-numbers, exact
+   cluster definition; verify NWL23/KLV2 local-use terms, ENABLE1 license and ENABLE1 vs
+   NWL23 rules drift, whether Macondo Zig v1.0.8 runs ENABLE1 cleanly, and Macondo/Quackle log
+   use terms. No external engine logs or restricted tables enter training/release until cleared.
+
+**M-1 reporting gate:** written taxonomy, full stats table, shortlist-recall results, rule/
+license decisions, baseline throughput and panel numbers. If M-1 discovers a defect, fix it
+before M0; if shortlist recall is already ≥98% with negligible spread loss, root-Q Option 1
+has no headroom — adjust M3 target or pivot before building M1/M2.
 
 ## 5. Phase 1 (Option H): Cache-Resident Tiny Evaluator + Classical Search
 
-### 5.1 Scope and call site (locked)
+### 5.1 Model order, call site, and search integration (locked)
 
-- **Model order:** **#1 ridge/bilinear linear model** over public features is the primary
-  model (flat Rust arrays; model ≤200 KB; cache-resident; target ≤5–10 µs per candidate
-  evaluation including precomputed features). **#2 compact int16 NNUE with incremental
-  accumulator** (≤256–512 KB, target ≤10–20 µs) is allowed only if #1 plateaus and passes
-  multi-core throughput tests. Dense MLP >100K params is not approved without a separate
+- **Model order:** **#1 ridge/bilinear linear model** is primary (flat Rust arrays; model
+  ≤200 KB; effective independent parameters/DOF ≤5,000 via low-rank bilinear `sᵀUVᵀa` plus
+  strong regularization; target ≤5–10 µs per candidate after cached root features).
+  **#2 compact int16 NNUE with incremental accumulator** (≤256–512 KB, target ≤10–20 µs) only
+  if #1 plateaus and passes multi-core throughput; no dense MLP/CNN at leaves without a new
   latency/sample-size case.
-- **Call site:** M2 primary is **root action-value Q(s,a) ranking** over generated legal
-  candidates (including pass/exchange) to order/prune candidate simulations in the existing
-  Rust classical search; exact feature-extraction time is included in the latency budget.
-  A leaf state-value V(s′) model (e.g., 1-ply/2-ply simulated reply leaves) is a separate
-  M3 configuration only after root-only passes and exact call counts/latency are measured;
-  if added, specify the opponent rollout policy and leaf-call budget. Never hide call-site
-  ambiguity in "leaf evaluator."
-- **Feature/execution budget:** per candidate, benchmark feature extraction + inference at
-  batch=1 and batch=K; vectorize across features; cache root board features; measure 8
-  concurrent games to expose L3/DRAM contention. If the budget fails, reduce model/features
-  rather than move the goalposts.
-- **Exact endgame:** unchanged exact Rust solver; Phase 1 learned scores may order root moves
-  only and must never prune exact search. Contract: `bag_empty` exact path returns exact solve
-  or reports deadline interruption; classical heuristic fallback on clock reserve.
+- **Call site:** M2 primary is root action-value **Q(s,a)** over generated legal candidates
+  (including pass/exchange). Root board/public features are cached once per turn (amortized);
+  per-candidate feature extraction + inference are inside the ≤5–10 µs (linear) / ≤20 µs
+  (NNUE) budget. Root feature-cache cost has a separate ≤1 ms/turn budget; both benchmarked at
+  batch=1/16 and with 8 concurrent games (L3/DRAM contention).
+- **Search integration — locked Option 1:** Q(s,a) ranks and prunes the legal candidate set
+  to a fixed K; the same total simulation/rollout budget is reallocated across the remaining
+  candidates; the **final move is still the classical simulation winner among evaluated
+  candidates** (Q never directly chooses or blends into the final score in Phase 1). M3
+  compares fixed K=16/32 with identical total simulation budget. Optional Q blending or leaf
+  value V(s′) is a separate later experiment only after Option 1 is measured.
+- **Shortlist baseline:** M2 compares against both the default heuristic AND a tuned classical
+  shortlist-weight baseline (CMA-ES/SPSA on fast simulations) so gains cannot be a simple
+  hyperparameter retune.
+- **Exact endgame:** unchanged exact Rust solver; Phase 1 learned scores may order moves only,
+  never prune; report exact vs interrupted status; classical heuristic fallback on clock.
 
-### 5.2 Features, phases, and action edge cases
+### 5.2 Features, phases, action edge cases
 
 Public information only: board geometry/premium/cross-checks/hooks/lanes, scores, turn, bag
-count, own rack/unseen counts, move history summary, phase indicators.
+count, own rack/unseen counts, history summary, phase indicators.
 
-- **Pre-endgame (Phase 1):** bag 1–7 indicators, known unseen tile counts/rack tracking,
-  tile-blocking/out-in-two opportunity features, bag-empty transition; not deferred to Phase 2.
-- **Pass/exchange encoding:** explicit action-type one-hot, exchange tile-count/size,
-  `is_pass`, `is_exchange`; spatial placement/board-geometry fields are zero/dummy for
-  exchanges/passes (documented), and scoring features use legal scoring rules.
-- **Q(s,a) features:** immediate score, bingo bonus, leave value (see KLV2 tracks), cross
+- **Pre-endgame in Phase 1:** bag 1–7 indicators, rack-tracking/known unseen counts, tile-
+  blocking/out-in-two features, bag-empty transition.
+- **Pass/exchange encoding:** explicit action-type one-hot and bias/intercept mask per action
+  type, exchange tile-count/size, `is_pass`, `is_exchange`; spatial placement/board-geometry
+  fields zero/dummy with action-type masks so zeroed fields cannot masquerade as an empty/
+  closed board; feature-schema drift tests.
+- **Q(s,a) features:** immediate score, bingo bonus, leave value (KLV2 tracks below), cross
   score, hooks/extensions, board exposure/openness risk, exchange size/tiles, tiles placed,
-  phase/clock; keep feature definitions in a frozen schema file with tests.
-- **Action/state distinction:** Q(s,a) ranks root actions; V(s′) if later used scores post-move
-  states after a fixed opponent rollout policy. Do not mix them in one head without labels.
+  phase/clock.
+- **Action vs state:** Q(s,a) ranks root actions; V(s′) later (only after root-only passes)
+  scores post-move states after a fixed opponent rollout policy. Never mix labels/heads.
 
-### 5.3 KLV2 two-track policy (required to avoid confounded M3)
+### 5.3 KLV2 two-track policy and Track B leave bootstrapper
 
-Current code uses KLV2 leave values on NWL23 (`evaluate.leave_value`/`klv2_leave`). Therefore:
+Current baseline uses KLV2 on NWL23 (`evaluate.leave_value` → `klv2_leave`).
 
-- **Track A — fair local ablation:** baseline and Option H use identical KLV2 access (where
-  available locally); this isolates neural board/risk/action features from leave-table access.
-  Local-only, no release of KLV2 or dependent artifacts without legal clearance.
-- **Track B — clean-room reproducible:** neither baseline nor Option H uses KLV2; use public
-  tile-count/heuristic features and learn/bootstraps leave value via explicit simulation
-  counts (state the rollout/self-play count; 10^4–5×10^4 games alone is insufficient for
-  thousands of 3–6 tile leaves). Use ENABLE1 only after license confirmation; otherwise label
-  local-only reproduction and do not make open-reproducibility claims.
-- M3 reports both tracks separately; Track A cannot support a clean public reproducibility
-  paper by itself. If Track B cannot be legally cleared, publish methods/code with local-only
-  NWL23 caveat and no restricted assets.
+- **Track A — fair local ablation (execute first):** baseline and Option H use identical KLV2
+  access where locally available; isolates neural board/risk/action features. Local-only; no
+  release of KLV2/dependent artifacts without legal clearance.
+- **Track B — clean-room reproducible (gated separately):** neither uses KLV2; only run after
+  M-1 confirms ENABLE1 license and Macondo Zig ENABLE1 compatibility. Bootstrapper: fit
+  ridge leave model with 27 tile-count main effects + 351 pairwise interactions (~378
+  features) from **2,000,000 synthetic Monte Carlo leave rollouts** on ENABLE1 public
+  states/racks (fast 4-ply/classical rollout returns, additive+pairwise synergy), budget cap
+  **≤16 core-hours** measured in M0; document rollout generator/seeds. If license or budget
+  fails, report local-only and no open-reproducibility claim.
+- **Per-track budgets:** caps below are **per executed track**, not combined; Track A runs
+  first. Track B requires owner approval plus separate budget; if both are run, total caps
+  double (explicitly approved, never silent). M3 reports both tracks separately if authorized.
 
-### 5.4 Training, data, and model governance (CPU-only)
+### 5.4 Training, labels, and model heads (locked recipe, CPU-only)
 
-- **Hardware/budget:** CPU-only, 8C/16T; budgets stated as **core-hours and wall-hours
-  separately**. M1 data generation + M2 model sweeps: provisional cap **≤96 core-hours total
-  M2, ≤4 model sweeps, ≤7 calendar days**; M1 data target **≥20,000 games** (locked floor,
-  not 10^4–5×10^4 range) generated by a predeclared policy mix: classical self-play recent
-  checkpoints (with epsilon/exploration), heuristic archetypes (greedy score, defensive
-  blocker, bingo hunter, exchange-heavy), and occasional noisy/randomized moves to cover
-  pre-endgame/exchanges. If external-engine logs are cleared, label and include them as a
-  separate data source; otherwise self-play only.
-- **Labels/cost:** outcome margin/win labels; optional variance-reduced multi-world labels
-  with explicit multiplier W (cost counted in M1 data generation; no silent W× blowup).
-  Split by game/seed, not turn, for held-out validation.
-- **Storage:** budget ≤20 GB for 20K games of compact state/action features (top-K candidate
-  features, compressed binary/Parquet); log estimated bytes/turn in M0; rotate raw logs.
-- **Overfitting thresholds:** ridge/linear regularized first; cap parameters relative to
-  independent games; held-out calibration/ranking gate: ≥1% relative improvement in
-  Brier/quantile pinball and ≥0.5% top-1/NDCG ranking vs. heuristic, with no calibration
-  degradation; else stop/pivot at sweep cap.
-- **Checkpoint/rollback:** hash datasets/checkpoints/configs, keep manifest, retain best
-  classical baseline checkpoint, reject non-reproducible/poisoned batches, support rollback.
+- **Data:** 20,000 self-play games generated with the verified classical engine on current CPU.
+  Opponent mix frozen: 60% classical self-play recent checkpoints (10% epsilon/exploratory),
+  10% greedy-score, 10% defensive blocker, 10% bingo-hunter, 5% exchange-heavy, 5% noisy/
+  randomized; no external logs unless legally cleared and separately labeled.
+- **Counterfactual labels:** sample **50,000 decision positions** stratified by phase/turn from
+  those games. For each position, evaluate **K=16 candidate actions** (top classical/static
+  candidates plus exploratory/wide candidates) with **W=8 coherent rollout completions** using
+  the fixed classical rollout policy; record candidate mean margin, win rate, and variance.
+  Total 6.4M rollouts; measure rollout ms in M0. Target labels: per-candidate expected margin
+  (primary) + win indicator (secondary, for logistic head). Isolated training-only hidden
+  completions are allowed; deployed inference uses public fields only.
+- **M1 compute estimate:** 20k games × ~25 moves × ~50 ms/move ≈7 core-hours (measure in M0);
+  candidate labels 6.4M rollouts × measured t_rollout (e.g., 2 ms → ~3.6 core-hours; 5 ms →
+  ~8.9 core-hours). Caps (per track): **M1 ≤48 core-hours**, **M1+M2 total ≤96 core-hours**,
+  **M2 ≤4 model sweeps**, **≤7 calendar days**; always report core-hours and wall-hours
+  separately. If measured throughput exceeds caps, reduce sampled positions/K/W before
+  proceeding—no silent W× or K× blowup.
+- **Model heads (match metrics):** ridge/Huber regression for expected margin Q; L2-logistic
+  regression (with Platt/isotonic calibration on held-out games) for win probability; ranking
+  evaluation on held-out top-1/NDCG. **No quantile/pinball head in Phase 1** (Phase 2 only).
+- **M2 gate:** held-out **≥2% relative margin MAE/RMSE improvement** and **≥0.5% top-1/NDCG**
+  over tuned classical shortlist ranking; if win-probability head is used, **≥1% relative
+  Brier improvement** and calibration slope 0.9–1.1; no regression in calibration. Stop/pivot
+  at sweep cap.
+- **Storage:** pin **K=16 candidate features/turn**, compressed binary/Parquet; ≤20 GB total
+  per track; record bytes/turn estimate in M0; validate game-level splits (no turn leakage).
+- **Checkpoint/rollback:** hash datasets/checkpoints/configs, manifest, retain classical
+  baseline checkpoint, reject non-reproducible/poisoned batches, support rollback.
 
-### 5.5 Quantization, threading, and timeout safety (Phase 1 included)
+### 5.5 Quantization, threading, timeout, hardware controls (Phase 1)
 
-- Linear/int16 NNUE implemented natively/quantized from the start; if a float MLP is ever
-  approved, specify PTQ calibration + QAT fallback triggered by ranking/calibration loss
-  beyond predeclared tolerance; re-run legal/parity/strength after quantization.
+- Linear/int16 NNUE quantized natively; if a float model is later approved, PTQ calibration +
+  QAT fallback on ranking/calibration loss beyond predeclared tolerance; re-run parity/legal/
+  strength after quantization.
 - **Threads:** pin to 8 physical cores (SMT optional); partition search/inference threads;
-  avoid oversubscription; benchmark fixed 1-thread and N-thread configs on this APU with
-  locked power profile/thermal pacing. No ROCm/Vulkan iGPU path.
-- **Timeout:** explicit decision reserve; non-blocking cancellation checks in Rust/inference
-  loops; fallback to classical heuristic within the clock; never overrun.
-
-### 5.6 Distributional-to-search backup rule
-
-Score actions with direct predicted expected margin and predicted win probability; when using
-a quantile distribution, compute **win probability per world/path** first and average those
-probabilities (never Jensen-convert an averaged margin into win probability). Predeclare
-risk policy: expected margin primary for spread play; win probability / variance-aware utility
-in late-game behind/ahead states; log both.
+  avoid oversubscription; benchmark 1-thread and fixed N-thread; log CPU clock/TDP/power
+  profile and thermal pacing during multi-hour panels (sustained AVX-512 on a mobile APU
+  throttles and drifts wall budgets). No ROCm/Vulkan iGPU work.
+- **Timeout:** explicit decision reserve; non-blocking cancellation in Rust/inference loops;
+  classical heuristic fallback within clock; no overrun.
+- **Distributional-to-search backup rule:** score actions with direct expected margin and lead
+  win probability; if distributional probabilities are used later, compute per-world/path win
+  probability first and average probabilities (never Jensen-convert averaged margin); risk
+  policy predeclared (expected margin for spread; win probability/variance-aware late game).
 
 ## 6. Phase 2 (Conditional): Belief-Aware Neural Search (Option G)
 
-Enter only after Phase 1 passes M3 and ablations show remaining gap is evaluation/search.
-Lock **SO-IS-MCTS** (single-observation information-set MCTS) on a shared information-set
-tree with belief-weighted coherent worlds and canonical chance handling; no mixed
-PIMC/expectimax substitution.
+Enter only after Phase 1 passes M3 and ablations show remaining evaluation/search bottleneck.
+Lock **SO-IS-MCTS** (single-observation information-set MCTS) on a shared information-set tree
+with belief-weighted coherent worlds; no PIMC/expectimax mixing.
 
-### 6.1 Corrected belief/particle specification
+### 6.1 Corrected SMC belief propagation
 
-- Particle representation approximate posterior over hidden rack + bag state, not exact.
-- **Backward/proposal belief update:** when opponent plays visible tile multiset `u_t`,
-  condition on `u_t`: fix played tiles as held, sample the kept `7−|u_t|` tiles from the
-  remaining unseen pool, and weight by prior × approximate rack-conditioned likelihood
-  `P(a_obs | r_opp, s_pub)`; approximate partition over a budgeted legal candidate set.
-  This prevents ESS=0 particle death on multi-tile plays/bingos.
-- **Per-particle bag ancestry:** each particle carries its own bag multiset/an unseen-pool
-  state; exchanges return unobserved tiles to that particle's bag and update its likelihood;
-  no single global unseen distribution after exchanges.
-- **ESS/resampling/tempering:** track ESS; stratified/systematic resampling below threshold
-  (e.g., N/2); likelihood tempering; cap particle count under clock.
-- **SO-IS-MCTS chance nodes:** explicitly use progressive widening/draw-multiset abstraction or
+- Approximate particle posterior over hidden rack + bag state; exact posterior intractable.
+- **Kept-vs-drawn SMC propagation:** each particle retains its prior kept opponent rack and bag
+  state. When opponent plays visible multiset `u_t`, split `u_t` across kept tiles from prior
+  rack vs. newly drawn tiles from its bag (proposal weighted by prior kept/draw probability ×
+  rack-conditioned likelihood `P(a_obs | r_opp, s_pub)` over budgeted legal candidate set).
+  This preserves multi-turn inference (e.g., concealed blank/S/Q tracking) rather than
+  resampling all `7−|u_t|` tiles from the global unseen pool.
+- **Exchange subset propagation:** on exchange of `k` tiles, sample which `k` tiles from each
+  particle's prior rack were returned, weight by `P(exchange subset | r_opp, s_pub)`, add
+  returned tiles to that particle's bag (unseen), draw replacement tiles from its bag; each
+  particle holds its own bag multiset/ancestry.
+- **Rescue proposal:** backward pool sampling (fix `u_t`, sample kept `7−|u_t|` from remaining
+  unseen pool) only for zero-weight/ESS collapse resuscitation; never default update.
+- **ESS/resampling/tempering:** track ESS; stratified/systematic resampling below N/2;
+  temper likelihood; cap particles under clock.
+- **SO-IS-MCTS chance nodes:** progressive widening/draw-multiset abstraction or
   determinization-tied chance sampling; never enumerate ~10^5+ labeled draw combinations.
 - **Threading:** in-process worker threads with atomic cancellation flags and per-batch
-  deadline checks; no separate inference process/IPC on the latency path.
-- **PublicView:** public inputs only for inference/search/candidates; isolated offline
-  variance-reduced multi-world targets are permitted for training with separate tests proving
-  no hidden field enters deployed inputs. Exact endgame ordering only as in Phase 1.
+  deadline checks; no separate inference process/IPC.
+- **PublicView:** public inputs only for deployed features/search; isolated offline
+  variance-reduced multi-world targets allowed with separate leakage tests. Exact endgame
+  ordering only.
 
 ### 6.2 Neural model (conditional)
 
-Compact board/state/candidate model (CNN/axial-attention only after measured CPU budget;
-shared root-board embedding memoized across worlds; candidate encodings cached; batch=1/K
-latency measured; int8 PTQ/QAT as above). Heads: distributional margin + win probability
-(consistency loss), candidate ranker, rack-conditioned opponent/reply policy/value.
-RL league only after Phase 1/M4 gates; held-out archetype suite (greedy-score, defensive
-blocker, bingo-hunter, Macondo-style simulation, league checkpoints) replaces intractable
-exploitability; versioned replay/checkpoints/rollback; no GPU/paid compute without explicit
-budget.
+Compact board/state/candidate model only after measured CPU budgets; memoize shared root-board
+embeddings across worlds; cache candidate encodings; batch=1/K latency measured; int8 PTQ/QAT
+as above. Heads: distributional margin + win probability with consistency loss, candidate
+ranker, rack-conditioned opponent/reply policy/value. RL league only after M4 gates; held-out
+archetype suite (greedy-score, defensive blocker, bingo-hunter, Macondo-style, checkpoints)
+replaces intractable exploitability; versioned replay/checkpoints/rollback; no GPU/paid compute
+without explicit budget.
 
 ## 7. Evaluation, Power, and Compute Budget
 
-### 7.1 Cluster definition, coupling, and metrics
-- A cluster = one seed producing two seat-swapped games per arm; head-to-head internal
-  comparison uses **2 games/cluster total** (not 4-game anchor panels). External Macondo
-  anchor panels (4 games/cluster) are for final external validation only; use head-to-head
-  Mitsake-vs-Mitsake for dev/ablations.
-- Define bag/RNG coupling: use common random numbers for board/rack/bag draws where legal and
-  document exactly; measure empirical paired SD; M-1 reports pairing details.
-- Metrics: primary for internal variance-efficient screening = paired continuous spread
-  (mean delta/CI); external confirmation predeclares MP primary with sample size sized for
-  target effect (recognize dichotomizing continuous spread costs ≈π/2 more games). Report
-  both plus activation, clocks, calibration, model/hardware metrics.
+### 7.1 Cluster definition and metrics
+- Cluster = one seed with two seat-swapped games per arm; head-to-head internal comparison
+  uses **2 games/cluster total**. External Macondo-anchor panels (candidate vs Macondo and
+  control vs Macondo: **4 games/cluster**) are for final external validation only; direct
+  Option H vs Macondo head-to-head (2 games/cluster) is allowed only if the predeclared
+  hypothesis is “beats Macondo” rather than “beats baseline relative to Macondo.”
+- Define bag/RNG coupling/common random numbers and document; measure empirical paired SD in
+  M0 pilot (50–100 head-to-head clusters) before freezing cluster counts — anchor SDs
+  (~0.42 MP/78 spread) are **not** assumed valid for H2H pairs.
+- Metrics: internal dev screening primary = paired continuous spread (variance-efficient);
+  external confirmation predeclares MP primary sized for target effect (dichotomizing spread
+  costs ≈π/2 more games); report both, plus activation/clocks/calibration/hardware metrics.
 
-### 7.2 Formal power and core-hour budgets
-At paired spread SD≈78 and MP SD≈0.42 (from prior panels; M-1 verifies), two-sided 5%,
-80% power (`n ≈ (2.80·SD/δ)^2` clusters):
-- MP +0.03 → ~1,540 clusters; +0.05 → ~550 clusters.
-- Spread +10 → ~477 clusters; +15 → ~212 clusters.
-- 160 clusters detects only ~0.093 MP (~9.3 **percentage points of win rate**) or ~17 spread.
+### 7.2 Corrected power and core-hour budgets
+Using prior anchor SDs only as provisional examples (verify/M0 H2H pilot): `n=(2.80·SD/δ)²`:
+MP SD 0.42 → +0.03 MP ≈1,540 clusters; +0.05 ≈550. Spread SD 78 → +10 spread ≈477 clusters.
+160 clusters detects only ~0.093 MP (9.3 **percentage points of win rate**) or ~17 spread.
 
-Budget examples (calibrate actual seconds/game in M0; 2 games/cluster head-to-head):
-- Dev screen (0.5–1 s/decision, 477 clusters for +10 spread): ~954 games × ~30–60 CPU-s/game
-  ≈ 8–16 core-hours (~1–2 wall-hours on 8 cores), excluding overhead.
-- Confirmation MP +0.03 at 5 s: ~3,080 games × ~150–240 CPU-s/game ≈ 130–205 core-hours
-  (~16–26 wall-hours on 8 cores). Spread +10 confirmation ≈ 950 games ≈ 40–63 core-hours.
-- Pareto 15 s point: recalculate after M0 throughput; likely hundreds of core-hours—so
-  predeclare caps and use sequential/alpha-spending/pilot design before committing.
-- Use predeclared group-sequential/SPRT/alpha-spending futility bounds (e.g., O'Brien-Fleming
-  style) on dev/confirmation where appropriate to cut average cost; never stop post hoc
-  without a predeclared rule. No confirmation panel starts without an approved core-hour/
-  wall-hour budget.
+**Head-to-head 2 games/cluster (internal A vs B):**
+- +10 spread, 477 clusters = 954 games. At 1 s ~15–30 min CPU/game? (measure) ≈8–16 core-hours
+  for 30–60 CPU-s/game; budget approved after M0.
+- Confirmation MP +0.03, 1540 clusters = 3,080 games; at 5 s ≈130–205 core-hours (~16–26
+  wall-hours on 8 cores) if 150–240 CPU-s/game (both players/threads included).
 
-### 7.3 Hardware/baseline facts
-- Target machine: Ryzen 7 PRO 8840HS 8C/16T, 28 GB RAM, CPU-only (CUDA unavailable); this is
-  mid-tier, not the low-end claim. Lock power profile/thermal pacing; benchmark 1 and fixed-N
-  threads; later test a named lower-end CPU before any low-end claim.
-- Current baseline provisional reference: recent 5 s/250 ms control arms vs Macondo roughly
-  0.36–0.45 MP (exact values/SDs in raw panel JSONs; M-1/M0 records them); historical M1372
-  49.35% is a different clock/config, not current baseline. M0 measures throughput and
-  reproduces a reference panel before training.
+**Macondo-anchor 4 games/cluster (external A and control vs Macondo):**
+- MP +0.03, 1540 clusters = 6,160 games ≈257–411 core-hours (~32–51 wall-hours on 8 cores).
+- Spread +10, 477 clusters = 1,908 games ≈80–127 core-hours (~10–16 wall-hours).
 
-## 8. Milestones, Gates, and Stop Rules
+**Direct Option H vs Macondo H2H 2 games/cluster:** 3,080 games ≈130–205 core-hours (SD from
+M0 pilot; not anchor SD).
+
+CPU-second estimates include both sides' threads; explicitly record Macondo protocol threads
+(SIU 4, ONNX 1, workers 2) and wall vs core time. No confirmation panel starts without
+approved core-hour and wall-hour budget; use predeclared group-sequential/SPRT/alpha-spending
+futility bounds to cut average cost; no post hoc stopping. Dev screens use faster clocks
+(0.5–1 s) head-to-head before 5 s confirmation; Pareto sweep budgets recalculated from M0
+throughput and capped before running.
+
+### 7.3 Hardware/baseline
+- Target machine: Ryzen 7 PRO 8840HS 8C/16T, 28 GB RAM, CPU-only; mid-tier, not low-end claim.
+  Lock power/thermal profile; log CPU clock/TDP; test a named lower-end CPU before any low-end
+  claim; 1-thread/fixed-N thread benchmarks.
+- Baseline provisional: recent 5 s/250 ms control arms vs Macondo ~0.36–0.45 MP (raw JSONs in
+  M-1/M0; historical M1372 49.35% is different clock/config); M0 reproduces a reference panel
+  and records throughput.
+
+## 8. Milestones, Gates, Stop Rules
 
 | Milestone | Work | Explicit gate / cap |
 |---|---|---|
-| **M-1** (3–5 days) | 18-failure full audit; Rust module audit; KLV2/lexicon/license inventory; baseline/failed-panel stats; rules/coupling freeze | Written taxonomy + full stats + legal/rules decision; if a bug found, fix before ML; no branch before this |
-| **M0** | Reuse/verify Rust rules/movegen/endgame/panel harness; measure baseline NPS, legal moves/s, 2-ply sims/s, latency, memory, reference panel | Parity/clock tests pass; measured throughput & baseline budget signed; 1 vs N-thread numbers |
-| **M1** | Self-play/public dataset + feature pipeline (pre/post exchange/pass encoding, pre-endgame features), versioning/rollback | ≥20,000 games within budget; storage ≤20 GB; hidden-info leakage tests; policy mix fixed; hashes/manifest |
-| **M2** | Ridge/bilinear Q(s,a) primary; optional int16 NNUE #2 | Goal: ≥1% Brier/pinball & ≥0.5% top-1/NDCG vs heuristic, calibration no worse; model ≤200 KB (NNUE ≤512 KB), eval ≤5–10 µs (NNUE ≤20 µs, feature included); total ≤96 core-hours, ≤4 sweeps, ≤7 days; stop/pivot if not met |
-| **M3** | Integrate root Q(s,a) ranking into classical search; matched-clock dev panels; exact endgame untouched | Dev head-to-head powered panel (lock δ before seeds; provisional +10 spread / 477 clusters at 1 s) beats baseline; then external Macondo panel only if confirmed; no Phase 2 before this |
-| **M4** (conditional) | Phase 2 belief/SO-IS-MCTS/neural model only after M3+ablations show search/eval ceiling | Belief likelihood/ESS tests pass; SO-IS-MCTS call-site/chance widening; CPU latency gate; ablation gain over H; else stop |
-| **M5** (conditional) | RL league/Pareto confirmation | Powered predeclared confirmation + named-hardware Pareto; else fallback negative-results paper |
+| **M-1** (3–5 days; authorized now) | 18-failure full audit + missingness/multiplicity; shortlist recall; Rust module audit; KLV2/ENABLE1/license/Macondo-ENABLE1 compatibility; baseline throughput/panel; rules/coupling freeze; exact-endgame edge cases | Written taxonomy/stats/headroom/license/rules report; if bug fix before ML; if top-K recall ≥98% and negligible spread loss, root-Q has no headroom → revise plan before M1 |
+| **M0** (held pending M-1 + owner approval) | Reuse/verify Rust core; measure legal moves/s, 2-ply sims/s, latency, memory, 1/N threads; 50–100 cluster H2H pilot SD; reference panel; feature-cache latency; exact-endgame audit | Parity/clock/edge-case tests pass; measured throughput/core-hour model; signed budget; no Phase 2 |
+| **M1** (held) | 20k self-play games + 50k-position×K=16×W=8 labels + features/action masks/pre-endgame/exchange/pass; storage/hash/rollback | ≥20,000 games; labels/caps ≤48 core-hours M1; ≤20 GB/track; leakage/schema tests; per-track |
+| **M2** (held) | Ridge/bilinear Q(s,a) primary; L2-logistic win-prob; tuned classical baseline; optional NNUE #2 | ≥2% relative margin MAE/RMSE + ≥0.5% top-1/NDCG vs tuned baseline; Brier ≥1% + calibration 0.9–1.1 if logistic gated; ≤96 core-hours total M1+M2, ≤4 sweeps, ≤7 days; model ≤200 KB, ≤5,000 DOF, eval ≤5–10 µs (NNUE ≤20 µs incl. per-candidate features) |
+| **M3** (held) | Option 1 Q ranking/pruning to K=16/32 with same rollout budget; matched-clock H2H dev panels; exact endgame unchanged | Lock δ before dev seeds after M0 pilot; provisional +10 spread/477 clusters at 1 s or revised by headroom; beats classical baseline; external Macondo confirmation only if passed, with approved budget; else stop/pivot |
+| **M4** (conditional held) | Phase 2 SMC/SO-IS-MCTS/neural model only after M3 + ablations | Belief likelihood/ESS tests, kept/exchange propagation; chance widening; CPU latency; ablation gain over H; else stop |
+| **M5** (conditional held) | RL league/Pareto confirmation | Powered predeclared confirmation + named-hardware Pareto; else negative-results paper |
 
-**Stop rules:** no Phase 2/RL if M2/M3 fails; do not silently expand budgets beyond stated
-core-hours/wall-hours; no external GPU/paid compute; no claim from underpowered panels.
+**Stop rules:** no M0 without owner approval; no Phase 2/RL if M2/M3 fails; no silent cap
+expansion; no external GPU/paid compute; no claim from underpowered panels; if headroom
+absent, adjust target/pivot before spending.
 
 ## 9. Paper Viability and Publication Constraints
 
 - **Phase 1 success:** compact learned evaluator + CPU Pareto + clean ablations + reproducible
-  protocol = credible empirical/systems paper (moderate novelty; strongest if Track B or
-  combined track has clear low-end Pareto and statistical rigor).
-- **Phase 2 success:** belief-aware compact neural search with SO-IS-MCTS/particle/proposal
-  updates + distributional value + full-game Macondo evidence = high-novelty paper if
-  results hold; must report negative/positive ablations and held-out archetype suite.
-- **Fallback:** full 18-failure post-mortem + rigorous Option H negative result + harness/
-  methodology = negative-results/reproducibility workshop or arXiv paper; do not oversell
+  protocol = credible empirical/systems paper (moderate novelty; strongest if Track B clean
+  open-lexicon track is legally cleared). Tuned classical shortlist baseline strengthens
+  causal claim.
+- **Phase 2 success:** belief-aware compact neural search with kept/drawn SMC, SO-IS-MCTS,
+  distributional value + full-game Macondo evidence = high-novelty paper if results hold;
+  report ablations/held-out archetype suite.
+- **Fallback:** complete 18-failure post-mortem + rigorous Option H negative result + harness/
+  methodology = negative-results/reproducibility workshop/arXiv paper; do not oversell
   strength or low-end claims.
-- **Release:** no NWL23/KLV2/restricted assets or unlicensed weights; citation/claim verification
-  and human oversight remain mandatory; no automated writing tool substitute for validation.
-- **Removed:** PaperOrchestra discussion is omitted from this architecture proposal.
+- **Release:** no NWL23/KLV2/restricted assets or unlicensed weights; verify citations/claims/
+  licenses with human oversight; no writing-tool substitute for validation.
 
-## 10. Open Owner Decisions (blocking M1 onward)
+## 10. Open Owner Decisions
 
-1. Approve M-1 only now, or also M0? (Recommend M-1 first, then M0 baseline measurement.)
-2. Confirm legal/licensing status for KLV2/NWL23, ENABLE1 open track, and Macondo logs;
-   choose Track A + Track B scope.
-3. Approve CPU-only budgets (≤96 core-hours M2 etc.) and confirm whether any external GPU
-   training budget is authorized (currently none).
-4. Approve target effect δ for M3 dev/confirmation and formal sequential/power protocol.
-5. Confirm baseline meaning: beat classical Mitsake is sanity gate; Macondo competitiveness is
-   the external research claim.
-6. Confirm whether pre-endgame and exchange/pass feature work is in M1 scope (proposed yes).
+1. Approve execution of M-1 now (this revision requests M-1 only); approve M0 only after
+   reviewing M-1.
+2. Confirm legal/licensing status for KLV2/NWL23, ENABLE1 open track, and Macondo logs; approve
+   Track A now and Track B gating if ENABLE1/Macondo compatibility/license clears.
+3. Confirm CPU-only budgets (per-track caps; no GPU assumed) and whether any external GPU
+   budget is authorized (currently none).
+4. Approve target effect δ and predeclared sequential/power design after M0 H2H pilot; confirm
+   M3 shortlist-recall headroom gate.
+5. Confirm semantics of baseline comparison: beat classical Mitsake is sanity gate; Macondo
+   beat/relative comparison is external research claim.
+6. Confirm pre-endgame/exchange/pass/feature-schema work and action-type masks are in M1.
