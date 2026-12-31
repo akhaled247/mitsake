@@ -17,7 +17,7 @@ derived from local play, not lexicon content).
 ## Artifact hashes (SHA-256, at manuscript commit)
 
 ```
-faa83154d41ae693a55fed66b10d1f228f939c368c3e00053f4f6bfc01702cbe  M1_PANEL_POSTMORTEM.json
+09a1a6cc144eb1d1801e923acae347c1ebb3ea15c69e6130df44644e8bb4201f  M1_PANEL_POSTMORTEM.json
 fe6823c54f360707dc58de45d773b9cdbd9c814adeff56da156c0121172539b9  M1_RECALL_AUDIT.json
 dc302a9cf02d35822a9006354555ddff9b5823f54ec5f91225393bb41eb6fe67  M1_RECALL_ADDENDUM.json
 12712bb0f2b55b57df4d78ee36ad9c1e16360db65b76738e2a8d6b41433ba4eb  M1_THROUGHPUT.json
@@ -45,7 +45,8 @@ JSON `aborted` record.
 
 ```powershell
 $env:SCRABBLE_ENGINE='rust'
-# M-1 post-mortem (reads temp panel summary.json files; ~1 min)
+# M-1 post-mortem (repo-first: reads committed discovery copies; temp dirs
+# only for chunk counts when M1_PANEL_TEMP_ROOT is set; ~1 min)
 mitsake\.venv\Scripts\python.exe docs\research\architecture\tools\m1_panels.py
 # M-1 recall audit (600 positions vs depth-2 oracle; ~15 min, 8 workers)
 mitsake\.venv\Scripts\python.exe docs\research\architecture\tools\m1_recall.py

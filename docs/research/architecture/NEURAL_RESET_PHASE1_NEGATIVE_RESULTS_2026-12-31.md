@@ -10,18 +10,27 @@ no restricted assets (NWL23/KLV2 bytes) are redistributed.
 
 We report a pre-registered, gate-controlled test of the hypothesis that a
 tiny learned evaluator (ridge/bilinear Q(s,a), ≤562 DOF) inside classical
-search improves Scrabble play on a low-end CPU. Across 18 paired
+search improves Scrabble play on a CPU-only mid-tier host (Ryzen 7 PRO
+8840HS; no low-end claim is made — whitepaper §7.3 requires a named
+lower-end CPU test before any low-end claim). Across 18 paired
 seat-swapped panels against a pinned Macondo build (11 gated 160-cluster
 panels plus 7 development panels), no candidate ever passed its gate:
 11/11 gated panels failed, mostly with confidence intervals crossing
-zero at observed minimum detectable effects of ≈0.09 win-rate points and
+zero at observed minimum detectable effects of ≈0.09 match points
+(win-rate fraction; ≈9 percentage points of win rate) and
 ≈17 spread points (160 clusters). A 600-position shortlist audit shows a
 deep classical oracle's winner lies in the static top-10 in 97.7% of
 positions (top-20: 99.0%), and dropped winners carry only ≈+0.29 spread
-points of expected rescue value. A model trained on 12,000 positions ×
-16 candidates × 8 worlds improves margin fit substantially (MAE 70.1 →
-20.1 vs a classical-feature ridge) yet does not improve held-out ranking
-over a tuned classical shortlist (NDCG@5 +0.30%, top-1 −2.18%). Finally,
+points of expected rescue value (positive-diffs-only upper-bound estimate). A model trained on 12,000 positions ×
+16 candidates × 8 worlds improves margin fit substantially (MAE 20.1;
+the preregistered MAE comparator was an SPSA ranking score — a ranking
+score has no margin scale, so its MAE ≈ the train-mean MAE — and the
+70.1 classical-feature ridge figure is a post-hoc descriptive
+addendum) yet does not improve held-out ranking over a tuned classical
+shortlist (NDCG@5 +0.30%, top-1 −2.18%; batch-1 latency also failed).
+The M1 label file contains KLV2-derived feature values
+(leave/equity features computed with the local KLV2 table under
+Track A) and is local-only, not cleared for public release. Finally,
 a teacher split-half probe shows 8-world rollouts identify the best of
 8 candidates reliably only 22% of the time (predeclared threshold 70%),
 so label noise at feasible fidelity dominates any learnable ranking
@@ -86,7 +95,10 @@ activation deflates its SD), spread 34–83 points. At 160 clusters the
 panels could only detect ≈0.09 MP / ≈17 spread — every observed effect
 sits inside that noise band except three significantly harmful
 mechanisms (A106, A107, learned-guard). Across 94 tiered-protocol
-screens, 6 promotions reached panels; under the null, the Tier-1
+screens, 6 promotions reached panels (5 completed verdicts —
+A133/A141/VALUE-104/RECOVERY-111/VALUE-109 — plus RECOVERY-112 aborted
+mid-panel; the other 6 gated panels were pre-tiered full-panel-directive
+verdicts); under the null, the Tier-1
 promotion legs alone (spread ≥ +2.0 at SE ≈2.5–3, plus correlated
 legs) pass by chance often enough that six promotions are unremarkable
 — a textbook winner's-curse setup, confirmed by Tier-2 sign flips

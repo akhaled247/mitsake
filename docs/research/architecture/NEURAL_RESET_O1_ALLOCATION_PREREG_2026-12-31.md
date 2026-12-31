@@ -1,7 +1,20 @@
 # Neural Reset O1 Simulation-Budget Allocation Screen — Preregistration (2026-12-31)
 
 **Authority:** Phase 2 options memo (`NEURAL_RESET_PHASE2_OPTIONS_2026-12-31.md`,
-option O1 ranked first) + owner approval of all M stages. Hard boundaries:
+option O1 ranked second after O0 confirmation) + owner approval of all
+M stages. Prior-evidence record (per Critic review): M-749 (paired
+sequential halving, equal 192 evaluations, 240 synthetic cases —
+advancement failed practical threshold, no Scrabble inference), M-758
+(parallel paired-allocation screen, invalid compute match), M-759
+(fixed-root parallel allocation, mixed underpowered, no promotion),
+RECONSIDERATION_2026-12-27 item 4 (rejects adaptive/sequential-halving
++ CRN as immediate seed route; M-1481 equal-work two-stage allocation
+selected worse held-out reference value −0.356). Material difference
+claimed for this retest: current depth-2 court (candidates=12,
+trials=8) on real game positions, matched trials *and* clock,
+terminal-spread evaluation over common worlds, and a strengthened
+CI-lower-bound promotion rule (below). Execution requires Critic
+acceptance of this difference. Hard boundaries:
 Option H Phase 1 remains halted; no M2b Steps 1–2, no M3, no Phase 2/RL,
 no old experiment-tree execution, Track A local NWL23 only, CPU-only,
 ≤1 core-hour screen budget. Execution starts only after Critic PASS on
@@ -28,26 +41,41 @@ cooperative movegen, equity pool, exact endgame ≤6.
 
 ## Screen
 
-- Roots: first 120 valid in `1876000001-1876000300` (static prefixes
+- Roots: first 240 valid in `1880000001-1880000300` (fresh seeds,
+  verified unused — an earlier draft band in the 1876xxxx range
+  collided with m0_probes.py game seeds and is replaced; static prefixes
   plies cycling `(3,5,7,9,11,13)`; bag>=20, opponent rack>0, ≥2
   guard-feasible top-six plays — Tier-1 screen discipline).
 - Each arm chooses on the root view (agent seeds derived per root/arm,
   recorded in tool). Evaluation: 16 common public worlds/root
-  `1876100001 + root_index*16 + w`; terminal spread/MP under static
+  `1880100001 + root_index*16 + w`; terminal spread/MP under static
   continuation for each arm's chosen move.
 - Endpoints: paired spread delta B−A (allocation effect, primary),
   B−C and A−C (descriptive), MP deltas, switch rates, per-arm choose
   wall time (deadline compliance: max overrun recorded, must be 0).
 
-## Gates (predeclared)
+## Gates (predeclared; MEME = minimum meaningful effect = +2.0 spread points)
 
-- **Promote to powered H2H panel only if all hold:** B−A spread mean
-  > 0 AND B−A ≥ +2.0 (MEME, matching Tier-1 promotion convention) AND
-  B−C spread mean > 0 AND B MP delta vs A > 0. CIs (game-seed clustered
-  bootstrap, 20,000 resamples, seed 1876200001) reported for all.
-- **Prune:** B−A spread 95% CI upper < +2.0 (futility vs MEME) or
-  B−A mean ≤ 0 → stop allocation direction, report negative.
+- **Promote to powered H2H panel only if all hold:** B−A spread
+  **clustered 95% CI lower bound ≥ +2.0** (lower-bound form of the
+  MEME, strengthened from the Tier-1 point-estimate convention) AND
+  B−C spread mean > 0 AND B−A MP mean > 0. CIs by game-seed clustered
+  bootstrap (20,000 resamples, seed 1880200001) for all endpoints.
+- **Prune:** B−A spread 95% CI upper < +2.0 or B−A mean ≤ 0 → stop
+  allocation direction, report negative.
 - Otherwise inconclusive: stop, report, no panel.
+
+False-promotion / power calculation (predeclared): at 240 roots the
+paired-diff SE is ≈ SD_diff/√240; using the conservative M0 H2H spread
+SD 56.3 as an upper-bound proxy for the screen diff SD gives
+SE ≈ 3.6, so the CI-lower ≥ +2.0 rule needs an observed effect
+≥ 2.0 + 1.96·3.6 ≈ +9.1 to promote — under the null
+P(promote) ≈ P(Z ≥ 2.5) ≈ 0.6% per screen (vs ~20–35% for the old
+120-root point-estimate ≥ +2.0 leg, the winner's-curse failure mode
+audited at M-1). Power if the true allocation effect is +10 spread:
+P(observed ≥ 9.1) ≈ 60% at that SE. The screen diff SD will likely be
+smaller than the H2H cluster SD (same roots/worlds), making both
+numbers conservative; realized SE is reported with results.
 
 Panel sizing if promoted: from M0 pilot SDs (spread SD 56.3 → 249
 clusters for +10 at 80% power two-sided 5% via 2.80 factor; recompute
@@ -57,6 +85,7 @@ requires separate signed cap (est. 249 clusters × 2 games × ~8 CPU-s
 
 ## Budget
 
-Screen ≤1 core-hour (120 roots × 3 chooses × ≤1 s deadline ≈ ≤6 min
-wall at 8 workers expected; measured process_time + wall recorded).
+Screen ≤1 core-hour (240 roots × 3 chooses × ≤1 s deadline + evals
+≈ ≤15 min wall at 8 workers expected; measured process_time + wall
+recorded).
 Stop-and-report if exceeded. No engine code changes; flags only.

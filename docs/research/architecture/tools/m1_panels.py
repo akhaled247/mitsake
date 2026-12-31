@@ -17,7 +17,8 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-TEMP = Path(r"C:\Users\abdul\AppData\Local\Temp\opencode")
+import os
+TEMP = Path(os.environ.get("M1_PANEL_TEMP_ROOT", "")) if os.environ.get("M1_PANEL_TEMP_ROOT") else None
 OUT = ROOT / "docs" / "research" / "architecture" / "M1_PANEL_POSTMORTEM.json"
 
 # The 18-failure set: exactly the tree tier==2 fail nodes at HEAD -
@@ -52,6 +53,13 @@ NODE_OF = {
     "early_rack_board_panel_40": "E01",
 }
 REPO_COPIES = {
+    "E01": "docs/research/discovery/EARLY_RACK_BOARD_TRAJECTORY_40_2026-12-28.json",
+    "E02": "docs/research/discovery/EARLY_SAME_RACK_CORRECTION_64_2026-12-28.json",
+    "E03": "docs/research/discovery/E03_LEARNED_GUARD_PANEL_40_2026-12-28.json",
+    "O02": "docs/research/discovery/O02_COUNTER_EXPOSURE_PARTIAL_60_2026-12-28.json",
+    "E04": "docs/research/discovery/E04_BINGO_ACCESS_PANEL_160_2026-12-28.json",
+    "S02": "docs/research/discovery/S02_MLMC_TURN_PAIR_PANEL_160_2026-12-28.json",
+    "G01": "docs/research/discovery/G01_PANEL_SUMMARY_2026-12-28.json",
     "A101": "docs/research/discovery/A101_FULL_PANEL_RESULTS_2026-12-28.json",
     "A102": "docs/research/discovery/A102_FULL_PANEL_RESULTS_2026-12-29.json",
     "A104": "docs/research/discovery/A104_FULL_PANEL_RESULTS_2026-12-29.json",
@@ -72,8 +80,14 @@ def _sd(vals):
 
 
 def record(dirname: str, kind: str) -> dict:
-    d = TEMP / dirname
-    spath = d / "summary.json"
+    # Repo-first: committed discovery copies are the source of truth so the
+    # post-mortem regenerates from the repo alone. The local temp panel dir
+    # (via M1_PANEL_TEMP_ROOT env) is used only for chunk-file counts when set.
+    repo_rel = REPO_COPIES.get(NODE_OF.get(dirname, ""))
+    if repo_rel:
+        spath = ROOT / repo_rel
+    else:
+        spath = TEMP / dirname / "summary.json"
     h = json.loads(spath.read_text(encoding="utf-8"))
     s = h.get("summary", h)
     rows = h.get("rows", [])
@@ -85,7 +99,7 @@ def record(dirname: str, kind: str) -> dict:
     n = int(pairs) if pairs else len(rows)
     def mde(sd):
         return float(2.80 * sd / math.sqrt(n)) if sd and n else None
-    chunk_jsons = len(glob.glob(str(d / "*_panel.json")))
+    chunk_jsons = len(glob.glob(str(TEMP / dirname / "*_panel.json"))) if TEMP else None
     activation = {}
     for k, v in s.items():
         if "switch_rate_eligible" in k or k.endswith("_active_total") or k.endswith("_fallbacks_total"):
@@ -133,7 +147,7 @@ def main() -> None:
         "panel_dir": "recovery112_panel",
         "node": "RECOVERY-112",
         "kind": "aborted_mid_panel_owner_redirect",
-        "chunk_jsons_present": len(glob.glob(str(TEMP / "recovery112_panel" / "*_panel.json"))),
+        "chunk_jsons_present": len(glob.glob(str(TEMP / "recovery112_panel" / "*_panel.json"))) if TEMP else None,
         "note": "Owner redirect 2026-12-30 stopped the old program during the Tier 2 panel; no summary.json produced; excluded from the 18 (47 of 80 chunk files existed at redirect/extraction; count in chunk_jsons_present).",
     }
     out = {
