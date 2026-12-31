@@ -215,6 +215,75 @@ class ActiveProjectTests(unittest.TestCase):
             self.assertNotIn(token, app + index)
 
 
+class MarkdownModalTests(unittest.TestCase):
+    @staticmethod
+    def _extract(app, marker):
+        start = app.index(marker)
+        brace = app.index("{", start)
+        depth = 0
+        for i in range(brace, len(app)):
+            if app[i] == "{":
+                depth += 1
+            elif app[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    return app[start:i + 1]
+        raise AssertionError(f"unterminated function at {marker}")
+
+    def test_markdown_renderer_blocks_and_inline(self):
+        app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
+        css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
+        index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
+        for token in ("renderMarkdownInto", "appendInline", "highlightTextNodes", "md-formatted"):
+            self.assertIn(token, app)
+        self.assertIn(".artifact-body.md-formatted", css)
+        self.assertIn('<div id="modal-body"', index)
+        md = ("# Title\n\nPara **bold** and `code` and [x](https://example.com/a).\n\n"
+              "- one\n- two\n  - nested\n\n1. first\n2. second\n\n"
+              "| A | B |\n|---|---|\n| **x** | y |\n\n> quoted\n\n```\nraw <b>\n```\n")
+        fake_dom = """
+class FakeNode {}
+class FakeText extends FakeNode { constructor(v) { super(); this.nodeType = 3; this.nodeValue = v; } }
+class FakeEl extends FakeNode {
+  constructor(tag) { super(); this.nodeType = 1; this.tagName = tag.toUpperCase(); this.children = []; this.attrs = {}; this.dataset = {}; this.style = {}; this._text = ''; }
+  appendChild(c) { this.children.push(c); return c; }
+  setAttribute(k, v) { this.attrs[k] = v; }
+  get lastElementChild() { const els = this.children.filter(c => c.nodeType === 1); return els.length ? els[els.length - 1] : null; }
+  set textContent(v) { this._text = v; this.children = []; }
+  get textContent() { return this._text + this.children.map(c => c.nodeType === 3 ? c.nodeValue : c.textContent).join(''); }
+}
+global.Node = FakeNode;
+global.document = { createElement: (t) => new FakeEl(t), createTextNode: (v) => new FakeText(v), createDocumentFragment: () => new FakeEl('fragment') };
+"""
+        harness = fake_dom + "\n" + self._extract(app, "function h(tag, attrs, ...children) {") + "\n" \
+            + self._extract(app, "function appendInline(parent, text) {") + "\n" \
+            + self._extract(app, "function renderMarkdownInto(container, text) {") + "\nconst root = new FakeEl('div');\n" \
+            + "renderMarkdownInto(root, " + json.dumps(md) + ");\n" + """
+function findAll(node, tag, out = []) { if (node.nodeType === 1 && node.tagName === tag) out.push(node); for (const c of node.children || []) findAll(c, tag, out); return out; }
+function assert(cond, msg) { if (!cond) { console.error(msg); process.exit(1); } }
+assert(findAll(root, 'H1').length === 1 && findAll(root, 'H1')[0].textContent === 'Title', 'h1');
+assert(findAll(root, 'STRONG').length >= 2, 'strong');
+assert(findAll(root, 'CODE').length >= 2, 'code inline+fence');
+assert(findAll(root, 'UL').length >= 2, 'nested ul');
+assert(findAll(root, 'OL').length === 1 && findAll(root, 'OL')[0].children.length === 2, 'ol');
+assert(findAll(root, 'TABLE').length === 1, 'table');
+assert(findAll(root, 'TH').length === 2 && findAll(root, 'TD').length === 2, 'table cells');
+assert(findAll(root, 'BLOCKQUOTE').length === 1, 'blockquote');
+assert(findAll(root, 'PRE')[0].textContent.includes('<b>'), 'fence raw text');
+const anchors = findAll(root, 'A');
+assert(anchors.length === 1 && anchors[0].attrs.href === 'https://example.com/a', 'link href');
+console.log('ok');
+"""
+        script = mk_temp() / "markdown_harness.js"
+        script.write_text(harness, encoding="utf-8")
+        try:
+            proc = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=15)
+        except FileNotFoundError:
+            self.skipTest("node not available for JS behavioral test")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("ok", proc.stdout)
+
+
 class GitHubLinkTests(unittest.TestCase):
     def test_github_link_points_to_neural_reset_commits(self):
         index = (OBS / "static" / "index.html").read_text(encoding="utf-8")

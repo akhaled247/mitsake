@@ -5,7 +5,7 @@
     snapshot: null, connected: false, error: null, lastFetchAt: 0, inFlight: false,
     tab: 'overview', view: 'home', expanded: new Set(), openDetails: new Set(), search: '', outcomeFilter: 'all',
     modalOpen: false, loading: true, controlBusy: false, controlMessage: '', controlOverride: null,
-    modalText: '', modalFind: '', modalFindIdx: -1, modalWrap: true,
+    modalText: '', modalPath: '', modalFind: '', modalFindIdx: -1, modalWrap: true,
     trends: { context: [], allowance: [] },
     tree: null, treeAt: 0, treeLoading: false, treeError: null, treeSelected: null,
     treeMode: 'tree', treeExpanded: new Set(['ROOT']), treeSearch: '', treeStatusFilter: '', treeAreaFilter: '',
@@ -184,17 +184,187 @@
     countEl.textContent = marks.length ? `${S.modalFindIdx + 1} of ${marks.length} matches` : '0 matches';
   }
 
+  function appendInline(parent, text) {
+    const re = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\)|\*[^*\n]+\*|_[^_\n]+_|<https?:\/\/[^>\s]+>)/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const tok = m[0];
+      if (tok.startsWith('**')) {
+        const el = h('strong'); appendInline(el, tok.slice(2, -2)); parent.appendChild(el);
+      } else if (tok.startsWith('`')) {
+        parent.appendChild(h('code', null, tok.slice(1, -1)));
+      } else if (tok.startsWith('[')) {
+        const close = tok.indexOf(']');
+        const label = tok.slice(1, close);
+        const url = tok.slice(close + 2, -1);
+        if (/^https?:\/\//i.test(url)) {
+          const a = h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', title: url });
+          appendInline(a, label); parent.appendChild(a);
+        } else {
+          const sp = h('span', { title: url }); appendInline(sp, label); parent.appendChild(sp);
+        }
+      } else if (tok.startsWith('<')) {
+        const url = tok.slice(1, -1);
+        parent.appendChild(h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', title: url }, url));
+      } else {
+        const el = h('em'); appendInline(el, tok.slice(1, -1)); parent.appendChild(el);
+      }
+      last = m.index + tok.length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function renderMarkdownInto(container, text) {
+    const lines = String(text || '').split(/\r?\n/);
+    let para = [];
+    let listStack = [];
+    let lastLi = null;
+    let inFence = false;
+    let fenceBuf = [];
+    const flushPara = () => {
+      if (!para.length) return;
+      const p = h('p');
+      appendInline(p, para.join(' '));
+      container.appendChild(p);
+      para = [];
+    };
+    const closeLists = () => { listStack = []; lastLi = null; };
+    function getList(level, type) {
+      while (listStack.length && listStack[listStack.length - 1].level > level) listStack.pop();
+      const top = listStack[listStack.length - 1];
+      if (top && top.level === level && top.type === type) return top.el;
+      if (top && top.level === level) listStack.pop();
+      const parent = listStack[listStack.length - 1];
+      const listEl = h(type === 'ol' ? 'ol' : 'ul');
+      const anchor = parent ? parent.el.lastElementChild : null;
+      if (anchor) anchor.appendChild(listEl); else container.appendChild(listEl);
+      listStack.push({ level, type, el: listEl });
+      return listEl;
+    }
+    const splitRow = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    const isRow = (line) => /^\s*\|.*\|\s*$/.test(line);
+    const isSep = (line) => /^\s*\|[\s:|-]+\|\s*$/.test(line);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (inFence) {
+        if (/^\s*```/.test(line)) {
+          const pre = h('pre', null, h('code', null, fenceBuf.join('\n')));
+          container.appendChild(pre);
+          fenceBuf = []; inFence = false;
+        } else fenceBuf.push(line);
+        continue;
+      }
+      if (/^\s*```/.test(line)) { flushPara(); closeLists(); inFence = true; fenceBuf = []; continue; }
+      if (!line.trim()) { flushPara(); closeLists(); continue; }
+      const heading = line.match(/^(#{1,6})\s+(.*)$/);
+      if (heading) {
+        flushPara(); closeLists();
+        const el = h('h' + Math.min(6, heading[1].length), { class: 'md-h' });
+        appendInline(el, heading[2].trim());
+        container.appendChild(el);
+        continue;
+      }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { flushPara(); closeLists(); container.appendChild(h('hr')); continue; }
+      if (/^>\s?/.test(line)) {
+        flushPara(); closeLists();
+        const parts = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) { parts.push(lines[i].replace(/^>\s?/, '').trim()); i++; }
+        i--;
+        const bq = h('blockquote');
+        const p = h('p'); appendInline(p, parts.join(' ')); bq.appendChild(p);
+        container.appendChild(bq);
+        continue;
+      }
+      if (isRow(line) && i + 1 < lines.length && isSep(lines[i + 1])) {
+        flushPara(); closeLists();
+        const headCells = splitRow(line);
+        const table = h('table', { class: 'md-table' });
+        const thead = h('thead', null, h('tr', null, headCells.map(c => { const th = h('th'); appendInline(th, c); return th; })));
+        table.appendChild(thead);
+        const tbody = h('tbody');
+        i += 2;
+        while (i < lines.length && isRow(lines[i]) && lines[i].trim()) {
+          const cells = splitRow(lines[i]);
+          tbody.appendChild(h('tr', null, cells.map(c => { const td = h('td'); appendInline(td, c); return td; })));
+          i++;
+        }
+        i--;
+        table.appendChild(tbody);
+        container.appendChild(table);
+        continue;
+      }
+      const item = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+      if (item) {
+        flushPara();
+        const indent = item[1].replace(/\t/g, '    ').length;
+        const level = Math.floor(indent / 2);
+        const ordered = /\d/.test(item[2]);
+        let content = item[3];
+        let taskMark = null;
+        const task = content.match(/^\[([ xX])\]\s+(.*)$/);
+        if (task) { taskMark = task[1].toLowerCase() === 'x' ? '☑ ' : '☐ '; content = task[2]; }
+        const listEl = getList(level, ordered ? 'ol' : 'ul');
+        const li = h('li');
+        if (taskMark) li.appendChild(document.createTextNode(taskMark));
+        appendInline(li, content);
+        listEl.appendChild(li);
+        lastLi = li;
+        continue;
+      }
+      if (listStack.length && lastLi && /^\s+\S/.test(line)) {
+        lastLi.appendChild(document.createTextNode(' '));
+        appendInline(lastLi, line.trim());
+        continue;
+      }
+      para.push(line.trim());
+    }
+    flushPara();
+    if (inFence && fenceBuf.length) container.appendChild(h('pre', null, h('code', null, fenceBuf.join('\n'))));
+  }
+
+  function highlightTextNodes(root, query, cls) {
+    const needle = String(query || '').trim().toLowerCase();
+    if (!needle) return 0;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return node.nodeValue && node.nodeValue.toLowerCase().includes(needle) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      },
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let count = 0;
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      const lower = text.toLowerCase();
+      const frag = document.createDocumentFragment();
+      let i = 0;
+      for (;;) {
+        const idx = lower.indexOf(needle, i);
+        if (idx < 0) { if (i < text.length) frag.appendChild(document.createTextNode(text.slice(i))); break; }
+        if (idx > i) frag.appendChild(document.createTextNode(text.slice(i, idx)));
+        frag.appendChild(h('mark', { class: cls }, text.slice(idx, idx + needle.length)));
+        count++;
+        i = idx + needle.length;
+      }
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    }
+    return count;
+  }
+
   function renderModalBody() {
     const body = $('#modal-body');
     clear(body);
-    const q = S.modalFind.trim();
-    if (!q) {
-      body.appendChild(document.createTextNode(S.modalText));
+    body.classList.remove('md-formatted');
+    if (/\.md$/i.test(S.modalPath || '') && S.modalText && S.modalText !== 'Loading…') {
+      renderMarkdownInto(body, S.modalText);
+      body.classList.add('md-formatted');
     } else {
-      for (const part of highlightedText(S.modalText, q, 'artifact-hit')) {
-        body.appendChild(part instanceof Node ? part : document.createTextNode(String(part)));
-      }
+      body.appendChild(document.createTextNode(S.modalText));
     }
+    const q = S.modalFind.trim();
+    if (q) highlightTextNodes(body, q, 'artifact-hit');
     refreshModalFindUI();
   }
 
@@ -209,6 +379,7 @@
   async function openArtifact(path) {
     if (!path) return;
     const modal = $('#modal');
+    S.modalPath = path;
     $('#modal-title').textContent = 'Evidence';
     $('#modal-path').textContent = path;
     S.modalFind = ''; S.modalFindIdx = -1;
