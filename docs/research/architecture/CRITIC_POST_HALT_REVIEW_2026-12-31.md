@@ -158,3 +158,16 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
 - O0 execution is authorized only after the runner/flags implementation is
   written and submitted for Critic verification before invoking the reserved
   block; results/report then require Critic PASS. O1 remains held behind O0.
+
+## O0 runner implementation gate (commit 64d54abc)
+
+- **O0 panel runner implementation: PASS.** File
+  `docs/research/architecture/tools/o0_panel.py` sha256
+  `e34a2966c4cd7991e9aa0a18c113927dd304a860d8f5e18b797cc11b3e730d92`;
+  arms/coupling/clock match prereg; 20,000 cluster bootstrap (seed
+  1881100001); wave-25 stop rules (overrun>1ms, invalid>2%, CPU>2 core-h,
+  wall>60min, projection, partial JSON with stopped_reason/cadence);
+  official mode requires exactly `--seed-start 20304557 --clusters 250`;
+  `--smoke` capped <=4 and rejects overlap with reserved block. Reserved
+  block untouched; exact frozen invocation authorized. Results/report
+  require Critic PASS before any promotion/default or O1 execution.
