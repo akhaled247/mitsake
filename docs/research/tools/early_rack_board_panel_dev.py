@@ -39,6 +39,7 @@ def parse_args():
     p.add_argument("--value104-option-value", action="store_true")
     p.add_argument("--recovery111-price", action="store_true")
     p.add_argument("--value109-event-hazards", action="store_true")
+    p.add_argument("--recovery112-dupclear", action="store_true")
     p.add_argument("--out", type=Path, default=Path(r"C:\Users\abdul\AppData\Local\Temp\opencode\early_rack_board_panel"))
     return p.parse_args()
 
@@ -100,6 +101,8 @@ def run_task(args, arm, start, count):
         candidate = ["--search-recovery111-price"]
     elif args.value109_event_hazards:
         candidate = ["--search-value109-event-hazards"]
+    elif args.recovery112_dupclear:
+        candidate = ["--search-recovery112-dupclear"]
     elif args.learned_guard:
         candidate = ["--search-learned-score-sacrifice-guard"]
     elif args.same_rack_correction:
@@ -355,6 +358,17 @@ def aggregate(args):
             "cand_value109_elapsed_ms": add(cand, "value109_elapsed_ms"),
             "ctrl_value109_active": int(add(ctrl, "value109_active")),
             "ctrl_value109_changed_vs_native": int(add(ctrl, "value109_changed_vs_native")),
+            "cand_recovery112_eligible": int(add(cand, "recovery112_eligible")),
+            "cand_recovery112_active": int(add(cand, "recovery112_active")),
+            "cand_recovery112_fallbacks": int(add(cand, "recovery112_fallbacks")),
+            "cand_recovery112_candidates": int(add(cand, "recovery112_candidates")),
+            "cand_recovery112_changed_vs_native": int(add(cand, "recovery112_changed_vs_native")),
+            "cand_recovery112_selected_not_equity_top": int(add(cand, "recovery112_selected_not_equity_top")),
+            "cand_recovery112_score_guard_overrides": int(add(cand, "recovery112_score_guard_overrides")),
+            "cand_recovery112_selected_model_score_sum": add(cand, "recovery112_selected_model_score_sum"),
+            "cand_recovery112_elapsed_ms": add(cand, "recovery112_elapsed_ms"),
+            "ctrl_recovery112_active": int(add(ctrl, "recovery112_active")),
+            "ctrl_recovery112_changed_vs_native": int(add(ctrl, "recovery112_changed_vs_native")),
             "overrun_max": max(float(g.get("decision_deadline_overrun_ms_max", 0.0)) for g in ctrl + cand),
             "ctrl_wall": add(ctrl, "wall_seconds"),
             "cand_wall": add(cand, "wall_seconds"),
@@ -714,6 +728,28 @@ def aggregate(args):
             if sum(r["cand_decisions"] for r in rows) else None
         ),
         "value109_event_hazards": bool(args.value109_event_hazards),
+        "cand_recovery112_eligible_total": sum(r["cand_recovery112_eligible"] for r in rows),
+        "cand_recovery112_active_total": sum(r["cand_recovery112_active"] for r in rows),
+        "cand_recovery112_fallbacks_total": sum(r["cand_recovery112_fallbacks"] for r in rows),
+        "cand_recovery112_candidates_total": sum(r["cand_recovery112_candidates"] for r in rows),
+        "cand_recovery112_changed_vs_native_total": sum(r["cand_recovery112_changed_vs_native"] for r in rows),
+        "cand_recovery112_selected_not_equity_top_total": sum(r["cand_recovery112_selected_not_equity_top"] for r in rows),
+        "cand_recovery112_score_guard_overrides_total": sum(r["cand_recovery112_score_guard_overrides"] for r in rows),
+        "cand_recovery112_selected_model_score_sum": round(sum(r["cand_recovery112_selected_model_score_sum"] for r in rows), 6),
+        "cand_recovery112_elapsed_ms_total": round(sum(r["cand_recovery112_elapsed_ms"] for r in rows), 3),
+        "ctrl_recovery112_active_total": sum(r["ctrl_recovery112_active"] for r in rows),
+        "ctrl_recovery112_changed_vs_native_total": sum(r["ctrl_recovery112_changed_vs_native"] for r in rows),
+        "cand_recovery112_switch_rate_eligible": (
+            sum(r["cand_recovery112_changed_vs_native"] for r in rows)
+            / sum(r["cand_recovery112_active"] for r in rows)
+            if sum(r["cand_recovery112_active"] for r in rows) else None
+        ),
+        "cand_recovery112_all_turn_coverage": (
+            sum(r["cand_recovery112_changed_vs_native"] for r in rows)
+            / sum(r["cand_decisions"] for r in rows)
+            if sum(r["cand_decisions"] for r in rows) else None
+        ),
+        "recovery112_dupclear": bool(args.recovery112_dupclear),
         "cand_mlmc_switch_rate_eligible": (
             sum(r["cand_mlmc_changed_vs_native"] for r in rows)
             / sum(r["cand_mlmc_active"] for r in rows)

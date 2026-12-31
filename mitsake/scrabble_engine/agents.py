@@ -522,6 +522,7 @@ class SearchAgent:
         value104_option_value: bool = False,
         recovery111_price: bool = False,
         value109_event_hazards: bool = False,
+        recovery112_dupclear: bool = False,
         g01_same_score_geometry: bool = False,
         a103_quantile_forecast: bool = False,
     ) -> None:
@@ -2156,6 +2157,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or recovery112_dupclear
             or value109_event_hazards
             or recovery111_price
             or value104_option_value
@@ -2204,6 +2206,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or recovery112_dupclear
             or value109_event_hazards
             or recovery111_price
             or a141_bingo_cost
@@ -2252,6 +2255,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or recovery112_dupclear
             or value109_event_hazards
             or value104_option_value
             or a141_bingo_cost
@@ -2300,6 +2304,7 @@ class SearchAgent:
             or a106_future_points
             or a107_policy_distill
             or a133_edge_migration
+            or recovery112_dupclear
             or recovery111_price
             or value104_option_value
             or a141_bingo_cost
@@ -2309,6 +2314,55 @@ class SearchAgent:
         ):
             raise ValueError(
                 "value109_event_hazards requires the champion depth-1 "
+                "equity/max_score/legacy court without other value overrides"
+            )
+        if recovery112_dupclear and (
+            not rust_engine_enabled()
+            or rollout_depth != 1
+            or candidate_pool != "equity"
+            or reply_eval != "max_score"
+            or rollout_utility != "legacy"
+            or opponent_rack_model != "uniform"
+            or pair_trial_samples
+            or pair_trial_extra_roots
+            or isolated_trial_sampling
+            or consider_exchanges
+            or decision_trace
+            or equity_reply_flip
+            or endgame_aware_eval
+            or pre_endgame_aware_eval
+            or skip_sole_feasible_guard
+            or immediate_rackout_override
+            or equity_lead_floor is not None
+            or exact_endgame_anytime_tiles
+            or exact_endgame_anytime_win_certificate_ms
+            or terminal_rollout_eval
+            or bagless_horizon_endgame
+            or bagless_wdl_certification
+            or exact_small_bag_enumeration_max > 0
+            or early_rack_board_trajectory_residual
+            or early_rack_board_same_rack_correction
+            or learned_score_sacrifice_guard
+            or reply_counter_exposure
+            or bingo_access_residual
+            or mlmc_turn_pair
+            or a101_paired_advantage
+            or a102_direct_match_equity
+            or a104_td_afterstate
+            or a105_sparse_pairs
+            or a106_future_points
+            or a107_policy_distill
+            or a133_edge_migration
+            or value109_event_hazards
+            or recovery111_price
+            or value104_option_value
+            or a141_bingo_cost
+            or g01_same_score_geometry
+            or a103_quantile_forecast
+            or search_clock_policy != "flat"
+        ):
+            raise ValueError(
+                "recovery112_dupclear requires the champion depth-1 "
                 "equity/max_score/legacy court without other value overrides"
             )
         if g01_same_score_geometry and (
@@ -2463,6 +2517,7 @@ class SearchAgent:
         self.value104_option_value = bool(value104_option_value)
         self.recovery111_price = bool(recovery111_price)
         self.value109_event_hazards = bool(value109_event_hazards)
+        self.recovery112_dupclear = bool(recovery112_dupclear)
         self.g01_same_score_geometry = bool(g01_same_score_geometry)
         self.a103_quantile_forecast = bool(a103_quantile_forecast)
         self.candidates = candidates
@@ -2829,6 +2884,15 @@ class SearchAgent:
         self.cumulative_value109_score_guard_overrides = 0
         self.cumulative_value109_selected_model_score_sum = 0.0
         self.cumulative_value109_elapsed_ms = 0.0
+        self.cumulative_recovery112_eligible = 0
+        self.cumulative_recovery112_active = 0
+        self.cumulative_recovery112_fallbacks = 0
+        self.cumulative_recovery112_candidates = 0
+        self.cumulative_recovery112_changed_vs_native = 0
+        self.cumulative_recovery112_selected_not_equity_top = 0
+        self.cumulative_recovery112_score_guard_overrides = 0
+        self.cumulative_recovery112_selected_model_score_sum = 0.0
+        self.cumulative_recovery112_elapsed_ms = 0.0
         self.cumulative_g01_eligible = 0
         self.cumulative_g01_active = 0
         self.cumulative_g01_fallbacks = 0
@@ -3472,6 +3536,24 @@ class SearchAgent:
                 stats.value109_selected_model_score
             )
         self.cumulative_value109_elapsed_ms += stats.value109_elapsed_ms
+        self.cumulative_recovery112_eligible += int(stats.recovery112_eligible)
+        self.cumulative_recovery112_active += int(stats.recovery112_active)
+        self.cumulative_recovery112_fallbacks += int(stats.recovery112_fallback)
+        self.cumulative_recovery112_candidates += int(stats.recovery112_candidates)
+        if stats.recovery112_active:
+            self.cumulative_recovery112_changed_vs_native += int(
+                stats.recovery112_changed_vs_native
+            )
+            self.cumulative_recovery112_selected_not_equity_top += int(
+                stats.recovery112_selected_not_equity_top
+            )
+            self.cumulative_recovery112_score_guard_overrides += int(
+                stats.recovery112_score_guard_overrides
+            )
+            self.cumulative_recovery112_selected_model_score_sum += float(
+                stats.recovery112_selected_model_score
+            )
+        self.cumulative_recovery112_elapsed_ms += stats.recovery112_elapsed_ms
         self.cumulative_g01_eligible += int(stats.g01_eligible)
         self.cumulative_g01_active += int(stats.g01_active)
         self.cumulative_g01_fallbacks += int(stats.g01_fallback)
@@ -5847,6 +5929,120 @@ class SearchAgent:
         except Exception:
             return abort()
 
+    def _apply_recovery112_dupclear(
+        self, view: PublicView, native_move: Move, stats: SearchStats, started: float
+    ) -> Move:
+        import hashlib
+
+        from .evaluate import equity, remaining_letters
+        from .native_bridge import native_rank_search_candidates
+        from .recovery112_model import (
+            PENALTY,
+            SELECTION_WORLDS,
+            WORLD_SEED_BASE,
+            dup_excess,
+            rack_tokens,
+            retained_one_world,
+        )
+        from .tiles import rack_token
+
+        stats.recovery112_eligible = True
+        t0 = time.perf_counter()
+
+        def abort() -> Move:
+            stats.recovery112_fallback = True
+            stats.recovery112_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return native_move
+
+        def low_on_time() -> bool:
+            deadline = getattr(self, "total_decision_deadline_ms", None)
+            if deadline is None:
+                return False
+            reserve = float(
+                getattr(self, "search_decision_deadline_reserve_ms", 250.0) or 250.0
+            )
+            elapsed_ms = (time.perf_counter() - started) * 1000.0
+            return elapsed_ms > float(deadline) - max(reserve, 350.0)
+
+        try:
+            support = [
+                m
+                for m in native_rank_search_candidates(
+                    view,
+                    candidates=self.candidates,
+                    candidate_pool=self.candidate_pool,
+                )
+                if m.kind == "play"
+            ]
+            if not support:
+                return abort()
+            floor = int(support[0].score)
+            eligible = [i for i, m in enumerate(support) if int(m.score) >= floor]
+            init_dup = dup_excess(rack_tokens(view.rack))
+            kept_excess = {
+                i: dup_excess(remaining_letters(view.rack, support[i].placements))
+                for i in eligible
+            }
+            kept_varies = (
+                len(eligible) >= 2
+                and (max(kept_excess.values()) - min(kept_excess.values()) >= 1)
+            )
+            if len(eligible) < 2 or init_dup < 1 or not kept_varies:
+                stats.recovery112_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+                return native_move
+            actor = int(view.player)
+            eqs = {
+                i: float(
+                    equity(view.board, view.rack, support[i], lexicon_name=view.lexicon.name)
+                )
+                for i in eligible
+            }
+            fp_src = "|".join(
+                [
+                    str(view.board.fingerprint()),
+                    ",".join(str(int(s)) for s in view.scores),
+                    rack_token(view.rack),
+                    str(int(view.bag_count)),
+                ]
+            )
+            base_int = (
+                int.from_bytes(hashlib.sha256(fp_src.encode("ascii")).digest()[:8], "little")
+                % 100_000_000
+            )
+            world_seeds = [
+                WORLD_SEED_BASE + base_int * SELECTION_WORLDS + w
+                for w in range(SELECTION_WORLDS)
+            ]
+            values: dict[int, float] = {}
+            for i in eligible:
+                fore_total = 0.0
+                for ws in world_seeds:
+                    if low_on_time():
+                        return abort()
+                    fore_total += retained_one_world(view, support[i], ws, actor)
+                values[i] = eqs[i] - PENALTY * fore_total / float(SELECTION_WORLDS)
+            best_index = max(eligible, key=lambda i: (values[i], -i))
+            chosen = support[best_index]
+
+            def same_move(left: Move, right: Move) -> bool:
+                return (
+                    left.kind == right.kind
+                    and left.placements == right.placements
+                    and tuple(sorted(left.exchange))
+                    == tuple(sorted(right.exchange))
+                )
+
+            stats.recovery112_active = True
+            stats.recovery112_candidates = len(support)
+            stats.recovery112_changed_vs_native = not same_move(chosen, native_move)
+            stats.recovery112_selected_not_equity_top = not same_move(chosen, support[0])
+            stats.recovery112_score_guard_overrides = 0
+            stats.recovery112_selected_model_score = float(values[best_index])
+            stats.recovery112_elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            return chosen
+        except Exception:
+            return abort()
+
     def _apply_a103_quantile_forecast(
         self, view: PublicView, native_move: Move, stats: SearchStats, started: float
     ) -> Move:
@@ -6782,6 +6978,15 @@ class SearchAgent:
                 and move is not None
             ):
                 move = self._apply_value109_event_hazards(
+                    view, move, stats, started
+                )
+            if (
+                self.recovery112_dupclear
+                and int(view.bag_count) >= 20
+                and int(view.opponent_rack_size) > 0
+                and move is not None
+            ):
+                move = self._apply_recovery112_dupclear(
                     view, move, stats, started
                 )
             if (
