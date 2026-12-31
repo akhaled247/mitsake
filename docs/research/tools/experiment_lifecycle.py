@@ -26,7 +26,6 @@ import json
 import os
 import re
 import shutil
-import signal
 import subprocess
 import sys
 import time
@@ -567,7 +566,6 @@ def prepare_node(root: Path, node_id: str, plan_path: Path, *,
         et.update_node(tree, node_id, status="running")
         et.save_tree(tree_path(root), tree)
         claimed = True
-    manifest["prereg_text"] = prereg_text  # not persisted; used only in memory
     return {
         "ok": True,
         "node": node_id,
@@ -1195,7 +1193,7 @@ def complete_node(root: Path, node_id: str, verdict_path: Path, *,
         pre = _git_staged_paths(root)
         if pre:
             raise ValueError(f"pre-existing staged files present; refusing to commit: {pre[:10]}")
-    tree_status, tier, _rule = classify_verdict(verdict)
+    tree_status, tier, _ = classify_verdict(verdict)
     if tier is None and tree_status == "fail" and verdict.get("tier") is not None:
         tier = parse_tier(verdict.get("tier"))
     summary = format_summary(tree_status, tier, verdict.get("summary", ""))

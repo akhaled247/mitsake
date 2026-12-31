@@ -56,25 +56,22 @@ research records; the dashboard consumes them.
 - **Backend (`observability/server.py`):** stdlib `ThreadingHTTPServer` bound to
   `127.0.0.1`; precomputed snapshots served JSON; independent per-collector
   workers prevent a slow API/subprocess query from stalling local collectors;
-  strict read-only (POST/PUT/DELETE/PATCH return 405); `/api/health`;
+  read-only GET APIs plus a localhost-only `POST /api/control` action endpoint
+  (all other mutation methods rejected); `/api/health`;
   HEAD/keep-alive-safe responses; CSP/security headers; artifact viewer
   restricted to `docs/research/` and `ai-vault-scrabble/AI_Vault/experiments/`
   with 64KB limit, secret redaction, and preserved line breaks.
 - **Frontend (`observability/static/`):** vanilla HTML/CSS/JS, dark responsive
   layout, polls `/api/snapshot` every 3 s with in-flight guard, timeout and
-  render-error rollback (incremental polling chosen over SSE to avoid
-  persistent connections while localhost polling is ~57 ms snapshot avg and
-  no LLM cost); refresh preserves active search focus/selection, expanded
-  details, and window/experiment-tree pane scroll positions; all evidence
-  links up to a bounded count; unavailable experiment
-  telemetry is labeled distinctly from between-experiments state. Tabs:
-  Overview (current experiment, latest completed, processes, agent state),
-  Experiment history (search/filter, CI chart by compatible config group,
-  outcomes, backlog/negative excerpts), Context & allowance, Foundation health
-  (identity status/drift, verified/failed/unknown/stale/not_applicable counts
-  with no composite score, blockers/restrictions, ROI, remediation items/
-  subsystems), System & provenance. All dynamic text is inserted via DOM
-  `textContent` nodes; no `innerHTML`, no external resources.
+  render-error rollback; refresh preserves active search focus/selection and
+  tree pane scroll positions. Tabs: **Home** (Overview controls/status/live
+  processes, Context & allowance with ETA/no-runout/reset indicators, Git
+  synchronization) and **Experiment tree** (collapsible dependency tree and
+  newest-first searchable list, node detail with dependency chain/children/
+  evidence/artifact links; status labels show `fail @ T{N}` for tiered
+  failures and `stopped (pre-run)` for pre-run stops). Includes the GitHub
+  commit-history link; all dynamic text uses DOM `textContent` nodes, no
+  `innerHTML`, no external resources; static/API responses are `no-store`.
 
 ## Run / stop / health
 
@@ -108,7 +105,7 @@ $action = New-ScheduledTaskAction -Execute 'C:\Windows\System32\WindowsPowerShel
   -Argument '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\GitHub\scrabble\observability\start_dashboard.ps1' `
   -WorkingDirectory 'C:\GitHub\scrabble'
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
-Register-ScheduledTask -TaskName 'Mitsake-Research-Dashboard' -Action $action -Trigger $trigger -Description 'Mitsake local read-only dashboard' -Force
+Register-ScheduledTask -TaskName 'Mitsake-Research-Dashboard' -Action $action -Trigger $trigger -Description 'Mitsake local dashboard' -Force
 # Disable/remove: schtasks /Change /TN "Mitsake-Research-Dashboard" /DISABLE ; schtasks /Delete /TN "Mitsake-Research-Dashboard" /F
 ```
 

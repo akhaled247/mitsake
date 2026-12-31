@@ -34,7 +34,7 @@ do not change them without user authorization.
    ```powershell
    $python = 'C:\GitHub\scrabble\mitsake\.venv\Scripts\python.exe'
    $script = 'C:\GitHub\scrabble\docs\research\persistence\supervisor.py'
-   $action = New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --session ses_d4ffcf811ffexxDHtXQbn6hjwu --project-dir C:\GitHub\scrabble --action tick --act --resume-goal" -WorkingDirectory 'C:\GitHub\scrabble'
+   $action = New-ScheduledTaskAction -Execute $python -Argument "`"$script`" --session ses_d47d01ddfffeEXHWg4vEEtkNag --project-dir C:\GitHub\scrabble --action tick --act --resume-goal" -WorkingDirectory 'C:\GitHub\scrabble'
    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
    Register-ScheduledTask -TaskName 'Mitsake-Research-Supervisor' -Action $action -Trigger $trigger -Description 'Mitsake autonomous research supervisor (local only)' -RunLevel Limited
    ```
@@ -64,7 +64,7 @@ do not change them without user authorization.
   process may be lost; supervisor must not blindly relaunch benchmark without
   verifying result artifacts/process identity; state file records next action.
 
-## Activation record (2026-12-26)
+## Activation record (2026-12-26; historical session IDs below; current main session is `ses_d47d01ddfffeEXHWg4vEEtkNag`)
 
 Authorized activation performed:
 - Native goal resumed via verified API:
@@ -79,7 +79,7 @@ Authorized activation performed:
   - Task name: `\Mitsake-Research-Persistence`
   - Action: `C:\GitHub\scrabble\docs\research\persistence\scheduled_tick.cmd`
   - Wrapper runs venv Python `supervisor.py` with:
-    `--session ses_d4ffcf811ffexxDHtXQbn6hjwu --project-dir C:\GitHub\scrabble
+    `--session ses_d47d01ddfffeEXHWg4vEEtkNag --project-dir C:\GitHub\scrabble
     --action tick --act --resume-goal --allow-goal-resume --renew-goal-limits
     --ensure-service --opencode-cmd C:\Users\abdul\AppData\Roaming\npm\opencode.cmd
     --opencode-config-dir C:\Users\abdul\.config\opencode`, then hourly
