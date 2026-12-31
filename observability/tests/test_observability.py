@@ -214,6 +214,14 @@ class ActiveProjectTests(unittest.TestCase):
             self.assertNotIn(token, app + index)
 
 
+class GitHubLinkTests(unittest.TestCase):
+    def test_github_link_points_to_neural_reset_commits(self):
+        index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://github.com/akhaled247/mitsake/commits/neural-reset"', index)
+        self.assertIn('title="GitHub commits on neural-reset"', index)
+        self.assertNotIn("commits/develop", index)
+
+
 class PredictionDateTests(unittest.TestCase):
     def test_axxx_completion_estimator_trailing_and_fallback(self):
         from datetime import datetime, timedelta, timezone
