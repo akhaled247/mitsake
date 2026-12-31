@@ -41,12 +41,19 @@ f4dfe3916fcc0d44244bc6d985c874326e80027d1484ebeee87afcad48a42c35  M0_PILOT.json
 af1ad71c2d2ff945427bed1464ea0707a357c9878ff1e16baac62815fa611b92  M0_PROBES.json
 ```
 
-Raw panel JSONs for the 18-failure post-mortem live in the local temp
-panel dirs named in `M1_PANEL_POSTMORTEM.json` (per-panel `panel_dir`)
-plus repo copies `docs/research/discovery/*_FULL_PANEL_RESULTS_*` and
-`*_TIER2_RESULTS_*` for the 11 gated panels. The aborted RECOVERY-112
-panel (47 chunk files, no summary) is documented in the post-mortem
-JSON `aborted` record.
+Raw panel JSONs for the 18-failure post-mortem are committed in
+`docs/research/discovery/` for all 18 panels (11 gated:
+`*_FULL_PANEL_RESULTS_*` / `*_TIER2_RESULTS_*`; 7 dev: E01
+`EARLY_RACK_BOARD_TRAJECTORY_40_2026-12-28.json`, E02
+`EARLY_SAME_RACK_CORRECTION_64_2026-12-28.json`, E03
+`E03_LEARNED_GUARD_PANEL_40_2026-12-28.json`, O02
+`O02_COUNTER_EXPOSURE_PARTIAL_60_2026-12-28.json`, E04
+`E04_BINGO_ACCESS_PANEL_160_2026-12-28.json`, S02
+`S02_MLMC_TURN_PAIR_PANEL_160_2026-12-28.json`, G01
+`G01_PANEL_SUMMARY_2026-12-28.json`); `m1_panels.py` reads these repo
+copies first (temp dirs only for chunk counts via env). The aborted
+RECOVERY-112 panel (47 chunk files, no summary) is documented in the
+post-mortem JSON `aborted` record.
 
 ## Regeneration commands (from repo root unless noted)
 
