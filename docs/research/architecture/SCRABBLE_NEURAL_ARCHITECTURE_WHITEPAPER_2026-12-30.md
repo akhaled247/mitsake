@@ -368,16 +368,35 @@ absent, adjust target/pivot before spending.
 - **Release:** no NWL23/KLV2/restricted assets or unlicensed weights; verify citations/claims/
   licenses with human oversight; no writing-tool substitute for validation.
 
-## 10. Open Owner Decisions
+## 10. Owner Decisions (resolved 2026-12-30)
 
-1. All M stages (M-1 through M5) approved 2026-12-30; proceed under whitepaper gates/budgets
-   with Critic<->Development agreement.
-2. Confirm legal/licensing status for KLV2/NWL23, ENABLE1 open track, and Macondo logs; approve
-   Track A now and Track B gating if ENABLE1/Macondo compatibility/license clears.
-3. Confirm CPU-only budgets (per-track caps; no GPU assumed) and whether any external GPU
-   budget is authorized (currently none).
-4. Approve target effect δ and predeclared sequential/power design after M0 H2H pilot; confirm
-   M3 shortlist-recall headroom gate.
-5. Confirm semantics of baseline comparison: beat classical Mitsake is sanity gate; Macondo
-   beat/relative comparison is external research claim.
-6. Confirm pre-endgame/exchange/pass/feature-schema work and action-type masks are in M1.
+Owner decision recorded 2026-12-30: **approve the changes that will make Mitsake stronger and
+produce a feasible research paper**, within existing repository/legal/safety constraints.
+Resolved decisions:
+
+1. **All M stages approved:** M-1 through M5 under whitepaper gates, budgets, stop rules, and
+   Dev<->Critic agreement; no per-milestone owner pause.
+2. **Tracks:** Track A (local NWL23/KLV2 fair ablation) approved for local development and
+   panel work only, with no public redistribution of NWL23/KLV2 bytes or dependent restricted
+   artifacts. Track B (clean-room reproducible, no KLV2, ENABLE1/open-lexicon track) is
+   approved as a paper-feasibility priority, conditional on confirming ENABLE1 license/
+   attribution and obtaining/verifying an ENABLE1-compatible Macondo lexicon/config via a
+   legality smoke test. No restricted-asset transfer or release; any NWL23-in-git cleanup/
+   public-release posture must be handled as an explicit legal/packaging decision that preserves
+   local development.
+3. **Compute:** CPU-only budgets and per-track caps approved; **no external GPU/paid compute,
+   paid inference, or new dependencies are authorized** (none assumed). If a later stage needs
+   external compute, request an explicit budget first.
+4. **Power/target/headroom:** formal power/sequential design and target effect delta approved
+   for selection after the M0 head-to-head pilot SD measurement; M3 shortlist-recall headroom
+   gate confirmed (root-Q is primarily within-shortlist ordering; drop-rescue secondary and
+   negligible beyond top-16).
+5. **Baseline semantics:** beating classical Mitsake is a sanity gate only; Macondo/Quackle
+   beat or relative comparison is the external research claim, reported with matched clocks and
+   proper uncertainty.
+6. **Phase 1 scope:** pre-endgame features, exchange/pass encoding with action-type masks and
+   schema-drift tests, and the M1 feature/test work are approved and included.
+
+No other owner approvals are outstanding for M0-M5; escalate only for whitepaper stop rules,
+legal/license/restricted-asset decisions, unauthorized compute/dependencies, or unresolved
+Dev/Critic disagreement.

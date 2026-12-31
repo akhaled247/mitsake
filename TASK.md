@@ -31,6 +31,11 @@ claim new old-queue nodes or execute unapproved old research.
   M0 and continue M1-M5 when each gate is met. Escalate only for whitepaper stop
   rules, legal/license or restricted-asset decisions, external GPU/paid compute
   or new dependencies (not authorized), or unresolved Dev/Critic disagreement.
+  **Section 10 Owner Decisions resolved:** Track A local NWL23/KLV2 approved
+  (no restricted release); Track B open-lexicon/ENABLE1 feasibility approved
+  conditional on license verification and Macondo ENABLE1 compatibility; CPU-
+  only budgets approved; power/target/headroom, baseline semantics, and
+  pre-endgame/exchange/pass M1 scope approved.
 - **Whitepaper model:** Option H first (ridge/bilinear root Q(s,a) inside fast
   classical search; Track A KLV2-fair local first; Track B only after license
   gate). Follow whitepaper budgets, stop rules, and public-information/leakage

@@ -24,13 +24,7 @@ research diary.
   the neural architecture in
   `docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md`,
   on branch `neural-reset`. The old experiment-tree queue is superseded and
-  preserved as historical evidence; do not claim new old-queue nodes. Owner approved **all M stages (M-1 through M5)** on 2026-12-30 under whitepaper
-  gates/budgets/stop rules. M-1 is complete; after Critic PASS proceed to M0 and
-  continue M1-M5 with Dev<->Critic agreement, no per-milestone owner pause.
-  Escalate only for stop rules, legal/license/restricted-asset decisions,
-  external GPU/paid compute/new dependencies (not authorized), or unresolved
-  disagreement. Commit explicit paths on `neural-reset` with no co-authors or AI
-  attribution.
+  preserved as historical evidence; do not claim new old-queue nodes. Owner approved **all M stages (M-1 through M5)** and the Section 10 owner decisions (strength + feasible-paper changes: Track A local; Track B open-lexicon feasibility subject to ENABLE1 license/Macondo compatibility; CPU-only budgets; power/target/headroom; baseline semantics; pre-endgame/exchange features). No external GPU/paid compute/new dependencies; no restricted-asset release. M-1 complete; proceed M0-M5 under whitepaper gates with Dev<->Critic agreement, no per-milestone owner pause. Commit explicit paths on `neural-reset` with no co-authors or AI attribution.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
