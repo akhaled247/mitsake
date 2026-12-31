@@ -155,6 +155,7 @@ def main() -> None:
             ap.error("official screen requires --roots 240 exactly")
         seed_start = ROOT_START
     wall0 = time.perf_counter()
+    parent_cpu0 = time.process_time()
     lex = _lexicon()
     tasks = []
     seed = seed_start
@@ -167,6 +168,7 @@ def main() -> None:
             ab = SMOKE_AGENT_BASE if args.smoke else AGENT_SEED_BASE
             tasks.append((idx, int(seed), int(plies), int(ev), int(ab)))
         seed += 1
+    parent_prefilter_cpu_s = float(time.process_time() - parent_cpu0)
     if len(tasks) != args.roots:
         raise RuntimeError(f"insufficient O1 roots {len(tasks)}")
     rows = []
@@ -178,8 +180,8 @@ def main() -> None:
                 rows.append(f.result())
             cpu_sum = sum(r.get("cpu_s", 0.0) for r in rows)
             max_over = max((max(r["overrun_ms"].values()) for r in rows if not r.get("invalid")), default=0.0)
-            if max_over > 1.0:
-                stopped_reason = f"clock_overrun_{max_over:.3f}ms_gt_1ms"
+            if max_over > 0.0:
+                stopped_reason = f"clock_gate_overrun_{max_over:.3f}ms_gt_0ms"
                 break
             if cpu_sum > CPU_CAP_S:
                 stopped_reason = f"cap_cpu_{cpu_sum:.0f}s_gt_3600s"
@@ -200,7 +202,10 @@ def main() -> None:
     mean_ba = float(statistics.fmean(d_ba)) if d_ba else None
     mean_bc = float(statistics.fmean(d_bc)) if d_bc else None
     mean_mp = float(statistics.fmean(dmp_ba)) if dmp_ba else None
-    if stopped_reason is not None:
+    clock_gate_pass = bool(max((max(r["overrun_ms"].values()) for r in valid), default=0.0) == 0.0)
+    if not clock_gate_pass:
+        decision = "clock_gate_fail"
+    elif stopped_reason is not None:
         decision = "stopped_cap"
     elif ci_ba is not None and ci_ba[0] >= 2.0 and mean_bc is not None and mean_bc > 0 and mean_mp is not None and mean_mp > 0:
         decision = "promote_panel"
@@ -220,6 +225,10 @@ def main() -> None:
         "spread_b_mean": float(statistics.fmean(r["spread_B"] for r in valid)) if valid else None,
         "spread_c_mean": float(statistics.fmean(r["spread_C"] for r in valid)) if valid else None,
         "max_overrun_ms": float(max((max(r["overrun_ms"].values()) for r in valid), default=0.0)),
+        "clock_gate_pass": clock_gate_pass,
+        "clock_gate_rule": "max_overrun_ms must equal 0 (prereg); any >0 stops and forbids promotion",
+        "parent_prefilter_cpu_seconds": parent_prefilter_cpu_s,
+        "metering_note": "cpu_seconds_worker_sum covers worker tasks; parent_prefilter_cpu_seconds covers parent root scan separately (not in worker sum)",
         "eval_seed_start": int(SMOKE_EVAL_START if args.smoke else EVAL_START),
         "agent_seed_base": int(SMOKE_AGENT_BASE if args.smoke else AGENT_SEED_BASE),
         "switch_rate_b_vs_a": (float(statistics.fmean([0.0 if r["same_choice_b_vs_a"] else 1.0 for r in valid])) if valid else None),
