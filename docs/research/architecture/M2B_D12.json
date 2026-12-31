@@ -1,0 +1,149 @@
+{
+  "schema": "mitsake-m2b-d12/v1",
+  "cpu_seconds_process_time": 10.625,
+  "wall_seconds": 6.464664699975401,
+  "D1": {
+    "stored_M2_val_scores": {
+      "S1": {
+        "ndcg5": 0.7303489006270786,
+        "top1": 0.19831223628691982
+      },
+      "S2": {
+        "ndcg5": 0.7331538189107394,
+        "top1": 0.2
+      },
+      "S3": {
+        "ndcg5": 0.7336228472292856,
+        "top1": 0.20506329113924052
+      }
+    },
+    "stored_M2_test": {
+      "mae_selected": 20.059989276557786,
+      "ndcg_selected": 0.7323488157278275,
+      "top1_selected": 0.19003378378378377,
+      "ndcg_tuned": 0.7301315714366555,
+      "top1_tuned": 0.19425675675675674,
+      "brier_wh": 0.02419514999358555,
+      "brier_baseline": 0.12474287628582294,
+      "calibration_slope": 1.0306270575299434
+    },
+    "recomputed_val_metrics": {
+      "S1_linear_refit": {
+        "ndcg5": 0.7303329325427261,
+        "top1": 0.19831223628691982,
+        "ndcg_excluded_idcg0": 1,
+        "mae": 20.466684631447222,
+        "rmse": 26.42787641775227,
+        "mean_regret": 26.495151770657674
+      },
+      "tuned_spsa": {
+        "ndcg5": 0.731410856525028,
+        "top1": 0.20337552742616033,
+        "ndcg_excluded_idcg0": 1,
+        "mae": 69.19344818024024,
+        "rmse": 93.61509809996834,
+        "mean_regret": 26.365408937605395
+      },
+      "static_equity": {
+        "ndcg5": 0.7299491340799964,
+        "top1": 0.2042194092827004,
+        "ndcg_excluded_idcg0": 1,
+        "mae": 69.19293975830078,
+        "rmse": 93.61455535888672,
+        "mean_regret": 26.341905564924115
+      }
+    },
+    "S1_action_only_argmax_agreement_val": 1.0,
+    "bilinear_contribution_val_ndcg": {
+      "S2_minus_S1_val_ndcg": 0.0028049182836608066,
+      "S3_minus_S1_val_ndcg": 0.003273946602207034
+    },
+    "wh_baseline_identification": "WH baseline_wh = Newton logistic (L2=1.0) on classical subset raw features [equity/50, score/50, leave_after/20] + intercept, trained on train Ywin soft labels, Platt-scaled on val (same procedure as WH). WH itself is pooled (not within-position) linear logistic on standardized [root,action] with NO interactions; pure state features cancel within-position for ranking but WH is a probability head, so pooling is correct for Brier.",
+    "frozen_classical_ridge_subset": "[equity/50, score/50, leave_after/20, bias], ridge alpha=10 unpenalized bias (M2 addendum definition)",
+    "unused_games": {
+      "pool_total": 20000,
+      "unique_labeled_games": 8946,
+      "unused_count": 11054,
+      "unused_disjoint_from_test_by_construction": true,
+      "test_games": 883,
+      "unused_seed_range": [
+        1878000001,
+        1878020000
+      ]
+    },
+    "rollout_cost": {
+      "probe_v2_finish_only_mean_ms": 51.56856751612698,
+      "probe_v2_construct_plus_finish_mean_ms": 51.54965457622893,
+      "generation_workers": 8,
+      "manifest_wall_s": 18946.9
+    }
+  },
+  "D2": {
+    "nonlinear_residual_random_tanh256": {
+      "ndcg5": 0.7296967339095672,
+      "top1": 0.2059071729957806,
+      "ndcg_excluded_idcg0": 1,
+      "mae": 20.14965486261338,
+      "rmse": 26.11686969514957,
+      "mean_regret": 26.896922428330523,
+      "model": "S1 linear + tanh random-projection residual ridge alpha=10 (seed 1878200001)"
+    },
+    "pairwise_logistic_da": {
+      "ndcg5": 0.729802958987228,
+      "top1": 0.2008438818565401,
+      "ndcg_excluded_idcg0": 1,
+      "mae": 69.13585279803718,
+      "rmse": 93.57727555381489,
+      "mean_regret": 26.74610033726813,
+      "converged": {
+        "iterations": 6,
+        "grad_norm": 6.3353829289885394e-18
+      }
+    },
+    "WH_ranking_val": {
+      "ndcg5": 0.7292968409513515,
+      "top1": 0.19831223628691982,
+      "ndcg_excluded_idcg0": 1,
+      "mae": 67.25186423229368,
+      "rmse": 90.69896703563492,
+      "mean_regret": 26.643655143338954
+    },
+    "linear_S1_val_refit": {
+      "ndcg5": 0.7303329325427261,
+      "top1": 0.19831223628691982,
+      "ndcg_excluded_idcg0": 1,
+      "mae": 20.466684631447222,
+      "rmse": 26.42787641775227,
+      "mean_regret": 26.495151770657674
+    },
+    "tuned_classical_val": {
+      "ndcg5": 0.731410856525028,
+      "top1": 0.20337552742616033,
+      "ndcg_excluded_idcg0": 1,
+      "mae": 69.19344818024024,
+      "rmse": 93.61509809996834,
+      "mean_regret": 26.365408937605395
+    },
+    "regret_gain_vs_tuned_nonlinear": {
+      "mean": -0.5315134907251264,
+      "cluster_ci95": [
+        -1.294897524053498,
+        0.27624772589104185
+      ]
+    },
+    "regret_gain_vs_tuned_pairwise": {
+      "mean": -0.38069139966273186,
+      "cluster_ci95": [
+        -1.2372576243819617,
+        0.48733486419205035
+      ]
+    },
+    "regret_gain_vs_tuned_linear_S1": {
+      "mean": -0.12974283305227655,
+      "cluster_ci95": [
+        -0.6974420811728503,
+        0.4296403802517923
+      ]
+    }
+  }
+}
