@@ -1,0 +1,62 @@
+# Neural Reset O1 Simulation-Budget Allocation Screen — Preregistration (2026-12-31)
+
+**Authority:** Phase 2 options memo (`NEURAL_RESET_PHASE2_OPTIONS_2026-12-31.md`,
+option O1 ranked first) + owner approval of all M stages. Hard boundaries:
+Option H Phase 1 remains halted; no M2b Steps 1–2, no M3, no Phase 2/RL,
+no old experiment-tree execution, Track A local NWL23 only, CPU-only,
+≤1 core-hour screen budget. Execution starts only after Critic PASS on
+this preregistration.
+
+## Hypothesis
+
+At matched total trials and clock, sequential-halving simulation
+allocation (depth-2 search) chooses moves with higher terminal spread
+than uniform allocation, because early trials eliminate weak candidates
+cheaply and concentrate budget on contenders.
+
+## Arms (fixed)
+
+All arms: SearchAgent, 1000 ms total deadline, 100 ms reserve,
+cooperative movegen, equity pool, exact endgame ≤6.
+
+- **A (uniform allocation):** rollout_depth=2, candidates=12, trials=8,
+  `search_depth2_allocator="uniform"`, `depth2_sequential_halving=False`.
+- **B (halving allocation):** identical to A except
+  `depth2_sequential_halving=True`. Total trials/deadline matched.
+- **C (reference):** champion depth-1 court (candidates=6, trials=4,
+  rollout_depth=1), reported descriptively (M0 pilot arm A analogue).
+
+## Screen
+
+- Roots: first 120 valid in `1876000001-1876000300` (static prefixes
+  plies cycling `(3,5,7,9,11,13)`; bag>=20, opponent rack>0, ≥2
+  guard-feasible top-six plays — Tier-1 screen discipline).
+- Each arm chooses on the root view (agent seeds derived per root/arm,
+  recorded in tool). Evaluation: 16 common public worlds/root
+  `1876100001 + root_index*16 + w`; terminal spread/MP under static
+  continuation for each arm's chosen move.
+- Endpoints: paired spread delta B−A (allocation effect, primary),
+  B−C and A−C (descriptive), MP deltas, switch rates, per-arm choose
+  wall time (deadline compliance: max overrun recorded, must be 0).
+
+## Gates (predeclared)
+
+- **Promote to powered H2H panel only if all hold:** B−A spread mean
+  > 0 AND B−A ≥ +2.0 (MEME, matching Tier-1 promotion convention) AND
+  B−C spread mean > 0 AND B MP delta vs A > 0. CIs (game-seed clustered
+  bootstrap, 20,000 resamples, seed 1876200001) reported for all.
+- **Prune:** B−A spread 95% CI upper < +2.0 (futility vs MEME) or
+  B−A mean ≤ 0 → stop allocation direction, report negative.
+- Otherwise inconclusive: stop, report, no panel.
+
+Panel sizing if promoted: from M0 pilot SDs (spread SD 56.3 → 249
+clusters for +10 at 80% power two-sided 5% via 2.80 factor; recompute
+from screen paired SD before panel preregistration). Panel budget
+requires separate signed cap (est. 249 clusters × 2 games × ~8 CPU-s
+≈1.1 core-h at 1 s clock).
+
+## Budget
+
+Screen ≤1 core-hour (120 roots × 3 chooses × ≤1 s deadline ≈ ≤6 min
+wall at 8 workers expected; measured process_time + wall recorded).
+Stop-and-report if exceeded. No engine code changes; flags only.

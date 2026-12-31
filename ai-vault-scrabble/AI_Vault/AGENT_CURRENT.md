@@ -35,6 +35,12 @@ research diary.
   proposes and pursues the highest-EV permitted strength direction under Critic
   gating and METHODOLOGY; Critic independently verifies and gates both. No
   restricted-asset release; Track B remains license-gated.
+  Development state 2026-12-31: Phase 1 manuscript + reproducibility
+  package + options memo committed (3bff6891), awaiting Critic PASS;
+  O1 allocation-screen preregistration drafted
+  (`NEURAL_RESET_O1_ALLOCATION_PREREG_2026-12-31.md`), execution held
+  pending Critic gate on manuscript + prereg. Peer messages default
+  `--delivery steer` on thread neural-reset-dev-critic.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
