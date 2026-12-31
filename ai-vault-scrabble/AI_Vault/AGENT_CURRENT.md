@@ -41,11 +41,12 @@ research diary.
   INVOKED_RETIRED): spread +3.532 CI [-3.352,+10.460], promotion gate
   FAIL confirmed by Critic (c1af1bfe/44f50498); deeper-classical
   direction closed, no default change. O1 allocation screen runner
-  (`tools/o1_screen.py`) Critic implementation PASS; first frozen
-  invocation halted pre-run (154/240 roots valid in preregistered
-  300-seed band, ~50% yield) with no chooses/results — band-extension
-  amendment proposed, awaiting Critic PASS
-  (`NEURAL_RESET_O1_SCREEN_ATTEMPT1_REPORT_2026-12-31.md`). Peer messages default `--delivery steer` on
+  (`tools/o1_screen.py`) Critic implementation PASS; attempt 1 halted
+  pre-run (154/240 roots in original band), Amendment 1 extended band
+  to 1880000600; amended screen executed once: B−A spread +0.640 CI
+  [−1.597,+2.898], decision inconclusive_stop, no panel
+  (`NEURAL_RESET_O1_SCREEN_REPORT_2026-12-31.md`, results PASS pending
+  Critic). Peer messages default `--delivery steer` on
   thread neural-reset-dev-critic.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
