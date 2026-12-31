@@ -402,7 +402,7 @@
       ? `Estimate: ${ax.method || ''}; rate ${ax.rate_per_day ?? '?'} terminal/day over ${ax.window_days ?? '?'}d (${ax.terminal_axxx}/${ax.total_axxx} terminal). Tree updated_at may reflect bulk seeding.`
       : 'No A### nodes in experiment tree yet.';
     return h('section', { class: 'status-strip', 'aria-label': 'At a glance' },
-      kpiItem('All A experiments (legacy)', axValue, false, null, axTitle ? axTitle + ' Legacy suspended queue — historical only.' : axTitle),
+      kpiItem('All A experiments', axValue, false, null, axTitle),
       kpiItem('Supervisor', sup.healthy ? 'healthy' : 'stale/unavailable', !sup.healthy),
       kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90,
         kpiSpark(S.trends.context, `Context utilization percent since page load (latest ${ctx.utilization_pct ?? '?'}%)`)),
@@ -1458,17 +1458,16 @@
     const root = h('div', { class: 'tree-view' });
     const head = h('div', { class: 'tree-toolbar' },
       h('div', null,
-        h('h2', { class: 'page-title', style: 'margin-bottom:4px' }, 'Legacy Experiment tree (suspended)'),
-        h('div', { class: 'tiny' }, 'Suspended historical record only — not the active work queue. Active project is shown on Home.'),
-        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes · updated ${S.tree.tree_updated_at || 'unknown'} · fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading legacy experiment tree...')));
+        h('h2', { class: 'page-title', style: 'margin-bottom:4px' }, 'Experiment tree'),
+        h('div', { class: 'tiny' }, S.tree ? `${Object.keys(S.tree.nodes || {}).length} nodes · updated ${S.tree.tree_updated_at || 'unknown'} · fetched ${fmtRel(new Date(S.treeAt).toISOString())}` : 'Loading experiment tree...')));
     if (!S.tree && !S.treeError) {
       root.appendChild(head);
-      root.appendChild(h('div', { class: 'card muted' }, 'Loading legacy experiment tree...'));
+      root.appendChild(h('div', { class: 'card muted' }, 'Loading experiment tree...'));
       return root;
     }
     if (!S.tree) {
       root.appendChild(head);
-      root.appendChild(h('div', { class: 'card alert bad' }, 'Unable to load legacy experiment tree: ' + S.treeError));
+      root.appendChild(h('div', { class: 'card alert bad' }, 'Unable to load experiment tree: ' + S.treeError));
       root.appendChild(h('button', { class: 'btn', onclick: () => fetchTree() }, 'Retry'));
       return root;
     }

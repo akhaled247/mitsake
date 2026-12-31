@@ -198,16 +198,20 @@ class ActiveProjectTests(unittest.TestCase):
             "active_experiments": [], "active_project": {"label": "Neural reset / X", "branch": "neural-reset"}}})
         self.assertEqual(snap["active_project"]["branch"], "neural-reset")
 
-    def test_active_project_and_legacy_tree_ui_tokens(self):
+    def test_active_project_and_tree_ui_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
         index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
         for token in ("renderActiveProject", "active_project", "View whitepaper",
-                      "Legacy Experiment tree (suspended)", "Suspended historical record only",
-                      "All A experiments (legacy)", "data-view=\"tree\""):
+                      "All A experiments", "data-view=\"tree\""):
             self.assertIn(token, app + index)
-        self.assertIn(">Legacy tree<", index)
+        self.assertIn(">Experiment tree<", index)
         self.assertIn(".active-project", css)
+        # Legacy/suspended markings from the pivot relabel are removed.
+        for token in ("Legacy tree", "Legacy Experiment tree (suspended)",
+                      "Suspended historical record only", "All A experiments (legacy)",
+                      "Legacy suspended queue"):
+            self.assertNotIn(token, app + index)
 
 
 class PredictionDateTests(unittest.TestCase):

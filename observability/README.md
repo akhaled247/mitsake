@@ -68,8 +68,8 @@ research records; the dashboard consumes them.
   read-only from `TASK.md` (label, branch, authorized stage, held stages,
   whitepaper link). Tabs: **Home** (Overview controls/status/live
   processes, Context & allowance with ETA/no-runout/reset indicators, Git
-  synchronization) and **Legacy tree** (the suspended historical Experiment
-  tree — collapsible dependency tree and newest-first searchable list, node
+  synchronization) and **Experiment tree** (collapsible dependency tree and
+  newest-first searchable list, node
   detail with dependency chain/children/evidence/artifact links; status
   labels show `fail @ T{N}` for tiered failures and `stopped (pre-run)` for
   pre-run stops). Includes the GitHub
