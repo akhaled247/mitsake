@@ -38,12 +38,13 @@ no panel, no retry/reuse.
 
 Arm mean spreads (terminal, actor perspective): A −18.68, B −18.04,
 C −19.64. Switch rates: B vs A 44.6% (107/240 roots choose a different
-move), B vs C 46.7%. Realized B−A paired SD 17.73 (SE 1.14) — far
-below the conservative SD 56.3 proxy used in the preregistered
-power calculation, so the screen was well resolved for effects of
-MEME size or larger: a true +2.0 effect would typically have cleared
-the CI-lower rule, and the observed +0.64 excludes (at 95%
-confidence) allocation gains above ~+2.9 spread at this budget.
+move), B vs C 46.7%. Realized B−A paired SD 17.73 (SE 1.14) makes the
+preregistered CI-lower ≥ MEME promotion rule very conservative
+(clearing it at this SE requires an observed mean ≥ +4.24, so a true
++2.0 effect would clear with only ~2.5% power). The observed CI
+upper bound +2.90 excludes effects above ~+2.9 at 95% confidence;
+per preregistration the decision is therefore inconclusive (not
+prune), no panel; no strength claim.
 
 ## Interpretation
 
