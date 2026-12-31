@@ -2,8 +2,15 @@
 
 Companion to `../NEURAL_RESET_PHASE1_NEGATIVE_RESULTS_2026-12-31.md`.
 Track A local only (NWL23/KLV2 on this host; no restricted bytes are
-redistributed by this package — the M1 npz contains features/labels
-derived from local play, not lexicon content).
+redistributed by this package). **m1_labels.npz contains KLV2-derived
+leave/equity feature values (Track A local-only; not cleared for
+public release)** — derived feature values, not lexicon bytes, but
+must not be publicly released without clearance.
+Provenance note (unhashed): temp-dir chunk-file counts at original
+generation were 80 per gated panel, E01 10, E02 16, E03 10, O02 30,
+E04/S02/G01 80, aborted RECOVERY-112 47; the committed post-mortem
+JSON regenerates with null chunk counts when M1_PANEL_TEMP_ROOT is
+unset (clean-repo byte-identical).
 
 ## Environment
 
@@ -17,7 +24,7 @@ derived from local play, not lexicon content).
 ## Artifact hashes (SHA-256, at manuscript commit)
 
 ```
-09a1a6cc144eb1d1801e923acae347c1ebb3ea15c69e6130df44644e8bb4201f  M1_PANEL_POSTMORTEM.json
+11c3d80204aa337c63fbffa501b781b94f22dfaf85962d6ec76d0ea81e5420c1  M1_PANEL_POSTMORTEM.json
 fe6823c54f360707dc58de45d773b9cdbd9c814adeff56da156c0121172539b9  M1_RECALL_AUDIT.json
 dc302a9cf02d35822a9006354555ddff9b5823f54ec5f91225393bb41eb6fe67  M1_RECALL_ADDENDUM.json
 12712bb0f2b55b57df4d78ee36ad9c1e16360db65b76738e2a8d6b41433ba4eb  M1_THROUGHPUT.json
