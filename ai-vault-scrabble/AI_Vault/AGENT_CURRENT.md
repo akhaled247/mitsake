@@ -36,11 +36,15 @@ research diary.
   gating and METHODOLOGY; Critic independently verifies and gates both. No
   restricted-asset release; Track B remains license-gated.
   Development state 2026-12-31: Phase 1 manuscript + reproducibility
-  package + options memo committed (3bff6891), awaiting Critic PASS;
-  O1 allocation-screen preregistration drafted
-  (`NEURAL_RESET_O1_ALLOCATION_PREREG_2026-12-31.md`), execution held
-  pending Critic gate on manuscript + prereg. Peer messages default
-  `--delivery steer` on thread neural-reset-dev-critic.
+  package Critic PASS (beb019f6, gate_check ALL PASS). O0 deeper-classical
+  confirmation executed on reserved seeds 20304557-20304806 (M1487
+  INVOKED_RETIRED): spread +3.532 CI [-3.352,+10.460], promotion gate
+  FAIL confirmed by Critic (c1af1bfe/44f50498); deeper-classical
+  direction closed, no default change. O1 allocation screen runner
+  (`tools/o1_screen.py`) submitted for Critic implementation verification
+  before invoking screen seeds 1880000001+; O1 prereg PASSed, execution
+  gated on runner PASS. Peer messages default `--delivery steer` on
+  thread neural-reset-dev-critic.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
