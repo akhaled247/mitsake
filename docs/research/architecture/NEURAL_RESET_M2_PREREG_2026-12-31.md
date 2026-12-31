@@ -48,8 +48,9 @@ unpenalized, sample weights = candidate mask.
   for the Brier gate: identical Newton logistic on the classical
   subset features [equity/50, score/50, leave_after/20] only.
 
-Each sweep is one config; selecting the best sweep by val top-1/NDCG is
-the only selection. No additional sweeps after seeing test.
+Each margin sweep (S1–S3) is one config; selecting the best margin sweep
+by val NDCG/top-1 is the only selection. No additional sweeps after
+seeing test.
 
 ## Baselines (frozen, comparison targets)
 
