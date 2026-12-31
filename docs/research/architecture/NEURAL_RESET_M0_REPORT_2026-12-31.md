@@ -112,8 +112,9 @@ Recomputed sizing from pilot SDs (n = (2.80·SD/δ)²):
 ## 4. Feature-cache probe (Sec. 5 call site)
 
 `post_reply_features` (13 features incl. KLV2 leave_value +
-native_max_play_score) over 200 start-of-turn states: **mean 3.9–4.7 ms**
-(p50 2.5–2.9 ms; second run under concurrent cargo-build load). Against the M2 target (≤5–10 µs mean per
+native_max_play_score) over 200 start-of-turn states: **mean 3.75 ms,
+p50 2.30 ms** in the current clean artifact (range across three runs
+3.72–4.71 ms mean, the slowest under concurrent cargo-build load). Against the M2 target (≤5–10 µs mean per
 candidate evaluation) the Python path is **~400–800× too slow** and
 cannot be called per candidate at search leaves. M1/M2 design
 requirement (carried as an M0 finding, not a blocker): features must be
