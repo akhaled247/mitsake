@@ -21,13 +21,16 @@ branches:
 - **`develop`** is the primary continuous engine-development branch. Routine
   engine development occurs here (or another designated development branch).
 - **`harness/*`** are designated harness-development branches.
+- **`neural-reset`** is the explicitly designated active neural-reset research
+  branch (owner authorization 2026-12-30), allowed as an exact entry in
+  `allowed_branch_patterns`.
 - **`research/*`** branches may be used for isolated experimental development
   only when explicitly designated by exact branch name in
   `explicit_research_branches` in `git_sync_policy.json` (not wildcard/automatic).
   Undesignated `research/*` branches are refused (`branch_not_authorized`).
-- The automatic push allowlist is therefore `develop`, `harness/*`, and exact
-  entries in `explicit_research_branches`; everything else (including `main`) is
-  refused and surfaced on the dashboard.
+- The automatic push allowlist is therefore `develop`, `harness/*`,
+  `neural-reset`, and exact entries in `explicit_research_branches`; everything
+  else (including `main`) is refused and surfaced on the dashboard.
 - Migration record: [`BRANCH_MIGRATION_2026-12-26.md`](BRANCH_MIGRATION_2026-12-26.md).
 
 ## What synchronization may and may not do

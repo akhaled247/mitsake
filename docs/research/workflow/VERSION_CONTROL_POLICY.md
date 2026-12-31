@@ -123,8 +123,9 @@ existing authorized remote (`origin` =
 `https://github.com/akhaled247/mitsake.git`). `main` is the **protected
 integration branch**; automatic synchronization must **NEVER push directly to
 `main`**, even if its commits are compliant. `develop` is the primary continuous
-engine-development branch, `harness/*` are designated harness branches, and
-`research/*` branches are allowed only when explicitly listed in
+engine-development branch, `harness/*` are designated harness branches,
+`neural-reset` is the explicitly designated active neural-reset research branch,
+and `research/*` branches are allowed only when explicitly listed in
 `explicit_research_branches` in `git_sync_policy.json`. Routine engine
 development occurs on `develop` or a designated branch. Integration into `main`
 occurs only through reviewed pull requests and explicit owner approval. The sync

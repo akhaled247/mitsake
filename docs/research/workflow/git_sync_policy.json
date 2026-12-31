@@ -18,7 +18,8 @@
   },
   "allowed_branch_patterns": [
     "develop",
-    "harness/*"
+    "harness/*",
+    "neural-reset"
   ],
   "explicit_research_branches": [],
   "allow_branch_creation": true,
@@ -38,5 +39,5 @@
     "clean",
     "branch-switch"
   ],
-  "authorization_note": "Repository owner explicitly authorized unattended fast-forward Git pushes to the existing authorized GitHub remote for develop (primary continuous development), harness/* (designated harness branches), and explicitly listed research/* branches only. main is the protected integration branch: automatic synchronization must NEVER push to main. Integration into main occurs only through reviewed pull requests and explicit owner approval. Sync pushes only existing compliant commits; it never stages, commits, pulls, merges, rebases, force-pushes, or modifies working-tree/index contents."
+  "authorization_note": "Repository owner explicitly authorized unattended fast-forward Git pushes to the existing authorized GitHub remote for develop (primary continuous development), harness/* (designated harness branches), neural-reset (explicitly designated active neural-reset research branch), and explicitly listed research/* branches only. main is the protected integration branch: automatic synchronization must NEVER push to main. Integration into main occurs only through reviewed pull requests and explicit owner approval. Sync pushes only existing compliant commits; it never stages, commits, pulls, merges, rebases, force-pushes, or modifies working-tree/index contents."
 }
