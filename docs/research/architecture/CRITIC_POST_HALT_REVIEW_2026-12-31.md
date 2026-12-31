@@ -203,3 +203,18 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
   clock_gate_pass recorded and forbids promotion; parent prefilter CPU
   metered separately. Exact frozen invocation authorized; no O1 panel
   without separate prereg + signed budget + Critic PASS.
+
+## O1 screen attempt-1 pre-run halt + amendment 1 (commit 8a2ac012)
+
+- **Attempt 1 halt confirmed; root-band amendment PASS.** Frozen invocation
+  exited 1 in parent prefilter (154 valid roots in 1880000001-1880000300),
+  before worker pool/any arm choice/eval world/result file; no outcomes
+  observed, so not a negative screen result and no outcome-dependent reuse.
+- Amendment accepted: extend root scan only to first 240 valid in
+  1880000001-1880000600; all arms/eval communities/bootstrap/gates/clock
+  (exact 0ms)/cap frozen. Independent runner-style prefilter scan of the
+  extended band found **305 valid / 600 seeds** (feasible); extension range
+  has no tracked usage. Before rerun: update runner root scan limit to 600
+  (ROOT_MAX/max_seed) and commit Amendment 1 record; submit new runner sha
+  for Critic implementation check; rerun exact frozen invocation only after
+  PASS. Reduced-roots alternative rejected (preserves prereg power).
