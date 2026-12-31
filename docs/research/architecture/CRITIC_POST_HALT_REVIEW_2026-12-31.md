@@ -1,0 +1,111 @@
+# Critic Post-Halt Review: Phase 1 Manuscript/Repro and Phase 2 Options/O1 (2026-12-31)
+
+**Reviewer role:** independent Critic (read-only on Development artifacts; this
+file is Critic-owned). **Boundaries enforced:** Option H Phase 1 halted; no M2b
+Steps 1-2, no M3, no Phase 2/RL, no old-tree execution, no paid inference/new
+dependencies/GPU, Track A local-only policy. No execution of O1 occurred.
+
+## 1. Phase 1 negative-results manuscript + reproducibility package
+
+**Verdict: REVISE.**
+
+Independent checks performed (read-only):
+
+- Recomputed SHA-256 for all 15 artifacts listed in
+  `reproducibility/README.md`: **15/15 match** (including
+  `m1_labels.npz` `5d682a4b...`, `M1_MANIFEST.json` `ec1ddda4...`,
+  `M2_RESULTS.json` `e5955f85...`, `M2B_D3.json` `99eb74d8...`).
+- `M1_PANEL_POSTMORTEM.json`: 18 panels = 11 gated + 7 dev; MDE formula
+  `2.80*SD/sqrt(n)` holds for every panel; control MP 0.3469-0.4469; 3 harm
+  (A106, A107, E03) and 15 both-CI-crossing null panels confirmed.
+- `m1_labels.npz`: shape/content audit previously verified (12,000 positions,
+  K mean 15.905, one pass per position, exchange present in all 10,438
+  bag>=7 positions, masks/grids/split-disjointness; 20,000 unique seeds).
+- Recomputed M2 selected-model test metrics from saved weights + npz:
+  MAE 20.05999, RMSE 25.90990, NDCG@5 0.7323488, top-1 0.1900338; tuned
+  baseline 0.7301316 / 0.1942568; all four game-clustered CIs reproduce
+  exactly; WH Brier 0.024195 vs 0.124743, slope 1.030627; latency 14.909 us
+  batch-1 / 1.681 us batch-16; addendum classical-feature ridge weights and
+  metrics verified (MAE 70.065, RMSE 95.762, NDCG 0.728693, top-1 0.195101).
+- Recomputed M2b D3 from JSON rows: 33/150 split-half top-1 agreement = 0.22;
+  mean regret gain +23.9775; position-bootstrap CI matches [20.09, 28.08];
+  GO=false under both-required predeclared threshold.
+
+Required fixes before PASS:
+
+1. **Unit error in Abstract (blocking):** "observed minimum detectable effects
+   of ~0.09 win-rate points" is wrong by 100x: 0.09 MP is ~9 percentage points
+   of win rate. Use "~0.09 match-point (win-rate fraction; ~9 percentage
+   points)".
+2. **M2 baseline/scale transparency (blocking):** Abstract/Sec 3.3 present MAE
+   70.1 -> 20.1 "vs a classical-feature ridge" without stating that the
+   preregistered M2 MAE/RMSE comparator was the SPSA ranking score (scale
+   caveat; MAE ~71 was train-mean scale), and that the 70.07 classical-feature
+   ridge is a descriptive post-hoc addendum. State that M2 failed on NDCG@5,
+   top-1, and batch-1 latency; the win head passes Brier/calibration but does
+   not improve ranking.
+3. **Restricted-derived-data disclosure (blocking):** `m1_labels.npz` includes
+   KLV2-derived leave/equity features (`leave_value/20`, `leave_after/20`,
+   `equity/50`) under Track A local use. The phrase "no restricted bytes are
+   redistributed" is literally true for byte-file copies, but the package must
+   state explicitly that the committed dataset contains KLV2-derived feature
+   values and is local-only/not cleared for public release; do not imply the
+   dataset contains no restricted-derived content.
+4. **Reproducibility of the 18-panel post-mortem (blocking):**
+   `reproducibility/README.md` and `tools/m1_panels.py` rely on local temp panel
+   dirs (not in the repo) for the 7 dev panels even though repo copies exist in
+   `docs/research/discovery/` (E01/E02/E03/O02/E04/S02/G01 artifacts).
+   Make the post-mortem reproducible from committed repo artifacts (prefer repo
+   copies; add `repo_copy` mappings), then regenerate `M1_PANEL_POSTMORTEM.json`
+   and update README hashes. Document temp corpus provenance as secondary.
+
+Minor: clarify in Sec 3.1 that 6 tiered-era promotions = 5 completed + RECOVERY-112
+aborted, plus 6 pre-tiered gated verdicts (M1 report wording); label the
++0.29/position rescue number as a positive-diff-only upper-bound estimate.
+
+## 2. Phase 2 options memo and O1 preregistration
+
+**Verdict: REVISE; O1-first ranking not accepted as stated.**
+
+Required fixes:
+
+1. **Prior-evidence contradiction:** Memo O1 says sequential halving/adaptive
+   allocation "was never screened head-to-head at matched total simulations."
+   Repo evidence contradicts this:
+   - M-749: paired sequential halving at equal 192 evaluations on 240 synthetic
+     cases; small favorable regret deltas but **advancement failed** practical
+     threshold; no Scrabble inference.
+   - M-758: parallel paired-allocation screen invalid compute match
+     (descriptive only).
+   - M-759: fixed-root parallel allocation, equal 12-root/96-eval support;
+     mixed underpowered (+22 mean from +72/-28) and no promotion.
+   - `docs/research/discovery/RECONSIDERATION_2026-12-27_M1479_M1483.md` item 4
+     explicitly rejects adaptive/sequential-halving allocation with CRN as an
+     immediate seed route (M1481 equal-work two-stage allocation selected worse
+     held-out reference value -0.356 at 3/48 changes).
+   Memo/prereg must cite this prior evidence and record the material difference
+   (new court/utility/labels, full 12-candidate depth-2, etc.) before any retest.
+   O2 posterior-racks likewise omits extensive prior negative/inconclusive
+   posterior evidence (same reconsideration item 2; M478/M484, M1390/M1421,
+   EX-243/244/257-259); add an evidence matrix for O1/O2/O3.
+2. **Missing highest-EV candidate:** Memo "rules in" deeper classical search
+   (M0 pilot: depth-2/cand12/trials8 vs depth-1: +10.83 spread, +0.15 MP,
+   n=100, descriptive) but does not list direct powered confirmation of this
+   deeper classical configuration as an option. Add and rank an option for a
+   preregistered powered H2H confirmation (e.g., 249 clusters at 1s for +10
+   spread from M0 SD, ~1.1 core-h estimate) versus O1-O3; justify its ranking.
+3. **O1 screen power:** The 120-root x 16-world static-continuation screen
+   reuses the M1-audited Tier-1 protocol whose +2.0 gate had ~20-25% null pass
+   probability. Predeclare power/false-promotion calculation (or stronger
+   design) and account for the known winner's-curse risk.
+4. **Seed reuse:** O1 root seeds `1876000001-1876000300` are not fresh:
+   `tools/m0_probes.py` used game seeds starting `1876000001` for the M0
+   feature probe. Choose/record unused local seeds (and verify eval-world
+   seeds unused).
+5. Clarify gate labels ("MEME" -> minimum meaningful effect) and that panel
+   sizing is recomputed from screen paired SD.
+
+**Boundary note:** Options memo correctly proposes no execution while halted;
+no M2b/M3/Phase 2/RL/old-tree execution was observed. O1 arms A/B/C instantiate
+successfully (spot check: both A and B used 96 simulations on one root; skip
+halving saved wall time). O1 prereg execution remains blocked pending REVISE.
