@@ -1,0 +1,16 @@
+{
+  "schema": "mitsake-m0-probes/v1",
+  "feature_probe": {
+    "n": 200,
+    "mean_ms": 3.9336499967612326,
+    "p50_ms": 2.4631000123918056,
+    "p95_ms": 11.101699899882078,
+    "max_ms": 65.63320010900497,
+    "note": "post_reply_features incl. leave_value(KLV2) + native_max_play_score per call; M2 target <=0.005-0.010 ms mean not expected to be met by Python path"
+  },
+  "leakage_surface": "post_reply_features reads public board/scores/history, own rack tokens, leave_value(own rack), native_max_play_score(own rack on public board); no opponent rack/bag/future reads (code inspection of value_conversion_model.py)",
+  "champion_depth1_choose_mean_ms_thread_compare": {
+    "default_threads": 65.63432333059609,
+    "rayon_1_thread": 62.52714999330541
+  }
+}
