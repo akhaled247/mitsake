@@ -393,16 +393,7 @@
     const allowanceTitle = runouts.length
       ? 'Predicted allowance run-out by meter (local snapshot projection): ' + runouts.map(x => `${x.name} ${fmtDateTime(baseMs + x.eta * 3600000)} (ETA ${x.eta.toFixed(1)} h)`).join('; ')
       : '';
-    const ax = snap.axxx_completion || {};
-    let axValue = 'no data';
-    if (ax.total_axxx > 0 && ax.remaining_axxx === 0) axValue = 'all complete';
-    else if (ax.predicted_at_ms) axValue = `est. ${fmtDateTime(ax.predicted_at_ms)} (${ax.remaining_axxx} left)`;
-    else if (ax.total_axxx > 0) axValue = `${ax.remaining_axxx} remaining — no estimate`;
-    const axTitle = ax.total_axxx
-      ? `Estimate: ${ax.method || ''}; rate ${ax.rate_per_day ?? '?'} terminal/day over ${ax.window_days ?? '?'}d (${ax.terminal_axxx}/${ax.total_axxx} terminal). Tree updated_at may reflect bulk seeding.`
-      : 'No A### nodes in experiment tree yet.';
     return h('section', { class: 'status-strip', 'aria-label': 'At a glance' },
-      kpiItem('All A experiments', axValue, false, null, axTitle),
       kpiItem('Supervisor', sup.healthy ? 'healthy' : 'stale/unavailable', !sup.healthy),
       kpiItem('Context', ctx.utilization_pct != null ? `${pct(ctx.utilization_pct)} utilized` : 'unavailable', (ctx.utilization_pct || 0) >= 90,
         kpiSpark(S.trends.context, `Context utilization percent since page load (latest ${ctx.utilization_pct ?? '?'}%)`)),

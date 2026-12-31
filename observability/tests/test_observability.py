@@ -203,13 +203,14 @@ class ActiveProjectTests(unittest.TestCase):
         css = (OBS / "static" / "styles.css").read_text(encoding="utf-8")
         index = (OBS / "static" / "index.html").read_text(encoding="utf-8")
         for token in ("renderActiveProject", "active_project", "View whitepaper",
-                      "All A experiments", "data-view=\"tree\""):
+                      "data-view=\"tree\""):
             self.assertIn(token, app + index)
         self.assertIn(">Experiment tree<", index)
         self.assertIn(".active-project", css)
-        # Legacy/suspended markings from the pivot relabel are removed.
+        self.assertIn("repeat(5, minmax(0, 1fr))", css)
+        # Legacy/suspended markings and the All A experiments strip card are removed.
         for token in ("Legacy tree", "Legacy Experiment tree (suspended)",
-                      "Suspended historical record only", "All A experiments (legacy)",
+                      "Suspended historical record only", "All A experiments",
                       "Legacy suspended queue"):
             self.assertNotIn(token, app + index)
 
@@ -279,9 +280,9 @@ class PredictionDateTests(unittest.TestCase):
     def test_prediction_ui_tokens(self):
         app = (OBS / "static" / "app.js").read_text(encoding="utf-8")
         for token in ("fmtDateTime", "runs out", "label = runoutText",
-                      "All A experiments", "axxx_completion", "predicted_at_ms",
-                      "monthlyRunout", "monthly runs out", "est. "):
+                      "monthlyRunout", "monthly runs out"):
             self.assertIn(token, app)
+        self.assertNotIn("All A experiments", app)
         self.assertNotIn("kpiItem('Agent'", app)
 
 
