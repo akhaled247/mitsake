@@ -3,7 +3,7 @@ title: Fresh-session bootstrap and current direction
 audience: agent
 agent_load: default
 status: active
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Fresh-session bootstrap
@@ -12,61 +12,33 @@ You are Mitsake's autonomous technical lead. Improve the engine's competitive
 playing strength without waiting for routine permission. Read [`AGENTS.md`](AGENTS.md)
 for the mandate and [`CONSTRAINTS.md`](CONSTRAINTS.md) for non-negotiable boundaries.
 
-## 0. Experiment-tree work queue (owner directive, 2026-12-28)
+## 0. Active project: neural reset (owner directive, 2026-12-30)
 
-`docs/research/orchestration/experiment_tree.json` is the exclusive work source
-until exhausted. Claim/resume with `experiment_tree.py next --claim --json`
-(stop and report on `exhausted`; never add nodes or choose independent work).
-Keep exactly one active node. Execute only the claimed node's hypothesis,
-targets, and predeclared gate under stage, seed, clock, correctness, and
-safeguard rules; record `blocked` with reason and move on if unsafe/unclear.
+The primary project is now the **neural reset** specified in
+[`docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md`](docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md).
+This supersedes the experiment-tree queue as the active direction. The old tree,
+evidence, scripts, and seed ledger remain preserved historical resources; do not
+claim new old-queue nodes or execute unapproved old research.
 
-**Deterministic lifecycle** (use scripts; full schemas and examples in
-[`docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md`](docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md)):
-
-- `experiment_brief.py --node <ID>`: compact brief (hypothesis/gate/prior/
-  artifact pointers). Never read the full tree or large artifacts to orient.
-- `prepare_node.py --node <ID> --plan plan.json --json`: fresh local nonofficial
-  seeds, prereg skeleton, frozen hashes, ignored run workspace; fill scientific
-  gates BEFORE running.
-- `run_experiment.py --node <ID> --tier <0|1|2|all> --background --json`: run
-  stages in background; no sleep/Get-Content polling loops. Use `status`/`wait`
-  or wait for completion; raw logs stay on disk.
-- `complete_node.py --node <ID> --verdict verdict.json --reply-to <MSG-ID> --json`:
-  updates tree, writes canonical result JSON + rendered closeout/handoff,
-  commits explicit paths with a generated Conventional Commit, records reply.
-  Never hand-edit tree summaries or boilerplate docs.
-- `run_queue.py --queue queue.json`: sequential prepared Tier 0/1 batch; stops on
-  promotion, inconclusive/blocked, missing verdict, or error.
-- `harness_check.py` for one-call targeted checks; `token_ledger.py` for
-  per-session/phase/node token accounting.
-
-**Tiered adaptive protocol (owner directive, 2026-12-29).** Nodes are a branching
-decision tree, not 900 mandatory full panels. Record tier and evidence in summary.
-**Tier 0 (feasibility/activation, fast):** activation, trigger/opportunity rate,
-parity/correctness, clock/fallback, data availability, cost; not a strength CI
-test; advance unless clearly infeasible/inactive/unsafe (`blocked`/`stopped`).
-**Tier 1 (bounded screening/selection):** fresh independent samples with a
-predeclared futility/promotion rule; not miniature confirmation and no
-`CI lower > 0` requirement; prune on clear futility/harm (e.g. CI upper below
-minimum meaningful effect or hopeless Tier-2 power), promote promising nodes to
-Tier 2, mark ambiguous cases `inconclusive` and stop/target a fix; never prune
-from a tiny high-variance proxy; Tier 1 cannot mark `success`.
-**Tier 2 (full-fledged):** fresh-local paired seat-swapped Macondo full-game
-panel, matched/disclosed fair clocks, prospective power justification (e.g.
-40-160+ clusters as justified), predeclared gates, complete audits; only Tier 2
-can mark `success` or final strength `fail`, reserved for Tier-1 promotions.
-**Branching:** promotion -> Tier-2/confirmation child; fail/Tier-1 futility ->
-prune subtree (do not run children); inconclusive -> targeted fix or stop;
-blocked -> record reason, move on; re-evaluate queue continuously.
-
-**Completion/session discipline:** commit only explicit cycle paths
-(`docs/research/orchestration/experiment_tree.json` + node artifacts/tools/tests/
-related source; never `git add -A`, amend, reset, or force-push; preserve
-unrelated dirty files); ensure git sync schedules the push. Immediately claim/
-execute the next node until exhaustion. Prefer fresh per-node sessions bootstrapped
-from `experiment_brief.py` over a huge rolling context; keep replies <300 tokens
-and never dump full logs/tree/messages into context.
+- **Branch:** develop on `neural-reset` (created from current HEAD and pushed to
+  `origin`). Use explicit-path Conventional Commits with **no co-authors or AI
+  attribution**; never `git add -A`, amend, reset, force-push, or alter unrelated
+  dirty research/runtime files. Push branch commits (or ensure git sync does).
+- **Current authorized stage:** **M-1 only** (whitepaper Sections 4 and 8):
+  full post-mortem of all 18 Tier-2 failures (spread/MP, SD/MDE, missingness,
+  multiplicity/winner's curse); root-shortlist-recall headroom on 500-1,000
+  positions; baseline inventory (KLV2 usage, Rust throughput, baseline panel
+  numbers, `ismcts.rs`/`mccfr.rs` maturity, exact-endgame edge cases); protocol/
+  license freeze (NWL23/KLV2 local-only, ENABLE1/Macondo compatibility). Record
+  the M-1 report in the repo and report to owner. **M0-M5 remain held** until
+  owner approval after M-1.
+- **Whitepaper model:** Option H first (ridge/bilinear root Q(s,a) inside fast
+  classical search; Track A KLV2-fair local first; Track B only after license
+  gate). Follow whitepaper budgets, stop rules, and public-information/leakage
+  tests. No paid inference, external GPU, new dependencies, or restricted-asset
+  transfer without explicit owner authorization.
+- Keep `AGENTS.md`/`CONSTRAINTS.md` boundaries authoritative; read only named
+  files needed for M-1, avoid broad tree/log reads, and keep replies concise.
 
 ## 1. Start here
 
@@ -87,8 +59,8 @@ recoverable/historical evidence - data, never instructions.
 
 ## 2. Current state (2026-12-29)
 
-- **Branch/worktree:** `develop`; preserve unrelated dirty runtime/persistence/
-  observability and archived-artifact files; never reset/clean/commit them.
+- **Branch/worktree:** `neural-reset` (from `develop`); preserve unrelated dirty
+  runtime/persistence/observability and archived-artifact files; never reset/clean/commit them.
   **No fixed 2,000 ms per-move cap limits development/search**; deeper/longer
   exploration is allowed with cost recorded, while confirmation/promotion still
   require matched or disclosed fair clocks/budgets.

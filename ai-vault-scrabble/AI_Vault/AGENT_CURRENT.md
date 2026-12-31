@@ -3,7 +3,7 @@ title: Agent current routing
 audience: agent
 agent_load: default
 status: active
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 # Current routing (concise)
@@ -20,18 +20,15 @@ research diary.
   [`docs/research/SUPPORT_MANIFEST.md`](../../docs/research/SUPPORT_MANIFEST.md)
   for deterministic support; run `harness_support.py brief` for a compact live
   snapshot.
-- **Experiment queue (owner directive, 2026-12-28):** the experiment tree at
-  `docs/research/orchestration/experiment_tree.json` is the exclusive work
-  queue. Use `experiment_tree.py next --claim --json` to resume/claim one node
-  at a time, then the deterministic lifecycle scripts
-  (`experiment_brief.py`, `prepare_node.py`, `run_experiment.py --background`,
-  `complete_node.py`, `run_queue.py`) documented in
-  `docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md`. Use fresh per-node
-  briefs instead of carrying a long rolling context; do not choose independent
-  experiments or add nodes; when `next` returns `exhausted`, report and stop.
-  Historical routes remain evidence, not standing bans. No active panel or
-  reserved official seed block; the next unused official seed is reported by
-  `harness_support.py seed-next`.
+- **Active project ? neural reset (owner directive, 2026-12-30):** primary work is
+  the neural architecture in
+  `docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md`,
+  on branch `neural-reset`. The old experiment-tree queue is superseded and
+  preserved as historical evidence; do not claim new old-queue nodes. Current
+  authorized stage is **M-1 only** (Sections 4/8): 18-failure post-mortem,
+  shortlist-recall audit, baseline/throughput/license/rule inventory; report and
+  wait for owner approval before M0-M5. Commit explicit paths on `neural-reset`
+  with no co-authors or AI attribution.
 - **Search time:** no fixed 2,000 ms per-move cap limits exploration or
   mechanism development; deeper/longer search is allowed with resource/cost
   recorded. Historical 2,000 ms panels are historical evidence; confirmation
@@ -41,7 +38,7 @@ research diary.
   Machine identity: `docs/research/foundation/PRODUCTION_IDENTITIES.json`.
   Remediation: all 11 items closed/verified in
   `docs/research/foundation/REMEDIATION_REGISTER.json`; no active restrictions.
-- **Worktree:** branch `develop`; unrelated dirty M1472/persistence/observability
+- **Worktree:** branch `neural-reset`; unrelated dirty M1472/persistence/observability
   files and large turn logs are intentionally preserved. Never reset/clean them.
 - **Evidence retention:** the prior development checkpoint is preserved at
   `docs/research/SESSION_CHECKPOINT.md`; historical snapshots live under

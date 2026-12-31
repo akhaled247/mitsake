@@ -143,6 +143,8 @@ Never use a stage label to bypass confirmation, seed, or promotion safeguards.
 5. Deterministic experiment lifecycle (brief -> prepare -> background run ->
    one-command complete; no model polling/boilerplate): see
    [`docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md`](docs/research/harness/EXPERIMENT_LIFECYCLE_PROTOCOL.md).
+6. Active project: neural reset architecture on branch `neural-reset`; see
+   [`docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md`](docs/research/architecture/SCRABBLE_NEURAL_ARCHITECTURE_WHITEPAPER_2026-12-30.md).
 
 Canonical machine state remains
 [`PRODUCTION_IDENTITIES.json`](docs/research/foundation/PRODUCTION_IDENTITIES.json)
