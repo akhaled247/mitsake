@@ -12,15 +12,19 @@ relative Brier improvement and calibration slope 0.9–1.1; ≤4 sweeps;
 
 Frozen M1 npz (12,000 positions; split_code 0=train 9,627 / 1=val 1,186 /
 2=test 1,187; game-seed disjoint, Critic-verified). Only Cmask=1
-candidates are used. No refitting on val/test. **Selection rule (single
-test look):** the sweep is selected on val only (primary val metric:
-NDCG@5 as defined below, tie-break higher top-1, then lower config
-index); test metrics are computed **once, for the selected sweep and the
-baselines only** — no other sweep's test metrics are computed, so there
-is exactly one test look at the selected configuration. Clustered CIs
-by game_seed accompany every test number.
+candidates are used. No refitting on val/test, with two declared
+exceptions: (i) Platt calibration of the win head is fit on val (its
+purpose; test untouched), and (ii) the SPSA classical baseline is tuned
+on **train** (below), not val. **Selection rule (single test look):**
+the margin sweep is selected on val only among S1–S3 (primary val
+metric: NDCG@5 as defined below, tie-break higher top-1, then lower
+config index); test metrics are computed **once, for the selected
+margin sweep, the always-evaluated win head (WH), and the baselines
+only** — no other sweep's test metrics are computed, so there is
+exactly one test look per selected configuration. Clustered CIs by
+game_seed accompany every test number.
 
-## Sweeps (exactly 4 model configurations, no further tuning)
+## Sweeps (3 margin configurations + 1 always-evaluated win head, no further tuning)
 
 Features standardized by train-split mean/std (per-feature, fit on train
 only; action features standardized over train candidate rows with
@@ -33,7 +37,7 @@ unpenalized, sample weights = candidate mask.
   (U:20×8, V:13×8, fit by alternating least squares, 20 iterations,
   ridge alpha=10 on all blocks). DOF ≈298.
 - **S3 — bilinear ridge r=16:** as S2 with r=16, alpha=30. DOF ≈562.
-- **S4 — linear ridge + logistic win head:** S1 ridge for margin;
+- **WH — win head (always evaluated, not part of margin selection):**
   win-probability head trained on the stored **Ywin soft labels**
   (fractional win rate over W=8 worlds, tie=0.5) with an in-script
   Newton logistic solver (L2 λ=1.0 on non-intercept weights; sklearn
@@ -54,8 +58,9 @@ the only selection. No additional sweeps after seeing test.
   the champion court's candidate ordering).
 - **Tuned classical shortlist-weight baseline (mandated tuning):**
   SPSA tuning of weights w over [equity/50, score/50, leave_after/20,
-  bias] maximizing val NDCG@5 ("fast simulations" = the labeled val
-  split; no new rollouts), deterministic seed 1878100002, 200 SPSA
+  bias] maximizing **train** NDCG@5 ("fast simulations" = the labeled
+  train split; no new rollouts; val is reserved for sweep selection and
+  Platt calibration only), deterministic seed 1878100002, 200 SPSA
   iterations, perturbation c_k = 0.05/(1+k)^0.101, step a_k =
   0.10/(1+k+A)^0.602 with A=20 (standard gains, recorded verbatim in
   the training script). Init w=(1,0,0,0). Tuned weights reported.
@@ -82,11 +87,13 @@ sweep (clustered CIs reported alongside; no CI-lower-bound condition):
   index); IDCG@5 from gains sorted descending; NDCG = DCG/IDCG (0 if
   IDCG=0, excluded positions counted and reported); metric = mean over
   positions.
-- Win head: **mandatory gate iff S4 is the selected sweep** — Brier
-  vs tuned-baseline prob (Newton logistic on classical subset, above)
-  ≥1% relative improvement AND calibration slope on test ∈ [0.9, 1.1]
-  (logistic recalibration of logit(pred) against Ywin soft outcomes).
-  If S4 is not selected, win-head numbers are descriptive only.
+- Win head (WH): **mandatory gate, always evaluated** (decoupled from
+  margin selection so it cannot be vacuous) — Brier vs tuned-baseline
+  prob (Newton logistic on classical subset, above) ≥1% relative
+  improvement AND calibration slope on test ∈ [0.9, 1.1] (logistic
+  recalibration of logit(pred) against Ywin soft outcomes). M2 passes
+  only if the selected margin sweep meets its gates AND WH meets both
+  of these.
 - ECE reported descriptively (no calibration-regression gate).
 
 ## Latency / size / Rust plan
@@ -97,11 +104,12 @@ sweep (clustered CIs reported alongside; no CI-lower-bound condition):
   candidate (dot products incl. bilinear terms, features precomputed)
   measured at batch=1 (2,000 reps) and batch=16 (500 reps): mean
   per-candidate latency must be **≤10 µs** in both modes for the
-  selected sweep. Scope note for owner/Critic waiver confirmation:
-  the gate covers model inference math only; end-to-end Python feature
-  extraction (3.75 ms/call, M0 probe) cannot meet any µs budget and is
-  owned by the M3 Rust/cache integration (≤1 ms/turn root cache +
-  ≤5–10 µs/candidate in-Rust targets from §5.1, gated again at M3).
+  selected sweep. Scope (Critic-confirmed): the M2 gate covers model
+  inference math only; end-to-end Python feature extraction (3.75 ms/call,
+  M0 probe) cannot meet any µs budget and is owned by the M3 Rust/cache
+  integration (≤1 ms/turn root cache + ≤5–10 µs/candidate in-Rust
+  targets from §5.1, gated end-to-end at M3). No owner waiver needed
+  under this scoping.
 - Feature-cache requirement carried from M0 probe (Python
   post_reply_features 3.75 ms/call): M3 integration must compute root
   features once per turn in Rust (≤1 ms/turn cache budget) and
