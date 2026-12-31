@@ -113,9 +113,12 @@ def main() -> None:
     if args.smoke:
         if args.clusters > 4:
             ap.error("--smoke caps clusters at 4")
+        lo, hi = args.seed_start, args.seed_start + args.clusters - 1
+        if lo <= RESERVED_START + 249 and hi >= RESERVED_START:
+            ap.error("smoke seeds must not overlap reserved block 20304557-20304806")
     else:
-        if args.seed_start != RESERVED_START or args.clusters > 250 or args.seed_start + args.clusters - 1 > RESERVED_START + 249:
-            ap.error("official runs must use reserved block 20304557-20304806 exactly (use --smoke for local seeds)")
+        if args.seed_start != RESERVED_START or args.clusters != 250:
+            ap.error("official runs require --seed-start 20304557 --clusters 250 exactly (use --smoke for local seeds)")
     wall0 = time.perf_counter()
     tasks = [(i, args.seed_start + i) for i in range(args.clusters)]
     rows = []
@@ -177,6 +180,7 @@ def main() -> None:
         "stopped_reason": stopped_reason,
         "clusters_completed": len(rows),
         "caps": {"cpu_core_hours": CPU_CAP_S / 3600.0, "wall_minutes": WALL_CAP_S / 60.0, "wave_clusters": WAVE},
+        "stop_check_cadence": "evaluated after each wave of 25 clusters (in-flight wave completes before stop)",
         "cpu_core_hours_worker_sum": float(sum(r.get("cpu_s", 0.0) for r in rows)) / 3600.0,
         "cpu_seconds_worker_sum": float(sum(r.get("cpu_s", 0.0) for r in rows)),
         "wall_seconds": float(time.perf_counter() - wall0),
