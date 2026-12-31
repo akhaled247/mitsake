@@ -228,3 +228,22 @@ halving saved wall time). O1 prereg execution remains blocked pending REVISE.
   arms/eval/bootstrap/gates/0ms clock/cap unchanged. Prereg Amendment 1
   recorded. Smoke exit 0; O1_SCREEN_RESULTS absent; frozen invocation
   authorized exactly once.
+
+## O1 screen results + report gate (Development commit 37fb257b; wording fix 0b8a14f0)
+
+- **O1 screen results: PASS (inconclusive_stop; no panel); report accuracy:
+  PASS after wording fix.** Independently recomputed from
+  O1_SCREEN_RESULTS.json: 240/240 valid roots, root_index 0-239 contiguous,
+  seeds 1880000003-1880000463 unique, max overrun 0.0 ms, clock_gate_pass
+  true, stopped_reason null; spread B-A +0.64036 SD 17.7266 cluster-bootstrap
+  20,000 CI [-1.59717,+2.89767]; B-C +1.60130 CI [-0.70391,+3.84897];
+  MP B-A +0.004948 CI [-0.007031,+0.017318]; switch 44.58%/46.67%; worker
+  CPU 1387.17s + parent 22.39s = 0.3915 core-h (<1); wall 223.54s.
+  Decision inconclusive_stop matches prereg (CI lower<+2; upper>=+2 and
+  mean>0 so prune not triggered); no panel, no default/strength claim, no
+  retry/reuse.
+- Critic caught and Development fixed (0b8a14f0) a false power sentence:
+  realized SE 1.144 means CI-lower>=+2.0 requires observed mean>=+4.24, so
+  true +2.0 power ~2.5%; report now states this and that CI upper +2.90
+  excludes effects >~+2.9 at 95%. O1 allocation direction stops inconclusive
+  with no panel; O2/O3 remain held absent new prereg/owner direction.
