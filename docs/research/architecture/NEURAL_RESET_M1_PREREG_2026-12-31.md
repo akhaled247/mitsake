@@ -27,26 +27,55 @@ label-position pool. Storage: views are small JSON dicts; total ≪1 GB.
 
 ## Labels (sized by measured rollout cost)
 
-M0 measured `finish_terminal_world` (static continuation to terminal)
-at **22.0 ms mean** (200 midgame finishes). The whitepaper target
-50,000×K16×W8 = 6.4M rollouts ≈39 core-hours would leave no margin
-inside the 48 core-hour M1 cap after self-play, so per §5.4's
+Committed probe (`M1_ROLLOUT_PROBE.json`, tools/m1_rollout_probe.py):
+200 midgame finishes from 40 static-prefix positions (plies 10/20/30),
+5 worlds each — finish-only **22.9 ms mean** (p50 12.9 ms), construct+
+finish 18.1 ms mean (world construction before timing in the finish-only
+arm; label path constructs per candidate×world, so the finish-only
+figure is the conservative budget rate). The whitepaper target
+50,000×K16×W8 = 6.4M rollouts ≈41 core-hours at 22.9 ms would leave no
+margin inside the 48 core-hour M1 cap after self-play, so per §5.4's
 reduce-before-proceeding rule the label set is sized at
-**32,000 positions × K=16 × W=8 = 4.096M rollouts ≈25 core-hours**:
-stratified subsample of the snapshot pool by bag phase
-(opening >70 / midgame 21–70 / pre-endgame 8–20 / bag<8; quotas
-proportional to pool availability, exact quotas recorded in manifest).
-Candidates per position (K=16): static top-12 plays
-(`native_rank_search_candidates`, equity pool) + 4 exploratory plays
-sampled uniformly from static ranks 13–50; if fewer legal plays exist,
-fill remaining slots with pass (always legal) and record the fill; the
-best legal exchange (when bag>=7) replaces slot 16 when present.
-Label per candidate: mean terminal margin (actor perspective), win
-rate, variance over W=8 coherent public worlds (seeds derived from
-position index), static-equity continuation for both seats after the
-candidate (fixed classical rollout policy, disclosed). Isolated
-training-only hidden completions allowed (§5.4); deployed inference
-uses public fields only.
+**32,000 positions × K=16 × W=8 = 4.096M rollouts ≈26 core-hours**:
+stratified subsample of the snapshot pool by bag phase with minimum
+floors — opening (bag>70) ≥3,000, midgame (21–70) ≥8,000, pre-endgame
+(8–20) ≥4,000, late (bag<8) ≥2,000 (each floor min(pool availability,
+floor); shortfalls recorded in manifest), remainder allocated
+proportionally to pool availability; exact achieved quotas in manifest.
+Candidates per position (deterministic, unique by move key, K target 16):
+static ranks 1–10 from `native_rank_search_candidates(candidates=50,
+pool="equity")` plays-only, then static ranks 11–12, then 2 exploratory
+plays sampled without replacement from static ranks 13–50 with RNG
+seeded `int.from_bytes(sha256(f"{game_seed}:{ply}:{actor}")[:8])`, then
+the best legal exchange (bag>=7 only: maximize leave_value of the
+remaining rack over all 1–3-tile exchange subsets of distinct rack
+letters, ties by smaller subset then lexicographic — exactly one
+exchange slot, never duplicated), then exactly one pass candidate
+(always legal, exactly once). If fewer legal plays exist, remaining
+slots fill from static ranks in order; if still <16, actual K is
+recorded (no duplicate padding). The same W=8 world seeds
+(`1879000001 + position_index*8 + w`) are used for every candidate at a
+position. Label per candidate: mean terminal margin (actor
+perspective), win rate (**1.0 win / 0.5 tie (spread==0) / 0 loss**),
+variance over the 8 worlds, static-equity continuation for both seats
+after the candidate (fixed classical rollout policy, disclosed).
+Isolated training-only hidden completions allowed (§5.4); deployed
+inference uses public fields only.
+
+Predeclared leakage/schema tests (generation script, run on a 20-game
+smoke batch before the full run and asserted again on the full manifest):
+T1 snapshot whitelist — serialized view fields ⊆ allowed public fields
+(board, own rack, unseen counter, scores, player, bag_count,
+opponent_rack_size, lexicon name, endgame_mode, consecutive_zeros);
+no opponent-rack/bag-order fields exist to serialize.
+T2 public-only invariance — features unchanged under unseen-Counter
+permutation and history truncation to the last 2 plies (M0 checks).
+T3 pass/exchange mask drift — smoke batch asserts the pass candidate
+has is_pass=1/is_exchange=0 with spatial fields masked, the exchange
+candidate is_exchange=1, and play candidates have both masks 0.
+T4 split disjointness — game-seed hash sets across train/val/test
+pairwise disjoint, asserted at manifest build. Opponent/agent configs
+are recorded in the manifest as canonical JSON plus sha256 per archetype.
 
 ## Feature schema (public information only)
 
@@ -81,9 +110,9 @@ writes data only, no engine changes).
 |---|---:|---:|
 | Self-play 20,000 games (pilot-derived: 23.9 decisions/game × 63 ms) | ≈8.4 core-h | 12 core-h |
 | Snapshot storage/serialization | <0.5 core-h | 1 core-h |
-| Labels 32,000×16×8 × 22 ms | ≈25 core-h | 30 core-h |
+| Labels 32,000×16×8 × 22.9 ms (M1_ROLLOUT_PROBE.json) | ≈26 core-h | 30 core-h |
 | Feature extraction for labels | <1 core-h | 2 core-h |
-| **M1 total** | **≈35 core-h** | **48 core-h** |
+| **M1 total** | **≈36 core-h** | **48 core-h** |
 
 Stop-and-report to Critic if any line exceeds cap or projections exceed
 48 total before spending. Local CPU only (8 workers), no new

@@ -1,0 +1,26 @@
+{
+  "schema": "mitsake-m1-smoke/v1",
+  "games": 20,
+  "types": {
+    "classical": 12,
+    "exchange": 2,
+    "bingo": 2,
+    "greedy": 1,
+    "noisy": 1,
+    "defensive": 2
+  },
+  "snapshots": 60,
+  "labeled_positions": 30,
+  "checks": {
+    "T1_snapshot_whitelist": true,
+    "T2_public_invariance_unseen_order": true,
+    "T3_pass_exchange_masks": true,
+    "T4_split_disjoint_by_game_seed": true,
+    "split_game_counts": {
+      "test": 4,
+      "val": 3,
+      "train": 8
+    }
+  },
+  "elapsed_s": 244.41556779993698
+}
