@@ -23,7 +23,20 @@ conditional on ENABLE1 license verification + Macondo ENABLE1 smoke test
   Existing cited coverage: `test_game.py::test_six_passes_deduct_racks`,
   `::test_playout_uses_wespa_double_by_default_and_transfer_on_request`.
   Command: `pytest tests/test_m0_endgame_edges.py tests/test_game.py -q`
-  → **11 passed**.
+  → **11 passed**. Pass-only / interrupted-vs-exact / exact-ordering
+  propagation coverage (existing suites, re-run this revision):
+  `tests/test_endgame.py` (test_exact_solver_when_only_pass_plays,
+  test_exact_solver_picks_winning_hook,
+  test_bounded_outcome_solver_matches_exact_category_and_keeps_legal_fallback,
+  test_cutoff_bounds_are_not_reused_as_exact_scores),
+  `tests/test_fast_endgame_anytime.py`
+  (test_fast_bounded_pass_only_position_matches_legacy,
+  test_anytime_exact_override_and_incomplete_fallback,
+  test_anytime_win_certificate_fallback_overrides_only_on_complete_win),
+  `tests/test_search_boundaries.py`
+  (test_interrupted_memo_contains_only_completed_subgames) —
+  combined command → **29 passed**. Note fast_endgame.rs itself has
+  0 Rust unit tests (Python anytime suites are its coverage).
 - Cargo unit tests (ismcts/mccfr/bag_empty_id_exact/endgame modules):
   **blocked on this host, exact failure recorded.** Debug profile:
   test binary exits `STATUS_DLL_NOT_FOUND (0xc0000135)` before running.
@@ -61,7 +74,7 @@ conditional on ENABLE1 license verification + Macondo ENABLE1 smoke test
 | champion depth-2 choose (1 s pilot config subset) | 647–766 ms mean | M1_THROUGHPUT.json / M1_THROUGHPUT2.json |
 | depth-2 simulations/s (SearchStats.simulations) | ≈165/s mean (range 55–488) | M1_THROUGHPUT2.json |
 | peak RSS (measurement process) | 364 MB (PeakWorkingSet64) | M1_THROUGHPUT2.json |
-| thread scaling | rank50: RAYON=1 8.30 ms vs default 8.08 ms; depth-1 choose: 62.5 vs 65.6 ms — no per-call scaling; parallelism is process-level (panels) | M1_THROUGHPUT2.json, M0_PROBES.json |
+| thread scaling | rank50: RAYON=1 8.30 ms vs default 8.08 ms; depth-1 choose (clean rerun, current M0_PROBES.json): RAYON=1 77.7 ms vs default 62.7 ms — no per-call scaling benefit in either run (earlier runs: 55.9 vs 58.6 ms clean, 92.7 vs 71.2 ms under cargo-build load); parallelism is process-level (panels) | M1_THROUGHPUT2.json, M0_PROBES.json |
 
 Caveats carried from M-1: rank-call returned-moves/s is a proxy (full
 legal set generated+scored internally); the movegen wrapper includes
@@ -116,10 +129,15 @@ depth-2 sims ~165/s; H2H game (both arms, 1 s clock) ~8 CPU-s.
 Whitepaper caps remain the authority (M1 labels ≤48 core-hours; M1+M2
 ≤96 core-hours). M0 actual spend: pilot 0.45 core-hours + probes/audits
 <0.2 core-hours. Recommended M1 budget (for Critic/owner sign-off in the
-M1 preregistration): self-play 20k games at depth-1 court ≈20,000 ×
-~4 CPU-s ≈22 core-hours — inside the 48 core-hour label cap only if
-label generation (50k×K16×W8 rollouts) is measured separately and kept
-lean; otherwise reduce games before exceeding caps. No external compute.
+M1 preregistration): self-play 20k games at the depth-1 court —
+pilot-measured 23.9 decisions/game × 63 ms mean choose ≈1.5 CPU-s/game
+⇒ ≈8.4 core-hours (the earlier 22/31 core-hour figures in this section
+used assumed ~90 plies/game and are superseded by this pilot-derived
+estimate; the mixed-arm pilot rate of 8.1 CPU-s/game is B-dominated and
+is not the self-play rate). Label generation (50k×K16×W8 rollouts) is
+measured separately in the M1 preregistration and capped inside the
+same 48 core-hours; otherwise reduce games before exceeding caps.
+No external compute.
 
 ## 6. Stop-rule reassessment (MP SD trigger) and signed budgets
 
@@ -144,17 +162,20 @@ deferred to the M3 external-confirmation budget, where it belongs.
 
 **Signed M1 budget caps (from whitepaper §8, confirmed against M0
 measurements):** M1 total ≤48 core-hours (20k self-play games at the
-depth-1 court ≈31 core-hours by M1 throughput, plus label generation
-50k×K16×W8 to be measured in the M1 preregistration and capped inside
-the same 48); M1+M2 ≤96 core-hours, ≤4 sweeps, ≤7 days for M2;
-storage ≤20 GB/track. Stop-and-report to Critic if projections exceed
-caps before spending. Local CPU only; no new dependencies.
+depth-1 court ≈8.4 core-hours by the pilot-derived rate above, plus
+label generation 50k×K16×W8 to be measured in the M1 preregistration
+and capped inside the same 48); M1+M2 ≤96 core-hours, ≤4 sweeps,
+≤7 days for M2; storage ≤20 GB/track. Stop-and-report to Critic if
+projections exceed caps before spending. Local CPU only; no new
+dependencies. (Supersedes the 22/31 core-hour self-play estimates in
+the previous revision of this report — see §5 derivation.)
 
 Leakage probe (implemented assertion, `M0_PROBES.json`): history-truncation
-invariance PASS (50 states), unseen-order invariance PASS, and
-`PublicView` has no opponent-rack field (only the public
-opponent_rack_size count) — the Sec. 5 feature surface reads public
-board/scores/history + own rack only.
+invariance PASS (50 states), unseen-order invariance PASS but vacuous by
+construction (the feature function never reads `view.unseen`; retained as
+a regression guard only), and `PublicView` has no opponent-rack field
+(only the public opponent_rack_size count) — the Sec. 5 feature surface
+reads public board/scores/history + own rack only.
 
 ## 7. Gate assessment
 

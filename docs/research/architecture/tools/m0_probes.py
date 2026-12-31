@@ -116,6 +116,7 @@ def main() -> None:
         "history_truncation_invariance": bool(hist_ok and checked_hist > 0),
         "history_states_checked": checked_hist,
         "unseen_order_invariance": bool(unseen_ok),
+        "unseen_order_note": "vacuous by construction (post_reply_features never reads view.unseen); retained as a regression guard only",
         "public_view_has_no_opponent_rack_field": "opponent_rack" not in type(states[0][0]).__dataclass_fields__,
     }
 

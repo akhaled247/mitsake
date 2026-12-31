@@ -2,10 +2,10 @@
   "schema": "mitsake-m0-probes/v1",
   "feature_probe": {
     "n": 200,
-    "mean_ms": 4.714959983248264,
-    "p50_ms": 2.88640009239316,
-    "p95_ms": 13.489400036633015,
-    "max_ms": 62.05950025469065,
+    "mean_ms": 3.753920530434698,
+    "p50_ms": 2.2952998988330364,
+    "p95_ms": 10.576899629086256,
+    "max_ms": 56.24790024012327,
     "note": "post_reply_features incl. leave_value(KLV2) + native_max_play_score per call; M2 target <=0.005-0.010 ms mean not expected to be met by Python path"
   },
   "leakage_surface": "post_reply_features reads public board/scores/history, own rack tokens, leave_value(own rack), native_max_play_score(own rack on public board); no opponent rack/bag/future reads (code inspection of value_conversion_model.py)",
@@ -13,10 +13,11 @@
     "history_truncation_invariance": true,
     "history_states_checked": 50,
     "unseen_order_invariance": true,
+    "unseen_order_note": "vacuous by construction (post_reply_features never reads view.unseen); retained as a regression guard only",
     "public_view_has_no_opponent_rack_field": true
   },
   "champion_depth1_choose_mean_ms_thread_compare": {
-    "default_threads": 71.19589663731556,
-    "rayon_1_thread": 92.74496667397518
+    "default_threads": 62.6868499442935,
+    "rayon_1_thread": 77.68299668096006
   }
 }

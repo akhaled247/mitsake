@@ -3,8 +3,13 @@
 Named coverage added for the M0 audit: six-zero settlement with a blank
 on a rack, five-zero non-trigger, and playout rack-penalty settlement
 with a blank in the opponent rack (wespa_double vs transfer modes).
-Interrupted-vs-exact status semantics live in the Rust unit tests
-(bag_empty_id_exact.rs / fast_endgame.rs), run via cargo test.
+Pass-only positions, interrupted-vs-exact propagation, and exact-ordering
+tie-breaks are covered by the existing Python suites
+tests/test_endgame.py, tests/test_fast_endgame_anytime.py, and
+tests/test_search_boundaries.py (see M0 report Sec. 1); the corresponding
+Rust unit tests (bag_empty_id_exact.rs / endgame.rs; fast_endgame.rs has
+none) could not be executed on this host via cargo test -- see the M0
+report for the exact blockers.
 """
 from __future__ import annotations
 
