@@ -134,7 +134,7 @@ def main() -> None:
         "node": "RECOVERY-112",
         "kind": "aborted_mid_panel_owner_redirect",
         "chunk_jsons_present": len(glob.glob(str(TEMP / "recovery112_panel" / "*_panel.json"))),
-        "note": "Owner redirect 2026-12-30 stopped the old program during the Tier 2 panel; no summary.json produced; excluded from the 18 (27 of 80 chunk files existed at last check before redirect; count at extraction time in chunk_jsons_present).",
+        "note": "Owner redirect 2026-12-30 stopped the old program during the Tier 2 panel; no summary.json produced; excluded from the 18 (47 of 80 chunk files existed at redirect/extraction; count in chunk_jsons_present).",
     }
     out = {
         "schema": "mitsake-m1-panel-postmortem/v1",

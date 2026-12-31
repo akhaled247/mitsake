@@ -4,9 +4,10 @@
 2026-12-30 stopping the old experiment-tree program. Branch
 `neural-reset`. No M0-M5 work started. Companion artifacts:
 `M1_PANEL_POSTMORTEM.json` (tools/m1_panels.py), `M1_RECALL_AUDIT.json`
-(tools/m1_recall.py), `M1_RECALL_ADDENDUM.json` (tools/m1_recall_addendum.py),
-`M1_THROUGHPUT.json` + `M1_THROUGHPUT2.json` (tools/m1_throughput.py,
-tools/m1_throughput2.py) in this directory. All measurements below are
+(tools/m1_recall.py), `M1_RECALL_ADDENDUM.json` (tools/m1_recall_addendum.py,
+tools/m1_recall_amend.py), `M1_THROUGHPUT.json` + `M1_THROUGHPUT2.json` +
+`M1_MOVEGEN.json` (tools/m1_throughput.py, tools/m1_throughput2.py,
+tools/m1_movegen.py) in this directory. All measurements below are
 recomputed from raw artifacts or fresh local runs on this host; nothing
 here is a strength claim.
 
@@ -15,13 +16,15 @@ on the spread-CI gate with CIs crossing zero); the evidence is consistent
 with null effects at the achieved power (observed MDEs ≈0.09 MP / ≈17
 spread at 160 clusters), with 3 panels showing significant harm. Static
 top-6 shortlist recall against a deep classical oracle is 95.2% overall
-(87.5% in openings), 97.7% at top-10 and 99.0% at top-20 — but dropped
-oracle winners show no terminal-spread value (mean spread loss@10
-−23.5, i.e. oracle picks are worse than best-in-top10), so headroom for
-root-Q is within-shortlist ordering, not drop-rescue. (Static-equity
-losses are a separate proxy: 0.27 mean over all positions, 1.95
-conditional on dropped@10.) One pre-existing telemetry defect
-(VALUE-104, since fixed), one clock-gate stop (O02) and the aborted
+(87.5% in openings), 97.7% at top-10 and 99.0% at top-20. On the 14
+positions dropped from top-10, the oracle winner beats the static top-1
+pick by +11.4 mean terminal spread (9/12 scored positive), but at the
+14/600 drop rate the expected rescue value is only ≈+0.29 spread per
+position overall — small, and concentrated in openings. (The earlier
+oracle-minus-max(top10) comparison, −23.5, is max-of-K biased and is
+retained only as a caveated secondary statistic.) One pre-existing
+telemetry defect (VALUE-104, since fixed), one clock-gate stop (O02,
+which also missed its 8% activation gate at 7.99%) and the aborted
 RECOVERY-112 panel are the only audit anomalies; clocks were clean in
 all gated panels.
 
@@ -74,13 +77,14 @@ Taxonomy:
   upper < 0), E03 learned-guard (spread CI < 0). These mechanisms are worse
   than control, not merely unproven.
 - **Incomplete/clock-stopped (3 incl. aborted):** O02 stopped at 60/160
-  pairs on its predeclared clock gate (max overrun 2.456 ms > 1 ms bound;
-  activation 7.99% would have passed) — a gate stop, not merely an
-  abandoned run; an earlier partial G01 summary (20 pairs, base seed
-  1009000013, empty stderr) is the same G01 effort later completed at
-  160 pairs and is not a separate failure; RECOVERY-112 aborted at
-  redirect (47 chunk files, no summary). No chunk-level error signatures
-  were found in the partial panels' stderr logs (all empty).
+  pairs failing *both* predeclared gates — clock (control max overrun
+  2.456 ms > 1 ms bound) and activation (77/964 = 7.9876% < 8% gate, as
+  recorded in its own artifact); an earlier partial G01 summary
+  (20 pairs, base seed 1009000013, empty stderr) is the same G01 effort
+  later completed at 160 pairs and is not a separate failure;
+  RECOVERY-112 aborted at redirect (47 chunk files, no summary). No
+  chunk-level error signatures were found in the partial panels' stderr
+  logs (all empty).
 - **Missingness:** in the 18-set every summary parses MP. In the full
   46-summary temp corpus, 25 older small panels lack
   `delta_mp_cluster_sd` (older runner version) but still carry
@@ -95,10 +99,13 @@ Taxonomy:
   max overrun reaches 3.627 ms (small early panels) — above the 1 ms
   gated-protocol bound but immaterial at their sizes; no gated verdict
   was affected.
-- **Multiplicity / winner's curse:** HEAD tree census: 955 nodes —
-  838 proposed, 117 non-proposed (39 inconclusive, 35 stopped, 12 blocked,
-  27 fail = 18 tier-2 + 9 other, 2 success, 1 excluded, 1 running =
-  RECOVERY-112 aborted). Tiered-era screens (A≥108 + VALUE/RECOVERY
+- **Multiplicity / winner's curse:** working-tree census (the tree file
+  carries uncommitted concurrent-session updates; HEAD differs slightly:
+  839 proposed / 116 non-proposed / RECOVERY-112 still `proposed` at HEAD
+  / tiered-era closed 93 — counts below cite the working tree): 955
+  nodes — 838 proposed, 117 non-proposed (39 inconclusive, 35 stopped,
+  12 blocked, 27 fail = 18 tier-2 + 9 other, 2 success, 1 excluded,
+  1 running = RECOVERY-112 aborted). Tiered-era screens (A≥108 + VALUE/RECOVERY
   prefixes) closed: 94 (39 inconclusive, 31 stopped, 9 blocked, 14 fail,
   1 running-aborted). Clarifying promotion accounting: the 11 gated
   panels comprise 6 pre-tiered full-panel-directive verdicts
@@ -147,29 +154,36 @@ is reported for completeness, not as headroom evidence.
 
 Seed-clustered 95% CIs (200 clusters): recall@10 0.977 [0.963, 0.988],
 @16 0.988 [0.980, 0.997], @20 0.990 [0.982, 0.997], @30 0.992
-[0.983, 0.998]. Spread-loss addendum (14 positions dropped@10; 12 with a
-play oracle, evaluated over 16 common worlds): mean loss@10
-(oracle spread − best-in-top10 spread) = **−23.5** — the dropped oracle
-winners are *worse* than the best static-top10 move under terminal
-static-continuation evaluation in 10 of 12 cases (only 2 positive:
-+9.94, +0.25). Static-equity loss figures are a separate, smaller-scale
-proxy: overall mean equity loss vs top-1 = 0.27 points, conditional on
-being dropped from top-10 = 1.95 points (do not conflate the two).
+[0.983, 0.998], @32 0.992 [0.983, 0.998]. Spread addendum (14 positions
+dropped@10; 12 with a play oracle, evaluated over 16 common worlds;
+amendment in `M1_RECALL_ADDENDUM.json`): **oracle − static top-1 =
++11.43 mean spread** (median +10.56, 9/12 positive) — the
+selection-relevant comparison, since a policy restricted to the static
+shortlist and picking by static equity realizes the top-1 value. The
+oracle − max(top10) = −23.5 statistic from the first addendum pass is
+**max-of-K biased** (post-hoc max over the same eval worlds) and is
+retained only as a caveated secondary number. Expected rescue value at
+the observed drop rate is small regardless: positive diffs only,
+14/600 positions ⇒ ≈+0.29 spread per position overall. Static-equity
+losses are a separate proxy: 0.27 mean over all positions, 1.95
+conditional on dropped@10 (do not conflate with spread).
 
 Reading against the §8 gate ("recall ≥98% with negligible spread loss →
 root-Q Option 1 has no headroom"): at the champion's K=6 the deep winner
-is dropped in 4.8% of positions (12.5% of openings), but the spread-loss
-addendum shows those dropped winners carry no eval-spread value — they
-are oracle noise among near-ties, not missed value. At the M3-proposed
-K=16/32, recall is 98.8%/99.2% with clustered CIs excluding 97%.
-Conclusion: drop-rescue headroom is negligible at every K≥10 and small
-even at K=6 once spread (not equity) loss is measured; any root-Q value
-must come from ordering *within* the shortlist. Caveat: the "oracle" is
+is dropped in 4.8% of positions (12.5% of openings). On dropped@10
+positions the oracle beats the static top-1 pick by +11.4 mean spread —
+so dropped winners are not pure noise — but at a 2.3% drop rate the
+expected overall gain from perfect drop-rescue is only ≈+0.29
+spread/position, concentrated in openings. At the M3-proposed K=16/32,
+recall is 98.8%/99.2% (clustered CIs above 98%), so drop-rescue beyond
+static top-16 has negligible expected value; any root-Q value must come
+primarily from ordering *within* the shortlist. Caveat: the "oracle" is
 itself classical depth-2 search and the spread eval is static
 continuation — a different oracle/eval could disagree, which is exactly
 what an M0 discriminating test should check. Recommendation for M0/M3
-scoping (owner decision): treat within-shortlist ordering as the headroom
-hypothesis; do not budget for drop-rescue beyond static top-10.
+scoping (owner decision): treat within-shortlist ordering as the primary
+headroom hypothesis and opening drop-rescue as a small secondary term;
+do not budget for drop-rescue beyond static top-10.
 
 ## 3. Baseline inventory
 
@@ -197,9 +211,17 @@ contain many local `temp-*.klv2` artifacts under `.tools/macondo-v1.0.8`.
 
 Legal-move throughput from the rank calls ≈997 returned moves/s at K=6
 and ≈9,176/s at K=50 (the rank call generates/scores the full legal set
-internally; returned-count/time is a lower-bound proxy, not a pure
-movegen benchmark — no pure-movegen native entry point exists, so M0
-should add one or instrument search diagnostics).
+internally; returned-count/time is a lower-bound proxy). Direct movegen
+entry points do exist and were measured in the addendum
+(`M1_MOVEGEN.json`, tools/m1_movegen.py): `native_list_plays` returns a
+mean of 871.5 legal moves/position at 12.6 ms mean (p50 6.9 ms) ≈
+**69,110 legal moves/s** through the Python wrapper (wrapper includes
+Python Move conversion — Rust-internal generation alone is not exposed,
+so movegen vs conversion shares are not separated; the wrapper total is
+an upper bound on their sum); the GADDAG variant averages 23.4 ms
+(p50 4.8 ms; one 851 ms outlier inflates the mean) ≈37,316 moves/s.
+Correcting the first revision of this section, which incorrectly stated
+no pure-movegen entry point exists.
 
 Addendum (`M1_THROUGHPUT2.json`, tools/m1_throughput2.py): peak RSS of
 the measurement process **364 MB** (PowerShell PeakWorkingSet64; psutil
@@ -313,5 +335,7 @@ should not be repeated as confirmation instruments.
 
 **Gate statement:** M-1 deliverables are complete (this report +
 `M1_PANEL_POSTMORTEM.json`, `M1_RECALL_AUDIT.json`,
-`M1_RECALL_ADDENDUM.json`, `M1_THROUGHPUT.json`, `M1_THROUGHPUT2.json` +
-tools). M0-M5 remain held pending owner approval.
+`M1_RECALL_ADDENDUM.json`, `M1_THROUGHPUT.json`, `M1_THROUGHPUT2.json`,
+`M1_MOVEGEN.json` + tools). M0-M5 remain held pending Critic PASS and
+owner approval (owner approval for all stages recorded 2026-12-31; M0
+starts only after Critic PASS on this revision).

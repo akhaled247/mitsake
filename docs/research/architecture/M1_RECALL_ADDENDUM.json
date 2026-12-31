@@ -364,5 +364,37 @@
         "loss@10": -2.25
       }
     }
-  ]
+  ],
+  "amendment": {
+    "note": "Critic REVISE amendment: oracle-minus-static-top1 is the selection-relevant spread comparison; oracle-minus-max(topK) in the original addendum is max-of-K biased (post-hoc max over the same eval worlds) and must not be read as drop-rescue value.",
+    "recall@32_cluster": {
+      "point": 0.9916666666666667,
+      "cluster95": [
+        0.9833333333333333,
+        0.9983333333333333
+      ]
+    },
+    "oracle_minus_top1_on_dropped10": {
+      "n_scored": 12,
+      "mean": 11.427083333333334,
+      "median": 10.5625,
+      "positive": 9,
+      "values": [
+        0.0,
+        13.9375,
+        -27.1875,
+        4.8125,
+        13.8125,
+        -6.75,
+        23.375,
+        43.5,
+        31.625,
+        7.3125,
+        4.75,
+        27.9375
+      ],
+      "expected_gain_per_position_overall": 0.28510416666666666,
+      "note": "expected gain rescues only positive diffs at the dropped@10 rate (14/600 positions); 2 dropped positions had exchange/pass oracles with no play spread"
+    }
+  }
 }
