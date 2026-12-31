@@ -2,7 +2,7 @@
   "schema": "mitsake-experiment-tree/v1",
   "root": "ROOT",
   "created_at": "2026-12-28T13:23:31+00:00",
-  "updated_at": "2026-12-30T15:45:27+00:00",
+  "updated_at": "2026-12-31T02:39:06+00:00",
   "priority_targets": [
     {
       "id": "P1",
@@ -5322,24 +5322,28 @@
       "kind": "experiment",
       "title": "Abstain when learned action values leave training support",
       "area": "early_midgame_eval",
-      "status": "proposed",
+      "status": "stopped",
       "hypothesis": "mitsake/scrabble_native/src/search.rs (rank_search_candidates_until, search_choose_legacy), mitsake/scrabble_engine/winprob_calibration.py (cluster_metrics). Trigger when unusual board and leave combinations at fixed bag band. Estimate training-neighbor distance before outcomes. Shrink towards legacy using error estimated on separate calibration deals. Compare with global shrinkage at equal switch rate.",
       "branch_reason": "A101 ranked linear action differences with static terminal labels. Estimate conditional value at the correct decision time on live-policy prefixes. E03 guard stays fixed. Main failure risk is that novel positions may be precisely where native evaluation is worst.",
       "gate": "Inherit ROOT. H on bag >=20. Randomize legal guarded alternatives in development with logged propensities. Hold action support fixed. Average unknown refills before choice, never substitute the realized next rack. Compare to the same features without the named signal. Cut regret 10% in the most distant training-defined decile. Require F for transfer. Retain A110 gate. Fresh disjoint local development vs frozen control, reduce rare-state regret without increasing overall regret, parity and clean matched clocks.",
-      "summary": "REOPENED BY OWNER 2026-12-29 (tiered policy): prior small-screen result is diagnostic evidence only; apply Tier 0 feasibility, then Tier 1 predeclared futility/promotion screening; run a full Tier 2 powered Macondo panel only if promoted. Branch/prune adaptively. Prior screen: Support-abstention shrinkage (300 randomized games, 4937 rows; calibration alphas [1,1,.955,.871,.842], alpha0=.951) on 80 fresh roots (12 sel/16 eval worlds): rare top-decile regret candidate 13.578 vs matched global 15.289 (reduction 11.19% point PASS) but delta CI [-5.75,+1.422] FAIL; transfer F vs global 0.983 FAIL; overall regret 21.374 vs 21.841 PASS; spread -20.339 vs native -20.005 (FAIL) with candidate-native CI [-3.965,+3.216] FAIL; all 80 complete. Gates failed; no integration; closed fail.",
+      "summary": "Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1869000001-1869000253), activation 100%, switches 79/120=65.8% vs native (13/120 vs matched-global control, matched alpha 0.85), select 426ms mean/max 2083ms (pricing loop only), 0 slow roots. Tier1 (16 eval worlds/root): rare-decile regret delta -0.427 CI [-3.719,+2.438] (reduction only +1.60% on 12 rare roots; transfer F 0.978 descriptive); delta spread cand-native -2.569 CI [-6.154,+0.936] (CI upper below +2.0 MEME: prune trigger fired), delta vs matched-global +0.702, delta MP -0.00990, overall regret delta -0.702 CI [-2.047,+0.319], Q25 delta -2.438. Decision prune_tier1_futility per frozen rule; branch stopped, no Tier 2 warranted, no strength fail claim from Tier 1.",
       "artifacts": [
         "docs/research/discovery/VALUE110_ABSTAIN_2026-12-28.md",
         "docs/research/discovery/VALUE110_ABSTAIN_PREREG_2026-12-28.md",
         "docs/research/discovery/VALUE110_DEV_DECISIONS_2026-12-28.jsonl.gz",
         "docs/research/discovery/VALUE110_HOLDOUT_RESULTS_2026-12-28.json",
         "docs/research/discovery/VALUE110_MODEL_FREEZE_2026-12-28.json",
+        "docs/research/discovery/VALUE110_TIER01_2026-12-29.md",
+        "docs/research/discovery/VALUE110_TIER01_PREREG_2026-12-29.md",
+        "docs/research/discovery/VALUE110_TIER01_RESULTS_2026-12-29.json",
         "docs/research/discovery/VALUE110_TRAINING_EVIDENCE_2026-12-28.json",
         "docs/research/discovery/VALUE110_WEIGHTS_2026-12-28.json",
-        "docs/research/discovery/tools/value110_abstain.py"
+        "docs/research/discovery/tools/value110_abstain.py",
+        "docs/research/discovery/tools/value110_tier01.py"
       ],
       "children": [],
       "created_at": "2026-12-28T14:04:58+00:00",
-      "updated_at": "2026-12-29T05:01:40+00:00"
+      "updated_at": "2026-12-31T02:39:06+00:00"
     },
     "RECOVERY-111": {
       "id": "RECOVERY-111",
@@ -32458,6 +32462,18 @@
       "node": "VALUE-109",
       "action": "update",
       "detail": "status=fail; Tier 2 Protocol P panel (160 clusters, 640 games vs Macondo Zig v1.0.8): delta spread +8.61875 CI [-3.434375,+20.75625] FAIL lower>0 (primary gate; mean positiv"
+    },
+    {
+      "at": "2026-12-30T15:45:43+00:00",
+      "node": "VALUE-110",
+      "action": "update",
+      "detail": "status=running"
+    },
+    {
+      "at": "2026-12-31T02:39:06+00:00",
+      "node": "VALUE-110",
+      "action": "update",
+      "detail": "status=stopped; Tier 0+Tier 1 only (tiered protocol; no Tier 2, no integration). Tier0 PASS: 120/120 fresh roots (1869000001-1869000253), activation 100%, switches 79/120=65.8%"
     }
   ]
 }
